@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
+
+// Bedankpagina na een formulier: niet in Google.
+export const metadata: Metadata = {
+  title: "Bedankt voor je AVG-check",
+  robots: { index: false, follow: true },
+};
 import BedanktClient from "./BedanktClient";
 
 function BedanktFallback() {

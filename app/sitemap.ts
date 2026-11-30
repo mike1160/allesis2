@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { EXTRA_BRANCH_SLUGS } from "@/lib/extra-branches";
 import { SECTOR_SLUGS } from "@/lib/sector-branches";
 import { TECH_SLUGS } from "@/lib/technologie";
+import { FEATURE_SLUGS } from "@/lib/th-features";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://allesis.nl";
@@ -55,6 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Pakketten
     { url: `${baseUrl}/gratis-website`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/contact`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/opzeggen`, lastModified, changeFrequency: "yearly", priority: 0.3 },
 
     // Apps
     { url: `${baseUrl}/vaarapp`, lastModified, changeFrequency: "monthly", priority: 0.8 },
@@ -96,20 +98,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ["taxi", "แท็กซี่"],
       ["watersport", "กีฬาทางน้ำ"],
       ["tours", "ทัวร์"],
-    ].flatMap(([ascii, thai]) => [
-      {
-        url: `${baseUrl}/th/${encodeURI(thai)}`,
-        lastModified,
-        changeFrequency: "monthly" as const,
-        priority: 0.9,
-      },
-      {
-        url: `${baseUrl}/th/${ascii}`,
-        lastModified,
-        changeFrequency: "monthly" as const,
-        priority: 0.85,
-      },
-    ]),
+    ].map(([, thai]) => ({
+      // Alleen de Thaise URL: de ASCII-alias (bijv. /th/garage) heeft deze als canonical en hoort niet in de sitemap.
+      url: `${baseUrl}/th/${encodeURI(thai)}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+
+    // Phuket: functiepagina's (eigen canonical, stonden nog niet in de sitemap)
+    ...FEATURE_SLUGS.map((slug) => ({
+      url: `${baseUrl}/th/features/${slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
 
     // Branches overzicht + individuele branches
     { url: `${baseUrl}/branches`, lastModified, changeFrequency: "monthly", priority: 0.8 },
