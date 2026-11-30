@@ -66,7 +66,7 @@ const MIGRATION_LOGO_ROW_2 = [siShopify, siWordpress, siJoomla, siWix, siSquares
 const ALLES_ONDER_EEN_DAK = [
   { icon: "💻", titel: "Website laten maken", tekst: "Snel, mooi en mobielvriendelijk. Wij schrijven ook de teksten.", href: "/webdesign" },
   { icon: "🛒", titel: "Webshop", tekst: "Verkopen met iDEAL, voorraad en verzending geregeld.", href: "/webshop" },
-  { icon: "📧", titel: "Hosting & zakelijke e-mail", tekst: "€20 p/m: website, aparte mailhosting en SSL. Zorgeloos.", href: "/hosting" },
+  { icon: "📧", titel: "Hosting & zakelijke e-mail", tekst: "Gratis website bij hosting €20 p/m. Mailhosting €15 per jaar.", href: "/hosting" },
   { icon: "🔎", titel: "Gevonden in Google én AI", tekst: "SEO en vindbaarheid in ChatGPT, Gemini en Perplexity.", href: "/seo" },
   { icon: "📅", titel: "Online afspraken", tekst: "Allesis Geboekt: klanten boeken zelf, zonder commissie.", href: "/geboekt" },
   { icon: "🔁", titel: "Overstappen", tekst: "Weg van WordPress, Wix of Jimdo. Wij verhuizen alles.", href: "/migratie-aanvragen" },
@@ -212,7 +212,7 @@ const PAKKETTEN = [
     badgeKleur: "text-orange-500",
     naam: "Gratis one-pager*",
     prijs: "€ 0",
-    prijsDetail: "eenmalig · hosting €20/mnd incl. e-mail & SSL",
+    prijsDetail: "eenmalig · hosting €20/mnd incl. SSL",
     foto: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=70",
     gradient: "from-slate-900/80 via-slate-800/65 to-slate-700/45",
     featured: false,
@@ -371,7 +371,7 @@ function MigrationStatsBackgroundLogos() {
 
 /* ---------- Hero — centered, accent #3B6D11 ---------- */
 
-const HERO_CHECKS = ["Gevonden in Google én AI", "Hosting €20 p/m incl. e-mail & SSL", "Reactie binnen 1 werkdag"];
+const HERO_CHECKS = ["Gevonden in Google én AI", "Gratis website bij hosting €20 p/m", "Reactie binnen 1 werkdag"];
 
 function OrchidHero() {
   const [weer, setWeer] = useState<WeerInfo | null>(null);

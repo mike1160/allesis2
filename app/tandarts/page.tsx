@@ -91,7 +91,7 @@ export default function TandartsPage() {
           },
           {
             vraag: "Wat kost een praktijkwebsite?",
-            antwoord: "Starter vanaf €299 eenmalig. Maatwerk op aanvraag. Hosting €20/mnd incl. e-mail en SSL.",
+            antwoord: "Starter vanaf €299 eenmalig. Maatwerk op aanvraag. Hosting €20/mnd incl. SSL; mailhosting €15 per jaar.",
             foto: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=70",
           },
         ]}

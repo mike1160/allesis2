@@ -303,7 +303,7 @@ export const TECHNOLOGIE: Tech[] = [
       { titel: "Bescherming tegen phishing", tekst: "Oplichters kunnen veel moeilijker mailen ‘namens’ u." },
       { titel: "Professioneel", tekst: "Mail vanaf uw eigen domein, betrouwbaar ondertekend." },
     ],
-    bijAllesis: "Bij onze aparte mailhosting stellen wij SPF, DKIM en DMARC voor u in en controleren wij ze.",
+    bijAllesis: "Bij onze mailhosting (€15 per jaar) stellen wij SPF, DKIM en DMARC voor u in en controleren wij ze.",
   },
   {
     slug: "waf",

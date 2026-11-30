@@ -1,0 +1,285 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import FaqSection from "@/components/seo/FaqSection";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildFaqPageSchema, type FaqItem } from "@/lib/json-ld";
+import { MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
+import { pageAlternates, SITE_URL } from "@/lib/seo-config";
+
+const PAD = "/gratis-website-bij-hosting";
+const BESTELLEN = "/hosting?pakket=zorgeloos#hosting-bestellen";
+
+export const metadata: Metadata = {
+  title: "Echt gratis website — u betaalt alleen hosting (€20 p/m)",
+  description:
+    "Een professionele website laten maken zonder bouwkosten. U betaalt alleen hosting: €20 per maand ex btw, inclusief SSL, back-ups en helpdesk. Allesis Haarlem, voor het hele MKB.",
+  alternates: pageAlternates(PAD),
+  openGraph: {
+    title: "Echt gratis website — u betaalt alleen hosting | Allesis",
+    description: "Wij bouwen uw website gratis. U betaalt alleen €20 per maand ex btw voor zorgeloze hosting.",
+    url: `${SITE_URL}${PAD}`,
+    locale: "nl_NL",
+    type: "website",
+  },
+};
+
+const INBEGREPEN = [
+  { icoon: "🎨", titel: "Ontwerp in uw huisstijl", tekst: "Een moderne website met meerdere pagina's, gemaakt voor uw bedrijf. Geen standaardtemplate." },
+  { icoon: "📱", titel: "Perfect op mobiel", tekst: "Ruim de helft van uw bezoekers komt via de telefoon. Daar ontwerpen we eerst voor." },
+  { icoon: "✉️", titel: "Contactformulier", tekst: "Aanvragen komen direct in uw mailbox, met spambeveiliging zodat u geen rommel krijgt." },
+  { icoon: "🔒", titel: "SSL en beveiliging", tekst: "Het slotje in de browser, updates en een firewall. Geen PHP, dus geen WordPress-lekken." },
+  { icoon: "🔍", titel: "Gevonden in Google én AI", tekst: "Basis-SEO, gestructureerde data en een llms.txt, zodat ook ChatGPT en Gemini u kennen." },
+  { icoon: "🛟", titel: "Hosting, back-ups, helpdesk", tekst: "Dagelijkse back-ups en een vast aanspreekpunt dat uw site kent. U hoeft nergens naar om te kijken." },
+];
+
+const STAPPEN = [
+  { n: "1", titel: "Aanvragen", tekst: "Kies het pakket Zorgeloos en laat uw gegevens achter. Duurt twee minuten." },
+  { n: "2", titel: "Wij bouwen", tekst: "We bellen kort over uw wensen en bouwen de website. U krijgt hem eerst te zien." },
+  { n: "3", titel: "Online", tekst: "Akkoord? Dan zetten we hem live. U betaalt alleen de hosting van €20 per maand ex btw." },
+];
+
+const FAQ: FaqItem[] = [
+  {
+    question: "Is de website echt gratis?",
+    answer:
+      "Ja. Bij het hostingpakket Zorgeloos (€20 per maand exclusief btw, minimaal 1 jaar) bouwen wij uw website zonder bouwkosten. U betaalt alleen de hosting. Er komen geen verborgen kosten bij.",
+  },
+  {
+    question: "Waarom kan Allesis een website gratis bouwen?",
+    answer:
+      "Wij werken met moderne techniek (Next.js) en een vaste werkwijze, waardoor een website bouwen veel minder tijd kost dan vroeger. Wij verdienen aan de hosting, die u minimaal een jaar afneemt. Zo is het voor beide partijen eerlijk.",
+  },
+  {
+    question: "Wat gebeurt er met mijn website als ik de hosting opzeg?",
+    answer:
+      "De website is gekoppeld aan de hosting. Zegt u de hosting op, dan vervalt de website en gaat hij offline. De website wordt dan niet overgedragen. Uw domeinnaam blijft wel van u.",
+  },
+  {
+    question: "Zit zakelijke e-mail erbij?",
+    answer: `Mailhosting op uw eigen domein (bijvoorbeeld info@uwbedrijf.nl) kunt u erbij nemen voor ${MAIL_PRIJS_TEKST} exclusief btw. Wij stellen SPF, DKIM en DMARC voor u in, zodat uw mail niet in de spam belandt.`,
+  },
+  {
+    question: "Wat is niet inbegrepen?",
+    answer:
+      "Webshops, betaalkoppelingen, koppelingen met externe systemen en ander maatwerk vallen niet onder de gratis website. Daarvoor krijgt u vooraf een heldere offerte.",
+  },
+  {
+    question: "Hoe lang zit ik eraan vast?",
+    answer: "De minimale looptijd is 1 jaar. Daarna is de hosting jaarlijks opzegbaar.",
+  },
+];
+
+export default function GratisWebsiteBijHostingPage() {
+  const offerSchema = {
+    "@context": "https://schema.org",
+    "@type": "Offer",
+    name: "Gratis website bij hosting",
+    description: "Website zonder bouwkosten bij hosting van €20 per maand exclusief btw, minimaal 1 jaar.",
+    url: `${SITE_URL}${PAD}`,
+    price: "20.00",
+    priceCurrency: "EUR",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: "20.00",
+      priceCurrency: "EUR",
+      unitCode: "MON",
+      valueAddedTaxIncluded: false,
+    },
+    seller: { "@id": `${SITE_URL}/#organization` },
+    areaServed: { "@type": "Country", name: "Nederland" },
+  };
+
+  return (
+    <>
+      <JsonLd data={[offerSchema, buildFaqPageSchema(FAQ)]} />
+
+      {/* Hero */}
+      <section className="bg-neutral-dark px-6 pb-20 pt-32 text-white md:px-10 md:pt-40">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-accent">Geen bouwkosten. Echt niet.</p>
+            <h1 className="font-sora mt-4 text-[clamp(2.5rem,6vw,4.4rem)] font-black leading-[1.03] tracking-tight">
+              Gratis website.
+              <br />
+              <span className="text-accent">U betaalt alleen hosting.</span>
+            </h1>
+            <p className="font-lato mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+              Wij bouwen uw professionele website kosteloos. U betaalt alleen €20 per maand voor snelle, veilige hosting.
+              Zonder gedoe, zonder verrassingen.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href={BESTELLEN}
+                className="font-lato rounded-xl bg-accent px-6 py-3.5 font-bold text-neutral-dark transition hover:brightness-95"
+              >
+                Vraag uw gratis website aan →
+              </Link>
+              <a
+                href="#hoe-werkt-het"
+                className="font-lato rounded-xl border border-white/25 px-6 py-3.5 font-bold text-white transition hover:bg-white/10"
+              >
+                Hoe werkt het?
+              </a>
+            </div>
+          </div>
+
+          {/* Prijskaart */}
+          <div className="rounded-3xl bg-white p-8 text-neutral-dark shadow-2xl ring-4 ring-accent">
+            <div className="flex items-baseline justify-between border-b border-gray-100 pb-4">
+              <span className="font-lato text-gray-600">Website laten bouwen</span>
+              <span className="font-sora text-right">
+                <span className="mr-2 text-sm text-gray-400 line-through">€1.500+</span>
+                <span className="text-3xl font-black text-primary">€0</span>
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between border-b border-gray-100 py-4">
+              <span className="font-lato text-gray-600">Hosting Zorgeloos</span>
+              <span className="font-sora text-3xl font-black">
+                €20<span className="font-lato text-sm font-normal text-gray-500"> /mnd</span>
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between py-4">
+              <span className="font-lato text-gray-600">
+                Mailhosting <span className="text-xs text-gray-400">(optioneel)</span>
+              </span>
+              <span className="font-sora text-xl font-bold">
+                €15<span className="font-lato text-sm font-normal text-gray-500"> /jaar</span>
+              </span>
+            </div>
+            <p className="font-lato rounded-xl bg-neutral-light px-4 py-3 text-xs leading-relaxed text-gray-500">
+              Prijzen exclusief btw. Minimaal 1 jaar, daarna jaarlijks opzegbaar.{" "}
+              <a href="#kleine-lettertjes" className="underline">
+                Kleine lettertjes*
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Wat zit erin */}
+      <section className="bg-white px-6 py-20 md:px-10">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-sora text-center text-3xl font-black text-neutral-dark md:text-4xl">Wat krijgt u gratis?</h2>
+          <p className="font-lato mx-auto mt-3 max-w-2xl text-center text-gray-600">
+            Geen kale visitekaartjessite, maar een complete, moderne website die klanten oplevert.
+          </p>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {INBEGREPEN.map((i) => (
+              <div key={i.titel} className="rounded-2xl border border-gray-200 bg-white p-6 transition hover:border-primary hover:shadow-lg">
+                <div className="text-3xl" aria-hidden>
+                  {i.icoon}
+                </div>
+                <h3 className="font-sora mt-4 font-bold text-neutral-dark">{i.titel}</h3>
+                <p className="font-lato mt-2 text-sm leading-relaxed text-gray-600">{i.tekst}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Vergelijking */}
+      <section className="bg-neutral-light px-6 py-20 md:px-10">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="font-sora text-center text-3xl font-black text-neutral-dark md:text-4xl">Wat het u bespaart</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div className="rounded-3xl border border-gray-200 bg-white p-8">
+              <p className="font-sora font-bold text-gray-500">Gemiddeld webbureau</p>
+              <ul className="font-lato mt-5 space-y-3 text-gray-600">
+                <li className="flex justify-between gap-4">
+                  <span>Website bouwen</span>
+                  <span className="font-bold text-red-600">€1.500 – €5.000</span>
+                </li>
+                <li className="flex justify-between gap-4">
+                  <span>Hosting & onderhoud</span>
+                  <span className="font-bold text-red-600">€25 – €75 p/m</span>
+                </li>
+                <li className="flex justify-between gap-4">
+                  <span>Plugins & updates</span>
+                  <span className="font-bold text-red-600">uw probleem</span>
+                </li>
+              </ul>
+            </div>
+            <div className="rounded-3xl bg-neutral-dark p-8 text-white ring-4 ring-accent">
+              <p className="font-sora font-bold text-accent">Allesis Zorgeloos</p>
+              <ul className="font-lato mt-5 space-y-3 text-white/85">
+                <li className="flex justify-between gap-4">
+                  <span>Website bouwen</span>
+                  <span className="font-bold text-accent">€0</span>
+                </li>
+                <li className="flex justify-between gap-4">
+                  <span>Hosting & onderhoud</span>
+                  <span className="font-bold text-accent">€20 p/m</span>
+                </li>
+                <li className="flex justify-between gap-4">
+                  <span>Updates & beveiliging</span>
+                  <span className="font-bold text-accent">geregeld</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p className="font-lato mt-4 text-center text-xs text-gray-400">
+            Bedragen bij andere aanbieders zijn indicatief en exclusief btw.
+          </p>
+        </div>
+      </section>
+
+      {/* Hoe werkt het */}
+      <section id="hoe-werkt-het" className="scroll-mt-28 bg-white px-6 py-20 md:px-10">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="font-sora text-center text-3xl font-black text-neutral-dark md:text-4xl">Zo simpel gaat het</h2>
+          <ol className="mt-12 grid gap-5 md:grid-cols-3">
+            {STAPPEN.map((s) => (
+              <li key={s.n} className="rounded-2xl border border-gray-200 p-6">
+                <span className="font-sora flex h-10 w-10 items-center justify-center rounded-full bg-accent font-black text-neutral-dark">
+                  {s.n}
+                </span>
+                <p className="font-sora mt-4 font-bold text-neutral-dark">{s.titel}</p>
+                <p className="font-lato mt-2 text-sm leading-relaxed text-gray-600">{s.tekst}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12 text-center">
+            <Link
+              href={BESTELLEN}
+              className="font-lato inline-block rounded-xl bg-primary px-7 py-4 font-bold text-white transition hover:brightness-110"
+            >
+              Ja, ik wil een gratis website →
+            </Link>
+            <p className="font-lato mt-3 text-sm text-gray-500">
+              Liever eerst even praten?{" "}
+              <Link href="/contact#offerte" className="font-semibold text-primary hover:underline">
+                Plan een gratis kennismaking
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <FaqSection items={FAQ} id="gratis-website-faq" />
+
+      {/* Kleine lettertjes */}
+      <section id="kleine-lettertjes" className="scroll-mt-28 bg-white px-6 py-12 md:px-10">
+        <div className="font-lato mx-auto max-w-3xl text-xs leading-relaxed text-gray-500">
+          <p className="font-bold text-gray-600">* Kleine lettertjes</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>De gratis website geldt bij het hostingpakket Zorgeloos à €20 per maand exclusief btw, minimaal 1 jaar, daarna jaarlijks opzegbaar.</li>
+            <li>
+              De website is gekoppeld aan de hosting. Bij opzeggen van de hosting vervalt de website: deze gaat offline en
+              wordt niet overgedragen. Uw domeinnaam blijft van u.
+            </li>
+            <li>Mailhosting is optioneel en kost {MAIL_PRIJS_TEKST} exclusief btw.</li>
+            <li>Webshops, betaalkoppelingen, koppelingen met externe systemen en maatwerk zijn niet inbegrepen; hiervoor ontvangt u vooraf een offerte.</li>
+            <li>Allesis kan een aanvraag zonder opgave van reden weigeren.</li>
+          </ul>
+          <p className="mt-3">
+            Volledige voorwaarden:{" "}
+            <Link href="/voorwaarden#gratis-website-bij-hosting" className="underline">
+              artikel 6, Gratis website bij hosting
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}

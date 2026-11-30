@@ -117,7 +117,7 @@ export default function VoorwaardenPage() {
 
             <h3 className="font-sora mt-8 text-base font-bold text-neutral-dark">1.3 Hosting</h3>
             <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              De bouw is gratis. Hosting wordt apart gefactureerd à €20 per maand exclusief btw, inclusief aparte mailhosting en SSL. Hosting is
+              De bouw is gratis. Hosting wordt apart gefactureerd à €20 per maand exclusief btw, inclusief SSL. Mailhosting is optioneel en kost €15 per jaar exclusief btw. Hosting is
               jaarlijks opzegbaar na het eerste jaar.
             </p>
 
@@ -255,9 +255,30 @@ export default function VoorwaardenPage() {
 
           <hr className="my-12 border-neutral-light" />
 
-          {/* 6. CONTACT */}
+          <section id="gratis-website-bij-hosting" className="scroll-mt-28">
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">6. Gratis website bij hosting</h2>
+            <p className="font-lato mt-6 leading-relaxed text-neutral-mid">
+              Bij het hostingpakket Zorgeloos bouwt Allesis uw website zonder bouwkosten. Hiervoor gelden de volgende
+              voorwaarden:
+            </p>
+            <Bullets
+              items={[
+                "U neemt hosting af bij Allesis à €20 per maand exclusief btw, met een looptijd van minimaal 1 jaar. Daarna is de hosting jaarlijks opzegbaar.",
+                "De website is onlosmakelijk verbonden aan de hosting. Zegt u de hosting op, dan vervalt de website: deze gaat offline en wordt niet aan u of een andere partij overgedragen.",
+                "Inbegrepen: een complete website met meerdere pagina's, contactformulier met spambeveiliging, SSL-certificaat, mobielvriendelijk ontwerp en basis-SEO.",
+                "Niet inbegrepen: webshops, betaalintegraties, koppelingen met externe systemen en ander maatwerk. Hiervoor ontvangt u vooraf een offerte.",
+                "Mailhosting is niet inbegrepen en kost €15 per jaar exclusief btw (bij het pakket Pro wel inbegrepen).",
+                "Vraagt een website uitzonderlijk veel werk, dan spreken we vooraf een eerlijke prijs af. U zit nergens aan vast voordat u akkoord geeft.",
+                "Allesis kan een aanvraag zonder opgave van reden weigeren.",
+              ]}
+            />
+          </section>
+
+          <hr className="my-12 border-neutral-light" />
+
+          {/* 7. CONTACT */}
           <section>
-            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">6. Contact</h2>
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">7. Contact</h2>
             <p className="font-lato mt-6 leading-relaxed text-neutral-mid">Vragen over deze voorwaarden? Neem contact op:</p>
             <Bullets
               items={[

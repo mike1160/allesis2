@@ -32,6 +32,7 @@ const dienstLinks: [string, string][] = [
   ["WordPress migratie", "/wordpress-naar-nextjs"],
   ["Migratie aanvragen", "/migratie-aanvragen"],
   ["Hosting", "/hosting"],
+  ["Gratis website bij hosting", "/gratis-website-bij-hosting"],
   ["SEO", "/seo"],
   ["Domeinen", "/domeinen"],
   ["Vertaling", "/vertaling"],

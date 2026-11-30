@@ -73,7 +73,7 @@ export default function SectorLayout({ sector: s }: { sector: Sector }) {
             </a>
           </div>
           <ul className="font-lato mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
-            {["Wij regelen alles", "Vaste prijs", "Gevonden in Google én AI", "Hosting €20 p/m incl. e-mail"].map((x) => (
+            {["Wij regelen alles", "Vaste prijs", "Gevonden in Google én AI", "Gratis website bij hosting €20 p/m"].map((x) => (
               <li key={x} className="flex items-center gap-2">
                 <span className="text-accent" aria-hidden>✓</span>
                 {x}

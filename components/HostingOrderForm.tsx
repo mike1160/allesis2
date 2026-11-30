@@ -5,17 +5,17 @@ import { useSearchParams } from "next/navigation";
 import FormConsentFields from "@/components/forms/FormConsentFields";
 import TurnstileWidget from "@/components/forms/TurnstileWidget";
 import { PRIVACY_CONSENT_ERROR } from "@/lib/form-consent";
-import { HOSTING_FORM_LABELS, HOSTING_STANDAARD, vindHostingPakket } from "@/lib/hosting-pakketten";
+import { HOSTING_FORM_LABELS, HOSTING_STANDAARD, MAIL_PRIJS_TEKST, eersteJaarCenten, mailLos, vindHostingPakket } from "@/lib/hosting-pakketten";
 
 
 const VERIFY_SERVER = "Verificatie mislukt. Probeer het opnieuw.";
 const VERIFY_CLIENT = "Verificatie mislukt. Vernieuw de pagina en probeer opnieuw.";
 
 /** Eerste jaar vooruit, incl. 21% btw. */
-function jaarBedrag(label: string) {
+function jaarBedrag(label: string, mail: boolean) {
   const p = vindHostingPakket(label);
   if (!p) return null;
-  return (Math.round(p.prijs * 12 * 1.21 * 100) / 100).toFixed(2).replace(".", ",");
+  return (eersteJaarCenten(p, mail) / 100).toFixed(2).replace(".", ",");
 }
 
 export default function HostingOrderForm({ ingActief = false }: { ingActief?: boolean }) {
@@ -26,6 +26,7 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
     email: "",
     telefoon: "",
     bericht: "",
+    mail: false,
   });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -108,7 +109,9 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
   const submitLabel = loading ? "Verzenden…" : !turnstileToken ? "Bezig met verificatie..." : ingActief
           ? "Bestellen en betalen met iDEAL →"
           : "Aanvraag versturen";
-  const bedrag = jaarBedrag(form.pakket);
+  const gekozen = vindHostingPakket(form.pakket);
+  const mailKeuze = gekozen ? mailLos(gekozen) : true;
+  const bedrag = jaarBedrag(form.pakket, form.mail && mailKeuze);
 
   if (success) {
     return (
@@ -154,7 +157,7 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
         Hosting bestellen
       </h2>
       <p style={{ fontFamily: "Lato, sans-serif", fontSize: 15, color: "#64748b", marginBottom: 24, lineHeight: 1.6 }}>
-        Laat uw gegevens achter, dan regelen wij de rest. €20 per maand exclusief btw, inclusief mailhosting en SSL.
+        Laat uw gegevens achter, dan regelen wij de rest. Bij Zorgeloos (€20 per maand ex btw) bouwen wij uw website gratis.
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         <div>
@@ -172,6 +175,33 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
             ))}
           </select>
         </div>
+        {mailKeuze ? (
+          <label
+            style={{
+              display: "flex",
+              gap: 10,
+              alignItems: "flex-start",
+              fontFamily: "Lato, sans-serif",
+              fontSize: 14,
+              color: "#334155",
+              cursor: "pointer",
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={form.mail}
+              onChange={(e) => setForm({ ...form, mail: e.target.checked })}
+              style={{ marginTop: 3, width: 16, height: 16, accentColor: "#3B6D11" }}
+            />
+            <span>
+              <strong>Mailhosting erbij</strong> — zakelijke e-mail op uw eigen domein, {MAIL_PRIJS_TEKST} ex btw
+            </span>
+          </label>
+        ) : (
+          <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: "#3B6D11", margin: 0 }}>
+            ✓ Mailhosting zit bij Pro inbegrepen.
+          </p>
+        )}
         <div>
           <label style={labelStyle}>Naam *</label>
           <input

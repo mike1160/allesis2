@@ -1,5 +1,5 @@
 import { ORGANIZATION_SAME_AS, SITE_URL } from "@/lib/seo-config";
-import { HOSTING_PAKKETTEN } from "@/lib/hosting-pakketten";
+import { HOSTING_PAKKETTEN, MAIL_PRIJS_JAAR } from "@/lib/hosting-pakketten";
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`;
@@ -147,7 +147,23 @@ export function buildLocalBusinessSchema() {
         unitCode: "MON",
         valueAddedTaxIncluded: false,
       },
-    })),
+    })).concat([
+      {
+        "@type": "Offer",
+        name: "Mailhosting",
+        description: "Zakelijke e-mail op uw eigen domein, met SPF, DKIM en DMARC ingesteld.",
+        price: MAIL_PRIJS_JAAR.toFixed(2),
+        priceCurrency: "EUR",
+        url: `${SITE_URL}/hosting`,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: MAIL_PRIJS_JAAR.toFixed(2),
+          priceCurrency: "EUR",
+          unitCode: "ANN",
+          valueAddedTaxIncluded: false,
+        },
+      },
+    ]),
     parentOrganization: { "@id": ORGANIZATION_ID },
   };
 }

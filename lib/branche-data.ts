@@ -232,7 +232,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         {
           vraag: "Wat kost een salonwebsite?",
           antwoord:
-            "Gratis one-pager beschikbaar* of Starter pakket vanaf €299. Maatwerk op aanvraag. Hosting €20/mnd incl. e-mail en SSL.",
+            "Gratis one-pager beschikbaar* of Starter pakket vanaf €299. Maatwerk op aanvraag. Hosting €20/mnd incl. SSL; mailhosting €15 per jaar.",
           foto: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=70",
         },
       ],

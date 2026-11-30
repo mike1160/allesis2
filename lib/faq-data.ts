@@ -24,13 +24,13 @@ export const HOME_FAQ_GRID: FAQGridItem[] = [
   {
     vraag: "Biedt Allesis ook hosting en SEO aan?",
     antwoord:
-      "Ja. Allesis levert zorgeloze hosting voor €20 per maand excl. btw (inclusief aparte mailhosting en SSL) en SEO-trajecten op maat voor lokale en landelijke vindbaarheid.",
+      "Ja. Allesis levert zorgeloze hosting voor €20 per maand excl. btw (met gratis website en SSL; mailhosting €15 per jaar) en SEO-trajecten op maat voor lokale en landelijke vindbaarheid.",
     foto: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&q=70",
   },
   {
     vraag: "Wat is de gratis one-pager precies?",
     antwoord:
-      "Een professionele enkelvoudige pagina met uw bedrijfsinfo, contactformulier en SSF-donatie link. Bouw gratis, hosting €20/mnd incl. e-mail en SSL. Zie voorwaarden.*",
+      "Een professionele enkelvoudige pagina met uw bedrijfsinfo, contactformulier en SSF-donatie link. Bouw gratis, hosting €20/mnd incl. SSL; mailhosting €15 per jaar. Zie voorwaarden.*",
     foto: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=70",
   },
   {
@@ -84,7 +84,7 @@ export const HOSTING_FAQ: FaqItem[] = [
   {
     question: "Wat kost webhosting bij Allesis?",
     answer:
-      "Er zijn drie pakketten (per maand, excl. btw): Basis €17,50 (alleen websitehosting en SSL, zonder e-mail), Zorgeloos €20 (inclusief aparte mailhosting, SSL, dagelijkse back-ups en persoonlijke helpdesk; de meest logische keuze) en Pro €35 (alles uit Zorgeloos plus voorrang, uptime-bewaking, maandrapport en een uur kleine wijzigingen per maand).",
+      "Er zijn drie pakketten (per maand, excl. btw): Basis €17,50 (alleen websitehosting en SSL), Zorgeloos €20 (met gratis website, SSL, dagelijkse back-ups en persoonlijke helpdesk; de meest logische keuze) en Pro €35 (alles uit Zorgeloos plus mailhosting, voorrang, uptime-bewaking, maandrapport en een uur kleine wijzigingen per maand). Mailhosting op uw eigen domein kost bij Basis en Zorgeloos €15 per jaar.",
   },
   {
     question: "Zit een SSL-certificaat inbegrepen?",

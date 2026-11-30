@@ -45,10 +45,11 @@ Case study: https://allesis.nl/muziek
 - /app-ontwerp — App-ontwerp & distributie (iOS / App Store)
 - /vaarapp — VaarApp: bruggen, sluizen & havens (gratis in de App Store)
 - /waiair — WaiAir: live vluchten & radar (gratis in de App Store)
-- /hosting — Hosting per maand excl. btw: Basis €17,50 (zonder e-mail), Zorgeloos €20 (incl. aparte mailhosting, SSL, dagelijkse back-ups en helpdesk), Pro €35 (plus voorrang, uptime-bewaking en wijzigingen)
+- /hosting — Hosting per maand excl. btw: Basis €17,50, Zorgeloos €20 (met gratis website, SSL, dagelijkse back-ups en helpdesk), Pro €35 (plus mailhosting, voorrang, uptime-bewaking en wijzigingen). Mailhosting los: €15 per jaar
 - /seo — SEO & AI-zoekmachines
 - /avg — AVG/GDPR compliance
 - /migratie-aanvragen · /wordpress-naar-nextjs — Migratie naar Next.js
+- /gratis-website-bij-hosting — Echt gratis website: u betaalt alleen hosting (€20 per maand excl. btw, min. 1 jaar); website vervalt bij opzeggen hosting; mailhosting €15 per jaar
 - /gratis-website — Gratis one-pager via Saved Souls Foundation
 - /thai — Thaise ondernemers in NL/EU (vertaling & web)
 

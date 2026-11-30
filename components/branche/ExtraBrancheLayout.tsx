@@ -12,7 +12,7 @@ const PAKKETTEN = [
     badge: "🐾 Steunt SSF",
     naam: "Gratis one-pager*",
     prijs: "€ 0",
-    prijsDetail: "eenmalig · hosting €20/mnd incl. e-mail & SSL",
+    prijsDetail: "eenmalig · hosting €20/mnd incl. SSL",
     features: [
       "Professionele one-pager",
       "Online binnen 24 uur**",

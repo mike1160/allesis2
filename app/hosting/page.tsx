@@ -7,19 +7,19 @@ import JsonLd from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/subpage/Reveal";
 import SubpageHero from "@/components/subpage/SubpageHero";
 import { HOSTING_FAQ } from "@/lib/faq-data";
-import { HOSTING_PAKKETTEN } from "@/lib/hosting-pakketten";
+import { HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
 import { ingGeconfigureerd } from "@/lib/ing-checkout";
 import { buildFaqPageSchema, buildServiceSchema } from "@/lib/json-ld";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Hosting vanaf €17,50 p/m — Zorgeloos €20 incl. e-mail & SSL",
+  title: "Hosting vanaf €17,50 p/m — gratis website bij Zorgeloos €20",
   description:
-    "Hosting voor het MKB: Basis €17,50, Zorgeloos €20 (incl. aparte mailhosting, SSL, dagelijkse back-ups en helpdesk) of Pro €35 per maand ex btw. Allesis Haarlem.",
+    "Hosting voor het MKB: Basis €17,50, Zorgeloos €20 (met gratis website, SSL, dagelijkse back-ups en helpdesk) of Pro €35 per maand ex btw. Mailhosting €15 per jaar. Allesis Haarlem.",
   alternates: pageAlternates("/hosting"),
   openGraph: {
     title: "Webhosting pakketten | Allesis",
-    description: "Website, aparte mailhosting en SSL in één vast pakket: €20 per maand ex btw.",
+    description: "Gratis website bij hosting van €20 per maand ex btw. Mailhosting €15 per jaar.",
     url: `${SITE_URL}/hosting`,
     locale: "nl_NL",
     type: "website",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 const serviceSchema = buildServiceSchema({
   id: `${SITE_URL}/hosting#service`,
   name: "Webhosting",
-  description: "Zorgeloze hosting voor het MKB: website, aparte mailhosting, SSL, back-ups en helpdesk voor €20 per maand ex btw.",
+  description: "Zorgeloze hosting voor het MKB: gratis website, SSL, back-ups en helpdesk voor €20 per maand ex btw. Mailhosting €15 per jaar.",
   url: `${SITE_URL}/hosting`,
 });
 
@@ -41,7 +41,7 @@ export default function HostingPage() {
       <SubpageHero
         eyebrow="Hosting"
         title="Zorgeloos online"
-        subtitle="Website, e-mail en beveiliging in één vast pakket. Wij regelen de techniek, u doet zaken."
+        subtitle="Gratis website, betaal alleen voor hosting. Wij regelen de techniek, u doet zaken."
         backgroundImage="https://images.pexels.com/photos/325229/pexels-photo-325229.jpeg"
       />
 
@@ -83,8 +83,8 @@ export default function HostingPage() {
                   <p className={`font-lato mt-1 text-xs ${top ? "text-white/50" : "text-gray-400"}`}>exclusief btw</p>
                   {top && (
                     <p className="font-lato mt-4 rounded-xl bg-white/10 px-3 py-2 text-sm text-white/90">
-                      Maar <strong className="text-accent">€2,50 meer</strong> dan Basis, mét zakelijke e-mail, dagelijkse
-                      back-ups en een persoonlijke helpdesk.
+                      Maar <strong className="text-accent">€2,50 meer</strong> dan Basis, mét een{" "}
+                      <strong className="text-accent">gratis website</strong>, dagelijkse back-ups en een persoonlijke helpdesk.
                     </p>
                   )}
                   <ul className="mt-6 space-y-3">
@@ -130,8 +130,12 @@ export default function HostingPage() {
           </div>
 
           <p className="font-lato mx-auto mt-10 max-w-2xl text-center text-sm text-neutral-mid">
-            Wat kost een los e-mailpakket elders? Al snel €5 tot €10 per maand. Bij Zorgeloos zit het er voor €2,50 extra
-            gewoon bij. Minimale looptijd 1 jaar, daarna jaarlijks opzegbaar.{" "}
+            <Link href="/gratis-website-bij-hosting" className="font-semibold text-primary hover:underline">
+              Hoe werkt de gratis website? →
+            </Link>
+            <br />
+            <strong className="text-neutral-dark">Zakelijke e-mail nodig?</strong> Mailhosting op uw eigen domein kost {MAIL_PRIJS_TEKST}{" "}
+            ex btw, bij elk pakket (bij Pro inbegrepen). Minimale looptijd 1 jaar, daarna jaarlijks opzegbaar.{" "}
             <Link href="/voorwaarden" className="underline">
               Voorwaarden
             </Link>

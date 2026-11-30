@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { sendAllesisEmail, type AllesisEmailPayload } from "@/lib/allesis-email";
 import { PRIVACY_CONSENT_ERROR, parseNieuwsbrief, parsePrivacyAccepted } from "@/lib/form-consent";
 import { getClientIp, validateTurnstile } from "@/lib/validate-turnstile";
-import { vindHostingPakket } from "@/lib/hosting-pakketten";
+import { MAIL_PRIJS_TEKST, mailLos, vindHostingPakket } from "@/lib/hosting-pakketten";
 import { euro, ingGeconfigureerd, maakHostingBetaling } from "@/lib/ing-checkout";
 import { SITE_URL } from "@/lib/seo-config";
 
@@ -141,6 +141,7 @@ export async function POST(request: NextRequest) {
         bericht?: string;
         type?: string;
         betalen?: boolean;
+        mail?: boolean;
       };
       if (!b.pakket?.trim() || !b.naam?.trim() || !b.email?.trim() || !b.telefoon?.trim()) {
         return bad("Vul pakket, naam, e-mailadres en telefoonnummer in.");
@@ -154,8 +155,10 @@ export async function POST(request: NextRequest) {
         bericht: b.bericht?.trim(),
         nieuwsbrief,
       };
-      // Direct betalen via ING Checkout (eerste jaar vooruit) als ING is ingesteld.
       const pakket = vindHostingPakket(b.pakket);
+      const metMail = b.mail === true && (!pakket || mailLos(pakket));
+      if (metMail) payload.pakket = `${payload.pakket} + mailhosting (${MAIL_PRIJS_TEKST} ex btw)`;
+      // Direct betalen via ING Checkout (eerste jaar vooruit) als ING is ingesteld.
       if (pakket && ingGeconfigureerd() && b.betalen !== false) {
         const referentie = `HOST-${pakket.id.toUpperCase()}-${Date.now().toString(36).toUpperCase()}`;
         try {
@@ -165,6 +168,7 @@ export async function POST(request: NextRequest) {
             email: payload.email,
             referentie,
             siteUrl: SITE_URL,
+            mail: metMail,
           });
           payload.betaling = { referentie, bedrag: euro(betaling.bedrag) };
           redirectUrl = betaling.redirectUrl;

@@ -525,7 +525,7 @@ export default function MigratieAanvragenClient() {
                   <td className="px-6 py-4 font-black">⚡ Next.js via Allesis</td>
                   <td className="px-6 py-4 font-black">
                     €20
-                    <span className="block text-xs font-semibold text-white/75">incl. e-mail &amp; SSL</span>
+                    <span className="block text-xs font-semibold text-white/75">incl. SSL + gratis website</span>
                   </td>
                   <td className="px-6 py-4 font-black">€240</td>
                   <td className="px-6 py-4 font-semibold">Zorgeloos ✅</td>
@@ -534,7 +534,7 @@ export default function MigratieAanvragenClient() {
             </table>
           </div>
           <p className="mt-3 text-center text-xs text-gray-400">
-            * Allesis: €20 per maand exclusief btw, inclusief aparte mailhosting, SSL, back-ups en een vaste helpdesk. Bij andere platforms betaalt u e-mail en extra’s vaak apart. Maatwerk wordt apart geprijsd.
+            * Allesis Zorgeloos: €20 per maand exclusief btw, inclusief gratis website, SSL, back-ups en een vaste helpdesk. Mailhosting op uw eigen domein kost €15 per jaar. Maatwerk wordt apart geprijsd.
           </p>
           <p className="mt-6 text-center text-gray-600">
             Klaar met betalen?

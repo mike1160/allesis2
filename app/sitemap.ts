@@ -6,7 +6,7 @@ import { FEATURE_SLUGS } from "@/lib/th-features";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://allesis.nl";
-  const lastModified = new Date("2026-11-24");
+  const lastModified = new Date("2026-11-30");
 
   const coreBranches = [
     "horeca",
@@ -55,6 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Pakketten
     { url: `${baseUrl}/gratis-website`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/gratis-website-bij-hosting`, lastModified, changeFrequency: "monthly", priority: 0.95 },
     { url: `${baseUrl}/contact`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/opzeggen`, lastModified, changeFrequency: "yearly", priority: 0.3 },
 

@@ -1,5 +1,9 @@
+/** Mailhosting is los af te nemen bij elk pakket. */
+export const MAIL_PRIJS_JAAR = 15;
+export const MAIL_PRIJS_TEKST = "€15 per jaar";
+
 /**
- * Hostingpakketten. Opzet met "decoy pricing": Basis mist e-mail en is maar €2,50 goedkoper,
+ * Hostingpakketten. Opzet met "decoy pricing": Basis mist de gratis website, dagelijkse back-ups en helpdesk en is maar €2,50 goedkoper,
  * Pro is fors duurder. Daardoor voelt Zorgeloos (€20) als de logische, voordelige keuze.
  */
 export type HostingPakket = {
@@ -28,7 +32,7 @@ export const HOSTING_PAKKETTEN: HostingPakket[] = [
       { tekst: "SSL-certificaat", inbegrepen: true },
       { tekst: "Wekelijkse back-ups", inbegrepen: true },
       { tekst: "Support per e-mail (binnen 2 werkdagen)", inbegrepen: true },
-      { tekst: "Zakelijke e-mail op eigen domein", inbegrepen: false },
+      { tekst: "Gratis website bij overstap", inbegrepen: false },
       { tekst: "Dagelijkse back-ups", inbegrepen: false },
       { tekst: "Persoonlijke helpdesk", inbegrepen: false },
     ],
@@ -38,14 +42,13 @@ export const HOSTING_PAKKETTEN: HostingPakket[] = [
     naam: "Zorgeloos",
     prijs: 20,
     prijsTekst: "20",
-    tagline: "Website én e-mail. Alles geregeld.",
+    tagline: "Gratis website. Alles geregeld.",
     formLabel: "Zorgeloos (€20 p/m ex btw)",
     aanbevolen: true,
     kenmerken: [
+      { tekst: "Gratis website (wij bouwen hem voor u)", inbegrepen: true },
       { tekst: "Snelle websitehosting", inbegrepen: true },
       { tekst: "SSL-certificaat", inbegrepen: true },
-      { tekst: "Aparte mailhosting op eigen domein", inbegrepen: true },
-      { tekst: "SPF, DKIM & DMARC ingesteld", inbegrepen: true },
       { tekst: "Dagelijkse back-ups", inbegrepen: true },
       { tekst: "Beveiliging & updates", inbegrepen: true },
       { tekst: "Persoonlijke helpdesk", inbegrepen: true },
@@ -60,7 +63,7 @@ export const HOSTING_PAKKETTEN: HostingPakket[] = [
     formLabel: "Pro (€35 p/m ex btw)",
     kenmerken: [
       { tekst: "Alles uit Zorgeloos", inbegrepen: true },
-      { tekst: "Extra mailboxen & meer opslag", inbegrepen: true },
+      { tekst: "Mailhosting inbegrepen", inbegrepen: true },
       { tekst: "Voorrang: reactie dezelfde werkdag", inbegrepen: true },
       { tekst: "1 uur kleine wijzigingen per maand", inbegrepen: true },
       { tekst: "24/7 uptime-bewaking", inbegrepen: true },
@@ -68,6 +71,17 @@ export const HOSTING_PAKKETTEN: HostingPakket[] = [
     ],
   },
 ];
+
+/** Mail los te bestellen? Bij Pro zit mailhosting er al bij. */
+export function mailLos(p: HostingPakket) {
+  return p.id !== "pro";
+}
+
+/** Eerste jaar vooruit, incl. 21% btw, in centen (plus mailhosting als gekozen). */
+export function eersteJaarCenten(p: HostingPakket, mail = false) {
+  const exBtw = p.prijs * 12 + (mail && mailLos(p) ? MAIL_PRIJS_JAAR : 0);
+  return Math.round(exBtw * 1.21 * 100);
+}
 
 export const HOSTING_FORM_LABELS = HOSTING_PAKKETTEN.map((p) => p.formLabel);
 export const HOSTING_STANDAARD = HOSTING_PAKKETTEN.find((p) => p.aanbevolen)!;
