@@ -27,7 +27,26 @@ function samenvatting(tekst: string): string {
         .map((m) => `${m.name} (${m.id}): ${m.active ? "actief" : "niet actief"}, boarding ${m.boarding?.status ?? "—"}`)
         .join(" | ");
     }
-    if (j.code || j.title) return `${j.code ?? ""} ${j.title ?? ""} ${j.detail ?? ""}`.trim();
+    if (j.title && !/^SL-/.test(String(j.code ?? ""))) return `${j.code ?? ""} ${j.title ?? ""} ${j.detail ?? ""}`.trim();
+    // Geneste config: alleen status-achtige velden en namen, nooit sleutels/secrets/adressen.
+    const gevonden: string[] = [];
+    const veilig = /secret|token|password|wachtwoord|iban|bic|email|phone|telefoon|street|straat|zip|postcode|key/i;
+    const interessant = /status|state|active|blocked|enabled|mode|test|name|naam|url|domain|category|merchant|boarding|contract|clearing/i;
+    const loop = (v: unknown, pad: string) => {
+      if (gevonden.length > 120) return;
+      if (Array.isArray(v)) return v.slice(0, 40).forEach((x, i) => loop(x, `${pad}[${i}]`));
+      if (v && typeof v === "object") {
+        for (const [k, w] of Object.entries(v as Record<string, unknown>)) {
+          if (veilig.test(k)) continue;
+          const p = pad ? `${pad}.${k}` : k;
+          if (["string", "number", "boolean"].includes(typeof w)) {
+            if (interessant.test(k)) gevonden.push(`${p}=${String(w).slice(0, 80)}`);
+          } else loop(w, p);
+        }
+      }
+    };
+    loop(j, "");
+    if (gevonden.length) return gevonden.join(" | ");
     const statusVelden = Object.entries(j)
       .filter(([k, v]) => /status|state|active|blocked|mode|test/i.test(k) && ["string", "number", "boolean"].includes(typeof v))
       .map(([k, v]) => `${k}=${String(v)}`);
