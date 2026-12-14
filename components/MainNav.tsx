@@ -14,13 +14,14 @@ type NavLink = { href: string; label: string; badge?: string; neon?: "lime" | "o
 
 /** Desktop top-nav — compact */
 const NAV_LINKS: NavLink[] = [
+  { href: "/hosting", label: "Hosting" },
+  { href: "/gratis-website-bij-hosting", label: "Gratis website" },
   { href: "/webdesign", label: "Diensten" },
   { href: "/branches", label: "Branches" },
-  { href: "/geboekt", label: "Geboekt", badge: "Nieuw", neon: "orange" },
-  { href: "/vaarapp", label: "VaarApp", badge: "Nieuw", neon: "lime" },
-  { href: "/waiair", label: "WaiAir", badge: "Nieuw", neon: "orange" },
-  { href: "/th", label: "🇹🇭 Thailand" },
-  { href: "/recent-websites", label: "Portfolio" },
+  { href: "/geboekt", label: "Geboekt" },
+  { href: "/vaarapp", label: "VaarApp" },
+  { href: "/waiair", label: "WaiAir" },
+  { href: "/th", label: "Thailand" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -31,9 +32,9 @@ const PRIMARY_TILES: {
   hint: string;
   emoji: string;
 }[] = [
-  { href: "/webdesign", label: "Website", hint: "Nieuw of sneller", emoji: "✦" },
-  { href: "/app-ontwerp", label: "App", hint: "Apple & Android", emoji: "◇" },
-  { href: "/recent-websites", label: "Portfolio", hint: "Recent werk", emoji: "◎" },
+  { href: "/hosting", label: "Hosting", hint: "Gratis website erbij", emoji: "✦" },
+  { href: "/webdesign", label: "Website", hint: "Nieuw of sneller", emoji: "◆" },
+    { href: "/recent-websites", label: "Portfolio", hint: "Recent werk", emoji: "◎" },
   { href: "/th", label: "Thailand", hint: "Phuket & meer", emoji: "🇹🇭" },
 ];
 
@@ -393,7 +394,7 @@ export default function MainNav() {
           scrolled ? "bg-white/95 shadow-[0_1px_0_rgba(10,15,30,0.06)] backdrop-blur-md" : "bg-white/90 backdrop-blur-sm"
         }`}
       >
-        <div className="mx-auto grid h-[4.25rem] max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-6 md:grid-cols-[1fr_auto_1fr]">
+        <div className="mx-auto grid h-[4.25rem] max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-6 nav:grid-cols-[auto_1fr_auto]">
           <Link
             href="/"
             className="justify-self-start no-underline"
@@ -403,7 +404,7 @@ export default function MainNav() {
             <BrandMark />
           </Link>
 
-          <nav className="hidden items-center gap-5 lg:gap-8 md:flex" aria-label="Hoofdnavigatie">
+          <nav className="hidden items-center justify-center gap-6 nav:flex" aria-label="Hoofdnavigatie">
             {NAV_LINKS.map((link) =>
               link.neon === "orange" ? (
                 <Link
@@ -460,7 +461,7 @@ export default function MainNav() {
               aria-controls="main-nav-drawer"
               aria-haspopup="dialog"
               aria-label={menuOpen ? "Menu sluiten" : "Menu openen"}
-              className="font-lato inline-flex min-h-[40px] cursor-pointer items-center rounded-lg border border-neutral-light px-3 py-2 text-sm font-bold text-neutral-dark transition hover:bg-neutral-light md:hidden"
+              className="font-lato inline-flex min-h-[40px] cursor-pointer items-center rounded-lg border border-neutral-light px-3 py-2 text-sm font-bold text-neutral-dark transition hover:bg-neutral-light nav:hidden"
             >
               <svg
                 width="20"

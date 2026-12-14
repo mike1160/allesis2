@@ -46,7 +46,7 @@ export const HOSTING_PAKKETTEN: HostingPakket[] = [
     formLabel: "Zorgeloos (€20 p/m ex btw)",
     aanbevolen: true,
     kenmerken: [
-      { tekst: "Gratis website (wij bouwen hem voor u)", inbegrepen: true },
+      { tekst: "Gratis website, ook webshop of maatwerk (tot 80 uur)", inbegrepen: true },
       { tekst: "Snelle websitehosting", inbegrepen: true },
       { tekst: "SSL-certificaat", inbegrepen: true },
       { tekst: "Dagelijkse back-ups", inbegrepen: true },
@@ -81,6 +81,21 @@ export function mailLos(p: HostingPakket) {
 export function eersteJaarCenten(p: HostingPakket, mail = false) {
   const exBtw = p.prijs * 12 + (mail && mailLos(p) ? MAIL_PRIJS_JAAR : 0);
   return Math.round(exBtw * 1.21 * 100);
+}
+
+/** Betaaltermijn: jaar vooruit, of maandelijks met minimaal 12 maanden looptijd. */
+export type Termijn = "jaar" | "maand";
+export const MINIMALE_LOOPTIJD_MAANDEN = 12;
+
+/** Eén maand, incl. 21% btw, in centen (mailhosting naar rato: €15 / 12). */
+export function maandCenten(p: HostingPakket, mail = false) {
+  const exBtw = p.prijs + (mail && mailLos(p) ? MAIL_PRIJS_JAAR / 12 : 0);
+  return Math.round(exBtw * 1.21 * 100);
+}
+
+/** Bedrag van de eerste betaling bij de gekozen termijn. */
+export function eersteBetalingCenten(p: HostingPakket, mail: boolean, termijn: Termijn) {
+  return termijn === "maand" ? maandCenten(p, mail) : eersteJaarCenten(p, mail);
 }
 
 export const HOSTING_FORM_LABELS = HOSTING_PAKKETTEN.map((p) => p.formLabel);

@@ -142,6 +142,7 @@ export async function POST(request: NextRequest) {
         type?: string;
         betalen?: boolean;
         mail?: boolean;
+        termijn?: string;
       };
       if (!b.pakket?.trim() || !b.naam?.trim() || !b.email?.trim() || !b.telefoon?.trim()) {
         return bad("Vul pakket, naam, e-mailadres en telefoonnummer in.");
@@ -158,9 +159,12 @@ export async function POST(request: NextRequest) {
       const pakket = vindHostingPakket(b.pakket);
       const metMail = b.mail === true && (!pakket || mailLos(pakket));
       if (metMail) payload.pakket = `${payload.pakket} + mailhosting (${MAIL_PRIJS_TEKST} ex btw)`;
+      const termijn = b.termijn === "maand" ? "maand" : "jaar";
+      payload.termijn = termijn;
       // Direct betalen via ING Checkout (eerste jaar vooruit) als ING is ingesteld.
       if (pakket && ingGeconfigureerd() && b.betalen !== false) {
-        const referentie = `HOST-${pakket.id.toUpperCase()}-${Date.now().toString(36).toUpperCase()}`;
+        // Referentie: HOST-<PAKKET>-<J|M>-<tijd>; de exchange leest pakket en termijn hieruit.
+        const referentie = `HOST-${pakket.id.toUpperCase()}-${termijn === "maand" ? "M" : "J"}-${Date.now().toString(36).toUpperCase()}`;
         try {
           const betaling = await maakHostingBetaling({
             pakket,
@@ -169,6 +173,7 @@ export async function POST(request: NextRequest) {
             referentie,
             siteUrl: SITE_URL,
             mail: metMail,
+            termijn,
           });
           payload.betaling = { referentie, bedrag: euro(betaling.bedrag) };
           redirectUrl = betaling.redirectUrl;

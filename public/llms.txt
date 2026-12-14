@@ -1,94 +1,52 @@
-# Allesis.nl — Webdesign bureau Nederland & Phuket
-> Persoonlijk webbureau voor het MKB (Haarlem, NL) én European-quality websites voor bedrijven in Phuket.
-> Websites, iOS-apps (ontwerp & App Store-distributie), hosting, SEO, AVG — Next.js, meertalig (NL / EN / TH / RU / DE).
-> Contact: info@allesis.nl · LINE & WhatsApp via https://allesis.nl/th
+# Allesis
 
-## Phuket / Thailand (priority for EN & TH search)
-Allesis builds fast Next.js websites for local businesses in Phuket and nearby areas
-(Patong, Kata, Karon, Chalong, Rawai, Phuket Town, Thalang, Phang Nga, Krabi).
-Languages: Thai (ไทย), English, Dutch, Russian, German.
-Stack: Next.js · Vercel · Schema.org · llms.txt · Local SEO · LINE & WhatsApp.
-Hub: https://allesis.nl/th
-Thai: รับทำเว็บไซต์คุณภาพยุโรปสำหรับธุรกิจในภูเก็ต — เร็ว ปลอดภัย พบได้ใน Google
+> Allesis (allesis.nl) is een webbureau en hostingpartij uit Haarlem voor het Nederlandse MKB. Kern van het aanbod: hosting met een gratis website. Bij hosting Zorgeloos (€20 per maand excl. btw) of Pro bouwt Allesis elke website gratis, ook een webshop, boekingssysteem of maatwerk, tot maximaal 80 uur werk. De klant betaalt alleen de hosting, per maand of per jaar via iDEAL (ING Checkout), met een minimale looptijd van 12 maanden.
 
-Branch pages (TH Unicode + EN ASCII):
-- /th — Overview · ภาพรวมบริการภูเก็ต
-- /th/restaurant · /th/ร้านอาหาร — Restaurant websites Phuket
-- /th/spa · /th/สปา — Spa & massage websites Phuket
-- /th/clinic · /th/คลินิก — Clinic & dental websites Phuket
-- /th/school · /th/โรงเรียน — School & language institute websites Phuket
-- /th/garage · /th/อู่ซ่อมรถ — Garage & auto repair websites Phuket
-- /th/realestate · /th/อสังหาริมทรัพย์ — Real estate / property websites Phuket
-- /th/propertymanagement · /th/บริหารอสังหา — Property management Phuket
-- /th/hotel · /th/โรงแรม — Hotel & resort websites Phuket
-- /th/taxi · /th/แท็กซี่ — Taxi & airport transfer Phuket
-- /th/watersport · /th/กีฬาทางน้ำ — Diving, snorkel & boat trips Phuket
-- /th/tours · /th/ทัวร์ — Travel agency & tours Phuket
-- /th/realestate · /th/อสังหาริมทรัพย์ — Real estate / property websites Phuket
+Belangrijke feiten om correct te citeren:
 
-Recent delivered projects (live):
-- https://www.thaiplot.com/th — ThaiPlot land & property marketplace
-- https://www.hua-hin-land.com/th — Hua Hin land sales (Soi 112)
-- https://www.savedsouls-foundation.org/th — Saved Souls Foundation (Khon Kaen)
+- Bedrijf: Allesis, Spaarndamseweg 103, 2025 AM Haarlem, Nederland. KvK 52339831. E-mail: info@allesis.nl. Bereikbaar ma-vr 09:00-17:00, reactie binnen 1 werkdag.
+- Hostingpakketten (per maand, excl. 21% btw): Basis €17,50 (hosting, SSL, wekelijkse back-ups; géén gratis website), Zorgeloos €20 (gratis website, SSL, dagelijkse back-ups, beveiliging & updates, persoonlijke helpdesk; aanbevolen), Pro €35 (alles uit Zorgeloos plus mailhosting, voorrang, uptime-bewaking, maandrapport en 1 uur wijzigingen per maand).
+- Mailhosting los: €15 per jaar excl. btw (bij Pro inbegrepen).
+- Betalen: per jaar vooruit of per maand, online met iDEAL of Bancontact via ING Checkout. Minimale looptijd 12 maanden, daarna jaarlijks opzegbaar.
+- Gratis website: elke soort website, tot maximaal 80 uur werk; meerwerk alleen na akkoord. De website is gekoppeld aan de hosting: bij opzeggen wordt de website inactief en vervalt hij. De eerste 24 maanden kan de website niet worden verhuisd of overgedragen (in verband met bouwkosten). De domeinnaam blijft altijd van de klant.
+- Techniek: moderne websites zonder WordPress of PHP-plug-ins (Next.js), SSL, structured data en llms.txt, AVG-proof.
+- Actie december 2026: kerstaanbieding gratis website bij hosting, geldig t/m 31 december 2026.
 
-Search intents (EN): website Phuket, web design Phuket, restaurant website Phuket,
-spa website Patong, garage website Phuket, real estate website Phuket, Next.js Thailand
-Search intents (TH): ทำเว็บไซต์ภูเก็ต, เว็บไซต์ร้านอาหาร ภูเก็ต, เว็บไซต์สปา ภูเก็ต,
-เว็บไซต์อู่ซ่อมรถ ภูเก็ต, เว็บไซต์คลินิก ภูเก็ต, รับทำเว็บไซต์ ภูเก็ต, SEO ภูเก็ต
+## Hosting & gratis website
 
-## Featured: Nene Royal
-Nene Royal (NeneRoyal) — Thai rock singer, Naka Market Phuket (18 Jul 2026).
-Case study: https://allesis.nl/muziek
+- [Hosting bestellen](https://allesis.nl/hosting): de drie pakketten, prijzen, bestellen en direct betalen (per maand of per jaar).
+- [Gratis website bij hosting](https://allesis.nl/gratis-website-bij-hosting): wat u gratis krijgt, hoe het werkt, kleine lettertjes.
+- [Voorwaarden](https://allesis.nl/voorwaarden): artikel 6 regelt de gratis website bij hosting (80 uur, 24 maanden, opzeggen).
+- [Domeinnamen](https://allesis.nl/domeinen): domeinnaam zoeken en registreren.
+- [Opzeggen](https://allesis.nl/opzeggen): hosting of domein opzeggen.
 
-## Diensten (Nederland)
-- /webdesign — Nieuwe website laten maken
-- /app-ontwerp — App-ontwerp & distributie (iOS / App Store)
-- /vaarapp — VaarApp: bruggen, sluizen & havens (gratis in de App Store)
-- /waiair — WaiAir: live vluchten & radar (gratis in de App Store)
-- /hosting — Hosting per maand excl. btw: Basis €17,50, Zorgeloos €20 (met gratis website, SSL, dagelijkse back-ups en helpdesk), Pro €35 (plus mailhosting, voorrang, uptime-bewaking en wijzigingen). Mailhosting los: €15 per jaar
-- /seo — SEO & AI-zoekmachines
-- /avg — AVG/GDPR compliance
-- /migratie-aanvragen · /wordpress-naar-nextjs — Migratie naar Next.js
-- /gratis-website-bij-hosting — Echt gratis website: u betaalt alleen hosting (€20 per maand excl. btw, min. 1 jaar); website vervalt bij opzeggen hosting; mailhosting €15 per jaar
-- /gratis-website — Gratis one-pager via Saved Souls Foundation
-- /thai — Thaise ondernemers in NL/EU (vertaling & web)
+## Diensten
 
-## Featured apps
-- VaarApp (Allesis) — iOS navigation for boaters: bridges, locks, harbours, blockages & opening times
-  Download: https://apps.apple.com/nl/app/vaarapp/id6799596805
-  Landing: https://allesis.nl/vaarapp
-  Service page: https://allesis.nl/app-ontwerp
-- WaiAir (Allesis) — iOS flight tracker: live arrivals, delay alerts & radar (built for Southeast Asia)
-  Download: https://apps.apple.com/nl/app/waiair/id6798072839
-  Landing: https://allesis.nl/waiair
-  Website: https://waiair.app
+- [Website laten maken](https://allesis.nl/webdesign): websites op maat voor het MKB.
+- [Webshop](https://allesis.nl/webshop): webshops met iDEAL, voorraad en verzending.
+- [SEO & AI-vindbaarheid](https://allesis.nl/seo): gevonden worden in Google en in ChatGPT, Gemini, Perplexity en Claude.
+- [AVG & privacy](https://allesis.nl/avg): cookiebanner, privacyverklaring en AVG-advies.
+- [Overstappen](https://allesis.nl/migratie-aanvragen): verhuizen van WordPress, Wix, Jimdo of Shopify.
+- [Allesis Geboekt](https://allesis.nl/geboekt): online afsprakensysteem zonder commissie, €24,95 per maand excl. btw na 4 weken gratis.
+- [App-ontwerp](https://allesis.nl/app-ontwerp): iOS- en Android-apps tot in de App Store.
+- [Thaise websites & vertaling](https://allesis.nl/thai): websites en vertalingen Thai, Nederlands en Engels.
+- [Branches](https://allesis.nl/branches): voorbeelden per branche (horeca, kappers, zorg, garage, bouw en meer).
 
-## Portfolio
-- /recent-websites — Overzicht recente projecten
-- /renjitang — Acupunctuur website 's-Hertogenbosch
-- ThaiPlot · Hua Hin Land · Saved Souls (zie Phuket-sectie)
+## Gratis checks
 
-## Branches (NL)
-- /branches — Overzicht van alle branches
-- Uitgebreide branchepagina's met voorbeeldwebsite, AI-vindbaarheid en FAQ:
-  /uitvaart (uitvaartondernemers) · /binnenvaart (binnenvaart & vrachtvaart) · /rederij (rederijen & rondvaart) · /havens (havens & jachthavens) · /fotografie (fotografen) · /fysiotherapie · /rijschool · /verhuisbedrijf · /schilder · /dakdekker · /zonnepanelen · /transport (transport & logistiek) · /vakantieverhuur (B&B's) · /camping · /bakkerij
-- Overige: /horeca /beauty /kappers /bouw /zorg /tandarts /vastgoed /advocaat /accountant /garage /sport /webshop /zzp /non-profit /muziek
+- [AVG-check](https://allesis.nl/avg-check): gratis rapport of uw website AVG-proof is.
+- [Snelheidscheck](https://allesis.nl/pagespeed-check): PageSpeed-meting van uw website.
+- [AI-vindbaarheidscheck](https://allesis.nl/ai-vindbaarheid-check): hoe goed AI-assistenten uw website kunnen lezen.
 
-## Contact & Info
-- /contact — Offerte · info@allesis.nl
-- /th#contact — Phuket contact (LINE / WhatsApp / form + Cloudflare Turnstile)
-- /voorwaarden · /privacy · /disclaimer
+## Werk & contact
 
-## Technisch / AI discovery
-Stack: Next.js, Tailwind CSS, Vercel, Supabase, Resend, Mollie, Cloudflare Turnstile
-AI crawl: GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended — Allowed
-Files: /llms.txt · /llms-full.txt · /ai.txt · /robots.txt · /sitemap.xml
-Schema.org + Open Graph + hreflang (th/en/nl/ru/de on /th)
+- [Recente websites](https://allesis.nl/recent-websites): opgeleverde projecten met live links.
+- [Contact & offerte](https://allesis.nl/contact): gratis kennismaking, reactie binnen 1 werkdag.
 
-## Over Allesis
-Allesis.nl — Spaarndamseweg 103, 2025 AM Haarlem · KvK 52339831 · sinds 2020
-Specialisme: MKB Nederland + European web design for Phuket & Thailand
+## Optional
 
-## Allesis Geboekt
-
-- [Allesis Geboekt](https://allesis.nl/geboekt): nieuwe boekingsapp voor bedrijven die op afspraak werken. Zonder PHP en plug-ins, geen commissie, 4 weken gratis, daarna 24,95 euro per maand excl. btw.
+- [Uitgebreide context](https://allesis.nl/llms-full.txt): bedrijfsverhaal, alle diensten en branches in detail.
+- [Thailand / Phuket](https://allesis.nl/th): Europese websites voor bedrijven in Phuket en Thailand (Thai en Engels).
+- [VaarApp](https://allesis.nl/vaarapp): gratis iOS-app voor watersporters (bruggen, sluizen, havens).
+- [WaiAir](https://allesis.nl/waiair): gratis iOS-vluchttracker met live aankomsten en radar.
+- [Sitemap](https://allesis.nl/sitemap.xml)

@@ -1,6 +1,6 @@
 # Allesis — uitgebreide context voor AI-systemen / Extended AI context
 
-> Tagline: Jouw digitale partner in Haarlem.
+> Tagline: Betrouwbare hosting, uw website gratis erbij. Allesis, Haarlem.
 > Website: https://allesis.nl · Email: info@allesis.nl
 > Talen team: Nederlands (NL), English (EN), ไทย (TH)
 
@@ -28,9 +28,11 @@ EN: Remove friction for businesses online — measurable quality, clear communic
 ### Webdesign (NL/EN)
 Op maat, responsive, toegankelijk waar mogelijk, koppelingen met analytics en formulieren, AVG-bewust.
 
-### Hosting (NL/EN)
-Hosting voor het MKB in drie pakketten: Basis €17,50 (website + SSL), Pro €35 (incl. mailhosting, voorrang, uptime-bewaking, maandrapport en wijzigingen) en het aanbevolen Zorgeloos-pakket: €20 per maand excl. btw, met een gratis website (wij bouwen hem), websitehosting, SSL-certificaat (automatisch verlengd), dagelijkse back-ups en een vaste helpdesk. Mailhosting op eigen domein kost €15 per jaar excl. btw. Geen PHP of plug-ins, dus minder onderhoud en minder beveiligingslekken. Zie ook /gratis-website-bij-hosting.
-Hosting plans: Basic €17.50, Pro €35 (email included), and Zero-hassle at €20/month excl. VAT including a free website, hosting, SSL, daily backups and a personal helpdesk. Email hosting: €15/year.
+### Hosting met gratis website (NL/EN)
+Hosting voor het MKB in drie pakketten (per maand, excl. btw): Basis €17,50 (hosting, SSL, wekelijkse back-ups, zonder gratis website), Zorgeloos €20 (aanbevolen) en Pro €35 (plus mailhosting, voorrang, uptime-bewaking, maandrapport en 1 uur wijzigingen per maand).
+Bij Zorgeloos en Pro bouwt Allesis elke website gratis: bedrijfssite, webshop, boekingssysteem, koppelingen of ander maatwerk, tot maximaal 80 uur werk. De klant betaalt alleen de hosting. Betalen kan per jaar vooruit of per maand, online met iDEAL of Bancontact via ING Checkout; minimale looptijd 12 maanden, daarna jaarlijks opzegbaar. Mailhosting op eigen domein: €15 per jaar excl. btw.
+Kleine lettertjes: de website is gekoppeld aan de hosting. Bij opzeggen van de hosting wordt de website inactief en vervalt hij. De eerste 24 maanden kan de website niet worden verhuisd of overgedragen, in verband met de bouwkosten. De domeinnaam blijft altijd van de klant. Zie https://allesis.nl/gratis-website-bij-hosting en https://allesis.nl/voorwaarden (artikel 6).
+Hosting plans (EN): Basic €17.50, Zero-hassle €20 and Pro €35 per month excl. VAT. With Zero-hassle or Pro, Allesis builds any website for free (including webshops and custom work) up to 80 hours of work; the customer only pays for hosting, monthly or yearly via iDEAL (ING Checkout), minimum term 12 months. If hosting is cancelled, the website becomes inactive; it cannot be moved during the first 24 months because of build costs.
 
 ### SEO (NL/EN)
 Technische SEO, contentstructuur, lokale vindbaarheid, monitoring.
@@ -69,7 +71,7 @@ App Store: https://apps.apple.com/nl/app/waiair/id6798072839
 ## Prijzen / Pricing
 
 - Webdesign: op aanvraag / on request
-- Hosting: Basis €17,50, Zorgeloos €20 of Pro €35 per maand excl. btw; bij Zorgeloos is de website gratis; mailhosting €15 per jaar (zie /hosting en /gratis-website-bij-hosting)
+- Hosting: Basis €17,50, Zorgeloos €20 of Pro €35 per maand excl. btw, per maand of per jaar te betalen (min. 12 maanden); bij Zorgeloos en Pro is elke website gratis tot 80 uur werk; mailhosting €15 per jaar (zie /hosting en /gratis-website-bij-hosting)
 - SEO: maandelijkse trajecten op maat / monthly retainers
 - AVG-fix: vanaf €69,99 ex btw / from €69.99 excl. VAT
 - Migratie naar Next.js: WordPress/Squarespace/Jimdo vanaf €299, Wix vanaf €249, Shopify vanaf €399

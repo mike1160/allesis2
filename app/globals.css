@@ -37,8 +37,9 @@
   --color-lime: #c8ff00;
   --color-orchid: #c2449f;
   --color-ssf-orange: #e85d26;
-  --font-sora: "Sora", ui-sans-serif, system-ui, sans-serif;
-  --font-lato: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --breakpoint-nav: 75rem;
+  --font-sora: var(--ff-sora), "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-lato: var(--ff-lato), "Lato", ui-sans-serif, system-ui, sans-serif;
 }
 
 * {
@@ -547,3 +548,36 @@ body {
 .weer-zon-gloed { background: radial-gradient(circle, rgba(255,214,120,.85) 0%, rgba(255,170,60,.35) 35%, rgba(255,150,50,0) 70%); animation: weer-puls 6s ease-in-out infinite; }
 .weer-zon-stralen { background: repeating-conic-gradient(from 0deg, rgba(255,226,150,.16) 0deg 6deg, rgba(255,226,150,0) 6deg 18deg); -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 62%); mask-image: radial-gradient(circle, #000 18%, transparent 62%); animation: weer-draai 90s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .weer-zon-gloed, .weer-zon-stralen { animation: none; } }
+
+/* Livebalk (homepage): lopende nieuwskoppen */
+@keyframes livebalk-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.livebalk-track {
+  animation: livebalk-loop linear infinite;
+}
+.livebalk-mask {
+  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .livebalk-track { animation: none; }
+  .livebalk-mask { overflow-x: auto; }
+}
+
+/* Kerstpopup */
+@keyframes kerst-val {
+  from { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  to { transform: translateY(260px); opacity: 0; }
+}
+.kerst-vlok { animation: kerst-val linear infinite; }
+@keyframes kerst-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.kerst-card { animation: kerst-in 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .kerst-vlok, .kerst-card { animation: none; }
+  .kerst-vlok { display: none; }
+}

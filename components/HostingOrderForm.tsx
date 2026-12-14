@@ -5,17 +5,25 @@ import { useSearchParams } from "next/navigation";
 import FormConsentFields from "@/components/forms/FormConsentFields";
 import TurnstileWidget from "@/components/forms/TurnstileWidget";
 import { PRIVACY_CONSENT_ERROR } from "@/lib/form-consent";
-import { HOSTING_FORM_LABELS, HOSTING_STANDAARD, MAIL_PRIJS_TEKST, eersteJaarCenten, mailLos, vindHostingPakket } from "@/lib/hosting-pakketten";
+import {
+  HOSTING_FORM_LABELS,
+  HOSTING_STANDAARD,
+  MAIL_PRIJS_TEKST,
+  eersteBetalingCenten,
+  mailLos,
+  vindHostingPakket,
+  type Termijn,
+} from "@/lib/hosting-pakketten";
 
 
 const VERIFY_SERVER = "Verificatie mislukt. Probeer het opnieuw.";
 const VERIFY_CLIENT = "Verificatie mislukt. Vernieuw de pagina en probeer opnieuw.";
 
-/** Eerste jaar vooruit, incl. 21% btw. */
-function jaarBedrag(label: string, mail: boolean) {
+/** Eerste betaling (jaar vooruit of eerste maand), incl. 21% btw. */
+function eersteBedrag(label: string, mail: boolean, termijn: Termijn) {
   const p = vindHostingPakket(label);
   if (!p) return null;
-  return (eersteJaarCenten(p, mail) / 100).toFixed(2).replace(".", ",");
+  return (eersteBetalingCenten(p, mail, termijn) / 100).toFixed(2).replace(".", ",");
 }
 
 export default function HostingOrderForm({ ingActief = false }: { ingActief?: boolean }) {
@@ -27,6 +35,7 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
     telefoon: "",
     bericht: "",
     mail: false,
+    termijn: "jaar" as Termijn,
   });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -39,8 +48,13 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
 
   useEffect(() => {
     const gevonden = vindHostingPakket(searchParams.get("pakket"));
-    if (gevonden) {
-      setForm((f) => ({ ...f, pakket: gevonden.formLabel }));
+    const t = searchParams.get("termijn");
+    if (gevonden || t) {
+      setForm((f) => ({
+        ...f,
+        ...(gevonden ? { pakket: gevonden.formLabel } : {}),
+        ...(t === "maand" || t === "jaar" ? { termijn: t } : {}),
+      }));
     }
   }, [searchParams]);
 
@@ -111,7 +125,9 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
           : "Aanvraag versturen";
   const gekozen = vindHostingPakket(form.pakket);
   const mailKeuze = gekozen ? mailLos(gekozen) : true;
-  const bedrag = jaarBedrag(form.pakket, form.mail && mailKeuze);
+  const bedrag = eersteBedrag(form.pakket, form.mail && mailKeuze, form.termijn);
+  const jaarTotaal = eersteBedrag(form.pakket, form.mail && mailKeuze, "jaar");
+  const maandTotaal = eersteBedrag(form.pakket, form.mail && mailKeuze, "maand");
 
   if (success) {
     return (
@@ -202,6 +218,49 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
             ✓ Mailhosting zit bij Pro inbegrepen.
           </p>
         )}
+        <fieldset style={{ border: "none", padding: 0, margin: 0 }}>
+          <legend style={labelStyle}>Hoe wilt u betalen? *</legend>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+            {(
+              [
+                { id: "jaar", titel: "Per jaar", sub: jaarTotaal ? `€ ${jaarTotaal} per jaar` : "Jaar vooruit" },
+                { id: "maand", titel: "Per maand", sub: maandTotaal ? `€ ${maandTotaal} per maand` : "Maandelijks" },
+              ] as const
+            ).map((o) => {
+              const actief = form.termijn === o.id;
+              return (
+                <label
+                  key={o.id}
+                  style={{
+                    display: "block",
+                    cursor: "pointer",
+                    border: actief ? "2px solid #0b1220" : "1px solid #e2e6f0",
+                    borderRadius: 10,
+                    padding: actief ? "11px 13px" : "12px 14px",
+                    fontFamily: "Lato, sans-serif",
+                    background: actief ? "#f8fafc" : "white",
+                  }}
+                >
+                  <input
+                    type="radio"
+                    name="termijn"
+                    value={o.id}
+                    checked={actief}
+                    onChange={() => setForm({ ...form, termijn: o.id })}
+                    style={{ position: "absolute", opacity: 0, pointerEvents: "none" }}
+                  />
+                  <span style={{ display: "block", fontWeight: 700, fontSize: 15, color: "#0f172a" }}>{o.titel}</span>
+                  <span style={{ display: "block", fontSize: 13, color: "#64748b", marginTop: 2 }}>{o.sub} incl. btw</span>
+                </label>
+              );
+            })}
+          </div>
+          <p style={{ fontFamily: "Lato, sans-serif", fontSize: 12, color: "#64748b", margin: "8px 0 0" }}>
+            {form.termijn === "maand"
+              ? "Maandelijks betalen: minimale looptijd 12 maanden. U betaalt nu de eerste maand; daarna ontvangt u elke maand een factuur met betaallink."
+              : "U betaalt het eerste jaar vooruit. Daarna jaarlijks opzegbaar."}
+          </p>
+        </fieldset>
         <div>
           <label style={labelStyle}>Naam *</label>
           <input
@@ -285,11 +344,12 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, color: "#0f172a" }}>
-              <span>Eerste jaar vooruit</span>
+              <span>{form.termijn === "maand" ? "Nu te betalen: eerste maand" : "Eerste jaar vooruit"}</span>
               <span>€ {bedrag}</span>
             </div>
             <div style={{ marginTop: 4, fontSize: 12, color: "#64748b" }}>
-              Incl. 21% btw. Veilig betalen via ING Checkout (o.a. iDEAL). De factuur volgt per e-mail.
+              Incl. 21% btw. Veilig betalen via ING Checkout (o.a. iDEAL).{" "}
+              {form.termijn === "maand" ? "Minimaal 12 maanden; volgende maanden per factuur met betaallink." : "De factuur volgt per e-mail."}
             </div>
           </div>
         )}

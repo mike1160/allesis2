@@ -235,9 +235,9 @@ export default function VoorwaardenPage() {
 
           <hr className="my-12 border-neutral-light" />
 
-          {/* 5. BLACK FRIDAY */}
+          {/* 5. KERSTACTIE (voorheen Black Friday) — anker #black-friday blijft voor bestaande links */}
           <section id="black-friday" className="scroll-mt-28">
-            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">5. Black Friday-actie: gratis website bij overstap</h2>
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">5. Kerstactie: gratis website bij overstap</h2>
             <p className="font-lato mt-6 leading-relaxed text-neutral-mid">
               Wie tot en met 31 december 2026 zijn hosting naar Allesis overzet, krijgt een nieuwe website zonder
               bouwkosten. Hiervoor gelden de volgende voorwaarden:
@@ -246,8 +246,8 @@ export default function VoorwaardenPage() {
               items={[
                 "Hosting bij Allesis à €20 per maand exclusief btw, met een looptijd van minimaal 1 jaar.",
                 "Inbegrepen: een complete website met meerdere pagina's, contactformulier, SSL-certificaat, mobielvriendelijk ontwerp en basis-SEO.",
-                "Niet inbegrepen: webshops, betaalintegraties, koppelingen met externe systemen en ander maatwerk. Hiervoor ontvangt u vooraf een offerte.",
-                "Vraagt een website uitzonderlijk veel werk, dan spreken we vooraf een eerlijke prijs af. U zit nergens aan vast voordat u akkoord geeft.",
+                "Elke soort website valt onder de actie, ook webshops, betaalintegraties, koppelingen en maatwerk, tot maximaal 80 uur werk. Vraagt de website meer, dan spreken we vooraf een eerlijke prijs af. U zit nergens aan vast voordat u akkoord geeft.",
+                "Zegt u de hosting op, dan wordt de website inactief en vervalt deze. In de eerste 24 maanden kan de website niet worden verhuisd of overgedragen, in verband met onze bouwkosten.",
                 "De aanvraag moet uiterlijk 31 december 2026 binnen zijn. Allesis kan een aanvraag zonder opgave van reden weigeren.",
               ]}
             />
@@ -258,17 +258,18 @@ export default function VoorwaardenPage() {
           <section id="gratis-website-bij-hosting" className="scroll-mt-28">
             <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">6. Gratis website bij hosting</h2>
             <p className="font-lato mt-6 leading-relaxed text-neutral-mid">
-              Bij het hostingpakket Zorgeloos bouwt Allesis uw website zonder bouwkosten. Hiervoor gelden de volgende
+              Bij de hostingpakketten Zorgeloos en Pro bouwt Allesis uw website zonder bouwkosten. Hiervoor gelden de volgende
               voorwaarden:
             </p>
             <Bullets
               items={[
                 "U neemt hosting af bij Allesis à €20 per maand exclusief btw, met een looptijd van minimaal 1 jaar. Daarna is de hosting jaarlijks opzegbaar.",
-                "De website is onlosmakelijk verbonden aan de hosting. Zegt u de hosting op, dan vervalt de website: deze gaat offline en wordt niet aan u of een andere partij overgedragen.",
-                "Inbegrepen: een complete website met meerdere pagina's, contactformulier met spambeveiliging, SSL-certificaat, mobielvriendelijk ontwerp en basis-SEO.",
-                "Niet inbegrepen: webshops, betaalintegraties, koppelingen met externe systemen en ander maatwerk. Hiervoor ontvangt u vooraf een offerte.",
+                "Betalen kan per jaar vooruit of per maand. Bij maandelijkse betaling geldt dezelfde minimale looptijd van 12 maanden: u betaalt bij bestellen de eerste maand en ontvangt daarna elke maand een factuur met betaallink. Bij tussentijds stoppen binnen de eerste 12 maanden blijven de resterende maanden verschuldigd.",
+                "De website is onlosmakelijk verbonden aan de hosting. Zegt u de hosting op, dan wordt de website inactief en vervalt deze.",
+                "In de eerste 24 maanden na oplevering kan de website niet naar u of een andere partij worden verhuisd of overgedragen, in verband met de bouwkosten die Allesis maakt. Uw domeinnaam blijft altijd van u.",
+                "Inbegrepen: elke soort website, zoals een bedrijfssite, webshop, boekingssysteem, koppelingen of ander maatwerk, tot maximaal 80 uur werk. Inclusief SSL-certificaat, mobielvriendelijk ontwerp en basis-SEO.",
                 "Mailhosting is niet inbegrepen en kost €15 per jaar exclusief btw (bij het pakket Pro wel inbegrepen).",
-                "Vraagt een website uitzonderlijk veel werk, dan spreken we vooraf een eerlijke prijs af. U zit nergens aan vast voordat u akkoord geeft.",
+                "Vraagt een website meer dan 80 uur werk, dan hoort u dat vooraf en spreken we een eerlijke prijs af voor het meerwerk. U zit nergens aan vast voordat u akkoord geeft.",
                 "Allesis kan een aanvraag zonder opgave van reden weigeren.",
               ]}
             />

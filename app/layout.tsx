@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { Lato, Sora } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import MainNav from "@/components/MainNav";
-import BlackFridayPopup from "@/components/BlackFridayPopup";
+import KerstPopup from "@/components/KerstPopup";
 import Footer from "@/components/Footer";
 import BreadcrumbAuto from "@/components/seo/BreadcrumbAuto";
 import { buildSiteGraphSchema } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/seo-config";
+
+const sora = Sora({ subsets: ["latin"], weight: ["400", "600", "700", "800"], variable: "--ff-sora", display: "swap" });
+const lato = Lato({ subsets: ["latin"], weight: ["300", "400", "700"], variable: "--ff-lato", display: "swap" });
 
 const defaultTitle = "Allesis — Webdesign Haarlem | Hosting, SEO & AVG";
 const defaultDescription =
@@ -174,14 +178,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   ]);
 
   return (
-    <html lang="nl">
+    <html lang="nl" className={`${sora.variable} ${lato.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap"
-          rel="stylesheet"
-        />
         <link rel="alternate" hrefLang="nl" href={SITE_URL} />
         <link rel="alternate" hrefLang="en" href={SITE_URL} />
         <link rel="alternate" hrefLang="th" href={`${SITE_URL}/th`} />
@@ -193,7 +191,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MainNav />
         <main>{children}</main>
         <Footer />
-        <BlackFridayPopup />
+        <KerstPopup />
         <Analytics />
       </body>
     </html>

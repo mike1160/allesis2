@@ -6,7 +6,7 @@ import { FEATURE_SLUGS } from "@/lib/th-features";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://allesis.nl";
-  const lastModified = new Date("2026-11-30");
+  const lastModified = new Date("2026-12-14");
 
   const coreBranches = [
     "horeca",

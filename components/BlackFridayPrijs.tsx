@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 import { blackFridayActief } from "@/lib/black-friday";
 
 /**
- * Toont tijdens de Black Friday-actie de normale prijs doorgestreept met daaronder € 0,00*.
+ * Toont tijdens de kerstactie (voorheen Black Friday) de normale prijs doorgestreept met daaronder € 0,00*.
  * Na afloop (31-12-2026) verschijnt automatisch weer alleen de normale prijs.
  */
 const abonneerNiets = () => () => {};
@@ -31,15 +31,15 @@ export default function BlackFridayPrijs({
 
   return (
     <div className="mb-1">
-      <p className={`font-black tracking-tight line-through decoration-[3px] opacity-60 ${className}`} style={{ textDecorationColor: "#FFD400" }}>
+      <p className={`font-black tracking-tight line-through decoration-[3px] opacity-60 ${className}`} style={{ textDecorationColor: "#94a3b8" }}>
         <span className="sr-only">Normaal </span>
         {prijs}
       </p>
       <p className="mt-1 flex flex-wrap items-center gap-2">
-        <span className="rounded bg-black px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-[#FFD400] ring-1 ring-[#FFD400]">
-          Black Friday
+        <span className="rounded bg-[#F4F8EC] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#3B6D11]">
+          🎄 Kerstactie
         </span>
-        <span className={`font-sora text-2xl font-black ${licht ? "text-[#FFD400]" : "text-neutral-dark"}`}>
+        <span className={`font-sora text-2xl font-black ${licht ? "text-white" : "text-[#3B6D11]"}`}>
           € 0,00
           <Link href="/voorwaarden#black-friday" className="align-super text-sm hover:underline" aria-label="Actievoorwaarden">
             *

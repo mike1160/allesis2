@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import HomePageContent from "@/components/HomePageContent";
+import HostingHome from "@/components/home/HostingHome";
 import JsonLd from "@/components/seo/JsonLd";
 import { HOME_FAQ } from "@/lib/faq-data";
-import { buildFaqPageSchema } from "@/lib/json-ld";
+import { buildFaqPageSchema, buildHostingServiceSchema } from "@/lib/json-ld";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Allesis — Webdesign Haarlem | Jouw digitale partner",
+  title: "Allesis — Hosting met gratis website | Haarlem",
   description:
-    "Webdesign, hosting, SEO & AVG in Haarlem. Thaise websites, vertaling Thai–NL–EN. Persoonlijk bureau voor MKB. AVG-fix vanaf €69,99 ex btw.",
+    "Betrouwbare hosting voor het MKB met een gratis website erbij. €20 p/m ex btw, SSL, dagelijkse back-ups en persoonlijke helpdesk. Veilig betalen met iDEAL via ING. Allesis, Haarlem.",
   alternates: pageAlternates("/"),
   openGraph: {
-    title: "Allesis — Jouw digitale partner in Haarlem",
+    title: "Allesis — Hosting met gratis website",
     description:
-      "Professionele websites, hosting, SEO, AVG-compliance en Thaise web- & taaldiensten. info@allesis.nl",
+      "Hosting voor het MKB met een gratis website erbij: snel, veilig en persoonlijk geregeld vanuit Haarlem.",
     url: SITE_URL,
     locale: "nl_NL",
     type: "website",
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <JsonLd data={buildFaqPageSchema(HOME_FAQ)} />
-      <HomePageContent />
+      <JsonLd data={[buildHostingServiceSchema(), buildFaqPageSchema(HOME_FAQ)]} />
+      <HostingHome />
     </>
   );
 }

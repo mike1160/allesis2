@@ -40,7 +40,66 @@ export function buildServiceSchema({ id, name, description, url }: ServiceSchema
     description,
     url,
     provider: { "@id": ORGANIZATION_ID },
-    areaServed: { "@id": LOCAL_BUSINESS_ID },
+    areaServed: { "@type": "Country", name: "Nederland" },
+  };
+}
+
+/**
+ * Hosting als Service met OfferCatalog: alle pakketten, maand- en jaarbetaling, gratis website bij Zorgeloos.
+ * Gebruikt op de homepage en /hosting, zodat Google en AI-assistenten prijzen en voorwaarden exact kunnen citeren.
+ */
+export function buildHostingServiceSchema() {
+  const prijs = (waarde: number, unitCode: "MON" | "ANN") => ({
+    "@type": "UnitPriceSpecification",
+    price: waarde.toFixed(2),
+    priceCurrency: "EUR",
+    unitCode,
+    valueAddedTaxIncluded: false,
+  });
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}/hosting#service`,
+    name: "Webhosting met gratis website",
+    serviceType: "Webhosting",
+    description:
+      "Hosting voor het MKB met een gratis website bij het pakket Zorgeloos (€20 per maand excl. btw): SSL, dagelijkse back-ups, beveiliging en persoonlijke helpdesk. Betalen per maand of per jaar via iDEAL (ING Checkout), minimale looptijd 12 maanden.",
+    url: `${SITE_URL}/hosting`,
+    provider: { "@id": LOCAL_BUSINESS_ID },
+    areaServed: { "@type": "Country", name: "Nederland" },
+    audience: { "@type": "BusinessAudience", name: "MKB, zzp en kleine ondernemers" },
+    termsOfService: `${SITE_URL}/voorwaarden`,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Hostingpakketten Allesis",
+      itemListElement: HOSTING_PAKKETTEN.map((p) => ({
+        "@type": "Offer",
+        name: `Hosting ${p.naam}`,
+        description: `${p.tagline} ${p.kenmerken.filter((k) => k.inbegrepen).map((k) => k.tekst).join(", ")}.`,
+        url: `${SITE_URL}/hosting?pakket=${p.id}`,
+        price: p.prijs.toFixed(2),
+        priceCurrency: "EUR",
+        priceSpecification: [prijs(p.prijs, "MON"), prijs(p.prijs * 12, "ANN")],
+        eligibleDuration: { "@type": "QuantitativeValue", value: 12, unitCode: "MON" },
+        acceptedPaymentMethod: ["iDEAL", "Bancontact"],
+        availability: "https://schema.org/InStock",
+        seller: { "@id": LOCAL_BUSINESS_ID },
+      })).concat([
+        {
+          "@type": "Offer",
+          name: "Mailhosting",
+          description: "Zakelijke e-mail op uw eigen domein.",
+          url: `${SITE_URL}/hosting`,
+          price: MAIL_PRIJS_JAAR.toFixed(2),
+          priceCurrency: "EUR",
+          priceSpecification: [prijs(MAIL_PRIJS_JAAR, "ANN")],
+          eligibleDuration: { "@type": "QuantitativeValue", value: 12, unitCode: "MON" },
+          acceptedPaymentMethod: ["iDEAL", "Bancontact"],
+          availability: "https://schema.org/InStock",
+          seller: { "@id": LOCAL_BUSINESS_ID },
+        },
+      ]),
+    },
   };
 }
 

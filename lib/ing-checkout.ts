@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { eersteJaarCenten, mailLos, type HostingPakket } from "@/lib/hosting-pakketten";
+import { eersteBetalingCenten, eersteJaarCenten, mailLos, type HostingPakket, type Termijn } from "@/lib/hosting-pakketten";
 
 /**
  * ING Checkout (technisch het Pay.-platform, connect.pay.nl).
@@ -79,14 +79,16 @@ export function hostingOrderBody(opts: {
   referentie: string;
   siteUrl: string;
   mail?: boolean;
+  termijn?: Termijn;
 }) {
   const metMail = Boolean(opts.mail) && mailLos(opts.pakket);
+  const termijn: Termijn = opts.termijn === "maand" ? "maand" : "jaar";
   const [voornaam, ...rest] = opts.naam.trim().split(/\s+/);
   return {
     serviceId: process.env.ING_SL_CODE!.trim(),
-    description: `Allesis hosting ${opts.pakket.naam}${metMail ? " + mail" : ""}`.slice(0, 32),
+    description: `Allesis ${opts.pakket.naam}${metMail ? "+mail" : ""} ${termijn === "maand" ? "maand 1" : "jaar"}`.slice(0, 32),
     reference: opts.referentie,
-    amount: { value: jaarBedragCenten(opts.pakket, metMail), currency: "EUR" },
+    amount: { value: eersteBetalingCenten(opts.pakket, metMail, termijn), currency: "EUR" },
     returnUrl: `${opts.siteUrl}/hosting/betaald?ref=${encodeURIComponent(opts.referentie)}`,
     exchangeUrl: `${opts.siteUrl}/api/betalen/exchange`,
     customer: {

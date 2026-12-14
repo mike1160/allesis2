@@ -9,13 +9,13 @@ import SubpageHero from "@/components/subpage/SubpageHero";
 import { HOSTING_FAQ } from "@/lib/faq-data";
 import { HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
 import { ingGeconfigureerd } from "@/lib/ing-checkout";
-import { buildFaqPageSchema, buildServiceSchema } from "@/lib/json-ld";
+import { buildFaqPageSchema, buildHostingServiceSchema } from "@/lib/json-ld";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Hosting vanaf €17,50 p/m — gratis website bij Zorgeloos €20",
+  title: "Hosting met gratis website — vanaf €17,50 p/m, ook maandelijks",
   description:
-    "Hosting voor het MKB: Basis €17,50, Zorgeloos €20 (met gratis website, SSL, dagelijkse back-ups en helpdesk) of Pro €35 per maand ex btw. Mailhosting €15 per jaar. Allesis Haarlem.",
+    "Hosting voor het MKB: Basis €17,50, Zorgeloos €20 (met gratis website, SSL, dagelijkse back-ups en helpdesk) of Pro €35 per maand ex btw. Betaal per maand of per jaar met iDEAL. Allesis Haarlem.",
   alternates: pageAlternates("/hosting"),
   openGraph: {
     title: "Webhosting pakketten | Allesis",
@@ -26,12 +26,7 @@ export const metadata: Metadata = {
   },
 };
 
-const serviceSchema = buildServiceSchema({
-  id: `${SITE_URL}/hosting#service`,
-  name: "Webhosting",
-  description: "Zorgeloze hosting voor het MKB: gratis website, SSL, back-ups en helpdesk voor €20 per maand ex btw. Mailhosting €15 per jaar.",
-  url: `${SITE_URL}/hosting`,
-});
+const serviceSchema = buildHostingServiceSchema();
 
 export default function HostingPage() {
   return (

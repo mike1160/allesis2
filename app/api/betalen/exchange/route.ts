@@ -45,7 +45,9 @@ export async function POST(req: NextRequest) {
   }
 
   const referentie = order.reference || "";
-  const pakketId = referentie.split("-")[1]?.toLowerCase();
+  const delen = referentie.split("-");
+  const pakketId = delen[1]?.toLowerCase();
+  const termijn = delen[2] === "M" ? "maand" : "jaar";
   const pakket = HOSTING_PAKKETTEN.find((p) => p.id === pakketId);
   const email = order.customer?.email?.trim() || "";
   const naam = [order.customer?.firstName, order.customer?.lastName].filter(Boolean).join(" ");
@@ -59,6 +61,7 @@ export async function POST(req: NextRequest) {
     referentie: referentie || "—",
     orderId: order.orderId || order.id,
     test: order.integration?.test === true,
+    termijn,
   });
   if (!result.ok) return opnieuw("Mail versturen mislukt, graag opnieuw");
 

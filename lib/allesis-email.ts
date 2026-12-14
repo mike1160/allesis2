@@ -359,13 +359,15 @@ function businessHostingOrderNotificationText(payload: {
   bericht?: string;
   nieuwsbrief?: boolean;
   betaling?: { referentie: string; bedrag: string };
+  termijn?: "jaar" | "maand";
 }): string {
   const opmerking = payload.bericht?.trim() || "—";
   return [
     "Hostingbestelling via allesis.nl",
     "",
     plainRow("Pakket", payload.pakket),
-    plainRow("Betaling", payload.betaling ? `ING Checkout ${payload.betaling.bedrag} (ref. ${payload.betaling.referentie}) — wacht op betaling` : "Op factuur"),
+    plainRow("Termijn", termijnTekst(payload.termijn)),
+    plainRow("Betaling", betalingTekst(payload)),
     plainRow("Naam", payload.naam),
     plainRow("E-mail", payload.email),
     plainRow("Telefoon", payload.telefoon),
@@ -706,6 +708,8 @@ export type AllesisEmailPayload =
       nieuwsbrief?: boolean;
       /** Gezet als de klant direct via ING Checkout gaat betalen. */
       betaling?: { referentie: string; bedrag: string };
+      /** jaar = eerste jaar vooruit; maand = maandelijks, minimaal 12 maanden. */
+      termijn?: "jaar" | "maand";
     }
   | {
       type: "hosting_betaald";
@@ -716,6 +720,7 @@ export type AllesisEmailPayload =
       referentie: string;
       orderId: string;
       test?: boolean;
+      termijn?: "jaar" | "maand";
     }
   | {
       type: "opzegging";
@@ -732,9 +737,26 @@ export type AllesisEmailPayload =
 type OpzegPayload = Extract<AllesisEmailPayload, { type: "opzegging" }>;
 type BetaaldPayload = Extract<AllesisEmailPayload, { type: "hosting_betaald" }>;
 
+function termijnTekst(t?: "jaar" | "maand") {
+  return t === "maand" ? "Maandelijks, minimale looptijd 12 maanden" : "Per jaar (eerste jaar vooruit)";
+}
+
+function betalingTekst(p: { betaling?: { referentie: string; bedrag: string }; termijn?: "jaar" | "maand" }) {
+  if (!p.betaling) return "Op factuur";
+  const wat = p.termijn === "maand" ? "eerste maand" : "eerste jaar";
+  const vervolg = p.termijn === "maand" ? " Daarna 11 maandelijkse betaalverzoeken/facturen klaarzetten." : "";
+  return `ING Checkout, ${wat} ${p.betaling.bedrag} (ref. ${p.betaling.referentie}) — wacht op betaling.${vervolg}`;
+}
+
+function geregeldTekst(t?: "jaar" | "maand") {
+  return t === "maand"
+    ? "Uw hosting is gestart. U betaalt per maand; de volgende maanden ontvangt u elke maand een factuur met betaallink per e-mail. De minimale looptijd is 12 maanden."
+    : "Uw hosting is hiermee voor het eerste jaar geregeld.";
+}
+
 function hostingBetaaldRows(p: BetaaldPayload) {
   return [
-    { label: "Pakket", value: `${p.pakket} — eerste jaar` },
+    { label: "Pakket", value: `${p.pakket} — ${p.termijn === "maand" ? "eerste maand (maandelijks, min. 12 maanden)" : "eerste jaar"}` },
     { label: "Bedrag", value: `${p.bedrag} incl. btw${p.test ? " (TESTBETALING)" : ""}` },
     { label: "Referentie", value: p.referentie },
     { label: "ING-order", value: p.orderId },
@@ -747,7 +769,7 @@ function hostingBetaaldCustomerHtml(p: BetaaldPayload): string {
   const inner = `
     <p style="color:#334155;font-size:15px;line-height:1.6;margin:0 0 16px;">Beste ${escapeHtml(p.naam || "klant")},</p>
     <p style="color:#334155;font-size:15px;line-height:1.6;margin:0 0 16px;">
-      Bedankt! Uw betaling is ontvangen. Uw hosting is hiermee voor het eerste jaar geregeld.
+      Bedankt! Uw betaling is ontvangen. ${escapeHtml(geregeldTekst(p.termijn))}
       Wij nemen binnen één werkdag contact met u op om alles over te zetten. U hoeft zelf niets te doen.
     </p>
     ${tableHtml(hostingBetaaldRows(p).filter((r) => r.label !== "ING-order"))}
@@ -762,7 +784,7 @@ function hostingBetaaldCustomerText(p: BetaaldPayload): string {
   return [
     `Beste ${p.naam || "klant"},`,
     "",
-    "Bedankt! Uw betaling is ontvangen. Uw hosting is voor het eerste jaar geregeld.",
+    `Bedankt! Uw betaling is ontvangen. ${geregeldTekst(p.termijn)}`,
     "Wij nemen binnen één werkdag contact met u op om alles over te zetten.",
     "",
     ...hostingBetaaldRows(p)
@@ -910,19 +932,15 @@ export async function sendAllesisEmail(
     }
     case "hosting_order": {
       replyTo = payload.email;
-      subject = `Hostingbestelling — ${payload.pakket}`;
+      subject = `Hostingbestelling — ${payload.pakket}${payload.termijn === "maand" ? " (maandelijks)" : ""}`;
       const inner = tableHtml([
         { label: "Pakket", value: payload.pakket },
         { label: "Naam", value: payload.naam },
         { label: "E-mail", value: payload.email },
         { label: "Telefoon", value: payload.telefoon },
         { label: "Opmerking", value: payload.bericht || "—" },
-        {
-          label: "Betaling",
-          value: payload.betaling
-            ? `ING Checkout, eerste jaar ${payload.betaling.bedrag} (ref. ${payload.betaling.referentie}) — wacht op betaling`
-            : "Op factuur",
-        },
+        { label: "Termijn", value: termijnTekst(payload.termijn) },
+        { label: "Betaling", value: betalingTekst(payload) },
         { label: "Privacyverklaring", value: "Akkoord (formulier)" },
         { label: "Nieuwsbrief", value: payload.nieuwsbrief ? "Ja" : "Nee" },
       ]);

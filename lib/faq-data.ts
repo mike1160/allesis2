@@ -4,6 +4,12 @@ import type { FAQGridItem } from "@/components/FAQGrid";
 /** Homepage FAQ als foto-grid — ook bron voor JSON-LD. */
 export const HOME_FAQ_GRID: FAQGridItem[] = [
   {
+    vraag: "Is elke website bij Allesis echt gratis?",
+    antwoord:
+      "Ja. Neemt u hosting Zorgeloos (€20 per maand excl. btw) of Pro, dan bouwen wij elke website gratis: bedrijfssite, webshop, boekingssysteem of maatwerk, tot maximaal 80 uur werk. U betaalt alleen de hosting, per maand of per jaar, minimaal 12 maanden. Bij opzeggen van de hosting wordt de website inactief; de eerste 24 maanden is verhuizen niet mogelijk in verband met de bouwkosten.",
+    foto: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=70",
+  },
+  {
     vraag: "Wat doet Allesis?",
     antwoord:
       "Allesis is een digitaal bureau in Haarlem voor het MKB. Wij bouwen websites, leveren hosting, verbeteren SEO en zorgen voor AVG-compliance — vaak alles via één aanspreekpunt.",
@@ -76,6 +82,16 @@ export const WEBDESIGN_FAQ: FaqItem[] = [
 ];
 
 export const HOSTING_FAQ: FaqItem[] = [
+  {
+    question: "Krijg ik echt een gratis website bij de hosting?",
+    answer:
+      "Ja. Bij Zorgeloos en Pro bouwen wij elke website gratis, of het nu een bedrijfssite, webshop of maatwerk is, tot maximaal 80 uur werk. U betaalt alleen de hosting, per maand of per jaar (minimaal 12 maanden). Zegt u de hosting op, dan wordt de website inactief en vervalt deze; de eerste 24 maanden kan de website niet worden verhuisd in verband met onze bouwkosten.",
+  },
+  {
+    question: "Kan ik per maand betalen?",
+    answer:
+      "Ja. U kiest bij het bestellen voor betalen per jaar of per maand. Bij maandelijks betalen betaalt u de eerste maand direct met iDEAL via ING Checkout en ontvangt u daarna elke maand een factuur met betaallink. De minimale looptijd is 12 maanden.",
+  },
   {
     question: "Waar staat de hosting van Allesis?",
     answer:

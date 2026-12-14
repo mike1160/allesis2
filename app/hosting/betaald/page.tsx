@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Herladen from "./Herladen";
 import { haalOrderStatus, ingGeconfigureerd, isBetaald } from "@/lib/ing-checkout";
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ const TEKST: Record<Uitkomst, { icoon: string; titel: string; tekst: string }> =
   betaald: {
     icoon: "✅",
     titel: "Betaling ontvangen. Bedankt!",
-    tekst: "Uw hosting is voor het eerste jaar geregeld. U ontvangt een bevestiging per e-mail en wij nemen binnen één werkdag contact met u op om alles over te zetten.",
+    tekst: "Uw hosting is geregeld. U ontvangt een bevestiging per e-mail en wij nemen binnen één werkdag contact met u op om alles over te zetten.",
   },
   bezig: {
     icoon: "⏳",
@@ -52,6 +53,7 @@ export default async function BetaaldPage({ searchParams }: Props) {
   const t = TEKST[uitkomst];
   return (
     <div className="bg-neutral-light px-6 pb-24 pt-32 md:px-10 md:pt-40">
+      {uitkomst === "bezig" ? <Herladen /> : null}
       <div className="mx-auto max-w-xl rounded-3xl border border-gray-200 bg-white p-10 text-center shadow-sm">
         <div className="text-5xl" aria-hidden>
           {t.icoon}
