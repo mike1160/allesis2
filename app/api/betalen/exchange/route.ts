@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { sendAllesisEmail } from "@/lib/allesis-email";
 import { ALLE_PAKKETTEN } from "@/lib/hosting-pakketten";
 import { euro, haalOrderStatus, handtekeningGeldig, ingGeconfigureerd, isBetaald } from "@/lib/ing-checkout";
@@ -7,17 +7,38 @@ import { euro, haalOrderStatus, handtekeningGeldig, ingGeconfigureerd, isBetaald
  * Exchange-URL van ING Checkout: ING meldt hier statuswijzigingen.
  * We vertrouwen de body niet blind: de handtekening wordt gecontroleerd én de status wordt
  * altijd opnieuw bij ING opgehaald voordat er iets gebeurt.
- * Antwoord {"result": true} = verwerkt; anders probeert ING het later opnieuw.
+ * Antwoordformaat volgt het verzoek: JSON-exchange → {"result": true}, oude GET/POST-exchange →
+ * platte tekst die begint met "TRUE|". Elk ander antwoord ziet ING als mislukt en dan blijft ING
+ * het opnieuw proberen (en zou er bij elke poging een bevestigingsmail uitgaan).
+ * De mail gaat ná het antwoord de deur uit (after), zodat ING nooit op de 5-secondengrens stuit.
  */
 export const dynamic = "force-dynamic";
 
-const ok = (description: string) => NextResponse.json({ result: true, description });
-const opnieuw = (description: string, status = 200) => NextResponse.json({ result: false, description }, { status });
+function antwoorden(json: boolean) {
+  const maak = (gelukt: boolean, description: string, status = 200) =>
+    json
+      ? NextResponse.json({ result: gelukt, description }, { status })
+      : new NextResponse(`${gelukt ? "TRUE" : "FALSE"}|${description}`, {
+          status,
+          headers: { "Content-Type": "text/plain; charset=utf-8" },
+        });
+  return {
+    ok: (d: string) => maak(true, d),
+    opnieuw: (d: string, status = 200) => maak(false, d, status),
+  };
+}
 
 export async function POST(req: NextRequest) {
+  const raw = req.method === "GET" ? "" : await req.text();
+  let isJson = false;
+  try {
+    JSON.parse(raw);
+    isJson = raw.trim().startsWith("{");
+  } catch {}
+  const { ok, opnieuw } = antwoorden(isJson);
+
   if (!ingGeconfigureerd()) return opnieuw("ING niet geconfigureerd", 503);
 
-  const raw = await req.text();
   const geldig = handtekeningGeldig(raw, req.headers);
   if (geldig === false) {
     console.warn("[ing-exchange] ongeldige handtekening");
@@ -52,7 +73,7 @@ export async function POST(req: NextRequest) {
   const email = order.customer?.email?.trim() || "";
   const naam = [order.customer?.firstName, order.customer?.lastName].filter(Boolean).join(" ");
 
-  const result = await sendAllesisEmail({
+  const mail = {
     type: "hosting_betaald",
     naam,
     email: email || process.env.BUSINESS_EMAIL || "info@allesis.nl",
@@ -62,8 +83,11 @@ export async function POST(req: NextRequest) {
     orderId: order.orderId || order.id,
     test: order.integration?.test === true,
     termijn,
+  } as const;
+  after(async () => {
+    const result = await sendAllesisEmail(mail);
+    if (!result.ok) console.error("[ing-exchange] bevestigingsmail mislukt", referentie);
   });
-  if (!result.ok) return opnieuw("Mail versturen mislukt, graag opnieuw");
 
   console.log("[ing-exchange] betaald", referentie);
   return ok("Betaald, verwerkt");
