@@ -14,6 +14,17 @@ export const FOTOS = {
   haarlem: { id: "photo-1573397220895-960360ad2054", fotograaf: "Mark de Jong", profiel: "mrmarkdejong", pagina: "houses-beside-body-of-water-etRu8dRkxgM", alt: "Huizen aan het water in Haarlem" },
   kerst: { id: "photo-1514214460829-5f081763862a", fotograaf: "Benjamin Wong", profiel: "ben_wong_31", pagina: "bokeh-photography-of-yellow-lights-WoViiJWKLik", alt: "Warme kerstlichtjes" },
   laptop: { id: "photo-1548092372-0d1bd40894a3", fotograaf: "Philipp Katzenberger", profiel: "fantasyflip", pagina: "closeup-photo-of-turned-on-blue-and-white-laptop-computer-iIJrUoeRoCQ", alt: "Laptop in een donkere ruimte" },
+  vuurwerk: { id: "photo-1549194400-06e6874c2fd1", fotograaf: "Kristian Løvstad", profiel: "kristian_lovstad", pagina: "fireworks-display-xplrF8WMitE", alt: "Vuurwerk boven de stad" },
+  winter: { id: "photo-1547754980-3df97fed72a8", fotograaf: "Chandler Cruttenden", profiel: "chanphoto", pagina: "snow-falling-over-icy-tree-branches-w8hWTFpGtpY", alt: "Sneeuw tegen een helderblauwe lucht" },
+  baby: { id: "photo-1510154221590-ff63e90a136f", fotograaf: "Omar Lopez", profiel: "omarlopez1", pagina: "person-holding-baby-feet-vTknj2OxDVg", alt: "Babyvoetjes in de handen van een ouder" },
+  huis: { id: "photo-1675954762355-a66c031c420b", fotograaf: "Ries Bosch", profiel: "ries_bosch", pagina: "a-large-brick-house-with-a-black-gate-sj16pUqOoco", alt: "Bakstenen woonhuis" },
+  woonkamer: { id: "photo-1633505899118-4ca6bd143043", fotograaf: "Spacejoy", profiel: "spacejoy", pagina: "a-living-room-filled-with-furniture-and-a-large-window-x3mSC1WnWhc", alt: "Lichte woonkamer met groot raam" },
+  woonkamer2: { id: "photo-1656122381069-9ec666d95cf1", fotograaf: "Jake Goossen", profiel: "jakegoossen", pagina: "a-living-room-with-a-large-window-MM7nD2FjI3U", alt: "Woonkamer met groot raam" },
+  interieur: { id: "photo-1763827513396-5917fc6c84f3", fotograaf: "Clay Banks", profiel: "claybanks", pagina: "cozy-living-room-with-plush-sofa-and-wooden-chest-E0pZm6b2z7A", alt: "Sfeervolle woonkamer" },
+  kaars: { id: "photo-1528351655744-27cc30462816", fotograaf: "Paolo Nicolello", profiel: "paul_nic", pagina: "tea-light-on-brown-surface-KY6NHtBWJB8", alt: "Brandend waxinelichtje" },
+  bloemen: { id: "photo-1557153824-70aaf758721c", fotograaf: "Mitchel Boot", profiel: "valeon", pagina: "white-flowers-blooming-PM96qlpCrPA", alt: "Witte bloesem" },
+  hond: { id: "photo-1672626281486-84e5b1a7c479", fotograaf: "Makayla Lowenbach", profiel: "mlowenbach", pagina: "a-dog-laying-on-the-ground-next-to-a-chair-hfTq4T4Vd78", alt: "Hond die rustig ligt" },
+  loterij: { id: "photo-1518688248740-7c31f1a945c4", fotograaf: "Dylan Nolte", profiel: "dylan_nolte", pagina: "lottery-balls-in-mixing-machine-RSsqjpezn6o", alt: "Loterijballen in een trommel" },
 } satisfies Record<string, Foto>;
 
 export function fotoUrl(f: Foto, breedte = 1600) {

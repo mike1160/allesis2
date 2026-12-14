@@ -14,6 +14,7 @@ export const GRATIS_KLEINE_LETTERTJES = [
   `Gratis betekent: wij bouwen elke soort website (ook webshops, koppelingen en maatwerk) tot maximaal ${GRATIS_MAX_UREN} uur werk. Kost het meer, dan hoort u dat vooraf en beslist u zelf.`,
   `De website is gekoppeld aan de hosting. Zegt u de hosting op, dan wordt de website inactief en vervalt deze.`,
   `In de eerste ${VERHUIS_BLOKKADE_MAANDEN} maanden kan de website niet naar een andere partij worden verhuisd of overgedragen, in verband met onze bouwkosten. Uw domeinnaam blijft altijd van u.`,
+  `Alles op basis van acceptatie: wij kunnen een aanvraag zonder opgave van reden weigeren. Wij bouwen geen websites met haat, discriminatie of illegale inhoud.`,
 ];
 
 export const GRATIS_KLEINE_LETTERTJES_EN = [
@@ -21,4 +22,5 @@ export const GRATIS_KLEINE_LETTERTJES_EN = [
   `Free means: we build any type of website (including webshops, integrations and custom work) up to ${GRATIS_MAX_UREN} hours of work.`,
   `The website is tied to the hosting. If you cancel the hosting, the website becomes inactive and lapses.`,
   `During the first ${VERHUIS_BLOKKADE_MAANDEN} months the website cannot be moved or transferred, because of our build costs. Your domain name always remains yours.`,
+  `Subject to acceptance: we may decline any request without giving a reason. We do not build websites with hateful, discriminatory or illegal content.`,
 ];

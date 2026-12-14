@@ -581,3 +581,31 @@ body {
   .kerst-vlok, .kerst-card { animation: none; }
   .kerst-vlok { display: none; }
 }
+
+/* ── Seizoenspopup: vuurwerk ── */
+.vuurwerk-knal { width: 0; height: 0; }
+.vuurwerk-knal i { position: absolute; left: 0; top: 0; width: 0; height: 0; animation-delay: inherit; }
+.vuurwerk-knal i::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor, 0 0 2px #fff;
+  opacity: 0;
+  animation: vuurwerk-vonk 3.2s cubic-bezier(0.15, 0.7, 0.3, 1) infinite;
+  animation-delay: inherit;
+}
+@keyframes vuurwerk-vonk {
+  0% { transform: translateY(0) scale(1.4); opacity: 0; }
+  8% { opacity: 1; }
+  55% { opacity: 0.9; }
+  80% { transform: translateY(-48px) scale(0.6); opacity: 0; }
+  100% { transform: translateY(-48px) scale(0.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vuurwerk-knal i::before { animation: none; opacity: 0.8; transform: translateY(-30px); }
+}

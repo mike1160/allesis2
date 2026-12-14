@@ -33,6 +33,7 @@ const dienstLinks: [string, string][] = [
   ["Migratie aanvragen", "/migratie-aanvragen"],
   ["Hosting", "/hosting"],
   ["Gratis website bij hosting", "/gratis-website-bij-hosting"],
+  ["Voor thuis: thema-sites", "/particulier"],
   ["SEO", "/seo"],
   ["Domeinen", "/domeinen"],
   ["Vertaling", "/vertaling"],

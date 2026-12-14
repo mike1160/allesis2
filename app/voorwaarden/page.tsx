@@ -1,3 +1,4 @@
+import { PARTICULIER_KLEINE_LETTERTJES } from "@/lib/particulier";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SubpageHero from "@/components/subpage/SubpageHero";
@@ -237,9 +238,9 @@ export default function VoorwaardenPage() {
 
           {/* 5. KERSTACTIE (voorheen Black Friday) — anker #black-friday blijft voor bestaande links */}
           <section id="black-friday" className="scroll-mt-28">
-            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">5. Kerstactie: gratis website bij overstap</h2>
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">5. Kerst- en nieuwjaarsactie: gratis website bij overstap</h2>
             <p className="font-lato mt-6 leading-relaxed text-neutral-mid">
-              Wie tot en met 31 december 2026 zijn hosting naar Allesis overzet, krijgt een nieuwe website zonder
+              Wie tot en met 31 januari 2027 zijn hosting naar Allesis overzet, krijgt een nieuwe website zonder
               bouwkosten. Hiervoor gelden de volgende voorwaarden:
             </p>
             <Bullets
@@ -248,7 +249,7 @@ export default function VoorwaardenPage() {
                 "Inbegrepen: een complete website met meerdere pagina's, contactformulier, SSL-certificaat, mobielvriendelijk ontwerp en basis-SEO.",
                 "Elke soort website valt onder de actie, ook webshops, betaalintegraties, koppelingen en maatwerk, tot maximaal 80 uur werk. Vraagt de website meer, dan spreken we vooraf een eerlijke prijs af. U zit nergens aan vast voordat u akkoord geeft.",
                 "Zegt u de hosting op, dan wordt de website inactief en vervalt deze. In de eerste 24 maanden kan de website niet worden verhuisd of overgedragen, in verband met onze bouwkosten.",
-                "De aanvraag moet uiterlijk 31 december 2026 binnen zijn. Allesis kan een aanvraag zonder opgave van reden weigeren.",
+                "De aanvraag moet uiterlijk 31 januari 2027 binnen zijn. Allesis kan een aanvraag zonder opgave van reden weigeren.",
               ]}
             />
           </section>
@@ -277,9 +278,35 @@ export default function VoorwaardenPage() {
 
           <hr className="my-12 border-neutral-light" />
 
-          {/* 7. CONTACT */}
+          <section id="particulier" className="scroll-mt-28">
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">7. Thema-sites voor particulieren</h2>
+            <p className="font-lato mt-6 leading-relaxed text-neutral-mid">
+              Voor particulieren maakt Allesis thema-sites zonder bouwkosten, zoals een huis te koop-site, geboortesite, in
+              memoriam-site (ook voor huisdieren) of loterijpot-pagina. Hiervoor gelden de volgende voorwaarden:
+            </p>
+            <Bullets
+              items={PARTICULIER_KLEINE_LETTERTJES}
+            />
+          </section>
+
+          <hr className="my-12 border-neutral-light" />
+
+          <section id="acceptatie" className="scroll-mt-28">
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">8. Acceptatie en inhoud</h2>
+            <Bullets
+              items={[
+                "Alle aanvragen en bestellingen, zakelijk en particulier, gebeuren op basis van acceptatie. Allesis kan een aanvraag altijd weigeren, zonder opgave van reden.",
+                "Allesis bouwt en host geen websites met haatdragende, discriminerende of illegale inhoud, of inhoud die aanzet tot geweld of in strijd is met de wet.",
+                "Blijkt een website achteraf zulke inhoud te bevatten, dan kan Allesis de website direct offline halen. Reeds betaalde bedragen worden in dat geval niet terugbetaald.",
+              ]}
+            />
+          </section>
+
+          <hr className="my-12 border-neutral-light" />
+
+          {/* 9. CONTACT */}
           <section>
-            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">7. Contact</h2>
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">9. Contact</h2>
             <p className="font-lato mt-6 leading-relaxed text-neutral-mid">Vragen over deze voorwaarden? Neem contact op:</p>
             <Bullets
               items={[

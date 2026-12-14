@@ -7,7 +7,7 @@ export const MAIL_PRIJS_TEKST = "€15 per jaar";
  * Pro is fors duurder. Daardoor voelt Zorgeloos (€20) als de logische, voordelige keuze.
  */
 export type HostingPakket = {
-  id: "basis" | "zorgeloos" | "pro";
+  id: "basis" | "zorgeloos" | "pro" | "particulier";
   naam: string;
   prijs: number;
   /** Weergaveprijs, bv. "17,50". */
@@ -16,6 +16,8 @@ export type HostingPakket = {
   /** Label voor het bestelformulier. */
   formLabel: string;
   aanbevolen?: boolean;
+  /** Particulier: prijzen worden incl. btw getoond. */
+  particulier?: boolean;
   kenmerken: { tekst: string; inbegrepen: boolean }[];
 };
 
@@ -72,9 +74,35 @@ export const HOSTING_PAKKETTEN: HostingPakket[] = [
   },
 ];
 
-/** Mail los te bestellen? Bij Pro zit mailhosting er al bij. */
+/**
+ * Thema-site voor particulieren (geboorte, in memoriam, huis te koop, huisdier, loterij):
+ * gratis ingericht, hosting €15 per maand incl. btw, minimaal 12 maanden.
+ * `prijs` is ex btw zodat de bestaande btw-berekening precies €15,00 incl. oplevert.
+ */
+export const PARTICULIER_PRIJS_INCL = 15;
+export const PARTICULIER_PAKKET: HostingPakket = {
+  id: "particulier",
+  naam: "Particulier",
+  prijs: PARTICULIER_PRIJS_INCL / 1.21,
+  prijsTekst: "15",
+  tagline: "Uw eigen thema-site, gratis ingericht.",
+  formLabel: "Particulier thema-site (€15 p/m incl. btw)",
+  particulier: true,
+  kenmerken: [
+    { tekst: "Thema-site gratis ingericht", inbegrepen: true },
+    { tekst: "Eigen .nl-domeinnaam", inbegrepen: true },
+    { tekst: "SSL-certificaat en dagelijkse back-ups", inbegrepen: true },
+    { tekst: "Optioneel afgeschermd met wachtwoord", inbegrepen: true },
+    { tekst: "Eén update per maand inbegrepen", inbegrepen: true },
+  ],
+};
+
+/** Alle pakketten (zakelijk + particulier) voor bestellen en betalen. */
+export const ALLE_PAKKETTEN: HostingPakket[] = [...HOSTING_PAKKETTEN, PARTICULIER_PAKKET];
+
+/** Mail los te bestellen? Bij Pro zit mailhosting er al bij; de particuliere site heeft geen mail-optie. */
 export function mailLos(p: HostingPakket) {
-  return p.id !== "pro";
+  return p.id !== "pro" && p.id !== "particulier";
 }
 
 /** Eerste jaar vooruit, incl. 21% btw, in centen (plus mailhosting als gekozen). */
@@ -98,12 +126,12 @@ export function eersteBetalingCenten(p: HostingPakket, mail: boolean, termijn: T
   return termijn === "maand" ? maandCenten(p, mail) : eersteJaarCenten(p, mail);
 }
 
-export const HOSTING_FORM_LABELS = HOSTING_PAKKETTEN.map((p) => p.formLabel);
+export const HOSTING_FORM_LABELS = ALLE_PAKKETTEN.map((p) => p.formLabel);
 export const HOSTING_STANDAARD = HOSTING_PAKKETTEN.find((p) => p.aanbevolen)!;
 
 /** Zoekt een pakket op id of (deel van) de naam, bv. ?pakket=pro of ?pakket=Zorgeloos. */
 export function vindHostingPakket(q: string | null | undefined) {
   if (!q) return undefined;
   const s = q.trim().toLowerCase();
-  return HOSTING_PAKKETTEN.find((p) => p.id === s || s.startsWith(p.naam.toLowerCase()) || p.formLabel.toLowerCase() === s);
+  return ALLE_PAKKETTEN.find((p) => p.id === s || s.startsWith(p.naam.toLowerCase()) || p.formLabel.toLowerCase() === s);
 }

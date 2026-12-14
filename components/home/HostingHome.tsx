@@ -1,3 +1,4 @@
+import { THEMAS } from "@/lib/particulier";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
 import { FOTOS } from "@/lib/fotos";
 import Image from "next/image";
@@ -396,6 +397,34 @@ export default function HostingHome() {
                 </div>
               </a>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Voor thuis: thema-sites voor particulieren */}
+      <section className="px-6 pb-4 md:px-10">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-[#0b1220] px-8 py-12 text-white md:px-12">
+          <FotoAchtergrond foto={FOTOS.woonkamer} sterkte="sterk" />
+          <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+            <div>
+              <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-slate-300">Nieuw · voor particulieren</p>
+              <h2 className="font-sora mt-3 text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-tight tracking-tight">
+                Een eigen website voor de momenten die ertoe doen.
+              </h2>
+              <p className="font-lato mt-3 text-slate-300">Gratis gemaakt, met eigen domeinnaam. U betaalt alleen €15 per maand incl. btw.</p>
+              <Link href="/particulier" className="font-lato mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-[#0b1220] transition hover:bg-slate-100">
+                Bekijk de thema&apos;s <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+            <ul className="grid gap-2">
+              {THEMAS.map((t) => (
+                <li key={t.slug}>
+                  <Link href={`/particulier/${t.slug}`} className="font-lato flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-white backdrop-blur transition hover:bg-white/20">
+                    <span aria-hidden>{t.emoji}</span> {t.naam}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

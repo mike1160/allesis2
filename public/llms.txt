@@ -44,6 +44,16 @@ Belangrijke feiten om correct te citeren:
 - [Contact & offerte](https://allesis.nl/contact): gratis kennismaking, reactie binnen 1 werkdag.
 
 
+## Voor particulieren (thema-sites)
+
+- [Thema-sites voor particulieren](https://allesis.nl/particulier): gratis gemaakt, hosting €15 per maand incl. btw, minimaal 12 maanden, eigen .nl-domein en één update per maand inbegrepen.
+- [Huis te koop-website](https://allesis.nl/particulier/huis-te-koop-website): eigen site voor uw woning naast Funda, met eigen domein, foto's, buurtinfo en bezichtigingsformulier.
+- [Geboorte- en opgroeisite](https://allesis.nl/particulier/geboortesite-kind-0-tot-21): tijdlijn van geboorte tot 21 jaar (per week, maand, jaar), afgeschermd voor familie, later over te dragen aan het kind.
+- [In memoriam-website](https://allesis.nl/particulier/in-memoriam-website): uitvaartgegevens, aanmeldlijst, levensverhaal, condoleances en herinneringskalender.
+- [In memoriam voor huisdieren](https://allesis.nl/particulier/huisdier-in-memoriam): hond, kat, paard, konijn, cavia, hamster, varken, vogel, goudvis.
+- [Loterijpot-pagina](https://allesis.nl/particulier/loterijpot-pagina): administratie voor een loterijpot met collega's of vrienden: inleg, trekkingen, winst en verdeling. Geen kansspel; 18+.
+- Alle aanvragen op basis van acceptatie; geen sites met haat, discriminatie of illegale inhoud.
+
 ## Cybersecurity en techniek
 
 - [Cybersecurity bij Allesis](https://allesis.nl/cybersecurity): HTTPS en HSTS, strenge security headers (CSP), 2FA in het klantenpaneel (verplicht voor beheer), klantgegevens in een EU-database (Ierland) met toegangsregels per gebruiker, DDoS-bescherming via Vercel en Cloudflare, SPF/DKIM/DMARC.

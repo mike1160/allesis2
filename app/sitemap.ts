@@ -1,3 +1,4 @@
+import { DIEREN, THEMAS } from "@/lib/particulier";
 import { ARTIKELEN } from "@/lib/kennis/artikelen";
 import type { MetadataRoute } from "next";
 import { EXTRA_BRANCH_SLUGS } from "@/lib/extra-branches";
@@ -57,6 +58,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Pakketten
     { url: `${baseUrl}/gratis-website`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/gratis-website-bij-hosting`, lastModified, changeFrequency: "monthly", priority: 0.95 },
+    // Particulieren
+    { url: `${baseUrl}/particulier`, lastModified, changeFrequency: "monthly", priority: 0.85 },
+    ...THEMAS.map((t) => ({ url: `${baseUrl}/particulier/${t.slug}`, lastModified, changeFrequency: "monthly" as const, priority: 0.75 })),
+    ...DIEREN.map((d) => ({ url: `${baseUrl}/particulier/huisdier-in-memoriam/${d.slug}`, lastModified, changeFrequency: "monthly" as const, priority: 0.6 })),
     // Cybersecurity en techniek
     { url: `${baseUrl}/cybersecurity`, lastModified, changeFrequency: "monthly", priority: 0.85 },
     ...ARTIKELEN.map((a) => ({ url: `${baseUrl}/cybersecurity/${a.slug}`, lastModified, changeFrequency: "monthly" as const, priority: 0.7 })),

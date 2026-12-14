@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendAllesisEmail } from "@/lib/allesis-email";
-import { HOSTING_PAKKETTEN } from "@/lib/hosting-pakketten";
+import { ALLE_PAKKETTEN } from "@/lib/hosting-pakketten";
 import { euro, haalOrderStatus, handtekeningGeldig, ingGeconfigureerd, isBetaald } from "@/lib/ing-checkout";
 
 /**
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
   const delen = referentie.split("-");
   const pakketId = delen[1]?.toLowerCase();
   const termijn = delen[2] === "M" ? "maand" : "jaar";
-  const pakket = HOSTING_PAKKETTEN.find((p) => p.id === pakketId);
+  const pakket = ALLE_PAKKETTEN.find((p) => p.id === pakketId);
   const email = order.customer?.email?.trim() || "";
   const naam = [order.customer?.firstName, order.customer?.lastName].filter(Boolean).join(" ");
 

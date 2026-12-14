@@ -3,7 +3,7 @@ import { Lato, Sora } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import MainNav from "@/components/MainNav";
-import KerstPopup from "@/components/KerstPopup";
+import SeizoensPopup from "@/components/SeizoensPopup";
 import Footer from "@/components/Footer";
 import BreadcrumbAuto from "@/components/seo/BreadcrumbAuto";
 import { buildSiteGraphSchema } from "@/lib/json-ld";
@@ -191,7 +191,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MainNav />
         <main>{children}</main>
         <Footer />
-        <KerstPopup />
+        <SeizoensPopup />
         <Analytics />
       </body>
     </html>

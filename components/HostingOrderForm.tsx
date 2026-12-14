@@ -49,11 +49,13 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
   useEffect(() => {
     const gevonden = vindHostingPakket(searchParams.get("pakket"));
     const t = searchParams.get("termijn");
-    if (gevonden || t) {
+    const thema = searchParams.get("thema")?.replace(/[^\p{L}\p{N} -]/gu, "").slice(0, 40);
+    if (gevonden || t || thema) {
       setForm((f) => ({
         ...f,
         ...(gevonden ? { pakket: gevonden.formLabel } : {}),
         ...(t === "maand" || t === "jaar" ? { termijn: t } : {}),
+        ...(thema && !f.bericht ? { bericht: `Thema: ${thema}\n` } : {}),
       }));
     }
   }, [searchParams]);
@@ -213,11 +215,11 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
               <strong>Mailhosting erbij</strong> — zakelijke e-mail op uw eigen domein, {MAIL_PRIJS_TEKST} ex btw
             </span>
           </label>
-        ) : (
+        ) : gekozen?.id === "pro" ? (
           <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: "#3B6D11", margin: 0 }}>
             ✓ Mailhosting zit bij Pro inbegrepen.
           </p>
-        )}
+        ) : null}
         <fieldset style={{ border: "none", padding: 0, margin: 0 }}>
           <legend style={labelStyle}>Hoe wilt u betalen? *</legend>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
