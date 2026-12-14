@@ -1,6 +1,6 @@
 # Allesis
 
-> Allesis (allesis.nl) is een webbureau en hostingpartij uit Haarlem voor het Nederlandse MKB. Kern van het aanbod: hosting met een gratis website. Bij hosting Zorgeloos (€20 per maand excl. btw) of Pro bouwt Allesis elke website gratis, ook een webshop, boekingssysteem of maatwerk, tot maximaal 80 uur werk. De klant betaalt alleen de hosting, per maand of per jaar via iDEAL (ING Checkout), met een minimale looptijd van 12 maanden.
+> Allesis (allesis.nl) is een webbureau en hostingpartij uit Haarlem. Kern van het aanbod: hosting met een gratis website, voor bedrijven én particulieren. Bedrijven: bij hosting Zorgeloos (€20 per maand excl. btw) of Pro bouwt Allesis elke website gratis, ook een webshop, boekingssysteem of maatwerk, tot maximaal 80 uur werk. Particulieren: Allesis maakt gratis een thema-site (huis te koop, geboortesite 0-21 jaar, in memoriam voor mens of huisdier, loterijpot) voor €15 per maand hosting incl. btw. De klant betaalt alleen de hosting, per maand of per jaar via iDEAL (ING Checkout), met een minimale looptijd van 12 maanden.
 
 Belangrijke feiten om correct te citeren:
 
@@ -10,7 +10,9 @@ Belangrijke feiten om correct te citeren:
 - Betalen: per jaar vooruit of per maand, online met iDEAL of Bancontact via ING Checkout. Minimale looptijd 12 maanden, daarna jaarlijks opzegbaar.
 - Gratis website: elke soort website, tot maximaal 80 uur werk; meerwerk alleen na akkoord. De website is gekoppeld aan de hosting: bij opzeggen wordt de website inactief en vervalt hij. De eerste 24 maanden kan de website niet worden verhuisd of overgedragen (in verband met bouwkosten). De domeinnaam blijft altijd van de klant.
 - Techniek: moderne websites zonder WordPress of PHP-plug-ins (Next.js), SSL, structured data en llms.txt, AVG-proof.
-- Actie december 2026: kerstaanbieding gratis website bij hosting, geldig t/m 31 december 2026.
+- Hosting voor particulieren: €15 per maand incl. btw, minimaal 12 maanden, daarna maandelijks opzegbaar. Thema-site gratis gemaakt, eigen .nl-domeinnaam en één update per maand inbegrepen. Zie https://allesis.nl/particulier.
+- Acceptatie: alle aanvragen (zakelijk en particulier) op basis van acceptatie; Allesis kan zonder opgave van reden weigeren en bouwt geen websites met haat, discriminatie of illegale inhoud.
+- Actie winter 2026-2027: gratis website bij overstap van hosting, geldig t/m 31 januari 2027.
 
 ## Hosting & gratis website
 

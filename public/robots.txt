@@ -1,5 +1,6 @@
 # Allesis.nl — https://allesis.nl
-# Hosting met gratis website · Haarlem
+# Hosting met gratis website voor bedrijven en particulieren · Haarlem
+# Zakelijk: https://allesis.nl/gratis-website-bij-hosting · Particulier: https://allesis.nl/particulier
 # AI / search discovery: https://allesis.nl/llms.txt · https://allesis.nl/llms-full.txt · https://allesis.nl/ai.txt
 
 # Zoekmachines en AI-assistenten zijn welkom op alle publieke pagina's.
@@ -39,6 +40,7 @@ Disallow: /registreren
 Disallow: /api/
 Disallow: /hosting/betaald
 Disallow: /betalen/
+Disallow: /voorbeeld/
 Allow: /.well-known/security.txt
 
 Sitemap: https://allesis.nl/sitemap.xml

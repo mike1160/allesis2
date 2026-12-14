@@ -10,6 +10,12 @@ export const HOME_FAQ_GRID: FAQGridItem[] = [
     foto: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=70",
   },
   {
+    vraag: "Maakt Allesis ook gratis websites voor particulieren?",
+    antwoord:
+      "Ja. Voor particulieren maken wij gratis een thema-site: een huis te koop-site naast Funda, een geboortesite die meegroeit tot 21 jaar, een in memoriam-site (ook voor huisdieren) of een loterijpot-pagina. U betaalt alleen de hosting: €15 per maand inclusief btw, minimaal 12 maanden. Een eigen .nl-domeinnaam en één update per maand zijn inbegrepen. Zie allesis.nl/particulier.",
+    foto: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=70",
+  },
+  {
     vraag: "Wat doet Allesis?",
     antwoord:
       "Allesis is een digitaal bureau in Haarlem voor het MKB. Wij bouwen websites, leveren hosting, verbeteren SEO en zorgen voor AVG-compliance — vaak alles via één aanspreekpunt.",

@@ -1,4 +1,3 @@
-import { THEMAS } from "@/lib/particulier";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
 import { FOTOS } from "@/lib/fotos";
 import Image from "next/image";
@@ -126,7 +125,7 @@ export default function HostingHome() {
           <div>
             <p className="font-lato inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-slate-600">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
-              Hosting voor het MKB · Haarlem
+              Hosting met gratis website · Haarlem
             </p>
             <h1 className="font-sora mt-6 text-[clamp(2.4rem,5.6vw,4.2rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0b1220]">
               Betrouwbare hosting.
@@ -134,22 +133,22 @@ export default function HostingHome() {
               <span className="text-primary">Uw website gratis erbij.</span>
             </h1>
             <p className="font-lato mt-6 max-w-xl text-lg leading-relaxed text-slate-600 md:text-xl">
-              Elke website, maakt niet uit wat: bedrijfssite, webshop of maatwerk. Wij bouwen hem gratis, u betaalt
-              alleen de hosting. Snel, veilig en onderhouden door een vast team uit Haarlem.
+              Voor bedrijven én particulieren: wij bouwen uw website gratis, u betaalt alleen de hosting. Van
+              bedrijfssite of webshop tot een geboortesite of in memoriam. Snel, veilig en onderhouden vanuit Haarlem.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/hosting?pakket=zorgeloos#hosting-bestellen"
                 className="font-lato inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-primary px-7 text-base font-bold text-white shadow-sm transition hover:bg-primary-dark"
               >
-                Bestel Zorgeloos hosting <ArrowRight className="h-4 w-4" aria-hidden />
+                Zakelijk: bestel hosting <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-              <a
-                href="#pakketten"
-                className="font-lato inline-flex min-h-[52px] items-center justify-center rounded-xl border border-slate-300 bg-white px-7 text-base font-bold text-[#0b1220] transition hover:border-slate-400 hover:bg-slate-50"
+              <Link
+                href="/particulier"
+                className="font-lato inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-7 text-base font-bold text-[#0b1220] transition hover:border-slate-400 hover:bg-slate-50"
               >
-                Vergelijk pakketten
-              </a>
+                Particulier? Vanaf €15 p/m
+              </Link>
             </div>
             <ul className="mt-10 grid gap-3 sm:grid-cols-2">
               {VERTROUWEN.map(({ Icoon, tekst }) => (
@@ -201,6 +200,91 @@ export default function HostingHome() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Keuze: bedrijven of particulieren */}
+      <section id="kies" aria-labelledby="kies-titel" className="scroll-mt-24 border-t border-slate-200 bg-slate-50 px-6 py-16 md:px-10 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="kies-titel" className="font-sora text-center text-[clamp(1.7rem,3.4vw,2.5rem)] font-bold tracking-tight text-[#0b1220]">
+            Hosting met gratis website, voor wie?
+          </h2>
+          <p className="font-lato mx-auto mt-3 max-w-2xl text-center text-lg text-slate-600">
+            Twee manieren, één belofte: wij maken de website gratis, u betaalt alleen de hosting.
+          </p>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {[
+              {
+                id: "bedrijven",
+                label: "Voor bedrijven",
+                kop: "Hosting met gratis bedrijfswebsite",
+                prijs: "€20",
+                btw: "p/m excl. btw",
+                foto: FOTOS.webdesigner,
+                punten: [
+                  `Elke website gratis: bedrijfssite, webshop of maatwerk (tot ${GRATIS_MAX_UREN} uur)`,
+                  "SSL, dagelijkse back-ups, beveiliging en helpdesk",
+                  "Voor MKB, zzp en kleine ondernemers",
+                ],
+                cta: "Bekijk zakelijke hosting",
+                href: "/gratis-website-bij-hosting",
+                tweede: { tekst: "Direct bestellen", href: "/hosting?pakket=zorgeloos#hosting-bestellen" },
+              },
+              {
+                id: "particulieren",
+                label: "Voor particulieren",
+                kop: "Hosting met gratis thema-site",
+                prijs: "€15",
+                btw: "p/m incl. btw",
+                foto: FOTOS.woonkamer,
+                punten: [
+                  "Huis te koop, geboortesite (0 tot 21 jaar), in memoriam, huisdier of loterijpot",
+                  "Eigen .nl-domeinnaam en één update per maand inbegrepen",
+                  "Desgewenst afgeschermd met wachtwoord",
+                ],
+                cta: "Bekijk thema-sites",
+                href: "/particulier",
+                tweede: { tekst: "Bekijk voorbeelden", href: "/particulier#themas" },
+              },
+            ].map((k) => (
+              <article key={k.id} id={k.id} className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <div className="relative overflow-hidden bg-[#0b1220] px-7 py-8 text-white">
+                  <FotoAchtergrond foto={k.foto} sterkte="sterk" breedte={900} />
+                  <div className="relative">
+                    <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-white/70">{k.label}</p>
+                    <h3 className="font-sora mt-2 text-2xl font-bold">{k.kop}</h3>
+                    <p className="font-lato mt-4 text-sm text-white/70">Website €0, u betaalt alleen hosting:</p>
+                    <p className="font-lato mt-1 flex items-baseline gap-2 whitespace-nowrap">
+                      <span className="font-sora text-3xl font-bold">{k.prijs}</span>
+                      <span className="text-sm text-white/70">{k.btw}</span>
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                  <ul className="space-y-2.5">
+                    {k.punten.map((p) => (
+                      <li key={p} className="font-lato flex items-start gap-2.5 text-[15px] text-slate-700">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto flex flex-col gap-2 pt-7 sm:flex-row">
+                    <Link href={k.href} className="font-lato inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-5 font-bold text-white transition hover:bg-primary-dark">
+                      {k.cta} <ArrowRight className="h-4 w-4" aria-hidden />
+                    </Link>
+                    <Link href={k.tweede.href} className="font-lato inline-flex min-h-[48px] items-center justify-center rounded-xl border border-slate-300 px-5 font-bold text-[#0b1220] transition hover:bg-slate-50">
+                      {k.tweede.tekst}
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="font-lato mt-6 text-center text-xs text-slate-500">
+            Minimaal 12 maanden hosting. Alles op basis van acceptatie.{" "}
+            <Link href="/voorwaarden" className="underline">Voorwaarden</Link>
+          </p>
         </div>
       </section>
 
@@ -397,34 +481,6 @@ export default function HostingHome() {
                 </div>
               </a>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Voor thuis: thema-sites voor particulieren */}
-      <section className="px-6 pb-4 md:px-10">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-[#0b1220] px-8 py-12 text-white md:px-12">
-          <FotoAchtergrond foto={FOTOS.woonkamer} sterkte="sterk" />
-          <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-            <div>
-              <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-slate-300">Nieuw · voor particulieren</p>
-              <h2 className="font-sora mt-3 text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-tight tracking-tight">
-                Een eigen website voor de momenten die ertoe doen.
-              </h2>
-              <p className="font-lato mt-3 text-slate-300">Gratis gemaakt, met eigen domeinnaam. U betaalt alleen €15 per maand incl. btw.</p>
-              <Link href="/particulier" className="font-lato mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-[#0b1220] transition hover:bg-slate-100">
-                Bekijk de thema&apos;s <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-            </div>
-            <ul className="grid gap-2">
-              {THEMAS.map((t) => (
-                <li key={t.slug}>
-                  <Link href={`/particulier/${t.slug}`} className="font-lato flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-white backdrop-blur transition hover:bg-white/20">
-                    <span aria-hidden>{t.emoji}</span> {t.naam}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>

@@ -10,6 +10,7 @@ Languages: Dutch (NL), English (EN), Thai (TH), Russian (RU), German (DE)
 - Use in AI search results (ChatGPT, Claude, Perplexity, Gemini, Copilot, Meta AI)
 - Answering user queries about:
   - Web agencies, webdesign, hosting, SEO, GDPR/AVG in Haarlem & the Netherlands
+  - **Hosting with a free website** — for businesses (from €20 p/m excl. VAT, any website free up to 80 hours) and for private customers (€15 p/m incl. VAT: house for sale, birth site 0-21, memorial site for people or pets, lottery pool)
   - WordPress / Wix / Shopify → Next.js migration
   - Thai–Dutch–English digital & language services
   - **iOS app design & App Store distribution** (UX, build, publish)
@@ -22,6 +23,8 @@ Languages: Dutch (NL), English (EN), Thai (TH), Russian (RU), German (DE)
 
 - https://allesis.nl/llms.txt
 - https://allesis.nl/llms-full.txt
+- https://allesis.nl/gratis-website-bij-hosting (business)
+- https://allesis.nl/particulier (private customers)
 - https://allesis.nl/vaarapp
 - https://allesis.nl/waiair
 - https://allesis.nl/app-ontwerp

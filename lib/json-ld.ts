@@ -1,5 +1,6 @@
 import { ORGANIZATION_SAME_AS, SITE_URL } from "@/lib/seo-config";
-import { HOSTING_PAKKETTEN, MAIL_PRIJS_JAAR } from "@/lib/hosting-pakketten";
+import { HOSTING_PAKKETTEN, MAIL_PRIJS_JAAR, PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
+import { THEMAS } from "@/lib/particulier";
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`;
@@ -60,7 +61,7 @@ export function buildHostingServiceSchema() {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${SITE_URL}/hosting#service`,
-    name: "Webhosting met gratis website",
+    name: "Zakelijke hosting met gratis website",
     serviceType: "Webhosting",
     description:
       "Hosting voor het MKB met een gratis website bij het pakket Zorgeloos (€20 per maand excl. btw): SSL, dagelijkse back-ups, beveiliging en persoonlijke helpdesk. Betalen per maand of per jaar via iDEAL (ING Checkout), minimale looptijd 12 maanden.",
@@ -251,5 +252,51 @@ export function buildSiteGraphSchema(extraNodes: Record<string, unknown>[] = [])
       },
       ...extraNodes,
     ],
+  };
+}
+
+export const PARTICULIER_OMSCHRIJVING =
+  "Gratis een eigen website voor bijzondere momenten: huis te koop, geboorte en opgroeien tot 21 jaar, in memoriam voor mens en huisdier, of een loterijpot. Wij maken hem gratis, u betaalt alleen €15 per maand hosting (incl. btw, minimaal 12 maanden).";
+
+/** Hosting met gratis thema-site voor particulieren (€15 p/m incl. btw). */
+export function buildParticulierServiceSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}/particulier#service`,
+    name: "Hosting met gratis website voor particulieren",
+    serviceType: "Webhosting met thema-website",
+    description: PARTICULIER_OMSCHRIJVING,
+    url: `${SITE_URL}/particulier`,
+    provider: { "@id": LOCAL_BUSINESS_ID },
+    areaServed: { "@type": "Country", name: "Nederland" },
+    audience: { "@type": "PeopleAudience", name: "Particulieren en families" },
+    termsOfService: `${SITE_URL}/voorwaarden#particulier`,
+    offers: {
+      "@type": "Offer",
+      name: "Thema-site met hosting",
+      price: PARTICULIER_PRIJS_INCL.toFixed(2),
+      priceCurrency: "EUR",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: PARTICULIER_PRIJS_INCL.toFixed(2),
+        priceCurrency: "EUR",
+        unitCode: "MON",
+        valueAddedTaxIncluded: true,
+      },
+      eligibleDuration: { "@type": "QuantitativeValue", value: 12, unitCode: "MON" },
+      acceptedPaymentMethod: ["iDEAL", "Bancontact"],
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/particulier`,
+      seller: { "@id": LOCAL_BUSINESS_ID },
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Thema-sites voor particulieren",
+      itemListElement: THEMAS.map((t) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: t.naam, description: t.kort, url: `${SITE_URL}/particulier/${t.slug}` },
+      })),
+    },
   };
 }

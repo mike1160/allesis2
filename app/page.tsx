@@ -2,18 +2,28 @@ import type { Metadata } from "next";
 import HostingHome from "@/components/home/HostingHome";
 import JsonLd from "@/components/seo/JsonLd";
 import { HOME_FAQ } from "@/lib/faq-data";
-import { buildFaqPageSchema, buildHostingServiceSchema } from "@/lib/json-ld";
+import { buildFaqPageSchema, buildHostingServiceSchema, buildParticulierServiceSchema } from "@/lib/json-ld";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Allesis — Hosting met gratis website | Haarlem",
+  title: { absolute: "Hosting met gratis website voor bedrijven en particulieren | Allesis Haarlem" },
   description:
-    "Betrouwbare hosting voor het MKB met een gratis website erbij. €20 p/m ex btw, SSL, dagelijkse back-ups en persoonlijke helpdesk. Veilig betalen met iDEAL via ING. Allesis, Haarlem.",
+    "Hosting met een gratis website erbij. Bedrijven: elke website gratis bij hosting vanaf €20 p/m ex btw. Particulieren: gratis thema-site (geboorte, in memoriam, huis te koop) voor €15 p/m incl. btw. iDEAL via ING, Haarlem.",
+  keywords: [
+    "hosting met gratis website",
+    "gratis website laten maken",
+    "website hosting MKB",
+    "gratis website particulier",
+    "geboortesite",
+    "in memoriam website",
+    "huis te koop website",
+    "webhosting Haarlem",
+  ],
   alternates: pageAlternates("/"),
   openGraph: {
-    title: "Allesis — Hosting met gratis website",
+    title: "Hosting met gratis website, voor bedrijven en particulieren",
     description:
-      "Hosting voor het MKB met een gratis website erbij: snel, veilig en persoonlijk geregeld vanuit Haarlem.",
+      "Wij bouwen uw website gratis, u betaalt alleen de hosting. Zakelijk vanaf €20 p/m ex btw, particulier €15 p/m incl. btw. Vanuit Haarlem.",
     url: SITE_URL,
     locale: "nl_NL",
     type: "website",
@@ -23,7 +33,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <JsonLd data={[buildHostingServiceSchema(), buildFaqPageSchema(HOME_FAQ)]} />
+      <JsonLd data={[buildHostingServiceSchema(), buildParticulierServiceSchema(), buildFaqPageSchema(HOME_FAQ)]} />
       <HostingHome />
     </>
   );

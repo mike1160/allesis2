@@ -3,17 +3,17 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
 import JsonLd from "@/components/seo/JsonLd";
-import { buildFaqPageSchema } from "@/lib/json-ld";
+import { buildFaqPageSchema, buildParticulierServiceSchema, PARTICULIER_OMSCHRIJVING } from "@/lib/json-ld";
 import { FOTOS, fotoUrl } from "@/lib/fotos";
 import { MEER_THEMAS, PARTICULIER_KLEINE_LETTERTJES, THEMAS } from "@/lib/particulier";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 const PAD = "/particulier";
-const OMSCHRIJVING =
-  "Gratis een eigen website voor bijzondere momenten: huis te koop, geboorte en opgroeien tot 21 jaar, in memoriam voor mens en huisdier, of een loterijpot. Wij maken hem gratis, u betaalt alleen €15 per maand hosting.";
+const OMSCHRIJVING = PARTICULIER_OMSCHRIJVING;
 
 export const metadata: Metadata = {
-  title: "Gratis website voor particulieren: geboorte, in memoriam, huis te koop",
+  title: "Hosting met gratis website voor particulieren | €15 p/m",
+  keywords: ["gratis website particulier", "geboortesite", "in memoriam website", "huis te koop website", "website huisdier overleden", "loterijpot", "hosting particulier"],
   description: OMSCHRIJVING,
   alternates: pageAlternates(PAD),
   openGraph: { title: "Een eigen website voor de momenten die ertoe doen | Allesis", description: OMSCHRIJVING, url: `${SITE_URL}${PAD}`, locale: "nl_NL" },
@@ -27,31 +27,9 @@ const FAQ = [
 ];
 
 export default function ParticulierPage() {
-  const dienst = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Thema-websites voor particulieren",
-    provider: { "@type": "Organization", name: "Allesis", url: SITE_URL },
-    areaServed: { "@type": "Country", name: "Nederland" },
-    description: OMSCHRIJVING,
-    url: `${SITE_URL}${PAD}`,
-    offers: {
-      "@type": "Offer",
-      price: "15.00",
-      priceCurrency: "EUR",
-      priceSpecification: { "@type": "UnitPriceSpecification", price: "15.00", priceCurrency: "EUR", unitCode: "MON", valueAddedTaxIncluded: true },
-      eligibleDuration: { "@type": "QuantitativeValue", value: 12, unitCode: "MON" },
-    },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Thema's",
-      itemListElement: THEMAS.map((t) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: t.naam, url: `${SITE_URL}${PAD}/${t.slug}` } })),
-    },
-  };
-
   return (
     <div className="bg-white">
-      <JsonLd data={[dienst, buildFaqPageSchema(FAQ)]} />
+      <JsonLd data={[buildParticulierServiceSchema(), buildFaqPageSchema(FAQ)]} />
 
       <section className="relative overflow-hidden bg-[#0b1220] px-6 pb-20 pt-32 text-white md:px-10 md:pb-24 md:pt-40">
         <FotoAchtergrond foto={FOTOS.woonkamer} prioriteit sterkte="midden" />
