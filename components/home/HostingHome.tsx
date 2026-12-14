@@ -1,3 +1,5 @@
+import FotoAchtergrond from "@/components/FotoAchtergrond";
+import { FOTOS } from "@/lib/fotos";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -60,7 +62,7 @@ const GRATIS_WEBSITE = [
 const VEILIGHEID = [
   { Icoon: ShieldCheck, titel: "Beveiliging & updates", tekst: "Firewall, beveiligingsupdates en een moderne opzet zonder PHP-plug-ins." },
   { Icoon: DatabaseBackup, titel: "Dagelijkse back-ups", tekst: "Gaat er iets mis, dan zetten we een eerdere versie terug." },
-  { Icoon: Lock, titel: "SSL & AVG", tekst: "Het slotje in de browser, een nette cookiebanner en privacyverklaring." },
+  { Icoon: Lock, titel: "2FA & EU-database", tekst: "Inloggen met tweestapsverificatie. Klantgegevens in de EU, afgeschermd per gebruiker." },
   { Icoon: RefreshCw, titel: "Gratis verhuizen", tekst: "Weg bij WordPress, Wix of Jimdo? Wij verhuizen uw site en zetten alles over." },
 ];
 
@@ -286,8 +288,9 @@ export default function HostingHome() {
       </section>
 
       {/* Gratis website */}
-      <section className="bg-[#0b1220] px-6 py-20 text-white md:px-10 md:py-28">
-        <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-2 lg:items-center">
+      <section className="relative overflow-hidden bg-[#0b1220] px-6 py-20 text-white md:px-10 md:py-28">
+        <FotoAchtergrond foto={FOTOS.code} />
+        <div className="relative mx-auto grid max-w-6xl gap-14 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Gratis website bij hosting</p>
             <h2 className="font-sora mt-3 text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold leading-tight tracking-tight">
@@ -343,6 +346,17 @@ export default function HostingHome() {
                 <p className="font-lato mt-2 text-[15px] leading-relaxed text-slate-600">{tekst}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/cybersecurity" className="font-lato inline-flex items-center gap-2 font-bold text-[#0b1220] hover:underline">
+              Zo beveiligen wij uw website <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link href="/beveiligingscheck" className="font-lato inline-flex items-center gap-2 font-bold text-[#0b1220] hover:underline">
+              Gratis beveiligingscheck <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link href="/techniek" className="font-lato inline-flex items-center gap-2 font-bold text-[#0b1220] hover:underline">
+              Vercel, Cloudflare, Claude: onze techniek <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
           </div>
         </div>
       </section>
@@ -445,7 +459,9 @@ export default function HostingHome() {
 
       {/* Slot-CTA */}
       <section className="px-6 pb-24 md:px-10">
-        <div className="mx-auto max-w-6xl rounded-3xl bg-[#0b1220] px-8 py-14 text-center text-white md:px-16 md:py-20">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-[#0b1220] px-8 py-14 text-center text-white md:px-16 md:py-20">
+          <FotoAchtergrond foto={FOTOS.haarlem} sterkte="midden" />
+          <div className="relative">
           <h2 className="font-sora text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold leading-tight tracking-tight">
             Klaar om over te stappen?
           </h2>
@@ -469,6 +485,7 @@ export default function HostingHome() {
           <p className="font-lato mt-8 text-sm text-slate-400">
             Allesis · Spaarndamseweg 103, 2025 AM Haarlem · info@allesis.nl · KvK 52339831
           </p>
+          </div>
         </div>
       </section>
     </div>

@@ -1,4 +1,6 @@
 "use client";
+import FotoAchtergrond from "@/components/FotoAchtergrond";
+import { FOTOS } from "@/lib/fotos";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -140,7 +142,8 @@ export default function KerstPopup() {
         className="kerst-card relative max-h-[94vh] w-full max-w-[440px] overflow-y-auto overflow-x-hidden rounded-3xl bg-white shadow-2xl"
       >
         {/* Kerstwens */}
-        <div className="relative overflow-hidden bg-[#0b1220] px-7 pb-7 pt-8 text-white">
+        <div className="relative overflow-hidden bg-[#0b1220] px-7 pb-9 pt-8 text-white">
+          <FotoAchtergrond foto={FOTOS.kerst} sterkte="midden" breedte={900} />
           <div className="pointer-events-none absolute inset-0" aria-hidden>
             {VLOKKEN.map((v, i) => (
               <span

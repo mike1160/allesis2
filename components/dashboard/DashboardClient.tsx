@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import TweeStapsInstellingen from "@/components/auth/TweeStapsInstellingen";
 import { createClient } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -21,13 +22,14 @@ const opzegStijl = {
   textUnderlineOffset: 3,
 } as const;
 
-export default function DashboardClient({ user, isAdmin, pakketten, domeinen }: {
+export default function DashboardClient({ user, isAdmin, pakketten, domeinen, tweeStapsVerplicht = false }: {
+  tweeStapsVerplicht?: boolean;
   user: { email: string; naam: string };
   isAdmin: boolean;
   pakketten: Pakket[];
   domeinen: Domein[];
 }) {
-  const [tab, setTab] = useState<"overzicht" | "hosting" | "domeinen">("overzicht");
+  const [tab, setTab] = useState<"overzicht" | "hosting" | "domeinen" | "beveiliging">(tweeStapsVerplicht ? "beveiliging" : "overzicht");
   const router = useRouter();
   const supabase = createClient();
 
@@ -65,9 +67,9 @@ export default function DashboardClient({ user, isAdmin, pakketten, domeinen }: 
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 24px" }}>
         {/* Tabs */}
         <div style={{ display: "flex", gap: 4, marginBottom: 32, background: "white", padding: 4, borderRadius: 10, border: "1px solid #e2e6f0", width: "fit-content" }}>
-          {(["overzicht", "hosting", "domeinen"] as const).map(t => (
+          {(["overzicht", "hosting", "domeinen", "beveiliging"] as const).map(t => (
             <button key={t} onClick={() => setTab(t)} style={{ padding: "8px 20px", borderRadius: 8, border: "none", fontFamily: "Lato, sans-serif", fontWeight: 700, fontSize: 14, cursor: "pointer", background: tab === t ? "#3B6D11" : "transparent", color: tab === t ? "white" : "#64748b", textTransform: "capitalize" }}>
-              {t === "overzicht" ? "Overzicht" : t === "hosting" ? "Hosting" : "Domeinen"}
+              {t === "overzicht" ? "Overzicht" : t === "hosting" ? "Hosting" : t === "domeinen" ? "Domeinen" : "Beveiliging"}
             </button>
           ))}
         </div>
@@ -101,6 +103,9 @@ export default function DashboardClient({ user, isAdmin, pakketten, domeinen }: 
             )}
           </div>
         )}
+
+        {/* Beveiliging: 2FA */}
+        {tab === "beveiliging" && <TweeStapsInstellingen verplicht={tweeStapsVerplicht} />}
 
         {/* Hosting tab */}
         {tab === "hosting" && (

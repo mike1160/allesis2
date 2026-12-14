@@ -95,7 +95,7 @@ export const HOSTING_FAQ: FaqItem[] = [
   {
     question: "Waar staat de hosting van Allesis?",
     answer:
-      "De hosting draait in Nederlandse datacenters voor lage latency en betrouwbaarheid voor Nederlandse bezoekers.",
+      "Uw website draait op het wereldwijde netwerk van Vercel, met datacenters in Europa en de Verenigde Staten. Nederlandse bezoekers krijgen de site uit een Europees datacenter. Klantgegevens staan in een database in de EU (Ierland). Meer uitleg op allesis.nl/techniek.",
   },
   {
     question: "Wat kost webhosting bij Allesis?",

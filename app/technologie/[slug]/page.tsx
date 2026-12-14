@@ -1,3 +1,5 @@
+import FotoAchtergrond from "@/components/FotoAchtergrond";
+import { FOTOS } from "@/lib/fotos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -60,8 +62,9 @@ export default async function TechPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero */}
-      <section className="bg-neutral-dark px-6 pb-16 pt-28 text-white md:px-10 md:pt-36">
-        <div className="mx-auto max-w-4xl">
+      <section className="relative overflow-hidden bg-neutral-dark px-6 pb-16 pt-28 text-white md:px-10 md:pt-36">
+        <FotoAchtergrond foto={FOTOS.serverruimte} prioriteit />
+        <div className="relative mx-auto max-w-4xl">
           <nav className="font-lato text-xs text-white/50" aria-label="Kruimelpad">
             <Link href="/" className="hover:text-white">Home</Link> /{" "}
             <Link href="/technologie" className="hover:text-white">Technologie</Link> /{" "}

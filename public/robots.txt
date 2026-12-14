@@ -39,5 +39,6 @@ Disallow: /registreren
 Disallow: /api/
 Disallow: /hosting/betaald
 Disallow: /betalen/
+Allow: /.well-known/security.txt
 
 Sitemap: https://allesis.nl/sitemap.xml

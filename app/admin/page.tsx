@@ -18,6 +18,12 @@ export default async function AdminPage() {
     redirect("/dashboard");
   }
 
+  // Beheer alleen met tweestapsverificatie (AAL2): zonder 2FA eerst instellen, anders eerst de code invullen.
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal?.currentLevel !== "aal2") {
+    redirect(aal?.nextLevel === "aal2" ? "/login?stap=2fa&terug=/admin" : "/dashboard?2fa=verplicht");
+  }
+
   const { data: klanten } = await supabase
     .from("klanten")
     .select("*, hosting_pakketten(*), domeinen(*)");

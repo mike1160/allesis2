@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import LoginForm from "@/components/auth/LoginForm";
 import PremiumCard from "@/components/subpage/PremiumCard";
 import { Reveal } from "@/components/subpage/Reveal";
@@ -22,7 +23,9 @@ export default function LoginPage() {
             </div>
           </div>
           <PremiumCard className="!p-8">
-            <LoginForm />
+            <Suspense>
+              <LoginForm />
+            </Suspense>
           </PremiumCard>
         </div>
       </Reveal>

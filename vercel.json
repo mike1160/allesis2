@@ -1,4 +1,7 @@
 {
+  "regions": [
+    "dub1"
+  ],
   "functions": {
     "app/api/avg-check/route.ts": {
       "memory": 1024,

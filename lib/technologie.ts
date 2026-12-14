@@ -143,10 +143,11 @@ export const TECHNOLOGIE: Tech[] = [
     kleur: "#000000",
     kort: "Hosting op een wereldwijd netwerk, altijd online.",
     watIs:
-      "Vercel is het hostingplatform van de makers van Next.js. Uw website staat niet op één server, maar wordt vanaf tientallen locaties wereldwijd geserveerd.",
+      "Vercel is het Amerikaanse hostingplatform van de makers van Next.js. Uw website staat niet op één server, maar wordt geserveerd vanaf datacenters wereldwijd: in Europa (onder meer Frankfurt, Parijs, Londen en Dublin), de Verenigde Staten en Azië. Bezoekers krijgen de site van de dichtstbijzijnde locatie.",
     voordelen: [
       { titel: "Geen serverbeheer", tekst: "Geen verouderde servers, geen PHP-versies, geen updates die u moet regelen." },
       { titel: "Altijd bereikbaar", tekst: "Valt één locatie uit, dan neemt een andere het direct over." },
+      { titel: "Europa én de VS", tekst: "Snel voor Nederlandse bezoekers via Europese datacenters, en ook voor bezoekers uit de VS. Servercode en klantgegevens houden wij in de EU." },
       { titel: "Veilige updates", tekst: "Elke wijziging wordt eerst getest; terugdraaien kan met één klik." },
     ],
     bijAllesis: "Uw website draait op Vercel als onderdeel van onze zorgeloze hosting van €20 per maand ex btw.",
@@ -220,7 +221,8 @@ export const TECHNOLOGIE: Tech[] = [
       { titel: "Leest llms.txt", tekst: "Een korte samenvatting van uw bedrijf helpt AI om u correct te beschrijven." },
       { titel: "Welkom op uw site", tekst: "Wij laten de crawlers van Anthropic toe in robots.txt." },
     ],
-    bijAllesis: "Uw site krijgt een llms.txt en een robots.txt die AI-zoekrobots toelaat.",
+    bijAllesis:
+      "Uw site krijgt een llms.txt en een robots.txt die AI-zoekrobots toelaat. Wij gebruiken Claude zelf ook, via de zakelijke API van Anthropic: voor het uitleggen van website-checks en het opstellen van AVG-rapporten. Wij sturen alleen openbare website-inhoud mee, geen klantgegevens, en Anthropic traint niet op API-gegevens.",
     url: "https://claude.ai",
   },
   {
@@ -275,6 +277,37 @@ export const TECHNOLOGIE: Tech[] = [
   },
 
   // ── Standaarden ────────────────────────────────────────────
+  {
+    slug: "php-verouderd",
+    naam: "PHP (verouderd)",
+    groep: "standaard",
+    emoji: "⚠️",
+    kort: "Waarom wij geen PHP- en WordPress-sites meer bouwen.",
+    watIs:
+      "PHP is de programmeertaal achter WordPress en veel oudere websites. Bij elke paginaweergave draait er code op de server, met een database en een stapel plug-ins van verschillende makers. Oudere PHP-versies krijgen na een paar jaar geen beveiligingsupdates meer, terwijl veel goedkope hostingpakketten er nog op draaien. Het grootste deel van de gehackte websites wordt binnengedrongen via verouderde PHP-plug-ins.",
+    voordelen: [
+      { titel: "Risico: plug-ins", tekst: "Elke plug-in is extra code die u moet bijhouden. Eén vergeten update is genoeg voor een hack." },
+      { titel: "Risico: oude versies", tekst: "Sites op een PHP-versie zonder updates blijven kwetsbaar voor bekende lekken." },
+      { titel: "Het alternatief", tekst: "Next.js op Vercel: geen beheerpaneel met plug-ins, geen serverupdates, veel kleiner aanvalsoppervlak." },
+    ],
+    bijAllesis:
+      "Wij bouwen geen nieuwe PHP-sites meer. Heeft u een WordPress- of PHP-site, dan zetten wij die om naar Next.js. Bij hosting Zorgeloos doen we dat gratis (tot 80 uur werk).",
+  },
+  {
+    slug: "2fa",
+    naam: "2FA",
+    groep: "standaard",
+    emoji: "🔑",
+    kort: "Inloggen met wachtwoord én een code van uw telefoon.",
+    watIs:
+      "Tweestapsverificatie (2FA) vraagt naast uw wachtwoord om een tweede bewijs, meestal een code van zes cijfers uit een authenticator-app. Een gestolen wachtwoord alleen is dan niet genoeg om in te loggen.",
+    voordelen: [
+      { titel: "Bescherming tegen datalekken", tekst: "Ook als uw wachtwoord ergens anders uitlekt, blijft uw account dicht." },
+      { titel: "Werkt met elke app", tekst: "Google Authenticator, Microsoft Authenticator, 1Password of Authy." },
+      { titel: "Verplicht voor beheer", tekst: "Bij Allesis kan niemand zonder 2FA bij het beheer van klantgegevens." },
+    ],
+    bijAllesis: "Het klantenpaneel van Allesis ondersteunt 2FA met een authenticator-app. Zet het aan onder Beveiliging.",
+  },
   {
     slug: "ssl-tls",
     naam: "SSL/TLS",

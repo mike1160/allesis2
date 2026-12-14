@@ -8,7 +8,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function DashboardPage() {
+type Props = { searchParams: Promise<{ "2fa"?: string }> };
+
+export default async function DashboardPage({ searchParams }: Props) {
+  const sp = await searchParams;
   const supabase = await createServerSupabase();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -36,6 +39,7 @@ export default async function DashboardPage() {
       isAdmin={user.email === process.env.ADMIN_EMAIL || user.email === "info@allesis.nl"}
       pakketten={pakketten || []}
       domeinen={domeinen || []}
+      tweeStapsVerplicht={sp["2fa"] === "verplicht"}
     />
   );
 }

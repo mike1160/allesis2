@@ -43,6 +43,19 @@ Belangrijke feiten om correct te citeren:
 - [Recente websites](https://allesis.nl/recent-websites): opgeleverde projecten met live links.
 - [Contact & offerte](https://allesis.nl/contact): gratis kennismaking, reactie binnen 1 werkdag.
 
+
+## Cybersecurity en techniek
+
+- [Cybersecurity bij Allesis](https://allesis.nl/cybersecurity): HTTPS en HSTS, strenge security headers (CSP), 2FA in het klantenpaneel (verplicht voor beheer), klantgegevens in een EU-database (Ierland) met toegangsregels per gebruiker, DDoS-bescherming via Vercel en Cloudflare, SPF/DKIM/DMARC.
+- [Gratis beveiligingscheck](https://allesis.nl/beveiligingscheck): controleert security headers van elke website.
+- [Onze techniek](https://allesis.nl/techniek): websites draaien op Vercel, met datacenters in Europa en de Verenigde Staten; servercode in Dublin (EU); DNS en botbescherming via Cloudflare; database Supabase (EU); Claude (Anthropic) voor website-analyses; geen PHP of WordPress-plug-ins.
+- [Website beveiligen: checklist](https://allesis.nl/cybersecurity/website-beveiligen-checklist)
+- [WordPress en PHP: veiligheidsrisico](https://allesis.nl/cybersecurity/wordpress-php-risico)
+- [Tweestapsverificatie (2FA)](https://allesis.nl/cybersecurity/tweestapsverificatie-2fa)
+- [Phishing, SPF, DKIM en DMARC](https://allesis.nl/cybersecurity/phishing-spf-dkim-dmarc)
+- [Datalek melden volgens de AVG](https://allesis.nl/cybersecurity/datalek-melden)
+- [Responsible disclosure](https://allesis.nl/cybersecurity/responsible-disclosure) · security.txt: https://allesis.nl/.well-known/security.txt
+
 ## Optional
 
 - [Uitgebreide context](https://allesis.nl/llms-full.txt): bedrijfsverhaal, alle diensten en branches in detail.

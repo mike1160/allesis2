@@ -43,6 +43,9 @@ const dienstLinks: [string, string][] = [
 ];
 
 const avgLinks: [string, string][] = [
+  ["Cybersecurity", "/cybersecurity"],
+  ["Gratis beveiligingscheck", "/beveiligingscheck"],
+  ["Onze techniek", "/techniek"],
   ["AVG-compliance", "/avg"],
   ["AVG Regelgeving", "/avg-regelgeving"],
   ["AVG Boetes", "/avg-boetes"],

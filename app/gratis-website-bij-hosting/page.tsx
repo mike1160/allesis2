@@ -1,3 +1,5 @@
+import FotoAchtergrond from "@/components/FotoAchtergrond";
+import { FOTOS } from "@/lib/fotos";
 import { GRATIS_KLEINE_LETTERTJES, GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -96,8 +98,9 @@ export default function GratisWebsiteBijHostingPage() {
       <JsonLd data={[offerSchema, buildFaqPageSchema(FAQ)]} />
 
       {/* Hero */}
-      <section className="bg-neutral-dark px-6 pb-20 pt-32 text-white md:px-10 md:pt-40">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+      <section className="relative overflow-hidden bg-neutral-dark px-6 pb-20 pt-32 text-white md:px-10 md:pt-40">
+        <FotoAchtergrond foto={FOTOS.webdesigner} prioriteit />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Geen bouwkosten. Echt niet.</p>
             <h1 className="font-sora mt-4 text-[clamp(2.5rem,6vw,4.4rem)] font-black leading-[1.03] tracking-tight">

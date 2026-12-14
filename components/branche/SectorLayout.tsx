@@ -1,3 +1,5 @@
+import FotoAchtergrond from "@/components/FotoAchtergrond";
+import { FOTOS } from "@/lib/fotos";
 import Image from "next/image";
 import Link from "next/link";
 import BlackFridayPrijs from "@/components/BlackFridayPrijs";
@@ -183,8 +185,9 @@ export default function SectorLayout({ sector: s }: { sector: Sector }) {
       </section>
 
       {/* AI & GOOGLE */}
-      <section className="bg-neutral-dark px-6 py-20 text-white md:px-10 md:py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+      <section className="relative overflow-hidden bg-neutral-dark px-6 py-20 text-white md:px-10 md:py-24">
+        <FotoAchtergrond foto={FOTOS.laptop} />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
           <div>
             <p className="font-lato text-xs font-bold uppercase tracking-[0.14em] text-accent">Gevonden in Google én AI</p>
             <h2 className="font-sora mt-3 text-[clamp(1.9rem,3.6vw,2.8rem)] font-extrabold leading-tight tracking-tight">

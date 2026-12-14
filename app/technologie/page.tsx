@@ -1,3 +1,5 @@
+import FotoAchtergrond from "@/components/FotoAchtergrond";
+import { FOTOS } from "@/lib/fotos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import TechIcon from "@/components/TechIcon";
@@ -16,8 +18,9 @@ const GROEPEN: TechGroep[] = ["gebouwd", "ai", "standaard"];
 export default function TechnologiePage() {
   return (
     <div className="bg-neutral-light">
-      <section className="bg-neutral-dark px-6 pb-16 pt-28 text-white md:px-10 md:pt-36">
-        <div className="mx-auto max-w-5xl">
+      <section className="relative overflow-hidden bg-neutral-dark px-6 pb-16 pt-28 text-white md:px-10 md:pt-36">
+        <FotoAchtergrond foto={FOTOS.serverruimte} prioriteit />
+        <div className="relative mx-auto max-w-5xl">
           <p className="font-lato text-xs font-bold uppercase tracking-[0.14em] text-accent">Onder de motorkap</p>
           <h1 className="font-sora mt-3 text-[clamp(2.4rem,6vw,4rem)] font-black leading-[1.05] tracking-tight">
             Technologie, <span className="text-accent">zonder vakjargon.</span>

@@ -1,0 +1,7 @@
+# Beveiligingsprobleem gevonden op allesis.nl of een website die wij beheren?
+# Meld het verantwoord (responsible disclosure). Wij reageren binnen 2 werkdagen.
+Contact: mailto:info@allesis.nl
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: nl, en
+Canonical: https://allesis.nl/.well-known/security.txt
+Policy: https://allesis.nl/cybersecurity/responsible-disclosure

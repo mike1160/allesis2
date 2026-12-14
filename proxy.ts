@@ -85,13 +85,21 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (path.startsWith("/dashboard") && !user) {
+  const beschermd = path.startsWith("/dashboard") || path.startsWith("/admin");
+  if (beschermd && !user) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
-  if (path.startsWith("/admin") && !user) {
-    return NextResponse.redirect(new URL("/login", request.url));
+
+  // Tweestapsverificatie: heeft de gebruiker 2FA aan maar nog geen code ingevuld (AAL1), dan eerst de code.
+  const { data: aal } = user ? await supabase.auth.mfa.getAuthenticatorAssuranceLevel() : { data: null };
+  const codeNodig = aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2";
+  if (beschermd && codeNodig) {
+    const url = new URL("/login", request.url);
+    url.searchParams.set("stap", "2fa");
+    url.searchParams.set("terug", path);
+    return NextResponse.redirect(url);
   }
-  if ((path === "/login" || path === "/registreren") && user) {
+  if ((path === "/login" || path === "/registreren") && user && !codeNodig) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 

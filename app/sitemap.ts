@@ -1,3 +1,4 @@
+import { ARTIKELEN } from "@/lib/kennis/artikelen";
 import type { MetadataRoute } from "next";
 import { EXTRA_BRANCH_SLUGS } from "@/lib/extra-branches";
 import { SECTOR_SLUGS } from "@/lib/sector-branches";
@@ -56,6 +57,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Pakketten
     { url: `${baseUrl}/gratis-website`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/gratis-website-bij-hosting`, lastModified, changeFrequency: "monthly", priority: 0.95 },
+    // Cybersecurity en techniek
+    { url: `${baseUrl}/cybersecurity`, lastModified, changeFrequency: "monthly", priority: 0.85 },
+    ...ARTIKELEN.map((a) => ({ url: `${baseUrl}/cybersecurity/${a.slug}`, lastModified, changeFrequency: "monthly" as const, priority: 0.7 })),
+    { url: `${baseUrl}/beveiligingscheck`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/techniek`, lastModified, changeFrequency: "monthly", priority: 0.75 },
     { url: `${baseUrl}/contact`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/opzeggen`, lastModified, changeFrequency: "yearly", priority: 0.3 },
 
