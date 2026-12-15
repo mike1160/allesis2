@@ -8,7 +8,7 @@ import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 export const metadata: Metadata = {
   title: "Voorwaarden & Disclaimer — gratis one-pager",
   description:
-    "Voorwaarden van Allesis: capaciteitsvoorbehoud voor het gratis one-pager pakket, de 24-uurs belofte, SSF-link en algemene disclaimer.",
+    "Voorwaarden van Allesis: capaciteitsvoorbehoud voor het gratis one-pager pakket, de 24-uurs belofte en algemene disclaimer.",
   alternates: pageAlternates("/voorwaarden"),
   openGraph: {
     images: ["/opengraph-image"],
@@ -92,29 +92,16 @@ export default function VoorwaardenPage() {
 
             <h3 className="font-sora mt-8 text-base font-bold text-neutral-dark">1.2 Wat op uw site verschijnt</h3>
             <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              Op elke gratis website van Allesis verschijnen de volgende elementen, waar u bij aanvraag expliciet mee
-              akkoord gaat:
+              Op elke gratis website van Allesis verschijnt het volgende element, waar u bij de aanvraag mee akkoord gaat:
             </p>
             <Bullets
               items={[
-                <>
-                  Een donatie-link naar{" "}
-                  <a
-                    href="https://www.savedsouls-foundation.org/nl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-primary hover:underline"
-                  >
-                    Saved Souls Foundation
-                  </a>{" "}
-                  (dierenopvang Thailand) — zichtbaar als klein bannetje en in de footer
-                </>,
                 'Allesis-branding in de footer: "Webdesign door Allesis.nl"',
               ]}
             />
             <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              Deze elementen zijn niet verwijderbaar binnen het gratis pakket. Wenst u een website zonder deze
-              elementen? Kies dan voor het Starter pakket (€299 eenmalig).
+              Deze vermelding is niet verwijderbaar binnen het gratis pakket. Wenst u een website zonder deze
+              vermelding? Kies dan voor het Starter pakket (€299 eenmalig).
             </p>
 
             <h3 className="font-sora mt-8 text-base font-bold text-neutral-dark">1.3 Hosting</h3>

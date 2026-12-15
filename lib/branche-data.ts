@@ -124,7 +124,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         {
           vraag: "Wat is de gratis one-pager precies?",
           antwoord:
-            "Een professionele enkelvoudige pagina met uw naam, menu, contactgegevens en een SSF-donatie link. Bouw gratis, hosting €20/mnd.*",
+            "Een professionele enkelvoudige pagina met uw naam, menu en contactgegevens. Bouw gratis, hosting €20/mnd.*",
           foto: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=70",
         },
       ],
@@ -553,7 +553,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         {
           vraag: "Wat is het verschil tussen gratis en betaald?",
           antwoord:
-            "Gratis = one-pager met SSF-donatielink en Allesis-branding*. Betaald = meerdere pagina's, eigen stijl, geen branding.",
+            "Gratis = one-pager met Allesis-vermelding in de footer*. Betaald = meerdere pagina's, eigen stijl, geen branding.",
           foto: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=70",
         },
         {

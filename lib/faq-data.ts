@@ -43,7 +43,7 @@ export const HOME_FAQ_GRID: FAQGridItem[] = [
   {
     vraag: "Wat is de gratis one-pager precies?",
     antwoord:
-      "Een professionele enkelvoudige pagina met uw bedrijfsinfo, contactformulier en SSF-donatie link. Bouw gratis, hosting €20/mnd incl. SSL; mailhosting €15 per jaar. Zie voorwaarden.*",
+      "Een professionele enkelvoudige pagina met uw bedrijfsinfo en contactformulier. Bouw gratis, hosting €20/mnd incl. SSL; mailhosting €15 per jaar. Zie voorwaarden.*",
     foto: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=70",
   },
   {

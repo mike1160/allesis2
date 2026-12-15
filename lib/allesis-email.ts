@@ -458,7 +458,7 @@ function migratieCustomerConfirmationHtml(payload: {
 type GratisPayload = Extract<AllesisEmailPayload, { type: "gratis_website" }>;
 
 function aanbodNaam(p: GratisPayload) {
-  return p.wensen.aanbod === "hosting" ? "Gratis website bij hosting" : "🐾 Gratis one-pager (goed doel)";
+  return p.wensen.aanbod === "hosting" ? "Gratis website bij hosting" : "Gratis one-pager";
 }
 
 function gratisWebsiteRows(p: GratisPayload): { label: string; value: string }[] {
@@ -488,7 +488,7 @@ function gratisWebsiteRows(p: GratisPayload): { label: string; value: string }[]
 function gratisKlantVervolg(p: GratisPayload) {
   return p.wensen.aanbod === "hosting"
     ? "Wij bekijken uw wensen en sturen een voorstel. De website is gratis bij hostingpakket Zorgeloos of Pro. Met deze aanvraag zit u nog nergens aan vast."
-    : "Op uw website komt een donatie-link naar Saved Souls Foundation en Allesis-branding in de footer.";
+    : "De bouw is gratis, u betaalt alleen de hosting: €20 per maand exclusief btw. In de footer staat een kleine vermelding van Allesis.";
 }
 
 const GRATIS_KLANT_INTRO = "Bedankt! Wij hebben uw aanvraag ontvangen en reageren binnen één werkdag per e-mail of WhatsApp. Extra foto's of teksten? Stuur ze gewoon als antwoord op deze e-mail.";

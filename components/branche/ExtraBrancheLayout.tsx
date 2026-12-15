@@ -9,7 +9,7 @@ const ACCENT = "#3B6D11";
 
 const PAKKETTEN = [
   {
-    badge: "🐾 Steunt SSF",
+    badge: "Gratis gebouwd",
     naam: "Gratis one-pager*",
     prijs: "€ 0",
     prijsDetail: "eenmalig · hosting €20/mnd incl. SSL",
@@ -18,7 +18,7 @@ const PAKKETTEN = [
       "Online binnen 24 uur**",
       "Mobielvriendelijk & AVG-compliant",
       "SSL & contactformulier",
-      "Bevat SSF-link & Allesis-branding",
+      "Allesis-vermelding in de footer",
     ],
     cta: "Gratis aanvragen →",
     ctaHref: "/gratis-website",
@@ -34,7 +34,7 @@ const PAKKETTEN = [
       "Eigen huisstijl & design",
       "SEO-basis inbegrepen",
       "Google Analytics koppeling",
-      "Geen verplichte SSF/branding",
+      "Geen Allesis-vermelding",
     ],
     cta: "Starter aanvragen →",
     ctaHref: "/contact?pakket=starter",

@@ -23,7 +23,7 @@ export function BrancheCTA({ branche }: BrancheCTAProps) {
           href={`/gratis-website?branche=${branche}`}
           className="font-lato rounded-xl bg-[#C8FF00] px-8 py-4 font-black text-gray-900 transition-colors hover:bg-[#B4EF00]"
         >
-          🐾 Gratis one-pager*
+          Gratis one-pager*
         </Link>
       </div>
       <p className="font-lato mt-6 text-xs text-gray-400">
