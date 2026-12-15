@@ -4,48 +4,22 @@ import Link from "next/link";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import OfferteForm from "@/components/OfferteForm";
+import FaqSection from "@/components/seo/FaqSection";
+import JsonLd from "@/components/seo/JsonLd";
 import PremiumCard from "@/components/subpage/PremiumCard";
 import { Reveal } from "@/components/subpage/Reveal";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
 import { AANVRAAG_PAD, CONTACT_EMAIL, WHATSAPP_LINK } from "@/lib/contact-kanalen";
 import { FOTOS } from "@/lib/fotos";
+import { buildFaqPageSchema, type FaqItem } from "@/lib/json-ld";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
-const contactFaqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Hoe neem ik contact op met Allesis?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Stuur een WhatsApp-bericht of mail naar info@allesis.nl, of vul het formulier in op allesis.nl/contact. Contact gaat schriftelijk, niet telefonisch.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Binnen hoeveel tijd reageren jullie?",
-      acceptedAnswer: { "@type": "Answer", text: "Meestal binnen één werkdag op werkdagen." },
-    },
-    {
-      "@type": "Question",
-      name: "Do you offer Thai language services?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes — websites, translation and interpretation in Thai, Dutch and English. See allesis.nl/thai.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Waar is Allesis gevestigd?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Allesis is gevestigd aan de Spaarndamseweg 103, 2025 AM Haarlem (KvK 52339831), en werkt voor klanten in heel Nederland en internationaal.",
-      },
-    },
-  ],
-};
+const CONTACT_FAQ: FaqItem[] = [
+  { question: "Hoe neem ik contact op met Allesis?", answer: "Stuur een WhatsApp-bericht of mail naar info@allesis.nl, of vul het formulier in op allesis.nl/contact. Contact gaat schriftelijk, niet telefonisch." },
+  { question: "Binnen hoeveel tijd reageert Allesis?", answer: "Meestal binnen één werkdag, van maandag tot en met vrijdag." },
+  { question: "Helpt Allesis ook in het Thais of Engels?", answer: "Ja. Wij maken websites en vertalingen in het Thais, Nederlands en Engels. Meer op allesis.nl/thai." },
+  { question: "Waar is Allesis gevestigd?", answer: "Allesis is gevestigd aan de Spaarndamseweg 103, 2025 AM Haarlem (KvK 52339831), en werkt voor klanten in heel Nederland en internationaal." },
+];
 
 export const metadata: Metadata = {
   title: "Contact & offerte — webdesign Haarlem",
@@ -53,6 +27,7 @@ export const metadata: Metadata = {
     "Neem contact op voor webdesign, hosting, SEO, AVG of Thaise web- en vertaaldiensten. Offerte binnen één werkdag. info@allesis.nl",
   alternates: pageAlternates("/contact"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Contact | Allesis Haarlem",
     description: "Offerte aanvragen of een vraag stellen — wij helpen u graag.",
     url: `${SITE_URL}/contact`,
@@ -72,7 +47,7 @@ function FormSkeleton() {
 export default function ContactPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactFaqLd) }} />
+      <JsonLd data={buildFaqPageSchema(CONTACT_FAQ)} />
 
       <section className="relative overflow-hidden bg-[#0b1220] px-6 pt-36 pb-20 text-white md:px-10 md:pt-44 md:pb-24">
         <FotoAchtergrond foto={FOTOS.haarlem} sterkte="midden" prioriteit />
@@ -150,6 +125,8 @@ export default function ContactPage() {
           </section>
         </div>
       </Reveal>
+
+      <FaqSection items={CONTACT_FAQ} id="contact-faq" />
     </>
   );
 }

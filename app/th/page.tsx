@@ -3,6 +3,14 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { LINE_URL, LINE_QR, WHATSAPP_URL, type Lang } from '@/lib/translations'
 import ThaiContactForm from '@/components/ThaiContactForm'
+import JsonLd from '@/components/seo/JsonLd'
+import { buildFaqPageSchema } from '@/lib/json-ld'
+
+const FAQ = [
+  { question: 'Do you build websites for businesses in Phuket?', answer: 'Yes. Allesis builds Next.js websites for garages, restaurants, spas, clinics, schools and real estate agents in Phuket and nearby areas, in Thai, English and more.' },
+  { question: 'ทำเว็บไซต์สำหรับธุรกิจในภูเก็ตไหม?', answer: 'ใช่ Allesis สร้างเว็บไซต์ Next.js สำหรับอู่ซ่อมรถ ร้านอาหาร สปา คลินิก โรงเรียน และอสังหาริมทรัพย์ในภูเก็ตและพื้นที่ใกล้เคียง ทั้งภาษาไทย อังกฤษ และภาษาอื่นๆ' },
+  { question: 'How can I contact Allesis in Thailand?', answer: 'Contact via LINE, WhatsApp or the form on https://allesis.nl/th. We reply within 1 business day.' },
+]
 
 const LANGS = [
   { code: 'th' as Lang, flag: '🇹🇭', label: 'ไทย', name: 'ภาษาไทย', en: 'Thai' },
@@ -819,6 +827,20 @@ export default function ThPage() {
               ✉️ Email
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="border-t border-zinc-100 bg-white px-6 py-20">
+        <JsonLd data={buildFaqPageSchema(FAQ)} />
+        <div className="mx-auto max-w-2xl space-y-8">
+          <h2 className="text-3xl font-black text-zinc-900">FAQ · คำถามที่พบบ่อย</h2>
+          {FAQ.map(f => (
+            <div key={f.question}>
+              <h3 className="text-lg font-bold text-zinc-900">{f.question}</h3>
+              <p className="mt-2 leading-relaxed text-zinc-600">{f.answer}</p>
+            </div>
+          ))}
         </div>
       </section>
 
