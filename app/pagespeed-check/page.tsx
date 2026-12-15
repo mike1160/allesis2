@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import FormulierTekst from "@/components/seo/FormulierTekst";
 import PageSpeedCheckClient from "@/components/PageSpeedCheckClient";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     "Test gratis de snelheid van uw website op mobiel en desktop. Scores, LCP, CLS, INP en concrete verbeterpunten — geen registratie.",
   alternates: pageAlternates("/pagespeed-check"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Gratis PageSpeed-check | Allesis",
     description: "Direct inzicht in laadtijd en Core Web Vitals voor uw domein.",
     url: `${SITE_URL}/pagespeed-check`,
@@ -17,17 +19,9 @@ export const metadata: Metadata = {
   },
 };
 
-function Fallback() {
-  return (
-    <div className="font-lato flex min-h-screen items-center justify-center bg-gray-50 pt-24 text-gray-500">
-      Laden…
-    </div>
-  );
-}
-
 export default function PageSpeedCheckPage() {
   return (
-    <Suspense fallback={<Fallback />}>
+    <Suspense fallback={<FormulierTekst titel="Gratis PageSpeed-check voor uw website" tekst="Vul uw domeinnaam in en ontvang direct een rapport met snelheidsscores, Core Web Vitals en verbeterpunten. U hoeft zich niet te registreren." punten={["Score op mobiel en desktop", "LCP, CLS en INP", "Concrete verbeterpunten"]} />}>
       <PageSpeedCheckClient />
     </Suspense>
   );
