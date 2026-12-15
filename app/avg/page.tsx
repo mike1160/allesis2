@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "Is uw website AVG-compliant? Allesis controleert en lost privacybeleid, cookies, formulieren en verwerkers af. Fix vanaf €69,99 ex btw. From €69.99 excl. VAT.",
   alternates: pageAlternates("/avg"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "AVG-compliance | Allesis Haarlem",
     description: "Website AVG-proof maken: check, beleid en techniek. Vaste instapprijs vanaf €69,99 ex btw.",
     url: `${SITE_URL}/avg`,

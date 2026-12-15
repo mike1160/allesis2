@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     "Controleer live beschikbaarheid van uw domein (.nl, .com, .net, .eu, .org, .be). Registratie en begeleiding via Allesis Haarlem.",
   alternates: pageAlternates("/domeinen"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Domeinen | Allesis",
     description: "Domeincheck en registratie — meerdere extensies tegelijk.",
     url: `${SITE_URL}/domeinen`,

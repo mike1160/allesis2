@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     "Allesis ontwerpt, bouwt en publiceert apps voor Apple en Android. Van UX tot App Store & Google Play. Bekijk VaarApp als voorbeeld — of stuur ons uw idee.",
   alternates: pageAlternates("/app-ontwerp"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "App-ontwerp & distributie | Allesis",
     description:
       "Van idee tot store: ontwerp, ontwikkeling en publicatie van apps voor Apple en Android. Inclusief case study VaarApp.",

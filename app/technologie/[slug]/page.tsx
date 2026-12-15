@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: titel,
     description: `${tech.kort} Uitleg in gewone taal, en hoe Allesis ${tech.naam} inzet voor uw website.`,
     alternates: pageAlternates(`/technologie/${tech.slug}`),
-    openGraph: { title: `${titel} | Allesis`, description: tech.kort, url: `${SITE_URL}/technologie/${tech.slug}` },
+    openGraph: { images: ["/opengraph-image"], title: `${titel} | Allesis`, description: tech.kort, url: `${SITE_URL}/technologie/${tech.slug}` },
   };
 }
 

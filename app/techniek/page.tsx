@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Onze techniek: Vercel, Cloudflare, Supabase, Claude AI",
   description: OMSCHRIJVING,
   alternates: pageAlternates(PAD),
-  openGraph: { title: TITEL, description: OMSCHRIJVING, url: `${SITE_URL}${PAD}`, type: "article", locale: "nl_NL" },
+  openGraph: { images: ["/opengraph-image"], title: TITEL, description: OMSCHRIJVING, url: `${SITE_URL}${PAD}`, type: "article", locale: "nl_NL" },
 };
 
 export default function TechniekPage() {

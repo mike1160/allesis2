@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { title, description, url, locale: "nl_NL", type: "website" },
+  openGraph: { images: ["/opengraph-image"], title, description, url, locale: "nl_NL", type: "website" },
 };
 
 export default function Page() {

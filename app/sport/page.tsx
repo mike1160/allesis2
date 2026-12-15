@@ -6,10 +6,11 @@ import FeatureGrid from "@/components/FeatureGrid";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Website voor sportclubs & fitness | Allesis Haarlem",
+  title: "Website voor sportclubs & fitness",
   description: "Moderne websites voor sportclubs en fitnesscentra met ledenwerving, schema's, nieuws en AVG-compliance.",
   alternates: pageAlternates("/sport"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Sport & fitness | Allesis",
     description: "Meer leden online met een snelle website voor uw club of fitnesscentrum.",
     url: `${SITE_URL}/sport`,

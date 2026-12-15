@@ -6,10 +6,11 @@ import FeatureGrid from "@/components/FeatureGrid";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Website & webshop laten maken | Allesis Haarlem",
+  title: "Website & webshop laten maken",
   description: "Webshops en e-commerce websites met snelle checkout, veilig betalen, voorraadbeheer, SEO en AVG-compliance.",
   alternates: pageAlternates("/webshop"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Webshops | Allesis",
     description: "Een professionele webshop gebouwd om online te verkopen.",
     url: `${SITE_URL}/webshop`,

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   keywords: ["gratis website particulier", "geboortesite", "in memoriam website", "huis te koop website", "website huisdier overleden", "loterijpot", "hosting particulier"],
   description: OMSCHRIJVING,
   alternates: pageAlternates(PAD),
-  openGraph: { title: "Een eigen website voor de momenten die ertoe doen | Allesis", description: OMSCHRIJVING, url: `${SITE_URL}${PAD}`, locale: "nl_NL" },
+  openGraph: { images: ["/opengraph-image"], title: "Een eigen website voor de momenten die ertoe doen | Allesis", description: OMSCHRIJVING, url: `${SITE_URL}${PAD}`, locale: "nl_NL" },
 };
 
 const FAQ = [

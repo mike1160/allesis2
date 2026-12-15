@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import OpzegForm from "@/components/OpzegForm";
-import { pageAlternates } from "@/lib/seo-config";
+import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
   title: "Dienst opzeggen",
   description:
     "Hosting, e-mail, domeinnaam of een andere dienst van Allesis opzeggen. Eenvoudig online, met bevestiging binnen één werkdag.",
   alternates: pageAlternates("/opzeggen"),
+  openGraph: { images: ["/opengraph-image"], title: "Dienst opzeggen | Allesis", url: `${SITE_URL}/opzeggen`, locale: "nl_NL", type: "website" },
   robots: { index: true, follow: true },
 };
 

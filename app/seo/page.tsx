@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     "SEO bureau Haarlem: technische SEO, content en lokale vindbaarheid. Allesis helpt MKB beter gevonden te worden in Google én AI-assistenten. Vraag een vrijblijvend voorstel aan.",
   alternates: pageAlternates("/seo"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "SEO & vindbaarheid | Allesis Haarlem",
     description:
       "Lokale en nationale SEO voor het MKB — van techniek tot content. Ook toekomstbestendig voor AI-overzichten.",

@@ -6,10 +6,11 @@ import FeatureGrid from "@/components/FeatureGrid";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Website voor advocaten & juridisch | Allesis Haarlem",
+  title: "Website voor advocaten & juridisch",
   description: "Professionele websites voor advocaten en juridische kantoren met expertisepagina's, intakeformulieren en strenge AVG.",
   alternates: pageAlternates("/advocaat"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Advocaten | Allesis",
     description: "Wek vertrouwen en genereer leads met een professionele juridische website.",
     url: `${SITE_URL}/advocaat`,

@@ -6,11 +6,12 @@ import FeatureGrid from "@/components/FeatureGrid";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Website voor vastgoed & makelaars | Allesis Haarlem",
+  title: "Website voor vastgoed & makelaars",
   description:
     "Professionele websites voor vastgoed en makelaars met woningpresentatie, plattegronden, contactformulieren en lokale SEO.",
   alternates: pageAlternates("/vastgoed"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Vastgoed & makelaars | Allesis",
     description: "Presenteer panden professioneel online en genereer meer leads.",
     url: `${SITE_URL}/vastgoed`,

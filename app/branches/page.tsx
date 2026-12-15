@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     "Websites die passen bij uw vak: horeca, uitvaart, binnenvaart, rederijen, havens, fysiotherapie, bouw, webshops en meer. Gevonden door klanten én AI.",
   alternates: pageAlternates("/branches"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Websites voor uw branche | Allesis",
     description: "Allesis bouwt websites die passen bij uw vak — gevonden door klanten én AI.",
     url: `${SITE_URL}/branches`,

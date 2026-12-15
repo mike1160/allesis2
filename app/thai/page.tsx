@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     "Websites voor Thaise ondernemers in NL en wereldwijd. Vertaling Thai–Nederlands–Engels en tolkdiensten. Allesis spreekt NL, EN en TH. บริการเว็บไซต์และแปลภาษาไทย",
   alternates: pageAlternates("/thai"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Thaise webdiensten | Allesis",
     description: "Thai websites, translation & interpretation — Dutch, English & Thai speaking team in Haarlem.",
     url: `${SITE_URL}/thai`,

@@ -27,6 +27,7 @@ function meta(slug: string, label: string, h1: string, stat: string): Metadata {
     description,
     alternates: pageAlternates(path),
     openGraph: {
+      images: ["/opengraph-image"],
       title: `${label} website | Allesis`,
       description,
       url: `${SITE_URL}${path}`,

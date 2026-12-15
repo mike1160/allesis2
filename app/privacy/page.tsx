@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     "Privacyverklaring van Allesis: hoe wij persoonsgegevens verwerken volgens de AVG. Webdesignbureau Haarlem — info@allesis.nl",
   alternates: pageAlternates("/privacy"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Privacyverklaring | Allesis",
     description: "AVG-conforme privacyverklaring van Allesis.nl",
     url: `${SITE_URL}/privacy`,

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     "Wat u riskeert bij AVG-overtredingen en hoe u uw site compliant maakt. Allesis: scan, beleid en techniek — vanaf €69,99 ex btw.",
   alternates: pageAlternates("/avg-boetes"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "AVG boetes | Allesis",
     description: "Inzicht in handhaving en stappen naar compliance.",
     url: `${SITE_URL}/avg-boetes`,

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "Portfolio: o.a. Ren Ji Tang (Next.js), geoptimaliseerd voor Google en AI-overzichten. Allesis bouwt toekomstbestendige sites voor het MKB.",
   alternates: pageAlternates("/recent-websites"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Recent websites | Allesis",
     description: "Cases en technische aanpak — vindbaar in zoekmachines en AI.",
     url: `${SITE_URL}/recent-websites`,

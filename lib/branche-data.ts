@@ -32,6 +32,7 @@ function meta(
     ...(keywords ? { keywords } : {}),
     alternates: pageAlternates(path),
     openGraph: {
+      images: ["/opengraph-image"],
       title: ogTitle,
       description: ogDescription,
       url: `${SITE_URL}${path}`,
@@ -373,7 +374,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     slug: "zorg",
     metadata: meta(
       "/zorg",
-      "Website voor zorg & coaches | Allesis Haarlem",
+      "Website voor zorg & coaches",
       "Rustige, vertrouwenwekkende websites voor zorgverleners, therapeuten en coaches. Afsprakensysteem, GDPR-compliant. Vanaf €299 of gratis one-pager.*",
       "Website voor zorg & coaches | Allesis",
       "Vertrouwenwekkende websites voor zorgverleners en coaches, volledig AVG-proof."
@@ -481,7 +482,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     slug: "zzp",
     metadata: meta(
       "/zzp",
-      "Website voor ZZP'ers & freelancers | Allesis Haarlem",
+      "Website voor ZZP'ers & freelancers",
       "Snelle, betaalbare websites voor ZZP'ers en freelancers. Portfolio, diensten, tarieven en contact. Online in een dag. Vanaf €299 of gratis one-pager.*",
       "Website voor ZZP'ers & freelancers | Allesis",
       "Professioneel online in een dag: portfolio, diensten, tarieven en contact."
@@ -589,7 +590,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     slug: "non-profit",
     metadata: meta(
       "/non-profit",
-      "Website voor non-profits & stichtingen | Allesis Haarlem",
+      "Website voor non-profits & stichtingen",
       "Websites voor stichtingen en non-profits: missie, donaties, impact en vrijwilligers. Vanaf €299 of gratis one-pager.*",
       "Website voor non-profits | Allesis",
       "Meer impact online: missie, donaties en verhalen die raken."
@@ -670,7 +671,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     slug: "webshop",
     metadata: meta(
       "/webshop",
-      "Website & webshop laten maken | Allesis Haarlem",
+      "Website & webshop laten maken",
       "Webshops en e-commerce sites: productpagina's, betaalintegratie, SEO. Vanaf €299 of gratis one-pager.*",
       "Webshop & e-commerce | Allesis",
       "Meer omzet online: snelle webshops die verkopen."
@@ -720,7 +721,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     slug: "tandarts",
     metadata: meta(
       "/tandarts",
-      "Website voor tandartsen & huisartsen | Allesis Haarlem",
+      "Website voor tandartsen & huisartsen",
       "Praktijkwebsites voor tandartsen en huisartsen: afspraken, team, behandelingen. AVG-proof. Vanaf €299 of gratis one-pager.*",
       "Website voor tandartsen & huisartsen | Allesis",
       "Patiënten vinden u: afspraken, team en behandelingen online."
@@ -770,7 +771,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     slug: "vastgoed",
     metadata: meta(
       "/vastgoed",
-      "Website voor vastgoed & makelaars | Allesis Haarlem",
+      "Website voor vastgoed & makelaars",
       "Makelaar- en vastgoedwebsites: objecten, zoeken, contact. Vanaf €299 of gratis one-pager.*",
       "Website voor vastgoed & makelaars | Allesis",
       "Uw panden online gepresenteerd: objecten, foto's en leads."

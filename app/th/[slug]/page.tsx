@@ -81,55 +81,55 @@ const THAI_SLUG: Record<BranchKey, string> = {
 
 const META: Record<BranchKey, { title: string; description: string }> = {
   garage: {
-    title: "เว็บไซต์อู่ซ่อมรถ ภูเก็ต — Garage Website Phuket | Allesis",
+    title: "เว็บไซต์อู่ซ่อมรถ ภูเก็ต — Garage Website Phuket",
     description:
       "Fast Next.js garage & tyre websites for Phuket — Thai & English, booking, Google Maps, LINE. เว็บไซต์อู่ซ่อมรถภูเก็ต เร็ว พบได้ใน Google",
   },
   restaurant: {
-    title: "เว็บไซต์ร้านอาหาร ภูเก็ต — Restaurant Website Phuket | Allesis",
+    title: "เว็บไซต์ร้านอาหาร ภูเก็ต — Restaurant Website Phuket",
     description:
       "Restaurant websites for Phuket — menu, reservations, multilingual. เว็บไซต์ร้านอาหารภูเก็ต จองโต๊ะ เมนูออนไลน์",
   },
   spa: {
-    title: "เว็บไซต์สปา นวด ภูเก็ต — Spa Website Phuket | Allesis",
+    title: "เว็บไซต์สปา นวด ภูเก็ต — Spa Website Phuket",
     description: "Spa & massage websites for Phuket — packages, booking, reviews. เว็บไซต์สปาและนวดภูเก็ต",
   },
   clinic: {
-    title: "เว็บไซต์คลินิก ทันตกรรม ภูเก็ต — Clinic Website Phuket | Allesis",
+    title: "เว็บไซต์คลินิก ทันตกรรม ภูเก็ต — Clinic Website Phuket",
     description:
       "Clinic & dental websites for Phuket — trust signals, online booking. เว็บไซต์คลินิกและทันตกรรมภูเก็ต",
   },
   school: {
-    title: "เว็บไซต์โรงเรียน สถาบันภาษา ภูเก็ต — School Website Phuket | Allesis",
+    title: "เว็บไซต์โรงเรียน สถาบันภาษา ภูเก็ต — School Website Phuket",
     description: "School & language institute websites for Phuket. เว็บไซต์โรงเรียนและสถาบันภาษาภูเก็ต",
   },
   realestate: {
-    title: "เว็บไซต์อสังหาริมทรัพย์ ภูเก็ต — Real Estate Website Phuket | Allesis",
+    title: "เว็บไซต์อสังหาริมทรัพย์ ภูเก็ต — Real Estate Website Phuket",
     description:
       "Real estate & property websites for Phuket — listings, search, multilingual. เว็บไซต์อสังหาริมทรัพย์ภูเก็ต",
   },
   propertymanagement: {
-    title: "เว็บไซต์บริหารอสังหา ภูเก็ต — Property Management Website Phuket | Allesis",
+    title: "เว็บไซต์บริหารอสังหา ภูเก็ต — Property Management Website Phuket",
     description:
       "Property management websites for Phuket — portfolios, enquiries, multilingual. เว็บไซต์บริหารคอนโดและวิลล่าภูเก็ต",
   },
   hotel: {
-    title: "เว็บไซต์โรงแรม รีสอร์ท ภูเก็ต — Hotel & Resort Website Phuket | Allesis",
+    title: "เว็บไซต์โรงแรม รีสอร์ท ภูเก็ต — Hotel & Resort Website Phuket",
     description:
       "Hotel & resort websites for Phuket — rooms, packages, direct booking. เว็บไซต์โรงแรมและรีสอร์ทภูเก็ต",
   },
   taxi: {
-    title: "เว็บไซต์แท็กซี่ Transfer ภูเก็ต — Taxi & Transfer Website Phuket | Allesis",
+    title: "เว็บไซต์แท็กซี่ Transfer ภูเก็ต — Taxi & Transfer Website Phuket",
     description:
       "Taxi & airport transfer websites for Phuket — routes, booking, LINE. เว็บไซต์แท็กซี่และรถรับส่งสนามบินภูเก็ต",
   },
   watersport: {
-    title: "เว็บไซต์ดำน้ำ สนอร์เกล ภูเก็ต — Diving & Watersport Website Phuket | Allesis",
+    title: "เว็บไซต์ดำน้ำ สนอร์เกล ภูเก็ต — Diving & Watersport Website Phuket",
     description:
       "Diving, snorkel & boat trip websites for Phuket — PADI, booking, SEO. เว็บไซต์ดำน้ำ กีฬาทางน้ำ ภูเก็ต",
   },
   tours: {
-    title: "เว็บไซต์บริษัททัวร์ ภูเก็ต — Travel Agency & Tours Website Phuket | Allesis",
+    title: "เว็บไซต์บริษัททัวร์ ภูเก็ต — Travel Agency & Tours Website Phuket",
     description:
       "Tour agency websites for Phuket — island tours, day trips, booking. เว็บไซต์บริษัททัวร์และทัวร์เกาะภูเก็ต",
   },
@@ -163,16 +163,11 @@ export async function generateMetadata({
     ],
     alternates: {
       canonical: `${SITE_URL}/th/${encodeURI(thai)}`,
-      languages: {
-        th: `${SITE_URL}/th/${encodeURI(thai)}?lang=th`,
-        en: `${SITE_URL}/th/${branch}?lang=en`,
-        nl: `${SITE_URL}/th/${branch}?lang=nl`,
-        ru: `${SITE_URL}/th/${branch}?lang=ru`,
-        de: `${SITE_URL}/th/${branch}?lang=de`,
-        "x-default": `${SITE_URL}/th/${encodeURI(thai)}`,
-      },
+      // De taalvarianten (?lang=) hebben allemaal deze canonical; hreflang naar die varianten wordt daarom genegeerd.
+      languages: { th: `${SITE_URL}/th/${encodeURI(thai)}`, "x-default": `${SITE_URL}/th/${encodeURI(thai)}` },
     },
     openGraph: {
+      images: ["/opengraph-image"],
       title,
       description,
       url: `${SITE_URL}/th/${encodeURI(thai)}`,

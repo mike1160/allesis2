@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     "Privacybeleid, cookies, formulieren en verwerkers: de AVG in begrijpelijke taal. Allesis helpt MKB in Haarlem en heel NL compliant te worden.",
   alternates: pageAlternates("/avg-regelgeving"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "AVG regelgeving | Allesis",
     description: "Checklist en ondersteuning voor uw website.",
     url: `${SITE_URL}/avg-regelgeving`,

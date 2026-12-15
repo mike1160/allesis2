@@ -18,8 +18,15 @@ export async function generateMetadata({
   const feature = FEATURES[slug as FeatureSlug];
   if (!feature) return {};
   return {
-    title: `${feature.title.en} — Allesis Phuket`,
+    title: `${feature.title.en}`,
+    description: feature.lead.en.length > 60 ? feature.lead.en : `${feature.lead.en} ${feature.body.en}`.slice(0, 160),
     alternates: { canonical: `${SITE_URL}/th/features/${slug}` },
+    openGraph: {
+      title: `${feature.title.en} — Allesis Phuket`,
+      description: feature.lead.en,
+      url: `${SITE_URL}/th/features/${slug}`,
+      images: ["/opengraph-image"],
+    },
   };
 }
 

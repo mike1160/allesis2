@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     "Klanten boeken zelf, dag en nacht. Agenda, herinneringen, afrekenen en groepslessen in één app. Gebouwd zonder PHP en plug-ins. 4 weken gratis, daarna €24,95 per maand excl. btw. Geen commissie.",
   alternates: pageAlternates("/geboekt"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Allesis Geboekt | Jij doet je vak, je agenda vult zichzelf",
     description: "De nieuwe boekingsapp voor iedereen die op afspraak werkt. Zonder PHP, zonder plug-ins, zonder commissie.",
     url: `${SITE_URL}/geboekt`,

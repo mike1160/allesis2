@@ -21,7 +21,7 @@ export function intlMetadata(taal: IntlTaal): Metadata {
     title: { absolute: t.metaTitel },
     description: t.metaTekst,
     alternates: homeAlternates(`/${taal}`),
-    openGraph: { title: t.metaTitel, description: t.metaTekst, url: `https://allesis.nl/${taal}`, locale: t.locale, type: "website" },
+    openGraph: { images: ["/opengraph-image"], title: t.metaTitel, description: t.metaTekst, url: `https://allesis.nl/${taal}`, locale: t.locale, type: "website" },
   };
 }
 

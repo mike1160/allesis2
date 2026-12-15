@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Gratis website beveiligingscheck (security headers)",
   description: OMSCHRIJVING,
   alternates: pageAlternates(PAD),
-  openGraph: { title: "Gratis website beveiligingscheck | Allesis", description: OMSCHRIJVING, url: `${SITE_URL}${PAD}`, locale: "nl_NL" },
+  openGraph: { images: ["/opengraph-image"], title: "Gratis website beveiligingscheck | Allesis", description: OMSCHRIJVING, url: `${SITE_URL}${PAD}`, locale: "nl_NL" },
 };
 
 const FAQ = [

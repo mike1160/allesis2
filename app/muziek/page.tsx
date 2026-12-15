@@ -16,7 +16,7 @@ const h2Style = {
 } as const;
 
 export const metadata: Metadata = {
-  title: "Nene Royal — Thaise rockster | Website voor muzikanten | Allesis",
+  title: "Nene Royal — Thaise rockster | Website voor muzikanten",
   description:
     "Nene Royal live @ Naka Market Phuket. Hoe een sterke website een artiest internationaal vindbaar maakt. Allesis bouwt websites voor muzikanten en artiesten.",
   keywords: [

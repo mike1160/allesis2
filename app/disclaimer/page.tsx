@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     "Disclaimer van Allesis.nl: aansprakelijkheid, intellectueel eigendom, AVG/GDPR en Thaise wetgeving (PDPA, Computer Crimes Act, Electronic Transactions Act) bij webdiensten in Thailand.",
   alternates: pageAlternates("/disclaimer"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Disclaimer | Allesis",
     url: `${SITE_URL}/disclaimer`,
     locale: "nl_NL",

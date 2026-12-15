@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     "Professioneel webdesign voor het MKB: snel, responsive, SEO en AVG-proof. Next.js-kwaliteit, persoonlijke begeleiding. Offerte aanvragen.",
   alternates: pageAlternates("/webdesign"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Webdesign & nieuwe website | Allesis",
     description: "Moderne websites voor ondernemers — SEO, AVG en hosting onder één dak.",
     url: `${SITE_URL}/webdesign`,

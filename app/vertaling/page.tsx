@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     "Vertaal- en tolkdiensten Thai ↔ Nederlands ↔ Engels. Zakelijke en persoonlijke opdrachten. Ook BOSIET/offshore-tolken. Haarlem, landelijk en internationaal.",
   alternates: pageAlternates("/vertaling"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Vertaling & tolkdiensten | Allesis",
     description: "Professionele Thai–Dutch–English translation and interpretation.",
     url: `${SITE_URL}/vertaling`,

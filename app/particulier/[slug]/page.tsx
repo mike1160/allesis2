@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: t.metaTitel,
     description: t.omschrijving,
     alternates: pageAlternates(pad),
-    openGraph: { title: t.metaTitel, description: t.omschrijving, url: `${SITE_URL}${pad}`, locale: "nl_NL" },
+    openGraph: { images: ["/opengraph-image"], title: t.metaTitel, description: t.omschrijving, url: `${SITE_URL}${pad}`, locale: "nl_NL" },
   };
 }
 

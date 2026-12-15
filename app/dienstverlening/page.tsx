@@ -7,11 +7,12 @@ import SubpageHero from "@/components/subpage/SubpageHero";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Zakelijke dienstverlening — Allesis",
+  title: "Zakelijke dienstverlening",
   description:
     "Zakelijke dienstverlening voor MKB en particulieren: web, hosting en aanverwante digitale ondersteuning. Regio Haarlem, Amsterdam en verder.",
   alternates: pageAlternates("/dienstverlening"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Dienstverlening | Allesis",
     description: "Digitale diensten voor ondernemers.",
     url: `${SITE_URL}/dienstverlening`,

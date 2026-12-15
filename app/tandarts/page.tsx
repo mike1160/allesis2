@@ -6,10 +6,11 @@ import FeatureGrid from "@/components/FeatureGrid";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Website voor tandartsen & huisartsen | Allesis Haarlem",
+  title: "Website voor tandartsen & huisartsen",
   description: "Praktijkwebsites voor tandartsen en huisartsen met online afspraken, behandelingen, bereikbaarheid en medische AVG.",
   alternates: pageAlternates("/tandarts"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Tandartsen & huisartsen | Allesis",
     description: "Zorg dat patiënten uw praktijk online vinden en eenvoudig contact opnemen.",
     url: `${SITE_URL}/tandarts`,

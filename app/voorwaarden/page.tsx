@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     "Voorwaarden van Allesis: capaciteitsvoorbehoud voor het gratis one-pager pakket, de 24-uurs belofte, SSF-link en algemene disclaimer.",
   alternates: pageAlternates("/voorwaarden"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Voorwaarden & Disclaimer | Allesis",
     description: "Volledige voorwaarden rondom het gratis pakket, de 24-uurs belofte en de algemene disclaimer.",
     url: `${SITE_URL}/voorwaarden`,

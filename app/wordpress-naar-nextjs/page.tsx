@@ -10,7 +10,7 @@ import { buildServiceSchema } from "@/lib/json-ld";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Van WordPress naar Next.js | Allesis Haarlem",
+  title: "Van WordPress naar Next.js",
   description:
     "Allesis migreert WordPress websites naar Next.js. Behoud van SEO, content en domeinnaam. Laadtijd van 5 seconden naar onder 3 seconden. Vanaf €299.",
   keywords: [
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   ],
   alternates: pageAlternates("/wordpress-naar-nextjs"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Van WordPress naar Next.js | Allesis",
     description:
       "Allesis migreert WordPress websites naar Next.js. Behoud van SEO, content en domeinnaam. Vanaf €299.",

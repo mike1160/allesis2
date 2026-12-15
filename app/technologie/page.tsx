@@ -4,13 +4,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import TechIcon from "@/components/TechIcon";
 import { GROEP_LABEL, GROEP_TITEL, techPerGroep, type TechGroep } from "@/lib/technologie";
-import { pageAlternates } from "@/lib/seo-config";
+import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
   title: "Technologie en standaarden achter uw website",
   description:
     "Next.js, Cloudflare, SSL, DKIM, Schema.org, llms.txt en meer: in gewone taal uitgelegd. Zo maakt Allesis uw website snel, veilig en vindbaar in Google én AI.",
   alternates: pageAlternates("/technologie"),
+  openGraph: { images: ["/opengraph-image"], title: "Technologie en standaarden | Allesis", url: `${SITE_URL}/technologie`, locale: "nl_NL", type: "website" },
 };
 
 const GROEPEN: TechGroep[] = ["gebouwd", "ai", "standaard"];

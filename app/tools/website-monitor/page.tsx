@@ -56,6 +56,7 @@ export const metadata: Metadata = {
     "allesis",
   ],
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Website Monitor — Controleer je website gratis",
     description:
       "AI-powered check op bereikbaarheid, HTTPS, laadtijd, dode links en meer. Gratis op allesis.nl.",
