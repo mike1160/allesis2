@@ -27,6 +27,37 @@ type BranchCard = {
 };
 
 const BRANCH_CARDS: BranchCard[] = [
+  // Winkels met een uitgebreide landingspagina
+  {
+    naam: "Winkels & Detailhandel",
+    href: "/website-laten-maken/winkel",
+    icon: "🛍️",
+    foto: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=70",
+  },
+  {
+    naam: "Kaas & Zuivel",
+    href: "/website-laten-maken/kaaswinkel",
+    icon: "🧀",
+    foto: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=800&q=70",
+  },
+  {
+    naam: "Mode & Accessoires",
+    href: "/website-laten-maken/modewinkel",
+    icon: "🧣",
+    foto: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&q=70",
+  },
+  {
+    naam: "Telefoonwinkels & Reparatie",
+    href: "/website-laten-maken/telefoonwinkel",
+    icon: "📱",
+    foto: "https://images.unsplash.com/photo-1512054502232-10a0a035d672?w=800&q=70",
+  },
+  {
+    naam: "Schoenen & Tassen",
+    href: "/website-laten-maken/schoenenwinkel",
+    icon: "👟",
+    foto: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&q=70",
+  },
   // Bestaande pagina's — hero-foto's
   {
     naam: "Horeca & Restaurants",

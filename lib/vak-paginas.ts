@@ -1,5 +1,6 @@
 import type { CaseId } from "@/lib/klantcases";
 import type { FaqItem } from "@/lib/json-ld";
+import { WINKEL_PAGINAS } from "@/lib/vak-winkels";
 
 /**
  * Landingspagina's "website laten maken voor [vak]" op /website-laten-maken/[slug].
@@ -31,7 +32,8 @@ export type VakPagina = {
   extraLink?: { href: string; label: string };
 };
 
-export const VAK_PAGINAS: VakPagina[] = [
+/** Vakmensen, salons en praktijken; winkels staan in lib/vak-winkels.ts. */
+export const DIENST_PAGINAS: VakPagina[] = [
   {
     slug: "massagepraktijk",
     vak: "massagepraktijk",
@@ -526,6 +528,8 @@ export const VAK_PAGINAS: VakPagina[] = [
     verwant: ["schoonheidssalon", "administratiekantoor", "uitvaartondernemer"],
   },
 ];
+
+export const VAK_PAGINAS: VakPagina[] = [...DIENST_PAGINAS, ...WINKEL_PAGINAS];
 
 export const VAK_SLUGS = VAK_PAGINAS.map((v) => v.slug);
 export const vindVak = (slug: string) => VAK_PAGINAS.find((v) => v.slug === slug);
