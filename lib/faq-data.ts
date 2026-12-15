@@ -1,5 +1,6 @@
 import type { FaqItem } from "@/lib/json-ld";
 import type { FAQGridItem } from "@/components/FAQGrid";
+import { DEFINITIE, HELPDESK_UITLEG } from "@/lib/hosting-pakketten";
 
 /** Homepage FAQ als foto-grid — ook bron voor JSON-LD. */
 export const HOME_FAQ_GRID: FAQGridItem[] = [
@@ -18,7 +19,7 @@ export const HOME_FAQ_GRID: FAQGridItem[] = [
   {
     vraag: "Wat doet Allesis?",
     antwoord:
-      "Allesis is een digitaal bureau in Haarlem voor het MKB. Wij bouwen websites, leveren hosting, verbeteren SEO en zorgen voor AVG-compliance — vaak alles via één aanspreekpunt.",
+      `${DEFINITIE} Daarnaast verbeteren wij SEO en AI-vindbaarheid en helpen wij met AVG-compliance, alles via één aanspreekpunt.`,
     foto: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=70",
   },
   {
@@ -30,7 +31,7 @@ export const HOME_FAQ_GRID: FAQGridItem[] = [
   {
     vraag: "Wat kost een AVG-compliant website?",
     antwoord:
-      "Een nieuwe website is op maat geprijsd. AVG-inrichting is standaard onderdeel van onze oplevering. Een losse AVG-fix voor bestaande sites start vanaf €69,99 excl. btw.",
+      "Bij hosting Zorgeloos (€20 per maand excl. btw) of Pro betaalt u geen bouwkosten, tot maximaal 80 uur werk. AVG-inrichting is standaard onderdeel van onze oplevering. Een losse AVG-fix voor bestaande sites start vanaf €69,99 excl. btw.",
     foto: "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=600&q=70",
   },
   {
@@ -68,7 +69,7 @@ export const WEBDESIGN_FAQ: FaqItem[] = [
   {
     question: "Wat kost een nieuwe website bij Allesis?",
     answer:
-      "Prijzen zijn maatwerk en afhankelijk van scope, design en functionaliteit. Na een korte intake ontvangt u een vrijblijvende offerte met vaste afspraken.",
+      "Bij hosting Zorgeloos (€20 per maand excl. btw) of Pro (€35) bouwen wij uw website zonder bouwkosten, tot maximaal 80 uur werk en met een minimale looptijd van 12 maanden. Vraagt uw website meer werk, dan hoort u dat vooraf en ontvangt u een vrijblijvende offerte.",
   },
   {
     question: "Is elke website AVG-compliant?",
@@ -106,7 +107,7 @@ export const HOSTING_FAQ: FaqItem[] = [
   {
     question: "Wat kost webhosting bij Allesis?",
     answer:
-      "Er zijn drie pakketten (per maand, excl. btw): Basis €17,50 (alleen websitehosting en SSL), Zorgeloos €20 (met gratis website, SSL, dagelijkse back-ups en persoonlijke helpdesk; de meest logische keuze) en Pro €35 (alles uit Zorgeloos plus mailhosting, voorrang, uptime-bewaking, maandrapport en een uur kleine wijzigingen per maand). Mailhosting op uw eigen domein kost bij Basis en Zorgeloos €15 per jaar.",
+      "Er zijn drie pakketten (per maand, excl. btw): Basis €17,50 (websitehosting, SSL, wekelijkse back-ups en support per e-mail, zonder gratis website), Zorgeloos €20 (met gratis website, SSL, dagelijkse back-ups en persoonlijke helpdesk; de meest logische keuze) en Pro €35 (alles uit Zorgeloos plus mailhosting, voorrang, uptime-bewaking, maandrapport en een uur kleine wijzigingen per maand). Mailhosting op uw eigen domein kost bij Basis en Zorgeloos €15 per jaar.",
   },
   {
     question: "Zit een SSL-certificaat inbegrepen?",
@@ -121,7 +122,7 @@ export const HOSTING_FAQ: FaqItem[] = [
   {
     question: "Is er helpdesk bij problemen?",
     answer:
-      "Ja. U heeft één vast aanspreekpunt voor vragen over hosting, e-mail of SSL.",
+      `Ja. ${HELPDESK_UITLEG}`,
   },
 ];
 

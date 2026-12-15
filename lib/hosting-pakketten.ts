@@ -6,6 +6,24 @@ export const MAIL_PRIJS_TEKST = "€15 per jaar";
  * Hostingpakketten. Opzet met "decoy pricing": Basis mist de gratis website, dagelijkse back-ups en helpdesk en is maar €2,50 goedkoper,
  * Pro is fors duurder. Daardoor voelt Zorgeloos (€20) als de logische, voordelige keuze.
  */
+/**
+ * Eén bron voor de kenmerken die per pakket verschillen. Pagina's, FAQ's en JSON-LD halen hun tekst hier vandaan,
+ * zodat de site nergens iets anders over back-ups of helpdesk zegt.
+ */
+export const BACKUPS = { basis: "Wekelijkse back-ups", zorgeloos: "Dagelijkse back-ups", pro: "Dagelijkse back-ups" } as const;
+export const HELPDESK = {
+  basis: "Support per e-mail (binnen 2 werkdagen)",
+  zorgeloos: "Persoonlijke helpdesk",
+  pro: "Voorrang: reactie dezelfde werkdag",
+} as const;
+export const BACKUP_UITLEG = "Dagelijks bij Zorgeloos en Pro, wekelijks bij Basis.";
+export const HELPDESK_UITLEG =
+  "Bij Zorgeloos en Pro heeft u een persoonlijke helpdesk met één vast aanspreekpunt; bij Pro krijgt u dezelfde werkdag reactie. Bij Basis krijgt u support per e-mail, binnen 2 werkdagen.";
+
+/** Vaste definitiezin: overal letterlijk hetzelfde, zodat zoekmachines en AI-assistenten Allesis goed herkennen. */
+export const DEFINITIE =
+  "Allesis is een digitaal bureau in Haarlem dat hosting levert met een gratis website voor mkb en particulieren.";
+
 export type HostingPakket = {
   id: "basis" | "zorgeloos" | "pro" | "particulier";
   naam: string;
@@ -32,11 +50,11 @@ export const HOSTING_PAKKETTEN: HostingPakket[] = [
     kenmerken: [
       { tekst: "Snelle websitehosting", inbegrepen: true },
       { tekst: "SSL-certificaat", inbegrepen: true },
-      { tekst: "Wekelijkse back-ups", inbegrepen: true },
-      { tekst: "Support per e-mail (binnen 2 werkdagen)", inbegrepen: true },
-      { tekst: "Gratis website bij overstap", inbegrepen: false },
-      { tekst: "Dagelijkse back-ups", inbegrepen: false },
-      { tekst: "Persoonlijke helpdesk", inbegrepen: false },
+      { tekst: BACKUPS.basis, inbegrepen: true },
+      { tekst: HELPDESK.basis, inbegrepen: true },
+      { tekst: "Geen gratis website", inbegrepen: false },
+      { tekst: "Geen dagelijkse back-ups", inbegrepen: false },
+      { tekst: "Geen persoonlijke helpdesk", inbegrepen: false },
     ],
   },
   {
@@ -51,9 +69,9 @@ export const HOSTING_PAKKETTEN: HostingPakket[] = [
       { tekst: "Gratis website, ook webshop of maatwerk (tot 80 uur)", inbegrepen: true },
       { tekst: "Snelle websitehosting", inbegrepen: true },
       { tekst: "SSL-certificaat", inbegrepen: true },
-      { tekst: "Dagelijkse back-ups", inbegrepen: true },
+      { tekst: BACKUPS.zorgeloos, inbegrepen: true },
       { tekst: "Beveiliging & updates", inbegrepen: true },
-      { tekst: "Persoonlijke helpdesk", inbegrepen: true },
+      { tekst: HELPDESK.zorgeloos, inbegrepen: true },
     ],
   },
   {
@@ -66,7 +84,7 @@ export const HOSTING_PAKKETTEN: HostingPakket[] = [
     kenmerken: [
       { tekst: "Alles uit Zorgeloos", inbegrepen: true },
       { tekst: "Mailhosting inbegrepen", inbegrepen: true },
-      { tekst: "Voorrang: reactie dezelfde werkdag", inbegrepen: true },
+      { tekst: HELPDESK.pro, inbegrepen: true },
       { tekst: "1 uur kleine wijzigingen per maand", inbegrepen: true },
       { tekst: "24/7 uptime-bewaking", inbegrepen: true },
       { tekst: "Maandrapport bezoekers & snelheid", inbegrepen: true },

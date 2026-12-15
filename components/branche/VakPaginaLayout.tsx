@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, X } from "lucide-react";
 import CaseKaart from "@/components/branche/CaseKaart";
 import FaqSection from "@/components/seo/FaqSection";
+import { BACKUPS, HELPDESK } from "@/lib/hosting-pakketten";
 import { CASES } from "@/lib/klantcases";
 import { algemeneFaq, vindVak, type VakPagina } from "@/lib/vak-paginas";
 
@@ -127,7 +128,7 @@ export default function VakPaginaLayout({ v }: { v: VakPagina }) {
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {[
-              { naam: "Zorgeloos", prijs: "€20", punten: ["Website zonder bouwkosten", "SSL en dagelijkse back-ups", "Beveiliging en updates", "Persoonlijke helpdesk"] },
+              { naam: "Zorgeloos", prijs: "€20", punten: ["Website zonder bouwkosten", "SSL-certificaat", BACKUPS.zorgeloos, "Beveiliging en updates", HELPDESK.zorgeloos] },
               { naam: "Pro", prijs: "€35", punten: ["Alles uit Zorgeloos", "Mailhosting inbegrepen", "1 uur wijzigingen per maand", "Maandrapport en uptime-bewaking"] },
             ].map((p) => (
               <div key={p.naam} className="rounded-2xl border border-slate-200 p-7">

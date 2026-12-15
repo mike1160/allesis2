@@ -19,7 +19,7 @@ import {
 import CookieConsent from "@/components/CookieConsent";
 import LiveBalk from "@/components/home/LiveBalk";
 import { HOME_FAQ } from "@/lib/faq-data";
-import { HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
+import { BACKUP_UITLEG, DEFINITIE, HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
 import { GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website";
 
 /*
@@ -30,7 +30,7 @@ import { GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website"
 const VERTROUWEN = [
   { Icoon: CreditCard, tekst: "Veilig betalen met iDEAL via ING" },
   { Icoon: Lock, tekst: "SSL-certificaat inbegrepen" },
-  { Icoon: Headset, tekst: "Reactie binnen 1 werkdag" },
+  { Icoon: Headset, tekst: "Antwoord op uw aanvraag binnen 1 werkdag" },
   { Icoon: MapPin, tekst: "Kantoor in Haarlem · KvK 52339831" },
 ];
 
@@ -56,12 +56,12 @@ const GRATIS_WEBSITE = [
   "Mobiel eerst ontworpen",
   "Contactformulier met spambeveiliging",
   "Basis-SEO en vindbaar in Google én AI (ChatGPT, Gemini)",
-  "Geen WordPress of PHP: geen plug-in-lekken",
+  "Gebouwd zonder WordPress of PHP, dus geen plug-ins die lek raken",
 ];
 
 const VEILIGHEID = [
-  { Icoon: ShieldCheck, titel: "Beveiliging & updates", tekst: "Firewall, beveiligingsupdates en een moderne opzet zonder PHP-plug-ins." },
-  { Icoon: DatabaseBackup, titel: "Dagelijkse back-ups", tekst: "Gaat er iets mis, dan zetten we een eerdere versie terug." },
+  { Icoon: ShieldCheck, titel: "Beveiliging & updates", tekst: "Firewall, beveiligingsupdates en een moderne opzet zonder WordPress-plug-ins." },
+  { Icoon: DatabaseBackup, titel: "Automatische back-ups", tekst: `${BACKUP_UITLEG} Gaat er iets mis, dan zetten we een eerdere versie terug.` },
   { Icoon: Lock, titel: "2FA & EU-database", tekst: "Inloggen met tweestapsverificatie. Klantgegevens in de EU, afgeschermd per gebruiker." },
   { Icoon: RefreshCw, titel: "Gratis verhuizen", tekst: "Weg bij WordPress, Wix of Jimdo? Wij verhuizen uw site en zetten alles over." },
 ];
@@ -128,7 +128,8 @@ export default function HostingHome() {
               <br />
               <span className="text-primary">Uw website gratis erbij.</span>
             </h1>
-            <p className="font-lato mt-6 max-w-xl text-lg leading-relaxed text-slate-600 md:text-xl">
+            <p className="font-lato mt-6 max-w-xl text-lg font-bold leading-relaxed text-[#0b1220] md:text-xl">{DEFINITIE}</p>
+            <p className="font-lato mt-3 max-w-xl text-lg leading-relaxed text-slate-600">
               Voor bedrijven én particulieren: wij bouwen uw website gratis, u betaalt alleen de hosting. Van
               bedrijfssite of webshop tot een geboortesite of in memoriam. Snel, veilig en onderhouden vanuit Haarlem.
             </p>
@@ -333,14 +334,14 @@ export default function HostingHome() {
                   {p.kenmerken.map((k) => (
                     <li
                       key={k.tekst}
-                      className={`font-lato flex items-start gap-2.5 text-[15px] ${k.inbegrepen ? "text-slate-700" : "text-slate-400"}`}
+                      className={`font-lato flex items-start gap-2.5 text-[15px] ${k.inbegrepen ? "text-slate-700" : "text-slate-500"}`}
                     >
                       {k.inbegrepen ? (
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                       ) : (
                         <X className="mt-0.5 h-4 w-4 shrink-0 text-slate-300" aria-hidden />
                       )}
-                      <span className={k.inbegrepen ? "" : "line-through decoration-slate-300"}>{k.tekst}</span>
+                      <span>{k.tekst}</span>
                     </li>
                   ))}
                 </ul>
