@@ -3,7 +3,8 @@ import { FOTOS } from "@/lib/fotos";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
-import { buildFaqPageSchema, type FaqItem } from "@/lib/json-ld";
+import { buildFaqPageSchema, ORGANIZATION_ID, type FaqItem } from "@/lib/json-ld";
+import { datumsVan } from "@/lib/pagina-datums";
 import { SITE_URL } from "@/lib/seo-config";
 
 /*
@@ -15,7 +16,8 @@ export type Blok =
   | { soort: "tekst"; tekst: string }
   | { soort: "lijst"; items: string[] }
   | { soort: "stappen"; items: string[] }
-  | { soort: "kader"; titel: string; tekst: string };
+  | { soort: "kader"; titel: string; tekst: string }
+  | { soort: "tabel"; bijschrift: string; koppen: string[]; rijen: string[][] };
 
 export type Sectie = { id: string; titel: string; blokken: Blok[] };
 
@@ -29,8 +31,7 @@ export type KennisArtikelProps = {
   secties: Sectie[];
   faq?: FaqItem[];
   gerelateerd?: { titel: string; href: string }[];
-  bijgewerkt?: string;
-  cta?: { titel: string; tekst: string; href: string; knop: string };
+  cta?: { titel: string; tekst: string; href: string; knop: string; tweede?: { tekst: string; href: string } };
 };
 
 export default function KennisArtikel({
@@ -42,7 +43,6 @@ export default function KennisArtikel({
   secties,
   faq = [],
   gerelateerd = [],
-  bijgewerkt = "2026-12-14",
   cta = {
     titel: "Laat uw website veilig bouwen en beheren",
     tekst: "Bij hosting Zorgeloos bouwen wij elke website gratis, met deze beveiliging standaard ingebouwd.",
@@ -51,6 +51,7 @@ export default function KennisArtikel({
   },
 }: KennisArtikelProps) {
   const url = `${SITE_URL}${pad}`;
+  const datums = datumsVan(pad);
   const artikel = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -59,10 +60,10 @@ export default function KennisArtikel({
     description: intro,
     url,
     inLanguage: "nl-NL",
-    dateModified: bijgewerkt,
-    datePublished: bijgewerkt,
-    author: { "@type": "Organization", name: "Allesis", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "Allesis", url: SITE_URL, logo: `${SITE_URL}/logo.svg` },
+    ...(datums ? { datePublished: datums.gepubliceerd, dateModified: datums.gewijzigd } : {}),
+    image: `${SITE_URL}/opengraph-image`,
+    author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Allesis", url: SITE_URL },
+    publisher: { "@id": ORGANIZATION_ID },
     mainEntityOfPage: url,
     about: label,
   };
@@ -78,12 +79,6 @@ export default function KennisArtikel({
             {titel}
           </h1>
           <p className="font-lato mt-5 text-lg leading-relaxed text-slate-600">{intro}</p>
-          <p className="font-lato mt-4 text-sm text-slate-500">
-            Allesis, Haarlem · bijgewerkt{" "}
-            <time dateTime={bijgewerkt}>
-              {new Date(bijgewerkt).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}
-            </time>
-          </p>
         </div>
       </header>
 
@@ -136,6 +131,25 @@ export default function KennisArtikel({
                       <li key={t}>{t}</li>
                     ))}
                   </ol>
+                );
+              if (b.soort === "tabel")
+                return (
+                  <div key={i} className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+                    <table className="font-lato w-full min-w-[34rem] text-left text-[15px] leading-relaxed text-slate-700">
+                      <caption className="sr-only">{b.bijschrift}</caption>
+                      <thead className="bg-slate-50 text-[#0b1220]">
+                        <tr>{b.koppen.map((k) => <th key={k} scope="col" className="px-4 py-3 font-bold">{k}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {b.rijen.map((rij) => (
+                          <tr key={rij[0]} className="border-t border-slate-200 align-top">
+                            <th scope="row" className="px-4 py-3 font-bold text-[#0b1220]">{rij[0]}</th>
+                            {rij.slice(1).map((cel, j) => <td key={j} className="px-4 py-3">{cel}</td>)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 );
               return (
                 <div key={i} className="mt-5 rounded-xl border-l-4 border-primary bg-[#F4F8EC] px-5 py-4">
@@ -199,10 +213,10 @@ export default function KennisArtikel({
               {cta.knop} <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link
-              href="/beveiligingscheck"
+              href={cta.tweede?.href ?? "/beveiligingscheck"}
               className="font-lato inline-flex items-center rounded-xl border border-white/25 px-5 py-3 font-bold text-white transition hover:bg-white/10"
             >
-              Gratis beveiligingscheck
+              {cta.tweede?.tekst ?? "Gratis beveiligingscheck"}
             </Link>
           </div>
           </div>

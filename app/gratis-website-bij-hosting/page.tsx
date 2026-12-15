@@ -5,8 +5,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { buildFaqPageSchema, type FaqItem } from "@/lib/json-ld";
-import { MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
+import { buildFaqPageSchema, buildHostingServiceSchema, buildParticulierServiceSchema, type FaqItem } from "@/lib/json-ld";
+import { VRAGEN } from "@/lib/kennis/vragen";
+import { MAIL_PRIJS_TEKST, PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 const PAD = "/gratis-website-bij-hosting";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     "Een professionele website laten maken zonder bouwkosten. U betaalt alleen hosting: €20 per maand ex btw, inclusief SSL, back-ups en helpdesk. Allesis Haarlem, voor het hele MKB.",
   alternates: pageAlternates(PAD),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Echt gratis website — u betaalt alleen hosting | Allesis",
     description: "Wij bouwen uw website gratis. U betaalt alleen €20 per maand ex btw voor zorgeloze hosting.",
     url: `${SITE_URL}${PAD}`,
@@ -30,7 +32,7 @@ const INBEGREPEN = [
   { icoon: "🎨", titel: "Ontwerp in uw huisstijl", tekst: "Een moderne website met meerdere pagina's, gemaakt voor uw bedrijf. Geen standaardtemplate." },
   { icoon: "📱", titel: "Perfect op mobiel", tekst: "Ruim de helft van uw bezoekers komt via de telefoon. Daar ontwerpen we eerst voor." },
   { icoon: "✉️", titel: "Contactformulier", tekst: "Aanvragen komen direct in uw mailbox, met spambeveiliging zodat u geen rommel krijgt." },
-  { icoon: "🔒", titel: "SSL en beveiliging", tekst: "Het slotje in de browser, updates en een firewall. Geen PHP, dus geen WordPress-lekken." },
+  { icoon: "🔒", titel: "SSL en beveiliging", tekst: "Het slotje in de browser, updates en een firewall. Wij bouwen zonder WordPress en PHP, dus lekken in WordPress-plug-ins raken uw site niet." },
   { icoon: "🔍", titel: "Gevonden in Google én AI", tekst: "Basis-SEO, gestructureerde data en een llms.txt, zodat ook ChatGPT en Gemini u kennen." },
   { icoon: "🛒", titel: "Ook webshop of maatwerk", tekst: `Webshop, online boeken, koppelingen: maakt niet uit wat. Wij bouwen het gratis, tot maximaal ${GRATIS_MAX_UREN} uur werk.` },
   { icoon: "🛟", titel: "Hosting, back-ups, helpdesk", tekst: "Dagelijkse back-ups en een vast aanspreekpunt dat uw site kent. U hoeft nergens naar om te kijken." },
@@ -46,7 +48,7 @@ const FAQ: FaqItem[] = [
   {
     question: "Is de website echt gratis?",
     answer:
-      `Ja. Bij het hostingpakket Zorgeloos (€20 per maand exclusief btw, minimaal 1 jaar) bouwen wij elke website zonder bouwkosten: bedrijfssite, webshop of maatwerk, tot maximaal ${GRATIS_MAX_UREN} uur werk. U betaalt alleen de hosting. Er komen geen verborgen kosten bij.`,
+      `Ja. Bij het hostingpakket Zorgeloos (€20 per maand exclusief btw, minimaal 1 jaar) bouwen wij elke website zonder bouwkosten: bedrijfssite, webshop of maatwerk, tot maximaal ${GRATIS_MAX_UREN} uur werk. U betaalt alleen de hosting. Mailhosting is een losse keuze, en werk boven de 80 uur doen wij alleen na uw akkoord.`,
   },
   {
     question: "Waarom kan Allesis een website gratis bouwen?",
@@ -74,28 +76,9 @@ const FAQ: FaqItem[] = [
 ];
 
 export default function GratisWebsiteBijHostingPage() {
-  const offerSchema = {
-    "@context": "https://schema.org",
-    "@type": "Offer",
-    name: "Gratis website bij hosting",
-    description: "Website zonder bouwkosten bij hosting van €20 per maand exclusief btw, minimaal 1 jaar.",
-    url: `${SITE_URL}${PAD}`,
-    price: "20.00",
-    priceCurrency: "EUR",
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: "20.00",
-      priceCurrency: "EUR",
-      unitCode: "MON",
-      valueAddedTaxIncluded: false,
-    },
-    seller: { "@id": `${SITE_URL}/#organization` },
-    areaServed: { "@type": "Country", name: "Nederland" },
-  };
-
   return (
     <>
-      <JsonLd data={[offerSchema, buildFaqPageSchema(FAQ)]} />
+      <JsonLd data={[buildHostingServiceSchema(), buildParticulierServiceSchema(), buildFaqPageSchema(FAQ)]} />
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-neutral-dark px-6 pb-20 pt-32 text-white md:px-10 md:pt-40">
@@ -153,7 +136,6 @@ export default function GratisWebsiteBijHostingPage() {
             </div>
             <p className="font-lato rounded-xl bg-neutral-light px-4 py-3 text-xs leading-relaxed text-gray-500">
               Prijzen exclusief btw. Per maand of per jaar, minimaal 1 jaar.{" "}
-              <a href="#kleine-lettertjes" className="underline">Kleine lettertjes*</a>{" "}
               <a href="#kleine-lettertjes" className="underline">
                 Kleine lettertjes*
               </a>
@@ -226,6 +208,10 @@ export default function GratisWebsiteBijHostingPage() {
           <p className="font-lato mt-4 text-center text-xs text-gray-400">
             Bedragen bij andere aanbieders zijn indicatief en exclusief btw.
           </p>
+          <p className="font-lato mt-6 text-center text-neutral-dark">
+            Particulier? Dan kost hosting met een gratis thema-site €{PARTICULIER_PRIJS_INCL} per maand inclusief btw.{" "}
+            <Link href="/particulier" className="font-semibold text-primary hover:underline">Bekijk de thema-sites →</Link>
+          </p>
         </div>
       </section>
 
@@ -262,6 +248,20 @@ export default function GratisWebsiteBijHostingPage() {
       </section>
 
       <FaqSection items={FAQ} id="gratis-website-faq" />
+
+      {/* Antwoordpagina's */}
+      <nav aria-label="Meer lezen" className="bg-white px-6 pt-14 md:px-10">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-sora text-xl font-bold text-neutral-dark">Eerst vergelijken?</h2>
+          <ul className="font-lato mt-4 space-y-2">
+            {VRAGEN.map((v) => (
+              <li key={v.slug}>
+                <Link href={`/vragen/${v.slug}`} className="font-semibold text-primary hover:underline">{v.titel}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
 
       {/* Kleine lettertjes */}
       <section id="kleine-lettertjes" className="scroll-mt-28 bg-white px-6 py-12 md:px-10">

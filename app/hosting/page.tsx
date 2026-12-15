@@ -7,9 +7,9 @@ import JsonLd from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/subpage/Reveal";
 import SubpageHero from "@/components/subpage/SubpageHero";
 import { HOSTING_FAQ } from "@/lib/faq-data";
-import { HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
+import { DEFINITIE, HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST, PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
 import { ingGeconfigureerd } from "@/lib/ing-checkout";
-import { buildFaqPageSchema, buildHostingServiceSchema } from "@/lib/json-ld";
+import { buildFaqPageSchema, buildHostingServiceSchema, buildParticulierServiceSchema } from "@/lib/json-ld";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     "Hosting voor het MKB: Basis €17,50, Zorgeloos €20 (met gratis website, SSL, dagelijkse back-ups en helpdesk) of Pro €35 per maand ex btw. Betaal per maand of per jaar met iDEAL. Allesis Haarlem.",
   alternates: pageAlternates("/hosting"),
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Webhosting pakketten | Allesis",
     description: "Gratis website bij hosting van €20 per maand ex btw. Mailhosting €15 per jaar.",
     url: `${SITE_URL}/hosting`,
@@ -31,7 +32,7 @@ const serviceSchema = buildHostingServiceSchema();
 export default function HostingPage() {
   return (
     <>
-      <JsonLd data={[serviceSchema, buildFaqPageSchema(HOSTING_FAQ)]} />
+      <JsonLd data={[serviceSchema, buildParticulierServiceSchema(), buildFaqPageSchema(HOSTING_FAQ)]} />
 
       <SubpageHero
         eyebrow="Hosting"
@@ -42,6 +43,7 @@ export default function HostingPage() {
 
       <Reveal className="bg-white px-6 py-16 md:px-10 md:py-20">
         <div className="mx-auto max-w-6xl">
+          <p className="font-lato mx-auto mb-12 max-w-3xl text-center text-xl font-bold leading-relaxed text-neutral-dark">{DEFINITIE}</p>
           <div className="mx-auto max-w-2xl text-center">
             <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-primary">Kies uw pakket</p>
             <h2 className="font-sora mt-3 text-3xl font-extrabold leading-tight text-neutral-dark md:text-4xl">
@@ -87,7 +89,7 @@ export default function HostingPage() {
                       <li
                         key={k.tekst}
                         className={`font-lato flex items-start gap-2.5 text-sm ${
-                          k.inbegrepen ? "" : top ? "text-white/35 line-through" : "text-gray-400 line-through"
+                          k.inbegrepen ? "" : top ? "text-white/60" : "text-gray-500"
                         }`}
                       >
                         <span
@@ -103,7 +105,6 @@ export default function HostingPage() {
                           {k.inbegrepen ? "✓" : "–"}
                         </span>
                         <span>
-                          <span className="sr-only">{k.inbegrepen ? "Inbegrepen: " : "Niet inbegrepen: "}</span>
                           {k.tekst}
                         </span>
                       </li>
@@ -134,6 +135,9 @@ export default function HostingPage() {
             <Link href="/voorwaarden" className="underline">
               Voorwaarden
             </Link>
+            <br />
+            Particulier? Dan kost hosting met een gratis thema-site €{PARTICULIER_PRIJS_INCL} per maand inclusief btw.{" "}
+            <Link href="/particulier" className="font-semibold text-primary hover:underline">Bekijk de thema-sites →</Link>
           </p>
         </div>
 
