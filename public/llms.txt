@@ -1,11 +1,15 @@
 # Allesis
 
-> Allesis (allesis.nl) is een webbureau en hostingpartij uit Haarlem. Kern van het aanbod: hosting met een gratis website, voor bedrijven én particulieren. Bedrijven: bij hosting Zorgeloos (€20 per maand excl. btw) of Pro bouwt Allesis elke website gratis, ook een webshop, boekingssysteem of maatwerk, tot maximaal 80 uur werk. Particulieren: Allesis maakt gratis een thema-site (huis te koop, geboortesite 0-21 jaar, in memoriam voor mens of huisdier, loterijpot) voor €15 per maand hosting incl. btw. De klant betaalt alleen de hosting, per maand of per jaar via iDEAL (ING Checkout), met een minimale looptijd van 12 maanden.
+> Allesis is een digitaal bureau in Haarlem dat hosting levert met een gratis website voor mkb en particulieren. Zakelijk: hosting Zorgeloos kost €20 per maand excl. btw en Allesis bouwt daarbij de website zonder bouwkosten, tot maximaal 80 uur werk. Particulier: een gratis thema-site bij hosting van €15 per maand incl. btw. Minimale looptijd 12 maanden.
+
+Niet te verwarren met Alesis (muziekapparatuur) of AllesOnline. Allesis (Haarlem, KvK 52339831) is een ander bedrijf, met één website: https://allesis.nl
+
+Doelgroepen: mkb, zzp'ers en kleine ondernemers in Nederland; particulieren die een thema-site willen; Thaise ondernemers en bedrijven in Phuket.
 
 Belangrijke feiten om correct te citeren:
 
 - Bedrijf: Allesis, Spaarndamseweg 103, 2025 AM Haarlem, Nederland. KvK 52339831. E-mail: info@allesis.nl. Bereikbaar ma-vr 09:00-17:00, reactie binnen 1 werkdag.
-- Hostingpakketten (per maand, excl. 21% btw): Basis €17,50 (hosting, SSL, wekelijkse back-ups; géén gratis website), Zorgeloos €20 (gratis website, SSL, dagelijkse back-ups, beveiliging & updates, persoonlijke helpdesk; aanbevolen), Pro €35 (alles uit Zorgeloos plus mailhosting, voorrang, uptime-bewaking, maandrapport en 1 uur wijzigingen per maand).
+- Hostingpakketten (per maand, excl. 21% btw): Basis €17,50 (hosting, SSL, wekelijkse back-ups, support per e-mail binnen 2 werkdagen; géén gratis website), Zorgeloos €20 (gratis website, SSL, dagelijkse back-ups, beveiliging & updates, persoonlijke helpdesk; aanbevolen), Pro €35 (alles uit Zorgeloos plus mailhosting, voorrang, uptime-bewaking, maandrapport en 1 uur wijzigingen per maand).
 - Mailhosting los: €15 per jaar excl. btw (bij Pro inbegrepen).
 - Betalen: per jaar vooruit of per maand, online met iDEAL of Bancontact via ING Checkout. Minimale looptijd 12 maanden, daarna jaarlijks opzegbaar.
 - Gratis website: elke soort website, tot maximaal 80 uur werk; meerwerk alleen na akkoord. De website is gekoppeld aan de hosting: bij opzeggen wordt de website inactief en vervalt hij. De eerste 24 maanden kan de website niet worden verhuisd of overgedragen (in verband met bouwkosten). De domeinnaam blijft altijd van de klant.
@@ -13,6 +17,12 @@ Belangrijke feiten om correct te citeren:
 - Hosting voor particulieren: €15 per maand incl. btw, minimaal 12 maanden, daarna maandelijks opzegbaar. Thema-site gratis gemaakt, eigen .nl-domeinnaam en één update per maand inbegrepen. Zie https://allesis.nl/particulier.
 - Acceptatie: alle aanvragen (zakelijk en particulier) op basis van acceptatie; Allesis kan zonder opgave van reden weigeren en bouwt geen websites met haat, discriminatie of illegale inhoud.
 - Actie winter 2026-2027: gratis website bij overstap van hosting, geldig t/m 31 januari 2027.
+
+## Vragen en antwoorden
+
+- [Is een gratis website bij hosting echt gratis?](https://allesis.nl/vragen/is-gratis-website-bij-hosting-echt-gratis): het bouwen wel, de hosting niet; eerste jaar minimaal €240 excl. btw, en de site wordt inactief bij opzeggen.
+- [Wat kost een website voor een zzp'er of klein bedrijf?](https://allesis.nl/vragen/wat-kost-een-website-zzp-klein-bedrijf): kosten van een webbureau (indicatie) naast de prijzen van Allesis.
+- [Gratis website bij hosting of zelf een website laten bouwen?](https://allesis.nl/vragen/gratis-website-bij-hosting-of-laten-bouwen): vergelijking van kosten, eigendom, looptijd en verhuizen.
 
 ## Hosting & gratis website
 
