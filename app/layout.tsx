@@ -6,6 +6,7 @@ import MainNav from "@/components/MainNav";
 import SeizoensPopup from "@/components/SeizoensPopup";
 import Footer from "@/components/Footer";
 import BreadcrumbAuto from "@/components/seo/BreadcrumbAuto";
+import PaginaInfo from "@/components/seo/PaginaInfo";
 import { buildSiteGraphSchema } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/seo-config";
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: defaultTitle,
-    template: "%s | Allesis.nl",
+    template: "%s | Allesis",
   },
   description: defaultDescription,
   keywords: [
@@ -51,10 +52,7 @@ export const metadata: Metadata = {
       follow: true,
     },
   },
-  verification: {
-    // Vervang door je Google Search Console-verificatiecode
-    google: "VOEG_HIER_GOOGLE_SEARCH_CONSOLE_CODE_IN",
-  },
+  // TODO: zodra de Search Console-code bekend is: verification: { google: "<code>" }
   alternates: {
     canonical: SITE_URL,
   },
@@ -62,7 +60,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "nl_NL",
     url: SITE_URL,
-    siteName: "Allesis.nl",
+    siteName: "Allesis",
     title: "Allesis — Webdesign Haarlem",
     description: "Snelle websites voor het MKB — hosting, SEO en AVG inbegrepen.",
   },
@@ -93,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       "@type": "Service",
       "@id": `${SITE_URL}/#service-hosting`,
       name: "Webhosting",
-      description: "Snelle en veilige Nederlandse hosting met SSL en e-mail.",
+      description: "Websitehosting met SSL-certificaat, met een gratis website bij de pakketten Zorgeloos en Pro.",
       provider: { "@id": `${SITE_URL}/#organization` },
       url: `${SITE_URL}/hosting`,
     },
@@ -134,7 +132,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         { "@type": "City", name: "Phuket" },
         { "@type": "Country", name: "Thailand" },
       ],
-      availableLanguage: ["Thai", "English", "Dutch", "Russian", "German"],
+      availableChannel: { "@type": "ServiceChannel", availableLanguage: ["Thai", "English", "Dutch", "Russian", "German"] },
     },
     {
       "@type": "Service",
@@ -150,7 +148,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       "@id": `${SITE_URL}/#offer-wordpress-migratie`,
       name: "WordPress naar Next.js migratie",
       description: "Migratie van WordPress naar Next.js met behoud van SEO, content en domeinnaam.",
-      price: "399",
+      price: "299",
       priceCurrency: "EUR",
       priceValidUntil: "2027-12-31",
       availability: "https://schema.org/InStock",
@@ -180,6 +178,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BreadcrumbAuto />
         <MainNav />
         <main>{children}</main>
+        <PaginaInfo />
         <Footer />
         <SeizoensPopup />
         <Analytics />
