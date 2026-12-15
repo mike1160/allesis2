@@ -135,16 +135,16 @@ export default function KennisArtikel({
               if (b.soort === "tabel")
                 return (
                   <div key={i} className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
-                    <table className="font-lato w-full min-w-[34rem] text-left text-[15px] leading-relaxed text-slate-700">
+                    <table className={`font-lato w-full text-left text-[14px] leading-relaxed text-slate-700 md:text-[15px] ${b.koppen.length > 3 ? "min-w-[34rem]" : ""}`}>
                       <caption className="sr-only">{b.bijschrift}</caption>
                       <thead className="bg-slate-50 text-[#0b1220]">
-                        <tr>{b.koppen.map((k) => <th key={k} scope="col" className="px-4 py-3 font-bold">{k}</th>)}</tr>
+                        <tr>{b.koppen.map((k) => <th key={k} scope="col" className="px-3 py-3 font-bold md:px-4">{k}</th>)}</tr>
                       </thead>
                       <tbody>
                         {b.rijen.map((rij) => (
                           <tr key={rij[0]} className="border-t border-slate-200 align-top">
-                            <th scope="row" className="px-4 py-3 font-bold text-[#0b1220]">{rij[0]}</th>
-                            {rij.slice(1).map((cel, j) => <td key={j} className="px-4 py-3">{cel}</td>)}
+                            <th scope="row" className="px-3 py-3 font-bold text-[#0b1220] md:px-4">{rij[0]}</th>
+                            {rij.slice(1).map((cel, j) => <td key={j} className="px-3 py-3 md:px-4">{cel}</td>)}
                           </tr>
                         ))}
                       </tbody>
