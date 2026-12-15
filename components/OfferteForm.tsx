@@ -39,6 +39,15 @@ export default function OfferteForm() {
 
   useEffect(() => {
     const pakket = searchParams.get("pakket")?.trim();
+    // Binnenkomst via /prive of een branchepagina: onderwerp alvast in het bericht zetten.
+    if (pakket === "prive") {
+      setForm((f) => ({ ...f, bericht: f.bericht || "Ik heb interesse in Allesis Privé.\n\n" }));
+      return;
+    }
+    const branche = searchParams.get("branche")?.trim();
+    if (branche && /^[a-z-]{2,40}$/.test(branche)) {
+      setForm((f) => ({ ...f, bericht: f.bericht || `Website voor: ${branche.replace(/-/g, " ")}\n\n` }));
+    }
     if (pakket) {
       setForm((f) => ({ ...f, hostingPakket: pakket, gewensteDienst: f.gewensteDienst || "Hosting" }));
     }
@@ -170,10 +179,9 @@ export default function OfferteForm() {
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
           <div>
-            <label style={labelStyle}>Telefoonnummer *</label>
+            <label style={labelStyle}>WhatsApp-nummer (optioneel)</label>
             <input
               type="tel"
-              required
               placeholder="06 …"
               value={form.telefoon}
               onChange={(e) => setForm({ ...form, telefoon: e.target.value })}

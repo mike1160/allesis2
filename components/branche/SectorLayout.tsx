@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/seo-config";
 const GROEN = "#3B6D11";
 
 const STAPPEN = [
-  { n: "1", titel: "Kort gesprek", tekst: "15 minuten bellen of langskomen. U vertelt, wij luisteren." },
+  { n: "1", titel: "Uw wensen", tekst: "U vult online in wat u wilt, met uw eerste teksten en foto's. Vragen gaan via WhatsApp of mail." },
   { n: "2", titel: "Wij maken alles", tekst: "Ontwerp, teksten, foto's, domein, e-mail en Google-profiel." },
   { n: "3", titel: "U keurt goed", tekst: "U ziet de site vooraf en geeft uw wijzigingen door." },
   { n: "4", titel: "Live & zorgeloos", tekst: "Wij hosten, beveiligen en houden alles up-to-date." },
@@ -62,10 +62,10 @@ export default function SectorLayout({ sector: s }: { sector: Sector }) {
           <p className="font-lato mt-6 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">{s.intro}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
-              href={`/contact?branche=${s.slug}#offerte`}
+              href={`/gratis-website-bij-hosting/aanvragen?branche=${s.slug}`}
               className="font-lato inline-flex min-h-[52px] items-center rounded-xl bg-accent px-7 font-bold text-neutral-dark transition hover:brightness-95"
             >
-              Gratis kennismaking →
+              Gratis website aanvragen →
             </Link>
             <a
               href="#voorbeeld"
@@ -256,7 +256,7 @@ export default function SectorLayout({ sector: s }: { sector: Sector }) {
             </div>
             <div className="flex items-center md:justify-end">
               <Link
-                href={`/contact?branche=${s.slug}#offerte`}
+                href={`/gratis-website-bij-hosting/aanvragen?branche=${s.slug}`}
                 className="font-lato inline-flex min-h-[52px] items-center rounded-xl bg-accent px-7 font-bold text-neutral-dark transition hover:brightness-95"
               >
                 Vraag een voorstel aan →
@@ -301,14 +301,14 @@ export default function SectorLayout({ sector: s }: { sector: Sector }) {
           <h2 className="font-sora text-[clamp(1.9rem,3.6vw,2.8rem)] font-black leading-tight text-white">
             Klaar voor een website die voor u werkt?
           </h2>
-          <p className="font-lato mt-4 text-white/80">Bel of mail ons. We reageren binnen één werkdag.</p>
+          <p className="font-lato mt-4 text-white/80">App of mail ons. We reageren binnen één werkdag.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
-              href={`/contact?branche=${s.slug}#offerte`}
+              href={`/gratis-website-bij-hosting/aanvragen?branche=${s.slug}`}
               className="font-lato inline-flex min-h-[52px] items-center rounded-xl bg-white px-8 font-bold transition hover:bg-gray-100"
               style={{ color: GROEN }}
             >
-              Gratis kennismaking →
+              Gratis website aanvragen →
             </Link>
             <Link
               href="/branches"

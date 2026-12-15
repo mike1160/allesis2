@@ -22,7 +22,7 @@ const GOED_OM_TE_WETEN = [
   "Hosting heeft een looptijd van minimaal 1 jaar en is daarna jaarlijks opzegbaar.",
   "Uw domeinnaam blijft van u. Wilt u verhuizen, dan sturen wij de verhuiscode.",
   "Na de einddatum zijn uw website en e-mail niet meer bereikbaar. Bewaar tijdig wat u nodig heeft; wij helpen graag met een export.",
-  "Twijfelt u? Bel of mail ons gerust. Soms is een ander pakket of een kleine aanpassing de oplossing.",
+  "Twijfelt u? App of mail ons gerust. Soms is een ander pakket of een kleine aanpassing de oplossing.",
 ];
 
 export default function OpzeggenPage() {

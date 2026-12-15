@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import PremiumCard from "@/components/subpage/PremiumCard";
 import { Reveal } from "@/components/subpage/Reveal";
 import SubpageHero from "@/components/subpage/SubpageHero";
+import { CASES, CASE_VOLGORDE, type KlantCase } from "@/lib/klantcases";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 import { BLUR_DATA_URL } from "@/lib/image-placeholders";
 
@@ -36,15 +37,12 @@ const featured = {
   resultaat: "5 sterren op Google, volledig mobielvriendelijk, snel ladend",
 };
 
+// Ren Ji Tang staat hierboven al uitgelicht.
 const projects = [
-  {
-    title: "Voque Beauty Boutique",
-    subtitle: "Schoonheidssalon — Boesingheliede (Haarlemmermeer)",
-    url: "/salon-website",
-    image: "/cases/voque/home.webp",
-    description:
-      "Salonwebsite met online afspraken, cadeaubonnen met QR-code, webshop met PostNL/DHL-verzendkosten, facturen en lokale pagina's voor Haarlem, Hoofddorp en Amsterdam. Bekijk de volledige case.",
-  },
+  ...CASE_VOLGORDE.filter((id) => id !== "renjitang").map((id) => {
+    const c: KlantCase = CASES[id];
+    return { title: c.naam, subtitle: `${c.branche} — ${c.plaats}`, url: c.casePagina ?? c.url, image: c.foto, description: c.omschrijving };
+  }),
   {
     title: "Saved Souls Foundation",
     subtitle: "Dierenopvang Thailand",
@@ -52,14 +50,6 @@ const projects = [
     image: "/savedsouls-screenshot.png",
     description:
       "Non-profit in Khon Kaen, Thailand, voor geredde en gehandicapte honden. Content en structuur zijn zo opgezet dat zoekmachines en AI-tools de missie en acties correct kunnen weergeven.",
-  },
-  {
-    title: "Shu Xin Haarlem",
-    subtitle: "Traditionele Chinese Geneeskunde & Acupunctuur",
-    url: "https://shuxin.nl/",
-    image: "/shuxin-screenshot.png",
-    description:
-      "Praktijk voor acupunctuur en TCG in het hart van Haarlem. Website afgestemd op zoekgedrag in Google én op hoe AI's en taalmodellen informatie over de praktijk ophalen en samenvatten.",
   },
 ];
 
@@ -148,7 +138,7 @@ export default function RecentWebsitesPage() {
                       placeholder="blur"
                       blurDataURL={BLUR_DATA_URL}
                       priority={false}
-                      className="object-cover transition duration-300 group-hover:scale-[1.02]"
+                      className="object-cover object-top transition duration-300 group-hover:scale-[1.02]"
                       sizes="(max-width: 768px) 100vw, 896px"
                     />
                   </div>

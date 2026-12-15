@@ -10,7 +10,7 @@ import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 export const metadata: Metadata = {
   title: "App-ontwerp & distributie — Apple & Android",
   description:
-    "Allesis ontwerpt, bouwt en publiceert apps voor Apple en Android. Van UX tot App Store & Google Play. Bekijk VaarApp als voorbeeld — of vraag een gesprek aan.",
+    "Allesis ontwerpt, bouwt en publiceert apps voor Apple en Android. Van UX tot App Store & Google Play. Bekijk VaarApp als voorbeeld — of stuur ons uw idee.",
   alternates: pageAlternates("/app-ontwerp"),
   openGraph: {
     title: "App-ontwerp & distributie | Allesis",
@@ -227,7 +227,7 @@ export default function AppOntwerpPage() {
           href="/contact#offerte"
           className="font-lato mt-8 inline-flex min-h-[52px] items-center justify-center rounded-xl bg-primary px-8 text-base font-bold text-white transition hover:bg-primary-dark"
         >
-          Offerte of gesprek aanvragen
+          Offerte aanvragen
         </Link>
       </section>
     </>

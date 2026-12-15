@@ -138,11 +138,5 @@ export function pageAlternates(slug: string) {
       : `${SITE_URL}${slug.startsWith("/") ? slug : `/${slug}`}`;
   return {
     canonical,
-    languages: {
-      nl: canonical,
-      en: canonical,
-      th: `${SITE_URL}/th`,
-      "x-default": canonical,
-    },
   };
 }

@@ -353,6 +353,11 @@ export default function BranchesPage() {
           <p className="font-lato mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-500">
             Allesis bouwt websites die passen bij uw vak — gevonden door klanten én AI
           </p>
+          <p className="font-lato mt-4">
+            <Link href="/website-laten-maken" className="font-bold text-primary underline">
+              Uitgebreide uitleg en prijzen per vak
+            </Link>
+          </p>
         </div>
       </section>
 

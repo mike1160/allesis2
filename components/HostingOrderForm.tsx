@@ -284,10 +284,9 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
           />
         </div>
         <div>
-          <label style={labelStyle}>Telefoonnummer *</label>
+          <label style={labelStyle}>WhatsApp-nummer (optioneel)</label>
           <input
             type="tel"
-            required
             value={form.telefoon}
             onChange={(e) => setForm({ ...form, telefoon: e.target.value })}
             style={inputStyle}

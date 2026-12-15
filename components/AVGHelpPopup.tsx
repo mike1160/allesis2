@@ -114,7 +114,7 @@ export default function AVGHelpPopup({
               </div>
               <div>
                 <label htmlFor="avg-popup-phone" className="font-lato mb-1 block text-sm font-bold text-neutral-dark">
-                  Telefoonnummer
+                  WhatsApp-nummer (optioneel)
                 </label>
                 <input
                   id="avg-popup-phone"

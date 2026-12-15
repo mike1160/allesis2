@@ -3,7 +3,8 @@ import HostingHome from "@/components/home/HostingHome";
 import JsonLd from "@/components/seo/JsonLd";
 import { HOME_FAQ } from "@/lib/faq-data";
 import { buildFaqPageSchema, buildHostingServiceSchema, buildParticulierServiceSchema } from "@/lib/json-ld";
-import { pageAlternates, SITE_URL } from "@/lib/seo-config";
+import { SITE_URL } from "@/lib/seo-config";
+import { homeAlternates } from "@/lib/talen";
 
 export const metadata: Metadata = {
   title: { absolute: "Hosting met gratis website voor bedrijven en particulieren | Allesis Haarlem" },
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     "huis te koop website",
     "webhosting Haarlem",
   ],
-  alternates: pageAlternates("/"),
+  alternates: homeAlternates(""),
   openGraph: {
     title: "Hosting met gratis website, voor bedrijven en particulieren",
     description:

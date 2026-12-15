@@ -38,7 +38,7 @@ const INBEGREPEN = [
 
 const STAPPEN = [
   { n: "1", titel: "Aanvragen", tekst: "Kies het pakket Zorgeloos en betaal per maand of per jaar met iDEAL. Duurt twee minuten." },
-  { n: "2", titel: "Wij bouwen", tekst: "We bellen kort over uw wensen en bouwen de website. U krijgt hem eerst te zien." },
+  { n: "2", titel: "Wij bouwen", tekst: "U geeft uw wensen, eerste teksten en foto's door via het formulier. Wij bouwen de website. U krijgt hem eerst te zien." },
   { n: "3", titel: "Online", tekst: "Akkoord? Dan zetten we hem live. U betaalt alleen de hosting van €20 per maand ex btw." },
 ];
 
@@ -252,9 +252,9 @@ export default function GratisWebsiteBijHostingPage() {
               Ja, ik wil een gratis website →
             </Link>
             <p className="font-lato mt-3 text-sm text-gray-500">
-              Liever eerst even praten?{" "}
-              <Link href="/contact#offerte" className="font-semibold text-primary hover:underline">
-                Plan een gratis kennismaking
+              Liever eerst uw wensen doorgeven?{" "}
+              <Link href="/gratis-website-bij-hosting/aanvragen" className="font-semibold text-primary hover:underline">
+                Vul het aanvraagformulier in, zonder te betalen
               </Link>
             </p>
           </div>

@@ -163,7 +163,7 @@ export default function GeboektPage() {
           <p className="font-lato mt-3 text-white/85">De eerste 4 weken zijn gratis, zonder betaalgegevens. Daarna krijgt u een factuur die u gewoon overmaakt.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href={APP_URL} className="font-lato inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-white px-8 font-bold transition hover:opacity-90" style={{ color: PLUM }}>Probeer 4 weken gratis <ExternalLink className="h-4 w-4" aria-hidden /></a>
-            <Link href="/contact" className="font-lato inline-flex min-h-[52px] items-center justify-center rounded-xl border border-white/40 px-8 font-bold text-white transition hover:bg-white/10">Liever eerst even bellen?</Link>
+            <Link href="/contact" className="font-lato inline-flex min-h-[52px] items-center justify-center rounded-xl border border-white/40 px-8 font-bold text-white transition hover:bg-white/10">Liever eerst een vraag stellen?</Link>
           </div>
         </div>
       </Reveal>

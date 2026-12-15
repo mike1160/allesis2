@@ -31,7 +31,8 @@ const sections: { titel: string; body: string[] }[] = [
   {
     titel: "2. Welke gegevens verwerken wij?",
     body: [
-      "Via contact-, offerte- en bestelformulieren: onder meer naam, e-mailadres, telefoonnummer en de door u ingevulde toelichting.",
+      "Via contact-, offerte- en bestelformulieren: onder meer naam, e-mailadres, WhatsApp-nummer (optioneel), adres en de door u ingevulde toelichting.",
+      "Via het aanvraagformulier voor een gratis website: ook uw wensen, teksten en meegestuurde foto's. Voor een eerste tekstvoorstel verwerken wij uw bedrijfsnaam, branche, plaats, wensen en teksten met AI-dienst Claude van Anthropic (Verenigde Staten). Uw naam, e-mailadres, WhatsApp-nummer, straat en foto's sturen wij daar niet naartoe.",
       "Indien u een account aanmaakt: accountgegevens zoals e-mailadres en naam zoals door u opgegeven.",
       "Technische gegevens: IP-adres en browsergegevens (o.a. voor beveiliging, analytics en hostinglogs), voor zover noodzakelijk en rechtmatig.",
       "Cookies en vergelijkbare technieken: zie ons cookiebeleid op de pagina Disclaimer & privacy waar van toepassing.",

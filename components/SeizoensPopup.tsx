@@ -29,7 +29,7 @@ const PERIODES: { id: Periode; tot: number }[] = [
 
 const STORAGE_KEY = "seizoen-popup-gesloten";
 const OPNIEUW_NA_MS = 3 * 24 * 60 * 60 * 1000;
-const VERBORGEN_OP = ["/admin", "/dashboard", "/login", "/registreren", "/contact", "/voorwaarden", "/opzeggen", "/hosting", "/betalen", "/voorbeeld"];
+const VERBORGEN_OP = ["/prive", "/website-laten-maken", "/gratis-website-bij-hosting/aanvragen", "/en", "/de", "/fr", "/admin", "/dashboard", "/login", "/registreren", "/contact", "/voorwaarden", "/opzeggen", "/hosting", "/betalen", "/voorbeeld"];
 
 const STIJL: Record<
   Periode,
@@ -93,7 +93,7 @@ const TEKST = {
       kleine: "Minimaal 1 jaar hosting à €15 p/m incl. btw. Eén update per maand inbegrepen. Op basis van acceptatie.",
     },
     website: "Website",
-    tweede: "Eerst een gesprek",
+    tweede: "Eerst een vraag stellen",
     sluiten: "Sluiten",
     geldig: (tot: string) => `t/m ${tot}`,
     voorwaarden: "Voorwaarden",
@@ -123,7 +123,7 @@ const TEKST = {
       kleine: "Minimum 1 year of hosting at €15 p/m incl. VAT. One update per month included. Subject to acceptance.",
     },
     website: "Website",
-    tweede: "Talk to us first",
+    tweede: "Ask us a question",
     sluiten: "Close",
     geldig: (tot: string) => `until ${tot}`,
     voorwaarden: "Terms",

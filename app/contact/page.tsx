@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Mail, MapPin } from "lucide-react";
+import Link from "next/link";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import OfferteForm from "@/components/OfferteForm";
 import PremiumCard from "@/components/subpage/PremiumCard";
 import { Reveal } from "@/components/subpage/Reveal";
-import SubpageHero from "@/components/subpage/SubpageHero";
+import FotoAchtergrond from "@/components/FotoAchtergrond";
+import { AANVRAAG_PAD, CONTACT_EMAIL, WHATSAPP_LINK } from "@/lib/contact-kanalen";
+import { FOTOS } from "@/lib/fotos";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 const contactFaqLd = {
@@ -17,7 +20,7 @@ const contactFaqLd = {
       name: "Hoe neem ik contact op met Allesis?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Vul het offerteformulier of contactformulier in op allesis.nl/contact, of mail direct naar info@allesis.nl.",
+        text: "Stuur een WhatsApp-bericht of mail naar info@allesis.nl, of vul het formulier in op allesis.nl/contact. Contact gaat schriftelijk, niet telefonisch.",
       },
     },
     {
@@ -71,15 +74,23 @@ export default function ContactPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactFaqLd) }} />
 
-      <SubpageHero
-        eyebrow="Contact"
-        title="Offerte of bericht"
-        subtitle="Vraag een vrijblijvende offerte aan of stuur een algemene vraag. Wij reageren binnen één werkdag."
-        accentColor="#3B6D11"
-        imageSrc="/hero-contact-hands.jpg"
-        imageLayout="cloud"
-        compact
-      />
+      <section className="relative overflow-hidden bg-[#0b1220] px-6 pt-36 pb-20 text-white md:px-10 md:pt-44 md:pb-24">
+        <FotoAchtergrond foto={FOTOS.haarlem} sterkte="midden" prioriteit />
+        <div className="relative mx-auto max-w-5xl">
+          <h1 className="font-sora text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">App of mail ons</h1>
+          <p className="font-lato mt-5 max-w-xl text-lg leading-relaxed text-white/85">
+            Wij werken vanuit Haarlem en reageren binnen één werkdag. Alles gaat schriftelijk, zodat u het rustig kunt nalezen.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="font-lato inline-flex min-h-[52px] items-center gap-2 rounded-xl bg-white px-7 font-bold text-[#0b1220] transition hover:bg-white/90">
+              <MessageCircle className="h-5 w-5" aria-hidden /> WhatsApp
+            </a>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="font-lato inline-flex min-h-[52px] items-center gap-2 rounded-xl border border-white/50 px-7 font-bold text-white transition hover:border-white">
+              <Mail className="h-5 w-5" aria-hidden /> {CONTACT_EMAIL}
+            </a>
+          </div>
+        </div>
+      </section>
 
       <Reveal className="bg-white px-6 py-16 md:px-10 md:py-20">
         <div className="mx-auto max-w-3xl">
@@ -116,6 +127,11 @@ export default function ContactPage() {
               <span className="font-lato mt-1 block text-xs text-neutral-mid">KvK 52339831</span>
             </PremiumCard>
           </div>
+
+          <p className="font-lato mt-8 rounded-2xl bg-[#EAF3DE] p-6 text-neutral-dark">
+            Wilt u een gratis website bij hosting?{" "}
+            <Link href={AANVRAAG_PAD} className="font-bold text-primary underline">Geef uw wensen, eerste teksten en foto&apos;s door</Link>.
+          </p>
 
           <section id="offerte" className="mt-14 scroll-mt-28">
             <h2 className="font-sora text-xl font-bold text-neutral-dark">Offerte aanvragen</h2>

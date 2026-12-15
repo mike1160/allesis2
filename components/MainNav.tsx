@@ -5,6 +5,8 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase";
+import { TaalDropdown, TaalRij } from "@/components/TaalKeuze";
+import { taalVanPad } from "@/lib/talen";
 
 const ORANGE_SOFT = "#FF9A4A";
 const ACCENT = "#3B6D11";
@@ -24,6 +26,14 @@ const NAV_LINKS: NavLink[] = [
   { href: "/th", label: "Thailand" },
   { href: "/contact", label: "Contact" },
 ];
+
+/** Op /en, /de en /fr: menu in die taal, met links binnen de pagina. */
+const INTL_NAV = {
+  en: { links: ["Work", "Prices", "Questions", "Contact"], cta: "Message us", titel: "Menu", taal: "Language" },
+  de: { links: ["Projekte", "Preise", "Fragen", "Kontakt"], cta: "Nachricht senden", titel: "Menü", taal: "Sprache" },
+  fr: { links: ["Réalisations", "Prix", "Questions", "Contact"], cta: "Nous écrire", titel: "Menu", taal: "Langue" },
+} as const;
+const INTL_ANKERS = ["#work", "#prices", "#questions", "#contact"];
 
 /** Mobiel: 4 hoofdpaden — in één oogopslag */
 const PRIMARY_TILES: {
@@ -99,6 +109,13 @@ export default function MainNav() {
 
   const pathname = usePathname();
   const router = useRouter();
+  const taal = taalVanPad(pathname);
+  const intl = taal === "en" || taal === "de" || taal === "fr" ? INTL_NAV[taal] : null;
+  const intlLinks = intl?.links.map((label, i) => ({ href: INTL_ANKERS[i], label })) ?? [];
+  const prive = pathname === "/prive";
+  const ctaHref = intl ? "#contact" : prive ? "/contact?pakket=prive#offerte" : "/gratis-website-bij-hosting/aanvragen";
+  const ctaKort = intl ? (taal === "de" ? "Kontakt" : "Contact") : prive ? "Contact" : "Aanvragen";
+  const ctaTekst = intl ? intl.cta : prive ? "Contact" : "Gratis aanvragen";
   const supabase = createClient();
 
   const isActive = useCallback(
@@ -218,7 +235,7 @@ export default function MainNav() {
           <div className="flex h-[4.25rem] shrink-0 items-center justify-between px-5">
             <div>
               <p id={drawerTitleId} className="font-sora text-base font-bold text-neutral-dark">
-                Waarmee kunnen we helpen?
+                {intl ? intl.titel : "Waarmee kunnen we helpen?"}
               </p>
             </div>
             <button
@@ -234,6 +251,19 @@ export default function MainNav() {
           </div>
 
           <nav className="flex-1 overflow-y-auto px-5 pb-4" aria-label="Hoofdnavigatie">
+            <div className="mb-5">
+              <p className="font-lato mb-2 text-sm font-bold text-neutral-dark">{intl ? intl.taal : "Taal"}</p>
+              <TaalRij />
+            </div>
+            {intl ? (
+              <ul>
+                {intlLinks.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} onClick={closeMenu} className="font-lato flex min-h-[52px] items-center border-b border-slate-200 text-lg font-bold text-neutral-dark no-underline">{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            ) : (<>
             {/* 2×2 hoofdpaden */}
             <ul className="grid grid-cols-2 gap-2.5">
               {PRIMARY_TILES.map((tile, index) => (
@@ -341,6 +371,8 @@ export default function MainNav() {
               ))}
             </ul>
 
+            </>)}
+
             {user ? (
               <div className="mt-6 flex gap-3">
                 <Link
@@ -365,12 +397,12 @@ export default function MainNav() {
           {/* Sticky CTA */}
           <div className="shrink-0 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3">
             <Link
-              href="/contact"
+              href={ctaHref}
               onClick={closeMenu}
               className="font-lato flex min-h-[52px] items-center justify-center rounded-2xl px-5 text-[15px] font-bold text-white no-underline transition hover:opacity-90"
               style={{ backgroundColor: ACCENT }}
             >
-              Gratis gesprek
+              {ctaTekst}
             </Link>
             <p className="font-lato mt-3 text-center text-xs text-neutral-mid">
               <a
@@ -396,7 +428,7 @@ export default function MainNav() {
       >
         <div className="mx-auto grid h-[4.25rem] max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-6 nav:grid-cols-[auto_1fr_auto]">
           <Link
-            href="/"
+            href={intl ? `/${taal}` : "/"}
             className="justify-self-start no-underline"
             onClick={closeMenu}
             suppressHydrationWarning
@@ -404,8 +436,8 @@ export default function MainNav() {
             <BrandMark />
           </Link>
 
-          <nav className="hidden items-center justify-center gap-6 nav:flex" aria-label="Hoofdnavigatie">
-            {NAV_LINKS.map((link) =>
+          <nav className="hidden items-center justify-center gap-5 nav:flex" aria-label="Hoofdnavigatie">
+            {(intl ? (intlLinks as NavLink[]) : NAV_LINKS).map((link) =>
               link.neon === "orange" ? (
                 <Link
                   key={link.href}
@@ -441,12 +473,14 @@ export default function MainNav() {
           </nav>
 
           <div className="flex items-center justify-end gap-2 sm:gap-3">
+            <TaalDropdown />
             <Link
-              href="/contact"
-              className="font-lato inline-flex min-h-[40px] items-center rounded-full px-5 py-2 text-sm font-bold text-white no-underline transition hover:opacity-90"
+              href={ctaHref}
+              className="font-lato inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold text-white no-underline transition hover:opacity-90"
               style={{ backgroundColor: ACCENT }}
             >
-              Gratis gesprek
+              <span className="sm:hidden">{ctaKort}</span>
+              <span className="hidden sm:inline">{ctaTekst}</span>
             </Link>
 
             <button

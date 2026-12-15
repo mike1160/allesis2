@@ -1,5 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
-import { sendAllesisEmail, type AllesisEmailPayload } from "@/lib/allesis-email";
+import { after, NextRequest, NextResponse } from "next/server";
+import { maakWebsiteConcept } from "@/lib/ai-websitetekst";
+import { sendAllesisEmail, stuurWebsiteConcept, type AllesisEmailPayload } from "@/lib/allesis-email";
+import { leesWensen } from "@/lib/website-aanvraag";
 import { PRIVACY_CONSENT_ERROR, parseNieuwsbrief, parsePrivacyAccepted } from "@/lib/form-consent";
 import { getClientIp, validateTurnstile } from "@/lib/validate-turnstile";
 import { MAIL_PRIJS_TEKST, mailLos, vindHostingPakket } from "@/lib/hosting-pakketten";
@@ -7,6 +9,8 @@ import { euro, ingGeconfigureerd, maakHostingBetaling } from "@/lib/ing-checkout
 import { SITE_URL } from "@/lib/seo-config";
 
 export const dynamic = "force-dynamic";
+/** Ruimte voor het AI-tekstvoorstel dat na het antwoord wordt gemaakt. */
+export const maxDuration = 60;
 
 const VERIFY_FAIL = "Verificatie mislukt. Probeer het opnieuw.";
 
@@ -88,14 +92,14 @@ export async function POST(request: NextRequest) {
         bericht?: string;
         type?: string;
       };
-      if (!b.naam?.trim() || !b.email?.trim() || !b.telefoon?.trim()) {
-        return bad("Vul naam, e-mailadres en telefoonnummer in.");
+      if (!b.naam?.trim() || !b.email?.trim()) {
+        return bad("Vul naam en e-mailadres in.");
       }
       payload = {
         type: "offerte",
         naam: b.naam.trim(),
         email: b.email.trim(),
-        telefoon: b.telefoon.trim(),
+        telefoon: b.telefoon?.trim() || "—",
         bedrijf: b.bedrijf?.trim(),
         gewensteDienst: b.gewensteDienst?.trim(),
         hostingPakket: b.hostingPakket?.trim(),
@@ -144,15 +148,15 @@ export async function POST(request: NextRequest) {
         mail?: boolean;
         termijn?: string;
       };
-      if (!b.pakket?.trim() || !b.naam?.trim() || !b.email?.trim() || !b.telefoon?.trim()) {
-        return bad("Vul pakket, naam, e-mailadres en telefoonnummer in.");
+      if (!b.pakket?.trim() || !b.naam?.trim() || !b.email?.trim()) {
+        return bad("Vul pakket, naam en e-mailadres in.");
       }
       payload = {
         type: "hosting_order",
         pakket: b.pakket.trim(),
         naam: b.naam.trim(),
         email: b.email.trim(),
-        telefoon: b.telefoon.trim(),
+        telefoon: b.telefoon?.trim() || "—",
         bericht: b.bericht?.trim(),
         nieuwsbrief,
       };
@@ -199,6 +203,9 @@ export async function POST(request: NextRequest) {
       if (!b.naam?.trim() || !b.email?.trim() || !b.bedrijf?.trim() || !b.branche?.trim() || !b.beschrijving?.trim()) {
         return bad("Vul naam, e-mail, bedrijf, branche en omschrijving in.");
       }
+      const wensen = leesWensen(body);
+      if (typeof wensen === "string") return bad(wensen);
+      if (wensen.voorkeur === "WhatsApp" && !wensen.whatsapp) return bad("Vul uw WhatsApp-nummer in, of kies voor contact via e-mail.");
       payload = {
         type: "gratis_website",
         naam: b.naam.trim(),
@@ -206,7 +213,8 @@ export async function POST(request: NextRequest) {
         bedrijf: b.bedrijf.trim(),
         branche: b.branche.trim(),
         domein: b.domein?.trim(),
-        beschrijving: b.beschrijving.trim(),
+        beschrijving: b.beschrijving.trim().slice(0, 3000),
+        wensen,
         nieuwsbrief,
       };
       break;
@@ -290,6 +298,18 @@ export async function POST(request: NextRequest) {
     const result = await sendAllesisEmail(payload);
     if (!result.ok) {
       return NextResponse.json({ error: result.message }, { status: 500 });
+    }
+    if (payload.type === "gratis_website" && payload.wensen.aiAanvullen) {
+      // Na het antwoord aan de klant: een trage of mislukte AI-tekst mag de aanvraag nooit ophouden.
+      const aanvraag = payload;
+      after(async () => {
+        try {
+          const concept = await maakWebsiteConcept(aanvraag);
+          if (concept) await stuurWebsiteConcept({ bedrijf: aanvraag.bedrijf, email: aanvraag.email, concept });
+        } catch (err) {
+          console.error("[api/send-email] AI-tekstvoorstel mislukt", err instanceof Error ? err.message : err);
+        }
+      });
     }
     return NextResponse.json({ success: true, ...(redirectUrl ? { redirectUrl } : {}), ...(betalingMislukt ? { betalingMislukt } : {}) });
   } catch (err) {

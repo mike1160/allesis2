@@ -1,3 +1,4 @@
+import { VAK_SLUGS } from "@/lib/vak-paginas";
 import { DIEREN, THEMAS } from "@/lib/particulier";
 import { ARTIKELEN } from "@/lib/kennis/artikelen";
 import type { MetadataRoute } from "next";
@@ -8,7 +9,7 @@ import { FEATURE_SLUGS } from "@/lib/th-features";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://allesis.nl";
-  const lastModified = new Date("2026-12-14");
+  const lastModified = new Date("2026-12-15");
 
   const coreBranches = [
     "horeca",
@@ -55,7 +56,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Homepage
     { url: baseUrl, lastModified, changeFrequency: "weekly", priority: 1 },
 
+    // Startpagina in andere talen (Thai: /th, verderop)
+    ...["en", "de", "fr"].map((t) => ({ url: `${baseUrl}/${t}`, lastModified, changeFrequency: "monthly" as const, priority: 0.8 })),
+
     // Pakketten
+    { url: `${baseUrl}/gratis-website-bij-hosting/aanvragen`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/gratis-website`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/gratis-website-bij-hosting`, lastModified, changeFrequency: "monthly", priority: 0.95 },
     // Particulieren
@@ -125,6 +130,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
+
+    // Landingspagina's per vak
+    { url: `${baseUrl}/website-laten-maken`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    ...VAK_SLUGS.map((slug) => ({ url: `${baseUrl}/website-laten-maken/${slug}`, lastModified, changeFrequency: "monthly" as const, priority: 0.9 })),
+    { url: `${baseUrl}/prive`, lastModified, changeFrequency: "monthly", priority: 0.8 },
 
     // Branches overzicht + individuele branches
     { url: `${baseUrl}/branches`, lastModified, changeFrequency: "monthly", priority: 0.8 },

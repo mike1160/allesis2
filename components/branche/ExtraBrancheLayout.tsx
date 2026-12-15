@@ -215,7 +215,7 @@ export default function ExtraBrancheLayout({ data }: { data: ExtraBrancheConfig 
             className="font-lato inline-flex min-h-[52px] items-center justify-center rounded-xl bg-white px-8 py-4 text-base font-bold transition hover:opacity-90"
             style={{ color: ACCENT }}
           >
-            Gratis gesprek inplannen →
+            Gratis website aanvragen →
           </Link>
         </div>
       </section>

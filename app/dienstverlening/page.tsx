@@ -63,7 +63,7 @@ export default function DienstverleningPage() {
         <div className="mx-auto mt-12 max-w-xl">
           <PremiumCard>
             <h2 className="font-sora text-2xl font-bold text-neutral-dark">Meer weten?</h2>
-            <p className="font-lato mt-3 text-neutral-mid">Neem contact op voor een vrijblijvend gesprek over wat wij voor u kunnen betekenen.</p>
+            <p className="font-lato mt-3 text-neutral-mid">App of mail ons wat u nodig heeft. U hoort vrijblijvend wat wij voor u kunnen betekenen.</p>
             <Link
               href="/contact"
               className="font-lato mt-8 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-primary px-8 font-bold text-white transition hover:bg-primary-dark"

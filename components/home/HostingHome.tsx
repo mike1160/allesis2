@@ -1,6 +1,7 @@
+import CaseKaart from "@/components/branche/CaseKaart";
+import { CASES, CASE_VOLGORDE } from "@/lib/klantcases";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
 import { FOTOS } from "@/lib/fotos";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -19,7 +20,6 @@ import CookieConsent from "@/components/CookieConsent";
 import LiveBalk from "@/components/home/LiveBalk";
 import { HOME_FAQ } from "@/lib/faq-data";
 import { HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
-import { BLUR_DATA_URL } from "@/lib/image-placeholders";
 import { GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website";
 
 /*
@@ -41,7 +41,7 @@ const STAPPEN = [
   },
   {
     titel: "Wij bouwen uw website",
-    tekst: "We bellen kort over uw wensen en bouwen een website op maat. U ziet hem eerst, pas na uw akkoord gaat hij live.",
+    tekst: "U geeft uw wensen, eerste teksten en foto's door via ons formulier. Wij bouwen een website op maat. U ziet hem eerst, pas na uw akkoord gaat hij live.",
   },
   {
     titel: "Live en zorgeloos",
@@ -66,14 +66,10 @@ const VEILIGHEID = [
   { Icoon: RefreshCw, titel: "Gratis verhuizen", tekst: "Weg bij WordPress, Wix of Jimdo? Wij verhuizen uw site en zetten alles over." },
 ];
 
-const KLANTEN = [
-  { naam: "Voque Beauty Boutique", branche: "Schoonheidssalon", url: "https://voquebeautyboutique.com/", foto: "/cases/voque/home.webp" },
-  { naam: "QualiPhied", branche: "Administratie & belastingaangiften", url: "https://qualiphied.nl/", foto: "/klanten/qualiphied.webp" },
-  { naam: "Shu Xin", branche: "Acupunctuur & Chinese geneeskunde", url: "https://shuxin.nl/", foto: "/klanten/shuxin.webp" },
-];
-
 const MEER_DIENSTEN = [
   { titel: "Website op maat", href: "/webdesign" },
+  { titel: "Website voor uw vak", href: "/website-laten-maken" },
+  { titel: "Allesis Privé", href: "/prive" },
   { titel: "Webshop", href: "/webshop" },
   { titel: "SEO & AI-vindbaarheid", href: "/seo" },
   { titel: "AVG & privacy", href: "/avg" },
@@ -455,31 +451,9 @@ export default function HostingHome() {
               Alle projecten <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {KLANTEN.map((k) => (
-              <a
-                key={k.naam}
-                href={k.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:shadow-lg"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden border-b border-slate-200 bg-slate-100">
-                  <Image
-                    src={k.foto}
-                    alt={`Website van ${k.naam}`}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    placeholder="blur"
-                    blurDataURL={BLUR_DATA_URL}
-                    className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-5">
-                  <p className="font-sora font-bold text-[#0b1220]">{k.naam}</p>
-                  <p className="font-lato text-sm text-slate-500">{k.branche}</p>
-                </div>
-              </a>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {CASE_VOLGORDE.map((id) => (
+              <CaseKaart key={id} c={CASES[id]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
             ))}
           </div>
         </div>
@@ -551,7 +525,7 @@ export default function HostingHome() {
             Klaar om over te stappen?
           </h2>
           <p className="font-lato mx-auto mt-4 max-w-xl text-lg text-slate-300">
-            Bestel direct, of plan eerst een vrijblijvend gesprek. We reageren binnen één werkdag.
+            Bestel direct, of geef eerst vrijblijvend uw wensen door. We reageren binnen één werkdag.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
@@ -561,10 +535,10 @@ export default function HostingHome() {
               Bestel hosting + gratis website <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link
-              href="/contact#offerte"
+              href="/gratis-website-bij-hosting/aanvragen"
               className="font-lato inline-flex min-h-[52px] items-center justify-center rounded-xl border border-white/25 px-7 font-bold text-white transition hover:bg-white/10"
             >
-              Gratis kennismaking
+              Geef uw wensen door
             </Link>
           </div>
           <p className="font-lato mt-8 text-sm text-slate-400">

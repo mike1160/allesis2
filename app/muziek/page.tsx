@@ -326,7 +326,7 @@ export default function MuziekPage() {
             href="/contact"
             className="font-lato inline-flex min-h-[52px] items-center justify-center rounded-full bg-white px-8 text-base font-bold text-neutral-900 no-underline transition hover:bg-white/95"
           >
-            Gratis gesprek inplannen →
+            Vertel ons uw idee →
           </Link>
         </div>
       </section>

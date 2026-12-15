@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { SITE_URL } from "@/lib/seo-config";
+import type { WebsiteWensen } from "@/lib/website-aanvraag";
 
 /**
  * Moet een adres op een in Resend geverifieerd domein zijn.
@@ -163,7 +164,7 @@ const CONTACT_CONFIRM = {
     de: "Danke für Ihre Nachricht",
   },
   intro: {
-    nl: "We hebben uw aanvraag veilig ontvangen. Ons team bekijkt uw bericht en neemt zo snel mogelijk contact met u op — meestal binnen één werkdag.",
+    nl: "We hebben uw aanvraag veilig ontvangen. Ons team bekijkt uw bericht en reageert zo snel mogelijk per e-mail of WhatsApp — meestal binnen één werkdag.",
     en: "We have safely received your request. Our team will review your message and get back to you as soon as possible — usually within one business day.",
     th: "เราได้รับข้อความของคุณเรียบร้อยแล้ว ทีมงานจะตรวจสอบและติดต่อกลับโดยเร็ว — โดยปกติภายใน 1 วันทำการ",
     ru: "Мы получили ваше сообщение. Наша команда ответит вам как можно скорее — обычно в течение одного рабочего дня.",
@@ -336,7 +337,7 @@ function businessOfferteNotificationText(payload: {
     "",
     plainRow("Naam", payload.naam),
     plainRow("E-mail", payload.email),
-    plainRow("Telefoon", payload.telefoon),
+    plainRow("WhatsApp", payload.telefoon),
     plainRow("Bedrijf", payload.bedrijf?.trim() || "—"),
     plainRow("Gewenste dienst", payload.gewensteDienst?.trim() || "—"),
     plainRow("Hostingpakket", payload.hostingPakket?.trim() || "—"),
@@ -370,7 +371,7 @@ function businessHostingOrderNotificationText(payload: {
     plainRow("Betaling", betalingTekst(payload)),
     plainRow("Naam", payload.naam),
     plainRow("E-mail", payload.email),
-    plainRow("Telefoon", payload.telefoon),
+    plainRow("WhatsApp", payload.telefoon),
     plainRow("Privacyverklaring", "Akkoord (formulier)"),
     plainRow("Nieuwsbrief", payload.nieuwsbrief ? "Ja" : "Nee"),
     "",
@@ -425,7 +426,7 @@ function migratieCustomerConfirmationText(payload: {
   return [
     `Beste ${payload.naam},`,
     "",
-    "Bedankt! Wij hebben uw migratie-aanvraag ontvangen en nemen binnen één werkdag contact op met een vrijblijvende offerte.",
+    "Bedankt! Wij hebben uw migratie-aanvraag ontvangen en sturen u binnen één werkdag per e-mail een vrijblijvende offerte.",
     "",
     plainRow("Platform", payload.platformLabel),
     plainRow("Huidige website", payload.huidigeUrl),
@@ -443,7 +444,7 @@ function migratieCustomerConfirmationHtml(payload: {
   const inner = `
     <p style="margin:0 0 16px;color:#374151;line-height:1.7;">Beste ${escapeHtml(payload.naam)},</p>
     <p style="margin:0 0 16px;color:#374151;line-height:1.7;">
-      Bedankt! Wij hebben uw migratie-aanvraag ontvangen en nemen binnen één werkdag contact op met een vrijblijvende offerte.
+      Bedankt! Wij hebben uw migratie-aanvraag ontvangen en sturen u binnen één werkdag per e-mail een vrijblijvende offerte.
     </p>
     ${tableHtml([
       { label: "Platform", value: payload.platformLabel },
@@ -454,73 +455,77 @@ function migratieCustomerConfirmationHtml(payload: {
   return wrapEmail(inner, "Migratie-aanvraag ontvangen", { klant: true });
 }
 
-function businessGratisWebsiteNotificationText(payload: {
-  naam: string;
-  email: string;
-  bedrijf: string;
-  branche: string;
-  domein?: string;
-  beschrijving: string;
-  nieuwsbrief?: boolean;
-}): string {
-  return [
-    "Nieuwe gratis one-pager aanvraag",
-    "",
-    plainRow("Pakket", "🐾 Gratis one-pager"),
-    plainRow("Naam", payload.naam),
-    plainRow("E-mail", payload.email),
-    plainRow("Bedrijf", payload.bedrijf),
-    plainRow("Branche", payload.branche),
-    plainRow("Domein", payload.domein?.trim() || "—"),
-    plainRow("SSF-link + branding", "Akkoord"),
-    plainRow("Nieuwsbrief", payload.nieuwsbrief ? "Ja" : "Nee"),
-    "",
-    "Beschrijving:",
-    "",
-    payload.beschrijving,
-    "",
-    plainDivider(),
-  ].join("\n");
+type GratisPayload = Extract<AllesisEmailPayload, { type: "gratis_website" }>;
+
+function aanbodNaam(p: GratisPayload) {
+  return p.wensen.aanbod === "hosting" ? "Gratis website bij hosting" : "🐾 Gratis one-pager (goed doel)";
 }
 
-function gratisWebsiteCustomerConfirmationText(payload: { naam: string; bedrijf: string; branche: string }): string {
+function gratisWebsiteRows(p: GratisPayload): { label: string; value: string }[] {
+  const w = p.wensen;
   return [
-    `Beste ${payload.naam},`,
-    "",
-    "Bedankt! Wij hebben uw aanvraag voor een gratis one-pager ontvangen.",
-    "We nemen binnen één werkdag contact met u op.",
-    "",
-    plainRow("Bedrijf", payload.bedrijf),
-    plainRow("Branche", payload.branche),
-    plainRow("Pakket", "🐾 Gratis one-pager"),
-    "",
-    "Op uw website komt een donatie-link naar Saved Souls Foundation en Allesis-branding in de footer.",
-    "",
-    "— Allesis · info@allesis.nl · Haarlem",
-  ].join("\n");
+    { label: "Aanbod", value: aanbodNaam(p) },
+    { label: "Naam", value: p.naam },
+    { label: "Bedrijf", value: p.bedrijf },
+    { label: "Adres", value: [w.straat, [w.postcode, w.plaats].filter(Boolean).join(" ")].filter(Boolean).join(", ") || "—" },
+    { label: "E-mail", value: p.email },
+    { label: "WhatsApp", value: w.whatsapp || "—" },
+    { label: "Contact via", value: w.voorkeur },
+    { label: "Branche", value: p.branche },
+    { label: "Domein", value: p.domein || "—" },
+    { label: "Omschrijving", value: p.beschrijving },
+    { label: "Onderdelen", value: w.functies.join(", ") || "—" },
+    { label: "Stijl", value: w.stijl || "—" },
+    { label: "Mooie voorbeelden", value: w.voorbeelden || "—" },
+    { label: "Beginregels welkom", value: w.tekstWelkom || "—" },
+    { label: "Beginregels diensten", value: w.tekstDiensten || "—" },
+    { label: "Beginregels over ons", value: w.tekstOver || "—" },
+    { label: "AI-aanvulling", value: w.aiAanvullen ? "Ja" : "Nee" },
+    { label: "Foto's", value: w.fotos.length ? `${w.fotos.length} in de bijlage` : "Geen" },
+  ];
 }
 
-function gratisWebsiteCustomerConfirmationHtml(payload: { naam: string; bedrijf: string; branche: string }): string {
+function gratisKlantVervolg(p: GratisPayload) {
+  return p.wensen.aanbod === "hosting"
+    ? "Wij bekijken uw wensen en sturen een voorstel. De website is gratis bij hostingpakket Zorgeloos of Pro. Met deze aanvraag zit u nog nergens aan vast."
+    : "Op uw website komt een donatie-link naar Saved Souls Foundation en Allesis-branding in de footer.";
+}
+
+const GRATIS_KLANT_INTRO = "Bedankt! Wij hebben uw aanvraag ontvangen en reageren binnen één werkdag per e-mail of WhatsApp. Extra foto's of teksten? Stuur ze gewoon als antwoord op deze e-mail.";
+
+function gratisKlantRows(p: GratisPayload) {
+  const weg = ["E-mail", "WhatsApp", "Naam", "AI-aanvulling"];
+  return gratisWebsiteRows(p).filter((r) => r.value !== "—" && !weg.includes(r.label)).map((r) => (r.label === "Foto's" ? { ...r, value: p.wensen.fotos.length ? `${p.wensen.fotos.length} ontvangen` : "Nog geen" } : r));
+}
+
+function gratisWebsiteCustomerConfirmationText(p: GratisPayload): string {
+  return [`Beste ${p.naam},`, "", GRATIS_KLANT_INTRO, "", ...gratisKlantRows(p).map((r) => plainRow(r.label, r.value)), "", gratisKlantVervolg(p), "", "Allesis · info@allesis.nl · Haarlem"].join("\n");
+}
+
+function gratisWebsiteCustomerConfirmationHtml(p: GratisPayload): string {
   const inner = `
-    <p style="margin:0 0 16px;color:#374151;line-height:1.7;">Beste ${escapeHtml(payload.naam)},</p>
-    <p style="margin:0 0 16px;color:#374151;line-height:1.7;">
-      Bedankt! Wij hebben uw aanvraag voor een <strong>gratis one-pager</strong> ontvangen.
-      We nemen binnen één werkdag contact met u op.
-    </p>
-    ${tableHtml([
-      { label: "Bedrijf", value: payload.bedrijf },
-      { label: "Branche", value: payload.branche },
-      { label: "Pakket", value: "🐾 Gratis one-pager" },
-    ])}
-    <div style="margin:20px 0;padding:16px;background:#FFF8F0;border:1px solid #FED7AA;border-radius:8px;">
-      <p style="margin:0;color:#92400E;font-size:14px;line-height:1.6;">
-        🐾 Op uw website komt een donatie-link naar
-        <a href="https://www.savedsouls-foundation.org/nl" style="color:#E85D26;font-weight:700;">Saved Souls Foundation</a>
-        en Allesis-branding in de footer.
-      </p>
-    </div>
-  `;
+    <p style="margin:0 0 16px;color:#374151;line-height:1.7;">Beste ${escapeHtml(p.naam)},</p>
+    <p style="margin:0 0 16px;color:#374151;line-height:1.7;">${escapeHtml(GRATIS_KLANT_INTRO)}</p>
+    ${tableHtml(gratisKlantRows(p))}
+    <p style="margin:20px 0 0;color:#374151;line-height:1.7;">${escapeHtml(gratisKlantVervolg(p))}</p>`;
   return wrapEmail(inner, "Aanvraag ontvangen", { klant: true });
+}
+
+/** Tweede interne mail: het AI-tekstvoorstel bij een aanvraag. Gaat alleen naar Allesis, niet naar de klant. */
+export async function stuurWebsiteConcept(p: { bedrijf: string; email: string; concept: string }): Promise<void> {
+  const key = process.env.RESEND_API_KEY?.trim();
+  if (!key) return;
+  const kop = `Tekstvoorstel (AI) voor ${p.bedrijf}`;
+  const let_op = "Door AI geschreven op basis van de beginregels van de klant. Controleer de tekst en vul de [NAVRAGEN]-plekken in voordat u hem gebruikt.";
+  const { error } = await new Resend(key).emails.send({
+    from: getFromAddress(),
+    to: process.env.BUSINESS_EMAIL || "info@allesis.nl",
+    replyTo: p.email,
+    subject: kop,
+    html: wrapEmail(`<p style="color:#92400E;line-height:1.6;">${let_op}</p><p style="color:#374151;line-height:1.7;white-space:pre-wrap;">${escapeHtml(p.concept)}</p>`, kop),
+    text: `${let_op}\n\n${p.concept}`,
+  });
+  if (error) logResendFailure("AI-tekstvoorstel", error);
 }
 
 function businessAvgPopupNotificationText(payload: {
@@ -540,7 +545,7 @@ function businessAvgPopupNotificationText(payload: {
     plainRow("Scan-ID", payload.scanId?.trim() || "—"),
     plainRow("Naam", payload.naam),
     plainRow("E-mail", payload.email),
-    plainRow("Telefoon", payload.telefoon?.trim() || "—"),
+    plainRow("WhatsApp", payload.telefoon?.trim() || "—"),
     plainRow("Privacyverklaring", "Akkoord (formulier)"),
     plainRow("Nieuwsbrief", payload.nieuwsbrief ? "Ja" : "Nee"),
     "",
@@ -565,13 +570,13 @@ function offerteCustomerConfirmationText(payload: OfferteCustomerPayload): strin
   const lines = [
     `Beste ${payload.naam},`,
     "",
-    `Bedankt ${payload.naam}, we hebben uw offerteaanvraag ontvangen en nemen binnen 1 werkdag contact met u op.`,
+    `Bedankt ${payload.naam}, we hebben uw offerteaanvraag ontvangen en reageren binnen 1 werkdag per e-mail of WhatsApp.`,
     "",
     "Samenvatting",
     "",
     plainRow("Naam", payload.naam),
     plainRow("E-mail", payload.email),
-    plainRow("Telefoon", payload.telefoon),
+    plainRow("WhatsApp", payload.telefoon),
     plainRow("Bedrijf", payload.bedrijf?.trim() || "—"),
     plainRow("Gewenste dienst", payload.gewensteDienst?.trim() || "—"),
     plainRow("Hostingpakket", payload.hostingPakket?.trim() || "—"),
@@ -588,14 +593,14 @@ function offerteCustomerConfirmationHtml(payload: OfferteCustomerPayload): strin
   const summaryRows = tableHtml([
     { label: "Naam", value: payload.naam },
     { label: "E-mail", value: payload.email },
-    { label: "Telefoon", value: payload.telefoon },
+    { label: "WhatsApp", value: payload.telefoon },
     { label: "Bedrijf", value: payload.bedrijf?.trim() || "—" },
     { label: "Gewenste dienst", value: payload.gewensteDienst?.trim() || "—" },
     { label: "Hostingpakket", value: payload.hostingPakket?.trim() || "—" },
     { label: "Nieuwsbrief", value: payload.nieuwsbrief ? "Ja, ik wil op de hoogte blijven" : "Nee" },
   ]);
   const toelichting = payload.bericht?.trim();
-  const introSecond = `Bedankt ${escapeHtml(payload.naam)}, we hebben uw offerteaanvraag ontvangen en nemen binnen 1 werkdag contact met u op.`;
+  const introSecond = `Bedankt ${escapeHtml(payload.naam)}, we hebben uw offerteaanvraag ontvangen en reageren binnen 1 werkdag per e-mail of WhatsApp.`;
 
   return `
 <!DOCTYPE html>
@@ -673,6 +678,7 @@ export type AllesisEmailPayload =
       bedrijf: string;
       branche: string;
       domein?: string;
+      wensen: WebsiteWensen;
       beschrijving: string;
       nieuwsbrief?: boolean;
     }
@@ -770,11 +776,14 @@ function hostingBetaaldCustomerHtml(p: BetaaldPayload): string {
     <p style="color:#334155;font-size:15px;line-height:1.6;margin:0 0 16px;">Beste ${escapeHtml(p.naam || "klant")},</p>
     <p style="color:#334155;font-size:15px;line-height:1.6;margin:0 0 16px;">
       Bedankt! Uw betaling is ontvangen. ${escapeHtml(geregeldTekst(p.termijn))}
-      Wij nemen binnen één werkdag contact met u op om alles over te zetten. U hoeft zelf niets te doen.
+      U krijgt binnen één werkdag bericht per e-mail of WhatsApp en wij zetten alles over. U hoeft zelf niets te doen.
     </p>
     ${tableHtml(hostingBetaaldRows(p).filter((r) => r.label !== "ING-order"))}
     <p style="color:#334155;font-size:15px;line-height:1.6;margin:20px 0 0;">
       De factuur ontvangt u apart. Vragen? Beantwoord gewoon deze e-mail.
+    </p>
+    <p style="color:#334155;font-size:15px;line-height:1.6;margin:16px 0 0;">
+      Wilt u er een gratis website bij? <a href="${SITE_URL}/gratis-website-bij-hosting/aanvragen" style="color:#3B6D11;font-weight:700;">Geef hier uw wensen, eerste teksten en foto's door</a>. Dat geldt bij Zorgeloos en Pro.
     </p>
     <p style="color:#334155;font-size:15px;line-height:1.6;margin:16px 0 0;">Met vriendelijke groet,<br />Allesis</p>`;
   return wrapEmail(inner, "Betaling ontvangen", { klant: true });
@@ -785,7 +794,7 @@ function hostingBetaaldCustomerText(p: BetaaldPayload): string {
     `Beste ${p.naam || "klant"},`,
     "",
     `Bedankt! Uw betaling is ontvangen. ${geregeldTekst(p.termijn)}`,
-    "Wij nemen binnen één werkdag contact met u op om alles over te zetten.",
+    "U krijgt binnen één werkdag bericht per e-mail of WhatsApp en wij zetten alles over.",
     "",
     ...hostingBetaaldRows(p)
       .filter((r) => r.label !== "ING-order")
@@ -861,6 +870,7 @@ export async function sendAllesisEmail(
   let html: string;
   let text: string;
   let replyTo: string | undefined;
+  let bijlagen: { filename: string; content: string }[] | undefined;
 
   switch (payload.type) {
     case "contact": {
@@ -884,7 +894,7 @@ export async function sendAllesisEmail(
       const inner = tableHtml([
         { label: "Naam", value: payload.naam },
         { label: "E-mail", value: payload.email },
-        { label: "Telefoon", value: payload.telefoon },
+        { label: "WhatsApp", value: payload.telefoon },
         { label: "Bedrijf", value: payload.bedrijf || "—" },
         { label: "Gewenste dienst", value: payload.gewensteDienst || "—" },
         { label: "Hostingpakket", value: payload.hostingPakket || "—" },
@@ -905,7 +915,7 @@ export async function sendAllesisEmail(
         { label: "Scan-ID", value: payload.scanId || "—" },
         { label: "Naam", value: payload.naam },
         { label: "E-mail", value: payload.email },
-        { label: "Telefoon", value: payload.telefoon || "—" },
+        { label: "WhatsApp", value: payload.telefoon || "—" },
         { label: "Privacyverklaring", value: "Akkoord (formulier)" },
         { label: "Nieuwsbrief", value: payload.nieuwsbrief ? "Ja" : "Nee" },
       ]);
@@ -937,7 +947,7 @@ export async function sendAllesisEmail(
         { label: "Pakket", value: payload.pakket },
         { label: "Naam", value: payload.naam },
         { label: "E-mail", value: payload.email },
-        { label: "Telefoon", value: payload.telefoon },
+        { label: "WhatsApp", value: payload.telefoon },
         { label: "Opmerking", value: payload.bericht || "—" },
         { label: "Termijn", value: termijnTekst(payload.termijn) },
         { label: "Betaling", value: betalingTekst(payload) },
@@ -958,21 +968,15 @@ export async function sendAllesisEmail(
     }
     case "gratis_website": {
       replyTo = payload.email;
-      subject = `Gratis one-pager — ${payload.bedrijf} (${payload.branche})`;
-      const inner = tableHtml([
-        { label: "Pakket", value: "🐾 Gratis one-pager" },
-        { label: "Naam", value: payload.naam },
-        { label: "E-mail", value: payload.email },
-        { label: "Bedrijf", value: payload.bedrijf },
-        { label: "Branche", value: payload.branche },
-        { label: "Domein", value: payload.domein || "—" },
-        { label: "Beschrijving", value: payload.beschrijving },
-        { label: "SSF-link + branding", value: "Akkoord" },
-        { label: "Privacyverklaring", value: "Akkoord (formulier)" },
+      subject = `${payload.wensen.aanbod === "hosting" ? "Gratis website bij hosting" : "Gratis one-pager"} — ${payload.bedrijf} (${payload.branche})`;
+      const rows = [
+        ...gratisWebsiteRows(payload),
+        { label: "Voorwaarden", value: "Akkoord (formulier)" },
         { label: "Nieuwsbrief", value: payload.nieuwsbrief ? "Ja" : "Nee" },
-      ]);
-      html = wrapEmail(inner, "Nieuwe gratis one-pager aanvraag");
-      text = businessGratisWebsiteNotificationText(payload);
+      ];
+      html = wrapEmail(tableHtml(rows), "Nieuwe aanvraag gratis website");
+      text = ["Nieuwe aanvraag gratis website", "", ...rows.map((r) => plainRow(r.label, r.value))].join("\n");
+      bijlagen = payload.wensen.fotos.map((f) => ({ filename: f.naam, content: f.data }));
       break;
     }
     case "migratie_aanvraag": {
@@ -1007,6 +1011,7 @@ export async function sendAllesisEmail(
     subject,
     html,
     text,
+    ...(bijlagen?.length ? { attachments: bijlagen } : {}),
   });
 
   console.log("[debug] businessSend result:", JSON.stringify(businessSend));

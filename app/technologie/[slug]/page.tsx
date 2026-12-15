@@ -118,7 +118,7 @@ export default async function TechPage({ params }: Props) {
               href="/contact#offerte"
               className="font-lato rounded-xl bg-accent px-5 py-3 font-bold text-neutral-dark transition hover:brightness-95"
             >
-              Gratis kennismaking →
+              Stel uw vraag →
             </Link>
             <Link
               href="/hosting"

@@ -57,12 +57,6 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: SITE_URL,
-    languages: {
-      nl: SITE_URL,
-      en: SITE_URL,
-      th: `${SITE_URL}/th`,
-      "x-default": SITE_URL,
-    },
   },
   openGraph: {
     type: "website",
@@ -180,10 +174,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="nl" className={`${sora.variable} ${lato.variable}`}>
       <head>
-        <link rel="alternate" hrefLang="nl" href={SITE_URL} />
-        <link rel="alternate" hrefLang="en" href={SITE_URL} />
-        <link rel="alternate" hrefLang="th" href={`${SITE_URL}/th`} />
-        <link rel="alternate" hrefLang="x-default" href={SITE_URL} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body className="font-lato text-lg antialiased">

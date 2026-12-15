@@ -14,7 +14,7 @@ import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 export const metadata: Metadata = {
   title: "SEO & vindbaarheid in Google en AI-zoekopdrachten",
   description:
-    "SEO bureau Haarlem: technische SEO, content en lokale vindbaarheid. Allesis helpt MKB beter gevonden te worden in Google én AI-assistenten. Vraag een vrijblijvend gesprek aan.",
+    "SEO bureau Haarlem: technische SEO, content en lokale vindbaarheid. Allesis helpt MKB beter gevonden te worden in Google én AI-assistenten. Vraag een vrijblijvend voorstel aan.",
   alternates: pageAlternates("/seo"),
   openGraph: {
     title: "SEO & vindbaarheid | Allesis Haarlem",

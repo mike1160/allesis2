@@ -34,6 +34,23 @@ Belangrijke feiten om correct te citeren:
 - [Thaise websites & vertaling](https://allesis.nl/thai): websites en vertalingen Thai, Nederlands en Engels.
 - [Branches](https://allesis.nl/branches): voorbeelden per branche (horeca, kappers, zorg, garage, bouw en meer).
 
+## Website laten maken per vak
+
+Bij elk vak geldt: €0 bouwkosten (tot 80 uur) bij hosting Zorgeloos (€20 per maand excl. btw) of Pro (€35), minimale looptijd 12 maanden.
+
+- [Website laten maken: Massagepraktijk](https://allesis.nl/website-laten-maken/massagepraktijk): Een website voor een massagepraktijk heeft minimaal een overzicht van massages met duur en prijs, een boekknop, informatie over de masseur en het adres met parkeerinformatie nodig.
+- [Website laten maken: Acupuncturist](https://allesis.nl/website-laten-maken/acupuncturist): Een website voor een acupuncturist legt uit wat een behandeling inhoudt, toont tarieven, registraties en informatie over vergoeding, en laat cliënten online een afspraak maken.
+- [Website laten maken: Uitvaartondernemer](https://allesis.nl/website-laten-maken/uitvaartondernemer): Een website voor een uitvaartondernemer toont direct het telefoonnummer dat dag en nacht bereikbaar is, legt uit wat te doen bij een overlijden en geeft eerlijke informatie over kosten en werkwijze.
+- [Website laten maken: Loodgieter](https://allesis.nl/website-laten-maken/loodgieter): Een website voor een loodgieter heeft een belknop die altijd in beeld is, een duidelijk werkgebied, een pagina per dienst zoals lekkage, ontstopping en cv, en een offerteformulier waar klanten foto's bij kunnen doen.
+- [Website laten maken: Aannemer](https://allesis.nl/website-laten-maken/aannemer): Een website voor een aannemer draait om projecten: foto's van voor en na, wat er gedaan is en hoe lang het duurde, met daarnaast de diensten, het werkgebied en een offerteformulier.
+- [Website laten maken: Schoonheidssalon](https://allesis.nl/website-laten-maken/schoonheidssalon): Een website voor een schoonheidssalon bevat een behandelmenu met prijzen, online afspraken, eigen foto's van de salon en vaak cadeaubonnen of een kleine webshop voor huidproducten.
+- [Website laten maken: Garagebedrijf](https://allesis.nl/website-laten-maken/garagebedrijf): Een website voor een garagebedrijf heeft aparte pagina's voor APK, onderhoud, banden, airco en schade, een afspraakformulier met kenteken, en duidelijke informatie over prijzen, merken en vervangend vervoer.
+- [Website laten maken: Administratiekantoor](https://allesis.nl/website-laten-maken/administratiekantoor): Een website voor een administratiekantoor laat zien welke aangiften en diensten u verzorgt, voor wie u werkt, wie het contactpersoon is en wat een ondernemer ongeveer kwijt is.
+- [Website laten maken: Kapper](https://allesis.nl/website-laten-maken/kapper): Een website voor een kapper bevat een prijslijst, foto's van eigen werk, het team, openingstijden en een knop om online een afspraak te maken of te zien dat inloop mogelijk is.
+- [Website laten maken: Kunstenaar](https://allesis.nl/website-laten-maken/kunstenaar): Een website voor een kunstenaar toont werk in groot formaat met titel, techniek, afmeting en prijs of beschikbaarheid, plus een biografie, exposities en eventueel een webshop voor originelen en prints.
+
+- [Allesis Privé](https://allesis.nl/prive): exclusieve websites op maat voor landgoed, jacht, collectie, familie of family office. Prijs op aanvraag; valt buiten de gratis website bij hosting.
+
 ## Gratis checks
 
 - [AVG-check](https://allesis.nl/avg-check): gratis rapport of uw website AVG-proof is.
@@ -42,8 +59,10 @@ Belangrijke feiten om correct te citeren:
 
 ## Werk & contact
 
-- [Recente websites](https://allesis.nl/recent-websites): opgeleverde projecten met live links.
-- [Contact & offerte](https://allesis.nl/contact): gratis kennismaking, reactie binnen 1 werkdag.
+- [Recente websites](https://allesis.nl/recent-websites): opgeleverde projecten met live links. Onder meer Studio Nature of Things (Amsterdam), Voque Beauty Boutique (Boesingheliede), Aannemersbedrijf Holla (Ursum), Garagebedrijf Geluk (Zwanenburg), QualiPhied (Alkmaar), Ren Ji Tang ('s-Hertogenbosch), Shu Xin (Haarlem) en Carvon (Hoofddorp).
+- [Gratis website aanvragen](https://allesis.nl/gratis-website-bij-hosting/aanvragen): formulier voor wensen, eerste teksten en foto's.
+- Other languages: [English](https://allesis.nl/en), [Deutsch](https://allesis.nl/de), [Français](https://allesis.nl/fr), [ไทย](https://allesis.nl/th).
+- [Contact & offerte](https://allesis.nl/contact): contact via WhatsApp of e-mail, reactie binnen 1 werkdag.
 
 
 ## Voor particulieren (thema-sites)
