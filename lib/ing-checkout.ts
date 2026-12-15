@@ -24,7 +24,7 @@ export function ingGeconfigureerd() {
   return Boolean(process.env.ING_SL_CODE?.trim() && process.env.ING_SECRET?.trim());
 }
 
-function testModus() {
+export function testModus() {
   return process.env.ING_TEST?.trim().toLowerCase() === "true";
 }
 

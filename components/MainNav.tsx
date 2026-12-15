@@ -28,6 +28,7 @@ const NAV_LINKS: NavLink[] = [
     label: "Thailand",
     sub: [
       { href: "/verhuizen-naar-thailand", label: "Verhuizen met hond of kat" },
+      { href: "/verhuizen-naar-thailand/compleet-pakket", label: "Compleet pakket (€ 39)" },
       { href: "/th", label: "Websites in Thailand" },
     ],
   },
@@ -118,9 +119,11 @@ export default function MainNav() {
   const router = useRouter();
   const taal = taalVanPad(pathname);
   const intl = taal === "en" || taal === "de" || taal === "fr" ? INTL_NAV[taal] : null;
-  const intlLinks = intl?.links.map((label, i) => ({ href: INTL_ANKERS[i], label })) ?? [];
+  // Op een onderpagina (bijv. /en/…) wijzen de ankers naar de startpagina in die taal.
+  const intlBasis = intl && pathname !== `/${taal}` ? `/${taal}` : "";
+  const intlLinks = intl?.links.map((label, i) => ({ href: `${intlBasis}${INTL_ANKERS[i]}`, label })) ?? [];
   const prive = pathname === "/prive";
-  const ctaHref = intl ? "#contact" : prive ? "/contact?pakket=prive#offerte" : "/gratis-website-bij-hosting/aanvragen";
+  const ctaHref = intl ? `${intlBasis}#contact` : prive ? "/contact?pakket=prive#offerte" : "/gratis-website-bij-hosting/aanvragen";
   const ctaKort = intl ? (taal === "de" ? "Kontakt" : "Contact") : prive ? "Contact" : "Aanvragen";
   const ctaTekst = intl ? intl.cta : prive ? "Contact" : "Gratis aanvragen";
   const supabase = createClient();

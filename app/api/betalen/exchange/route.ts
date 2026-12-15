@@ -1,5 +1,7 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import { sendAllesisEmail } from "@/lib/allesis-email";
+import { stuurPakketMail } from "@/lib/thailand-pakket/mail";
+import { PRIJS_CENTEN } from "@/lib/thailand-pakket/pakket";
 import { ALLE_PAKKETTEN } from "@/lib/hosting-pakketten";
 import { euro, haalOrderStatus, handtekeningGeldig, ingGeconfigureerd, isBetaald } from "@/lib/ing-checkout";
 
@@ -66,6 +68,19 @@ export async function POST(req: NextRequest) {
   }
 
   const referentie = order.reference || "";
+  // Thailand-pakket: koper krijgt de link naar het pakket, geen hostingmail.
+  if (referentie.startsWith("THP-")) {
+    if ((order.amount?.value ?? 0) < PRIJS_CENTEN) return ok("Bedrag te laag, geen levering");
+    after(async () => {
+      try {
+        await stuurPakketMail(order);
+      } catch (e) {
+        console.error("[ing-exchange] pakketmail mislukt", referentie, e instanceof Error ? e.message : e);
+      }
+    });
+    return ok("Betaald, pakket verstuurd");
+  }
+
   const delen = referentie.split("-");
   const pakketId = delen[1]?.toLowerCase();
   const termijn = delen[2] === "M" ? "maand" : "jaar";

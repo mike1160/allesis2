@@ -12,6 +12,8 @@ export type IntlTaal = "en" | "de" | "fr";
 
 export function taalVanPad(pad: string): TaalCode {
   const eerste = pad.split("/")[1];
+  // Zweeds, Deens en Noors (alleen het Thailand-pakket) krijgen het Engelse menu.
+  if (eerste === "sv" || eerste === "da" || eerste === "no") return "en";
   return eerste === "en" || eerste === "de" || eerste === "fr" || eerste === "th" ? eerste : "nl";
 }
 

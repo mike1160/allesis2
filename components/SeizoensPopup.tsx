@@ -35,7 +35,7 @@ const DONEER = {
 
 const STORAGE_KEY = "seizoen-popup-gesloten";
 const OPNIEUW_NA_MS = 3 * 24 * 60 * 60 * 1000;
-const VERBORGEN_OP = ["/prive", "/website-laten-maken", "/gratis-website-bij-hosting/aanvragen", "/en", "/de", "/fr", "/admin", "/dashboard", "/login", "/registreren", "/contact", "/voorwaarden", "/opzeggen", "/hosting", "/betalen", "/voorbeeld"];
+const VERBORGEN_OP = ["/prive", "/website-laten-maken", "/gratis-website-bij-hosting/aanvragen", "/en", "/de", "/fr", "/sv", "/da", "/no", "/th/pets-to-thailand", "/verhuizen-naar-thailand/compleet-pakket", "/verhuizen-naar-thailand/pakket", "/admin", "/dashboard", "/login", "/registreren", "/contact", "/voorwaarden", "/opzeggen", "/hosting", "/betalen", "/voorbeeld"];
 
 const STIJL: Record<
   Periode,

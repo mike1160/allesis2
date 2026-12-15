@@ -1,3 +1,4 @@
+import { BESTEL_PAD } from "@/lib/thailand-pakket/pakket";
 import { PAD, THAILAND_PAGINAS } from "@/lib/thailand-huisdier";
 import { VAK_SLUGS } from "@/lib/vak-paginas";
 import { DIEREN, THEMAS } from "@/lib/particulier";
@@ -134,6 +135,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Verhuizen naar Thailand met hond of kat
     ...THAILAND_PAGINAS.map((p) => ({ url: `${baseUrl}${PAD}${p.slug ? `/${p.slug}` : ""}`, lastModified, changeFrequency: "monthly" as const, priority: 0.8 })),
+
+    // Thailand-pakket: bestelpagina in acht talen
+    ...Object.values(BESTEL_PAD).map((p) => ({ url: `${baseUrl}${p}`, lastModified, changeFrequency: "monthly" as const, priority: 0.8 })),
 
     // Landingspagina's per vak
     { url: `${baseUrl}/website-laten-maken`, lastModified, changeFrequency: "monthly", priority: 0.9 },

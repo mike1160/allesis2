@@ -1,7 +1,7 @@
 // Verhuizen naar Thailand met hond of kat: teksten, regels en prijzen.
 // De regels zijn op DATUM nagekeken bij de bronnen in BRON. Pas DATUM aan als je ze opnieuw nakijkt.
 export const PAD = "/verhuizen-naar-thailand";
-const WA = "31643057872";
+export const WA = "31643057872";
 
 type Vraag = [vraag: string, antwoord: string];
 export type ThailandPagina = {
@@ -36,9 +36,10 @@ export const MENU: [string, string][] = [
   ["kosten", "Kosten"],
   ["terug-naar-nederland", "Terug naar Nederland"],
   ["begeleiding", "Hulp"],
+  ["compleet-pakket", "Compleet pakket € 39"],
 ];
 
-export const hulpblok = (dier: string) => `<section class="sec vlak"><div class="in"><h2>Liever niet alles zelf uitzoeken?</h2><p>Stuur ons je vertrekdatum en vertel iets over je ${dier}. We laten je weten wat er nodig is en wat wij voor je kunnen doen.</p><div class="acties"><a class="knop" href="${wa(`Hallo, ik wil met mijn ${dier} naar Thailand. Mijn vertrekdatum is ongeveer: `)}">Stuur een WhatsApp</a><a href="${PAD}/begeleiding">Bekijk hulp en prijzen</a><a href="mailto:info@allesis.nl">Of mail ons</a></div></div></section>`;
+export const hulpblok = (dier: string) => `<section class="sec vlak"><div class="in"><h2>Liever niet alles zelf uitzoeken?</h2><p>Stuur ons je vertrekdatum en vertel iets over je ${dier}. We laten je weten wat er nodig is en wat wij voor je kunnen doen.</p><div class="acties"><a class="knop" href="${wa(`Hallo, ik wil met mijn ${dier} naar Thailand. Mijn vertrekdatum is ongeveer: `)}">Stuur een WhatsApp</a><a href="${PAD}/compleet-pakket">Compleet pakket voor € 39</a><a href="${PAD}/begeleiding">Bekijk hulp en prijzen</a><a href="mailto:info@allesis.nl">Of mail ons</a></div></div></section>`;
 
 const papieren = (hond: boolean) => `
 <h2 id="inentingen">Welke inentingen heeft je ${hond ? "hond" : "kat"} nodig?</h2>
@@ -49,7 +50,7 @@ ${hond
 <p>Je ${hond ? "hond" : "kat"} moet minstens 12 weken oud zijn bij de rabiësprik en minstens 4 maanden oud bij aankomst in Thailand. De chip moet er al in zitten als de rabiësprik wordt gezet.</p>
 
 <h2 id="vergunning">Zo vraag je de Thaise invoervergunning aan</h2>
-<p>Je mailt de aanvraag naar het quarantainestation van luchthaven Suvarnabhumi in Bangkok: <a href="mailto:qsap_bkk@dld.go.th">qsap_bkk@dld.go.th</a>. Dat kan vanaf 60 dagen voor vertrek. De ambassade vraagt om dit minstens 7 werkdagen van tevoren te doen. Stuur mee:</p>
+<p>Je mailt de aanvraag naar het quarantainestation van luchthaven Suvarnabhumi in Bangkok: <a href="mailto:qsap_bkk_import@dld.go.th">qsap_bkk_import@dld.go.th</a>. Dat kan vanaf 60 dagen voor vertrek. De ambassade vraagt om dit minstens 7 werkdagen van tevoren te doen. Stuur mee:</p>
 <ul><li>formulier R1/1</li><li>een kopie van je eigen paspoort</li><li>een foto van je ${hond ? "hond" : "kat"}</li><li>je vluchtschema</li><li>het inentingsoverzicht, in het Engels</li><li>het bewijs van de chip</li></ul>
 <p>Reken op minstens 3 werkdagen. Je krijgt de vergunning per e-mail. Print hem uit, want je hebt hem nodig voor de gezondheidsverklaring en bij aankomst. Vraag hem dus aan voordat je naar de NVWA gaat. Land je in Phuket of Chiang Mai? Vraag de vergunning dan bij het station van die luchthaven aan.</p>
 
@@ -182,15 +183,15 @@ export const THAILAND_PAGINAS: ThailandPagina[] = [
     vragen: vTerug, bron: ["nvwaTerug", "eu", "nww"],
   },
   {
-    slug: "begeleiding", titel: "Hulp bij verhuizen naar Thailand met je huisdier", desc: "Persoonlijk stappenplan, adviesgesprek of begeleiding bij het papierwerk als je met je hond of kat naar Thailand verhuist. Bekijk wat je krijgt en wat het kost.",
+    slug: "begeleiding", titel: "Hulp bij verhuizen naar Thailand met je huisdier", desc: "Compleet digitaal pakket, adviesgesprek of begeleiding bij het papierwerk als je met je hond of kat naar Thailand verhuist. Bekijk wat je krijgt en wat het kost.",
     h1: "Hulp bij je verhuizing met huisdier",
     body: `<div class="in sec"><h1>Hulp bij je verhuizing met huisdier</h1><p class="lead">Kies zelf hoeveel je uit handen geeft. Je krijgt altijd vooraf te horen wat het kost.</p>
 ${[
-        ["Persoonlijk stappenplan", "€ 39", "Een planning op datum voor jouw dier en jouw vlucht, met alle formulieren en adressen. Je regelt het daarna zelf.", "het persoonlijke stappenplan"],
+        ["Compleet digitaal pakket", "€ 39", "Een planning op datum, vier kant-en-klare mails, het Thaise formulier uitgelegd en een gegevensblad voor je dierenarts. Direct na betaling op je scherm, en je kunt ons vragen stellen. Je regelt het daarna zelf.", ""],
         ["Adviesgesprek van een uur", "€ 125", "Een videogesprek waarin we je papieren, vlucht en planning doorlopen. Je krijgt achteraf een lijst met wat je nog moet doen.", "een adviesgesprek"],
         ["Begeleiding met je huisdier", "vanaf € 495", "We lopen het hele traject met je mee: papieren controleren, de aanvraag voor Thailand klaarzetten, data bewaken en vragen beantwoorden tot je dier geland is.", "begeleiding met mijn huisdier"],
         ["Verhuizing en huisdier samen", "vanaf € 1.500", "Naast je dier ook hulp bij de rest van je verhuizing, zoals een verhuizer vinden en de eerste weken in Thailand. We spreken vooraf af wat erbij hoort.", "hulp bij de hele verhuizing"],
-      ].map(([n, p, t, w]) => `<div class="pakket"><div><h3>${n}</h3><p>${t}</p><p class="prijs">${p}</p></div><a class="knop" href="${wa(`Hallo, ik heb interesse in ${w}. Ik vertrek ongeveer op: `)}">Vraag aan via WhatsApp</a></div>`).join("")}
+      ].map(([n, p, t, w]) => `<div class="pakket"><div><h3>${n}</h3><p>${t}</p><p class="prijs">${p}</p></div>${w ? `<a class="knop" href="${wa(`Hallo, ik heb interesse in ${w}. Ik vertrek ongeveer op: `)}">Vraag aan via WhatsApp</a>` : `<a class="knop" href="${PAD}/compleet-pakket">Bekijk en bestel</a>`}</div>`).join("")}
 <h2 style="margin-top:2em">Wat er niet bij zit</h2><ul><li>De kosten van dierenarts, NVWA, vlucht en vervoerder. Die betaal je zelf aan hen.</li><li>Medisch advies over je dier. Dat geeft je dierenarts.</li><li>Juridisch advies en visumaanvragen. Daarvoor heb je een erkende partij nodig.</li><li>Een garantie dat je dier wordt toegelaten. Daarover beslist de Thaise overheid.</li></ul>
 <p>Verdienen wij iets aan een partij die we aanraden, dan zeggen we dat erbij.</p>
 </div>`,
