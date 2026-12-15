@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/seo-config";
  * Staat in de server-HTML (geen JavaScript nodig). Formulieren en juridische pagina's krijgen geen regel.
  */
 const GEEN_REGEL =
-  /^\/(contact|opzeggen|login|registreren|migratie-aanvragen|voorwaarden|privacy|disclaimer|avg-check|pagespeed-check|ai-vindbaarheid-check|beveiligingscheck|gratis-website)$|\/aanvragen$/;
+  /^\/(contact|opzeggen|login|registreren|migratie-aanvragen|voorwaarden|privacy|disclaimer|avg-check|pagespeed-check|ai-vindbaarheid-check|beveiligingscheck|gratis-website)$|\/aanvragen$|^\/delen(\/(?!wat-gebeurt).*)?$/;
 
 const TEKST: Record<string, { door: string; pub: string; mod: string; locale: string }> = {
   nl: { door: "Geschreven door", pub: "Gepubliceerd op", mod: "Laatst gewijzigd op", locale: "nl-NL" },

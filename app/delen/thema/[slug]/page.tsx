@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import BijdrageKaart from "@/components/delen/BijdrageKaart";
+import Kruimels from "@/components/delen/Kruimels";
+import MeetBezoek from "@/components/delen/MeetBezoek";
+import { KNOP, KOP1, KOP2, LINK, PAGINA } from "@/components/delen/stijl";
+import JsonLd from "@/components/seo/JsonLd";
+import { delenMeta } from "@/lib/delen/meta";
+import { openbareBijdragen } from "@/lib/delen/opslag";
+import { kruimels } from "@/lib/delen/schema-org";
+import { THEMAS, THEMA_SLUGS, themaVan } from "@/lib/delen/themas";
+import { SITE_URL } from "@/lib/seo-config";
+
+export const revalidate = 300;
+export const generateStaticParams = () => [];
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const t = themaVan((await params).slug);
+  if (!t) return { title: "Niet gevonden", robots: { index: false } };
+  return delenMeta({ pad: `/delen/thema/${t.slug}`, titel: `${t.naam}: tips en ervaringen`, omschrijving: `${t.kort}. Lees wat anderen leerden over ${t.over}, en deel zelf een tip zonder naam of account.` });
+}
+
+export default async function ThemaPagina({ params }: Props) {
+  const t = themaVan((await params).slug);
+  if (!t) notFound();
+  const [nieuw, top] = await Promise.all([
+    openbareBijdragen({ thema: t.slug, soorten: ["tip", "verhaal", "brief", "wijsheid", "ingesproken"], max: 60 }),
+    openbareBijdragen({ thema: t.slug, soorten: ["tip", "verhaal", "brief", "wijsheid", "ingesproken"], volgorde: "behulpzaam", max: 3 }),
+  ]);
+  const topIds = new Set(top.map((b) => b.id));
+  const i = THEMA_SLUGS.indexOf(t.slug);
+  const buren = [1, 2, 3].map((n) => THEMAS[(i + n) % THEMAS.length]);
+
+  return (
+    <div className={PAGINA}>
+      <MeetBezoek route="lezen" />
+      <JsonLd data={[
+        { "@type": "CollectionPage", "@id": `${SITE_URL}/delen/thema/${t.slug}#pagina`, url: `${SITE_URL}/delen/thema/${t.slug}`, name: t.naam, description: t.inleiding[0], inLanguage: "nl", isPartOf: { "@id": `${SITE_URL}/#website` } },
+        kruimels([[t.naam, `/delen/thema/${t.slug}`]]),
+      ]} />
+      <div className="mx-auto max-w-6xl">
+        <Kruimels items={[]} />
+        <div className="max-w-2xl">
+          <h1 className={KOP1}>{t.naam}</h1>
+          {t.inleiding.map((p) => <p key={p} className="font-lato mt-5 text-lg leading-relaxed text-slate-700">{p}</p>)}
+          <Link href={`/delen/tip?thema=${t.slug}`} className={`${KNOP} mt-7`}>Deel jouw tip over {t.over}</Link>
+        </div>
+
+        {top.length > 0 && (
+          <section className="mt-14" aria-labelledby="top">
+            <h2 id="top" className={KOP2}>Meest behulpzaam</h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">{top.map((b) => <li key={b.id}><BijdrageKaart b={b} /></li>)}</ul>
+          </section>
+        )}
+        <section className="mt-14" aria-labelledby="nieuw">
+          <h2 id="nieuw" className={KOP2}>{nieuw.length ? "Alle tips en ervaringen" : "Nog leeg"}</h2>
+          {nieuw.length ? (
+            <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{nieuw.filter((b) => !topIds.has(b.id)).map((b) => <li key={b.id}><BijdrageKaart b={b} /></li>)}</ul>
+          ) : (
+            <p className="font-lato mt-3 max-w-2xl text-lg leading-relaxed text-slate-700">Hier staat nog niets, en dat zeggen we liever dan dat we iets verzinnen. De eerste tip over {t.over} kan die van jou zijn.</p>
+          )}
+        </section>
+        <nav className="mt-14 border-t border-slate-200 pt-8" aria-label="Andere onderwerpen">
+          <h2 className="font-sora text-lg font-bold text-[#0b1220]">Andere onderwerpen</h2>
+          <ul className="font-lato mt-3 flex flex-wrap gap-x-6">
+            {buren.map((b) => <li key={b.slug}><Link href={`/delen/thema/${b.slug}`} className={`inline-flex min-h-[44px] items-center ${LINK}`}>{b.naam}</Link></li>)}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  );
+}

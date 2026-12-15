@@ -29,6 +29,8 @@ const LABELS: Record<string, string> = {
   "gratis-website-bij-hosting": "Gratis website bij hosting",
   "verhuizen-naar-thailand": "Verhuizen naar Thailand",
   "website-laten-maken": "Website laten maken",
+  delen: "Delen",
+  "wat-gebeurt-er-met-mijn-tekst": "Wat gebeurt er met mijn tekst?",
   th: "Phuket & Thailand",
   zzp: "ZZP",
   it: "IT",
@@ -53,8 +55,8 @@ export default function BreadcrumbAuto() {
   const pathname = usePathname() || "/";
 
   const jsonLd = useMemo(() => {
-    // De technologiepagina's hebben een eigen kruimelpad.
-    if (pathname === "/" || pathname.startsWith("/technologie/")) return null;
+    // De technologiepagina's en de bijdragen, vragen en thema's van Delen hebben een eigen kruimelpad.
+    if (pathname === "/" || pathname.startsWith("/technologie/") || /^\/delen\/(ervaring|vraag|thema)\//.test(pathname)) return null;
 
     const segments = pathname.split("/").filter(Boolean);
     const items: { name: string; path: string }[] = [{ name: "Home", path: "/" }];
