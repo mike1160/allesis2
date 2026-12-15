@@ -25,23 +25,43 @@ const LABELS: Record<string, string> = {
   "recent-websites": "Recent websites",
   login: "Inloggen",
   registreren: "Registreren",
+  vragen: "Vragen en antwoorden",
+  "gratis-website-bij-hosting": "Gratis website bij hosting",
+  "verhuizen-naar-thailand": "Verhuizen naar Thailand",
+  "website-laten-maken": "Website laten maken",
+  th: "Phuket & Thailand",
+  zzp: "ZZP",
+  it: "IT",
+  en: "English",
+  de: "Deutsch",
+  fr: "Français",
 };
+
+/** Tussenmappen zonder eigen pagina: niet als kruimel tonen, want die link geeft een 404. */
+const GEEN_PAGINA = new Set(["/tools", "/th/features", "/sv", "/da", "/no"]);
+
+function naam(seg: string) {
+  let s = seg;
+  try {
+    s = decodeURIComponent(seg);
+  } catch {}
+  s = LABELS[s] ?? s.replace(/-/g, " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
 
 export default function BreadcrumbAuto() {
   const pathname = usePathname() || "/";
 
   const jsonLd = useMemo(() => {
-    if (pathname === "/") return null;
+    // De technologiepagina's hebben een eigen kruimelpad.
+    if (pathname === "/" || pathname.startsWith("/technologie/")) return null;
 
     const segments = pathname.split("/").filter(Boolean);
     const items: { name: string; path: string }[] = [{ name: "Home", path: "/" }];
     let acc = "";
     for (const seg of segments) {
       acc += `/${seg}`;
-      items.push({
-        name: LABELS[seg] ?? seg.replace(/-/g, " "),
-        path: acc,
-      });
+      if (!GEEN_PAGINA.has(acc)) items.push({ name: naam(seg), path: acc });
     }
 
     return {

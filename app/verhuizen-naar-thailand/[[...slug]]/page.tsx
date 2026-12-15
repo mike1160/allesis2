@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { datumsVan } from "@/lib/pagina-datums";
 import { SITE_URL } from "@/lib/seo-config";
 import { bronnenHtml, DATUM, DATUM_ISO, faqLd, hulpblok, MENU, PAD, THAILAND_PAGINAS, vragenHtml, type ThailandPagina } from "@/lib/thailand-huisdier";
 import Planner from "../Planner";
@@ -39,7 +40,7 @@ export default async function ThailandPagina({ params }: Props) {
 
   const organisatie = { "@id": `${SITE_URL}/#organization` };
   const graph: object[] = [];
-  if (p.artikel) graph.push({ "@type": "Article", headline: p.h1, description: p.desc, dateModified: DATUM_ISO, inLanguage: "nl", mainEntityOfPage: urlVan(p), image: `${SITE_URL}/thailand-huisdier/${p.img![0]}-1600.webp`, author: organisatie, publisher: organisatie });
+  if (p.artikel) graph.push({ "@type": "Article", headline: p.h1, description: p.desc, datePublished: datumsVan(`${PAD}/${p.slug}`)?.gepubliceerd ?? DATUM_ISO, dateModified: DATUM_ISO, inLanguage: "nl", mainEntityOfPage: urlVan(p), image: `${SITE_URL}/thailand-huisdier/${p.img![0]}-1600.webp`, author: organisatie, publisher: organisatie });
   if (p.vragen) graph.push(faqLd(p.vragen));
   if (p.dienst) graph.push({ "@type": "Service", name: "Begeleiding bij verhuizen naar Thailand met huisdier", serviceType: "Verhuisbegeleiding met huisdier", areaServed: ["Nederland", "Thailand"], provider: organisatie, url: urlVan(p) });
 

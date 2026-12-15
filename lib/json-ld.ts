@@ -1,9 +1,13 @@
 import { ORGANIZATION_SAME_AS, SITE_URL } from "@/lib/seo-config";
-import { HOSTING_PAKKETTEN, MAIL_PRIJS_JAAR, PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
+import { DEFINITIE, HOSTING_PAKKETTEN, MAIL_PRIJS_JAAR, PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
 import { THEMAS } from "@/lib/particulier";
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`;
+
+/** Merkverwarring: AI-assistenten halen Allesis door elkaar met deze twee namen. */
+export const NIET_TE_VERWARREN =
+  "Digitaal bureau en hostingpartij in Haarlem, KvK 52339831. Niet te verwarren met Alesis (muziekapparatuur) of AllesOnline.";
 
 export type FaqItem = {
   question: string;
@@ -119,8 +123,8 @@ export function buildOrganizationSchema() {
       propertyID: "KvK",
       value: "52339831",
     },
-    description:
-      "Full-service digitaal bureau in Haarlem: webdesign, hosting, SEO, AVG-compliance en Thaise web- en taaldiensten.",
+    description: DEFINITIE,
+    disambiguatingDescription: NIET_TE_VERWARREN,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Spaarndamseweg 103",
@@ -153,7 +157,8 @@ export function buildLocalBusinessSchema() {
     name: "Allesis",
     url: SITE_URL,
     image: `${SITE_URL}/logo.svg`,
-    description: "Webdesign bureau in Haarlem voor het MKB — hosting, SEO en AVG-compliance.",
+    description: DEFINITIE,
+    disambiguatingDescription: NIET_TE_VERWARREN,
     email: "info@allesis.nl",
     priceRange: "€0 - €€€",
     identifier: {
@@ -176,13 +181,13 @@ export function buildLocalBusinessSchema() {
       opens: "09:00",
       closes: "17:00",
     },
-    sameAs: ["https://www.savedsouls-foundation.org/nl", ...ORGANIZATION_SAME_AS],
+    sameAs: [...ORGANIZATION_SAME_AS],
     knowsLanguage: ["nl", "en", "th"],
     areaServed: [
       { "@type": "Country", name: "Nederland" },
       { "@type": "Country", name: "Thailand" },
     ],
-    serviceType: [
+    knowsAbout: [
       "Webdesign",
       "Webshops",
       "Hosting en zakelijke e-mail",
@@ -238,7 +243,8 @@ export function buildSiteGraphSchema(extraNodes: Record<string, unknown>[] = [])
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
-        name: "Allesis.nl",
+        name: "Allesis",
+        alternateName: ["Allesis.nl", "Allesis Haarlem"],
         inLanguage: ["nl-NL", "en", "th"],
         publisher: { "@id": ORGANIZATION_ID },
         potentialAction: {

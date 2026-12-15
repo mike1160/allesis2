@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { homeAlternates } from "@/lib/talen";
 import { SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
@@ -31,18 +32,9 @@ export const metadata: Metadata = {
     "SEO ภูเก็ต",
     "Allesis Phuket",
   ],
-  alternates: {
-    canonical: `${SITE_URL}/th`,
-    languages: {
-      th: `${SITE_URL}/th?lang=th`,
-      en: `${SITE_URL}/th?lang=en`,
-      nl: `${SITE_URL}/th?lang=nl`,
-      ru: `${SITE_URL}/th?lang=ru`,
-      de: `${SITE_URL}/th?lang=de`,
-      "x-default": `${SITE_URL}/th`,
-    },
-  },
+  alternates: homeAlternates("/th"),
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     locale: "th_TH",
     alternateLocale: ["en_US", "nl_NL", "ru_RU", "de_DE"],
@@ -67,17 +59,6 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/th#webpage`,
-      url: `${SITE_URL}/th`,
-      name: "European Web Design for Phuket — Allesis",
-      description:
-        "Next.js websites for Phuket businesses in Thai, English, Dutch, Russian and German.",
-      inLanguage: ["th", "en", "nl", "ru", "de"],
-      isPartOf: { "@id": `${SITE_URL}/#website` },
-      about: { "@id": `${SITE_URL}/th#service` },
-    },
     {
       "@type": "Service",
       "@id": `${SITE_URL}/th#service`,
@@ -106,7 +87,7 @@ const jsonLd = {
         "Multilingual websites",
         "WordPress to Next.js migration",
       ],
-      availableLanguage: ["Thai", "English", "Dutch", "Russian", "German"],
+      availableChannel: { "@type": "ServiceChannel", availableLanguage: ["Thai", "English", "Dutch", "Russian", "German"] },
       offers: {
         "@type": "AggregateOffer",
         priceCurrency: "THB",
@@ -114,36 +95,6 @@ const jsonLd = {
         highPrice: "45000",
         offerCount: "3",
       },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/th#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Do you build websites for businesses in Phuket?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Allesis builds European-quality Next.js websites for garages, restaurants, spas, clinics, schools and real estate agents in Phuket and nearby areas — in Thai, English and more.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "ทำเว็บไซต์สำหรับธุรกิจในภูเก็ตไหม?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "ใช่ Allesis สร้างเว็บไซต์ Next.js คุณภาพยุโรปสำหรับอู่ซ่อมรถ ร้านอาหาร สปา คลินิก โรงเรียน และอสังหาริมทรัพย์ในภูเก็ตและพื้นที่ใกล้เคียง — ภาษาไทย อังกฤษ และอื่นๆ",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How can I contact Allesis in Thailand?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Contact via LINE, WhatsApp or the form on https://allesis.nl/th — reply within 1 business day.",
-          },
-        },
-      ],
     },
   ],
 };

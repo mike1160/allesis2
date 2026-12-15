@@ -6,6 +6,7 @@ import { ArrowRight, Lock, ShieldCheck, KeyRound, Database, Server, Mail } from 
 import JsonLd from "@/components/seo/JsonLd";
 import { buildFaqPageSchema } from "@/lib/json-ld";
 import { ARTIKELEN } from "@/lib/kennis/artikelen";
+import { datumsVan } from "@/lib/pagina-datums";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 const PAD = "/cybersecurity";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: "Cybersecurity: veilige hosting en websites voor het MKB",
   description: OMSCHRIJVING,
   alternates: pageAlternates(PAD),
-  openGraph: { title: "Cybersecurity bij Allesis", description: OMSCHRIJVING, url: `${SITE_URL}${PAD}`, locale: "nl_NL" },
+  openGraph: { images: ["/opengraph-image"], title: "Cybersecurity bij Allesis", description: OMSCHRIJVING, url: `${SITE_URL}${PAD}`, locale: "nl_NL" },
 };
 
 const MAATREGELEN = [
@@ -42,7 +43,7 @@ export default function CybersecurityPage() {
     url: `${SITE_URL}${PAD}`,
     description: OMSCHRIJVING,
     inLanguage: "nl-NL",
-    hasPart: ARTIKELEN.map((a) => ({ "@type": "Article", headline: a.titel, url: `${SITE_URL}${PAD}/${a.slug}` })),
+    hasPart: ARTIKELEN.map((a) => ({ "@type": "Article", "@id": `${SITE_URL}${PAD}/${a.slug}#artikel`, headline: a.titel, url: `${SITE_URL}${PAD}/${a.slug}`, author: { "@id": `${SITE_URL}/#organization` }, datePublished: datumsVan(`${PAD}/${a.slug}`)?.gepubliceerd })),
   };
 
   return (
