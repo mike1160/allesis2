@@ -99,6 +99,15 @@ Bij elk vak geldt: €0 bouwkosten (tot 80 uur) bij hosting Zorgeloos (€20 per
 - [Datalek melden volgens de AVG](https://allesis.nl/cybersecurity/datalek-melden)
 - [Responsible disclosure](https://allesis.nl/cybersecurity/responsible-disclosure) · security.txt: https://allesis.nl/.well-known/security.txt
 
+## Verhuizen naar Thailand met hond of kat
+
+- [Planning en overzicht](https://allesis.nl/verhuizen-naar-thailand): reken vanaf je vertrekdatum terug wanneer je inentingen, Thaise invoervergunning en NVWA-legalisatie regelt.
+- [Hond meenemen naar Thailand](https://allesis.nl/verhuizen-naar-thailand/hond-meenemen-naar-thailand): chip, vijf inentingen (minstens 21 dagen oud), invoervergunning, gezondheidsverklaring en vlucht.
+- [Kat meenemen naar Thailand](https://allesis.nl/verhuizen-naar-thailand/kat-meenemen-naar-thailand): chip, rabiës en kattenziekte, invoervergunning, gezondheidsverklaring en vlucht.
+- [Kosten](https://allesis.nl/verhuizen-naar-thailand/kosten): 500 baht per dier bij aankomst, KLM € 70 tot € 500 per enkele reis, en de posten op offerte.
+- [Terug naar Nederland](https://allesis.nl/verhuizen-naar-thailand/terug-naar-nederland): bloedtest op rabiës verplicht; voor vertrek gedaan scheelt 90 dagen wachten.
+- [Hulp en prijzen](https://allesis.nl/verhuizen-naar-thailand/begeleiding): stappenplan € 39, adviesgesprek € 125, begeleiding vanaf € 495, hele verhuizing vanaf € 1.500.
+
 ## Optional
 
 - [Uitgebreide context](https://allesis.nl/llms-full.txt): bedrijfsverhaal, alle diensten en branches in detail.

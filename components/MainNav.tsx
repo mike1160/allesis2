@@ -12,7 +12,7 @@ const ORANGE_SOFT = "#FF9A4A";
 const ACCENT = "#3B6D11";
 const LIME = "#C8FF00";
 
-type NavLink = { href: string; label: string; badge?: string; neon?: "lime" | "orange" };
+type NavLink = { href: string; label: string; badge?: string; neon?: "lime" | "orange"; sub?: { href: string; label: string }[] };
 
 /** Desktop top-nav — compact */
 const NAV_LINKS: NavLink[] = [
@@ -23,7 +23,14 @@ const NAV_LINKS: NavLink[] = [
   { href: "/geboekt", label: "Geboekt" },
   { href: "/vaarapp", label: "VaarApp" },
   { href: "/waiair", label: "WaiAir" },
-  { href: "/th", label: "Thailand" },
+  {
+    href: "/th",
+    label: "Thailand",
+    sub: [
+      { href: "/verhuizen-naar-thailand", label: "Verhuizen met hond of kat" },
+      { href: "/th", label: "Websites in Thailand" },
+    ],
+  },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -349,6 +356,20 @@ export default function MainNav() {
               </span>
             </Link>
 
+            <Link
+              href="/verhuizen-naar-thailand"
+              onClick={closeMenu}
+              aria-current={isActive("/verhuizen-naar-thailand") ? "page" : undefined}
+              className="mt-2.5 flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 no-underline"
+              style={{ border: "1px solid rgba(10,15,30,0.08)" }}
+            >
+              <span className="min-w-0 flex-1">
+                <span className="font-sora block text-base font-bold text-neutral-dark">Verhuizen naar Thailand</span>
+                <span className="font-lato mt-0.5 block text-xs text-neutral-mid">Met je hond of kat: planning, regels en hulp</span>
+              </span>
+              <span className="font-lato text-sm font-bold" style={{ color: ACCENT }} aria-hidden>→</span>
+            </Link>
+
             {/* Korte quick links */}
             <p className="font-lato mb-2 mt-7 text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-mid">
               Meer
@@ -452,6 +473,25 @@ export default function MainNav() {
                   <span className="waiair-nav-wordmark font-sora text-sm">{link.label}</span>
                   {link.badge ? <SoftBadge label={link.badge} tone="orange" /> : null}
                 </Link>
+              ) : link.sub ? (
+                <div key={link.href} className="group relative">
+                  <Link
+                    href={link.href}
+                    className={`font-lato inline-flex min-h-[40px] items-center gap-1 text-sm font-medium no-underline transition-colors ${
+                      link.sub.some((s) => isActive(s.href)) ? "text-neutral-dark" : "text-neutral-mid hover:text-neutral-dark"
+                    }`}
+                  >
+                    {link.label}
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M2 3.5 5 6.5 8 3.5" /></svg>
+                  </Link>
+                  <ul className="invisible absolute left-1/2 top-full w-60 -translate-x-1/2 rounded-xl border border-neutral-light bg-white p-2 opacity-0 shadow-lg transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    {link.sub.map((s) => (
+                      <li key={s.href}>
+                        <Link href={s.href} aria-current={isActive(s.href) ? "page" : undefined} className="font-lato flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-neutral-dark no-underline hover:bg-neutral-light">{s.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ) : (
                 <Link
                   key={link.href}

@@ -24,6 +24,7 @@ const branchLinks: [string, string][] = [
   ["Alle branches →", "/branches"],
   ["Thaise ondernemers", "/thai"],
   ["Phuket & Thailand · ไทย 🇹🇭", "/th"],
+  ["Verhuizen naar Thailand met huisdier", "/verhuizen-naar-thailand"],
 ];
 
 const dienstLinks: [string, string][] = [
