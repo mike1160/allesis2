@@ -12,8 +12,8 @@ import { THEMAS } from "@/lib/particulier";
 /**
  * Seizoenspopup met twee aanbiedingen (bedrijven en thuis). Wisselt automatisch van sfeer:
  *  - t/m 26 december: kerst, rood met zwart
- *  - 27 december t/m 1 januari: vuurwerk en nieuwjaar
- *  - 2 t/m 31 januari: fris blauw met oranje
+ *  - 27 december t/m 15 januari: vuurwerk en nieuwjaar
+ *  - 16 t/m 31 januari: fris blauw met oranje
  * Testen kan met ?popup=kerst | nieuwjaar | januari.
  */
 
@@ -23,9 +23,15 @@ type Tab = "zakelijk" | "thuis";
 
 const PERIODES: { id: Periode; tot: number }[] = [
   { id: "kerst", tot: new Date("2026-12-27T00:00:00+01:00").getTime() },
-  { id: "nieuwjaar", tot: new Date("2027-01-02T00:00:00+01:00").getTime() },
+  { id: "nieuwjaar", tot: new Date("2027-01-16T00:00:00+01:00").getTime() },
   { id: "januari", tot: new Date("2027-02-01T00:00:00+01:00").getTime() },
 ];
+
+/** Doneerknop bij de kerst- en nieuwjaarswens. */
+const DONEER = {
+  nl: { href: "https://www.savedsouls-foundation.org/nl/donate", knop: "Doneer nu aan de straathonden en katten in Thailand", via: "Via Saved Souls Foundation, opent in een nieuw venster" },
+  en: { href: "https://www.savedsouls-foundation.org/en/donate", knop: "Donate now to the street dogs and cats in Thailand", via: "Via Saved Souls Foundation, opens in a new window" },
+} as const;
 
 const STORAGE_KEY = "seizoen-popup-gesloten";
 const OPNIEUW_NA_MS = 3 * 24 * 60 * 60 * 1000;
@@ -262,6 +268,20 @@ export default function SeizoensPopup() {
             </div>
           </div>
           <p className="font-lato relative mt-4 text-[15px] leading-relaxed text-white/85">{p.wens}</p>
+          {periode !== "januari" && (
+            <div className="relative mt-5">
+              <a
+                href={DONEER[taal].href}
+                target="_blank"
+                rel="noopener"
+                onClick={sluit}
+                className="font-lato flex min-h-[48px] items-center justify-center rounded-xl bg-white px-4 py-2.5 text-center text-sm font-bold text-[#0b1220] transition hover:bg-slate-100"
+              >
+                {DONEER[taal].knop}
+              </a>
+              <p className="font-lato mt-1.5 text-center text-[11px] text-white/75">{DONEER[taal].via}</p>
+            </div>
+          )}
         </div>
 
         {/* Aanbod */}
