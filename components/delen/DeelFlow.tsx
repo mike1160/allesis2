@@ -29,14 +29,14 @@ type Props = {
   schrijfHulp?: string;
   /** Vervangt het gewone tekstvak, bijvoorbeeld door het gesprek of de microfoon. */
   children?: ReactNode;
-  /** Toon de knop "Verder" niet: het eigen scherm regelt dat zelf. */
+  /** De knop "Verder" komt pas als het eigen scherm daarom vraagt. */
   eigenKnoppen?: boolean;
 };
 
 const CODE_SLEUTEL = "delen-code";
 
 /** Het hele pad van de eerste tik tot de intrekcode, voor alle soorten bijdragen. Steeds één ding per scherm. */
-export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro, schrijfKop, schrijfHulp, children, eigenKnoppen }: Props) {
+export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro, schrijfKop, schrijfHulp, children, eigenKnoppen = false }: Props) {
   const info = SOORT_INFO[soort];
   const [stap, setStap] = useState<Stap>(vastThema ? "schrijven" : "onderwerp");
   const [thema, setThema] = useState(vastThema ?? "");
@@ -48,6 +48,8 @@ export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro,
   const [widget, setWidget] = useState(0);
   const [keuzes, setKeuzes] = useState<Keuzes>({ openbaar: false, ai_licentie: false });
   const [ontvangst, setOntvangst] = useState<Ontvangst | null>(null);
+  const [stand, setStand] = useState<unknown>(null);
+  const [metVerder, setMetVerder] = useState(!eigenKnoppen);
   const kopRef = useRef<HTMLHeadingElement>(null);
   const veld = useRef<HTMLTextAreaElement>(null);
   const eerste = useRef(true);
@@ -109,7 +111,7 @@ export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro,
   }
 
   function nogEen() {
-    setTekst(""); setTitel(""); setFout(""); setOntvangst(null); setWidget((w) => w + 1);
+    setTekst(""); setTitel(""); setFout(""); setOntvangst(null); setWidget((w) => w + 1); setStand(null); setMetVerder(!eigenKnoppen);
     if (!vastThema) setThema("");
     setStap(vastThema ? "schrijven" : "onderwerp");
   }
@@ -155,9 +157,9 @@ export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro,
       {stap === "schrijven" && (
         <div className="mt-6">
           {schrijfHulp && <p className="font-lato mb-5 text-lg leading-relaxed text-slate-600">{schrijfHulp}</p>}
-          {children ? <SchrijfContext value={{ tekst, setTekst: schrijf, titel, setTitel, thema, verder }}>{children}</SchrijfContext> : (
+          {children ? <SchrijfContext value={{ soort, thema, tekst, setTekst: schrijf, titel, setTitel, stand, setStand, toonVerder: setMetVerder, naarZorg: () => setStap("zorg") }}>{children}</SchrijfContext> : (
             <>
-              {t && !tekst && (
+              {soort === "tip" && t && !tekst && (
                 <div className="mb-5">
                   <p className="font-lato mb-2 text-slate-600">Tik op een begin, of schrijf meteen je eigen zin.</p>
                   <div className="flex flex-col items-start gap-2">
@@ -170,10 +172,10 @@ export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro,
                   </div>
                 </div>
               )}
-              <TekstVeld label="Jouw tip" labelVerborgen waarde={tekst} onWaarde={schrijf} min={info.min} max={info.max} rijen={5} voorbeeld="Schrijf zoals je het een vriend zou vertellen" veldRef={veld} />
+              <TekstVeld label={soort === "antwoord" ? "Jouw antwoord" : "Jouw tip"} labelVerborgen waarde={tekst} onWaarde={schrijf} min={info.min} max={info.max} rijen={5} voorbeeld="Schrijf zoals je het een vriend zou vertellen" veldRef={veld} />
             </>
           )}
-          {!eigenKnoppen && (
+          {metVerder && (
             <>
               <div aria-live="assertive">{fout && <p role="alert" className="font-lato mt-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 leading-relaxed text-red-900">{fout}</p>}</div>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">

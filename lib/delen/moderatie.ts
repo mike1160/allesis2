@@ -1,4 +1,5 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { z } from "zod";
+import { vraagClaude } from "@/lib/delen/claude";
 import { heeftZorgsignaal } from "@/lib/delen/zorgsignaal";
 
 /**
@@ -87,18 +88,11 @@ const SCHEMA = {
   additionalProperties: false,
 };
 
+const Oordeel = z.object({ oordeel: z.enum(["schoon", "twijfel", "weigeren"]), redenen: z.array(z.enum(REDENEN)), zorg: z.boolean() });
+
 async function viaAnthropic(tekst: string): Promise<Moderatie> {
-  const client = new Anthropic({ timeout: 20_000, maxRetries: 1 });
-  const antwoord = await client.messages.create({
-    model: process.env.DELEN_AI_MODEL?.trim() || "claude-opus-5-5",
-    max_tokens: 2000,
-    output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
-    system: SYSTEEM,
-    messages: [{ role: "user", content: `<bijdrage>\n${tekst}\n</bijdrage>` }],
-  });
-  if (antwoord.stop_reason === "refusal") return { uitslag: "twijfel", redenen: ["niet_beoordeeld"], zorg: false };
-  const json = antwoord.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
-  const uit = JSON.parse(json) as { oordeel: "schoon" | "twijfel" | "weigeren"; redenen: Reden[]; zorg: boolean };
+  const uit = await vraagClaude({ systeem: SYSTEEM, invoer: `<bijdrage>\n${tekst}\n</bijdrage>`, formaat: SCHEMA, schema: Oordeel, maxTokens: 2000 });
+  if (!uit) return { uitslag: "twijfel", redenen: ["niet_beoordeeld"], zorg: false };
   if (uit.zorg) return { uitslag: "weigeren", redenen: ["zorgsignaal"], zorg: true };
   return { uitslag: uit.oordeel, redenen: uit.redenen, zorg: false };
 }

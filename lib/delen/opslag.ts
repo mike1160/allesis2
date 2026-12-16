@@ -59,6 +59,14 @@ export async function antwoordenOp(vraagId: string): Promise<Bijdrage[]> {
   ) as Bijdrage[];
 }
 
+export async function aantalAntwoorden(vraagIds: string[]): Promise<Map<string, number>> {
+  const n = new Map<string, number>();
+  if (!vraagIds.length) return n;
+  const rijen = goed(await leesDb().from("delen_bijdragen").select("vraag_id").in("vraag_id", vraagIds).limit(1000)) as { vraag_id: string }[];
+  for (const r of rijen) n.set(r.vraag_id, (n.get(r.vraag_id) ?? 0) + 1);
+  return n;
+}
+
 /** Eerst hetzelfde thema, aangevuld met nieuwe bijdragen uit andere thema's. */
 export async function verwant(thema: string, zonder: string | null, max = 3): Promise<Bijdrage[]> {
   const soorten: Soort[] = ["tip", "verhaal", "brief", "wijsheid", "ingesproken"];

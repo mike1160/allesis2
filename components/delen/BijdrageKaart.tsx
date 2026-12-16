@@ -10,7 +10,7 @@ export function TeamLabel() {
 /** Aantal "Dit hielp mij". Bij nul laten we niets zien. */
 export const hielpTekst = (n: number) => (n === 1 ? "Hielp 1 keer iemand" : `Hielp ${n} keer iemand`);
 
-export default function BijdrageKaart({ b, metThema = false, kop: Kop = "h3" }: { b: Bijdrage; metThema?: boolean; kop?: "h2" | "h3" | "h4" }) {
+export default function BijdrageKaart({ b, metThema = false, onder, kop: Kop = "h3" }: { b: Bijdrage; metThema?: boolean; onder?: string; kop?: "h2" | "h3" | "h4" }) {
   const koppen: string[] = WIJSHEID_DELEN.map((d) => d.kop);
   const tekst = b.tekst.split("\n").filter((r) => r.trim() && !koppen.includes(r.trim())).join(" ");
   // Bij een korte tip is de titel het begin van de tekst zelf: dan één keer laten zien.
@@ -26,7 +26,7 @@ export default function BijdrageKaart({ b, metThema = false, kop: Kop = "h3" }: 
         <Link href={padVan(b)} className="text-inherit no-underline hover:underline">{dubbel ? kort : b.titel}</Link>
       </Kop>
       {!dubbel && kort && <p className="font-lato mt-2 leading-relaxed text-slate-700">{kort}</p>}
-      {b.aantal_hielp > 0 && <p className="font-lato mt-auto pt-4 text-sm text-slate-600">{hielpTekst(b.aantal_hielp)}</p>}
+      {(onder || b.aantal_hielp > 0) && <p className="font-lato mt-auto pt-4 text-sm text-slate-600">{onder ?? hielpTekst(b.aantal_hielp)}</p>}
     </article>
   );
 }

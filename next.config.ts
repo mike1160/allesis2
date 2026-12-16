@@ -67,6 +67,11 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      {
+        // Alleen op de inspreekpagina van Allesis Delen mag de microfoon. Deze regel staat als laatste en wint daarom.
+        source: "/delen/inspreken",
+        headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), browsing-topics=()" }],
+      },
     ];
   },
 };
