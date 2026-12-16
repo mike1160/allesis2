@@ -23,6 +23,15 @@ beforeEach(() => {
 });
 
 describe("volgende vraag", () => {
+  it("een onderwerp met eigen vragen krijgt die vragen, met kopjes boven de antwoorden", () => {
+    const thema = "huis-leegruimen";
+    const vragen = Array.from({ length: MAX_BEURTEN }, (_, i) => vasteVraag("verhaal", i, thema)!);
+    expect(vragen).not.toContain(vasteVraag("verhaal", 0));
+    for (const v of vragen) expect(v).not.toMatch(VERBODEN_VRAAG);
+    expect(vasteVraag("brief", 0, thema)).toBe(vasteVraag("brief", 0));
+    const uit = vasteTekst("verhaal", [{ vraag: vragen[0], antwoord: "een flat vol boeken" }, { vraag: vragen[1], antwoord: "" }, { vraag: "Een vraag van de AI?", antwoord: "Ja" }], thema);
+    expect(uit).toEqual({ titel: "Een flat vol boeken", tekst: "De situatie\nEen flat vol boeken.\n\nJa." });
+  });
   it("gebruikt de vraag van de AI", async () => {
     zegt({ klaar: false, vraag: "Wat deed je toen de kraan bleef lopen?" });
     expect(await volgendeVraag("verhaal", "geld", [beurt("De kraan bleef lopen")])).toEqual({ vraag: "Wat deed je toen de kraan bleef lopen?", vast: false });

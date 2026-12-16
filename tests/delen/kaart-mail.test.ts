@@ -37,7 +37,7 @@ describe("themamail", () => {
 
 describe("thema's en dagvraag", () => {
   it("heeft voor elke maand één thema en een geldig thema bij elke vraag", () => {
-    expect(THEMAS.map((t) => t.maand).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect(THEMAS.flatMap((t) => t.maand ?? []).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     for (const d of DAGVRAGEN) expect(themaVan(d.thema)).toBeTruthy();
   });
   it("wisselt om middernacht Nederlandse tijd", () => {

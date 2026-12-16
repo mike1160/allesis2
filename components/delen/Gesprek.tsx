@@ -28,7 +28,7 @@ export default function Gesprek({ aiAan }: { aiAan: boolean }) {
   const nummer = stand?.beurten.length ?? 0;
   useEffect(() => { if (nummer > 0) vraagRef.current?.focus(); }, [nummer]);
 
-  const begin = (ticket: string | null) => { setFout(""); s.setStand({ beurten: [], vraag: vasteVraag(soort, 0)!, ticket } satisfies Stand); };
+  const begin = (ticket: string | null) => { setFout(""); s.setStand({ beurten: [], vraag: vasteVraag(soort, 0, s.thema)!, ticket } satisfies Stand); };
 
   async function metAi() {
     if (!token) { setFout("De controle of je een mens bent is nog bezig. Wacht een tel en probeer het opnieuw."); return; }
@@ -41,7 +41,7 @@ export default function Gesprek({ aiAan }: { aiAan: boolean }) {
 
   /** Zet de antwoorden om in een tekst die je daarna zelf aanpast. */
   async function maakTekst(st: Stand) {
-    let uit = vasteTekst(soort, st.beurten);
+    let uit = vasteTekst(soort, st.beurten, s.thema);
     if (st.ticket) {
       setBezig(true);
       const r = await stuur<{ titel: string; tekst: string }>("interview", { actie: "schrijf", ticket: st.ticket, soort, thema: s.thema, beurten: st.beurten });
@@ -66,7 +66,7 @@ export default function Gesprek({ aiAan }: { aiAan: boolean }) {
     if (beurten.length === 2) meet(soort, "halverwege");
     if (!beurten.some((b) => b.antwoord)) { setFout("Geef eerst een kort antwoord. Een halve zin is al genoeg om op door te gaan."); return; }
 
-    let vraag = beurten.length < MAX_BEURTEN && !stoppen ? vasteVraag(soort, beurten.length) : null;
+    let vraag = beurten.length < MAX_BEURTEN && !stoppen ? vasteVraag(soort, beurten.length, s.thema) : null;
     let ticket = stand.ticket;
     if (vraag && ticket) {
       setBezig(true);

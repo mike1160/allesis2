@@ -8,7 +8,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { delenMeta } from "@/lib/delen/meta";
 import { openbareBijdragen } from "@/lib/delen/opslag";
 import { ROUTES } from "@/lib/delen/routes";
-import { DAGVRAGEN, THEMAS, themaVan, themaVanDeMaand, vraagVanDeDag } from "@/lib/delen/themas";
+import { DAGVRAGEN, HOOFDTHEMA, THEMAS, themaVan, themaVanDeMaand, vraagVanDeDag } from "@/lib/delen/themas";
 import { GEEN_BETALING } from "@/lib/delen/toestemming";
 import { SITE_URL } from "@/lib/seo-config";
 
@@ -22,6 +22,7 @@ export const metadata = delenMeta({
 export default async function DelenPagina() {
   const dag = vraagVanDeDag();
   const maand = themaVanDeMaand();
+  const hoofd = themaVan(HOOFDTHEMA)!;
   const nieuw = await openbareBijdragen({ soorten: ["tip", "verhaal", "brief", "wijsheid", "ingesproken"], max: 6 });
   const naarDag = `/delen/tip?vraag=${DAGVRAGEN.indexOf(dag)}`;
 
@@ -37,10 +38,11 @@ export default async function DelenPagina() {
             <Checklist className="mt-7" />
           </div>
           <div className="rounded-3xl bg-[#F4F8EC] p-6 md:p-9">
-            <h2 className="font-lato font-bold text-slate-700">Vraag van de dag</h2>
-            <p className="font-sora mt-2 text-[clamp(1.5rem,3.4vw,2.1rem)] font-bold leading-tight tracking-tight text-[#0b1220]">{dag.vraag}</p>
-            <Link href={naarDag} className={`${KNOP} mt-6 w-full sm:w-auto`}>Dit is mijn antwoord <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-            <p className="font-lato mt-4 text-slate-700">Liever een ander onderwerp? <Link href="/delen/tip" className={LINK}>Kies er zelf een</Link></p>
+            <h2 className="font-lato font-bold text-slate-700">Hier beginnen we mee: {hoofd.over}</h2>
+            <p className="font-sora mt-2 text-[clamp(1.5rem,3.4vw,2.1rem)] font-bold leading-tight tracking-tight text-[#0b1220]">{hoofd.vraag}</p>
+            <Link href={`/delen/tip?thema=${hoofd.slug}`} className={`${KNOP} mt-6 w-full sm:w-auto`}>Deel één tip <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+            <p className="font-lato mt-3"><Link href={`/delen/verhaal?thema=${hoofd.slug}`} className={`inline-flex min-h-[44px] items-center ${LINK}`}>Of vertel het hele verhaal in vier vragen</Link></p>
+            <p className="font-lato mt-4 border-t border-primary/25 pt-4 leading-relaxed text-slate-700">Iets anders te vertellen? Beantwoord de vraag van de dag: <Link href={naarDag} className={LINK}>{dag.vraag}</Link> Of <Link href="/delen/tip" className={LINK}>kies zelf een onderwerp</Link>.</p>
           </div>
         </section>
 

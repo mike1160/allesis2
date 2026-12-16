@@ -2,6 +2,7 @@ import type { Soort } from "@/lib/delen/soorten";
 
 /** Wie er iets aan kan hebben, per onderwerp. Zo blijft het bedankje over deze tekst gaan. */
 const VOOR_WIE: Record<string, string> = {
+  "huis-leegruimen": "Iemand staat nu met een sleutel in de hand voor een vol huis. Die weet dankzij jou beter waar te beginnen.",
   geld: "Iemand die net zijn eerste loon kreeg, of voor het eerst rood staat, kan hier morgen iets aan hebben.",
   "vriendschap-en-liefde": "Ergens loopt iemand al een week rond met een gesprek dat maar niet wil beginnen. Dit kan helpen.",
   ondernemen: "Iemand schrijft nu de eerste offerte en twijfelt over elk bedrag. Die heeft iets aan jouw praktijk.",

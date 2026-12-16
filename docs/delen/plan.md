@@ -39,6 +39,10 @@ We kiezen **`/delen`**. Allesis blijft in beide gevallen dezelfde verwerkingsver
 
 Eén tabel `delen_bijdragen` voor alle soorten (tip, verhaal, brief, wijsheid, ingesproken, vraag, antwoord). Zo lopen controle, toestemming en intrekken altijd via hetzelfde pad. Daarnaast: toestemmingen, meldingen, auditlog, exports met exportregels, geaggregeerde meting en themamail-aanmeldingen. Schrijven gaat alleen via functies die uitsluitend de service role mag aanroepen. De anonieme rol leest alleen goedgekeurde én openbare rijen, en alleen de openbare kolommen.
 
+## Hoofdonderwerp: een huis leegruimen
+
+Gekozen door Mike op 16 december 2026. Het staat vooraan op `/delen` en heeft vier eigen vragen (situatie, aanpak, tijd en kosten, wat nu anders), zodat verhalen onderling te vergelijken zijn. De vragen staan bij het thema in `lib/delen/themas.ts`; een ander hoofdonderwerp kiezen is daar `HOOFDTHEMA` aanpassen. De andere thema's blijven bestaan. De onderwerppagina verwijst naar de ontruimingsdienst van Allesis, met erbij dat die betaald is en losstaat van het delen.
+
 ## Aannames
 
 - De bezoeker wordt hier met "je" aangesproken, zoals in de opdracht. De rest van de site gebruikt "u".

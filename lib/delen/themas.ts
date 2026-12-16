@@ -3,8 +3,8 @@ export type Thema = {
   naam: string;
   /** Voor in een zin: "tips over …" */
   over: string;
-  /** Maandthema in deze maanden (1 = januari). */
-  maand: number;
+  /** Maandthema in deze maand (1 = januari). Het hoofdonderwerp heeft er geen: dat staat altijd vooraan. */
+  maand?: number;
   kort: string;
   vraag: string;
   inleiding: string[];
@@ -12,9 +12,40 @@ export type Thema = {
   starters: [string, string, string];
   /** Doel voor "samen verzamelen". Wordt alleen getoond met het echte aantal erbij. */
   doel: number;
+  /** Vaste vragen voor het hele verhaal, met het kopje dat boven het antwoord komt. Precies vier. */
+  stappen?: { kop: string; vraag: string }[];
+  /** Dingen die iemand moet weten voordat hij begint. */
+  letOp?: string[];
+  /** Een betaalde dienst van Allesis die hierbij past. Staat los van het delen, en dat zeggen we erbij. */
+  dienst?: { kop: string; tekst: string; pad: string; knop: string };
 };
 
+/** Het onderwerp waar we mee beginnen. Staat vooraan op /delen. */
+export const HOOFDTHEMA = "huis-leegruimen";
+
 export const THEMAS: Thema[] = [
+  {
+    slug: HOOFDTHEMA, naam: "Een huis leegruimen", over: "een huis leegruimen", doel: 100,
+    kort: "Na een overlijden, een verhuizing of een verkoop",
+    vraag: "Wat had je willen weten voordat je een huis leegruimde?",
+    inleiding: [
+      "Een heel huis leegmaken doe je meestal maar een of twee keer, en vaak op een moment dat je hoofd er niet naar staat. Waar begin je, wat bewaar je, en wie haalt die kast van drie hoog naar beneden?",
+      "Op deze pagina verzamelen we hoe anderen het aanpakten, hoeveel tijd het kostte en wat ze nu anders zouden doen.",
+    ],
+    starters: ["Begin met ", "Gooi nooit meteen weg: ", "Wat veel meer tijd kostte dan ik dacht: "],
+    stappen: [
+      { kop: "De situatie", vraag: "Wat moest er leeg, en wat maakte het lastig?" },
+      { kop: "De aanpak", vraag: "Waar begon je, en hoe koos je wat weg mocht?" },
+      { kop: "Tijd en kosten", vraag: "Hoeveel tijd en geld kostte het ongeveer?" },
+      { kop: "Wat ik nu anders zou doen", vraag: "Wat zou je nu anders doen?" },
+    ],
+    letOp: [
+      "Gaat het om een erfenis en heb je nog niet besloten of je die aanvaardt? Vraag een notaris wat je al mag doen, voordat je spullen verkoopt, weggeeft of meeneemt.",
+      "Leg papieren, sleutels en foto's eerst apart. Die kun je later altijd nog weggooien.",
+      "Schrijf je er hier over, noem dan geen namen of adressen. Ook niet die van familie of van een bedrijf.",
+    ],
+    dienst: { kop: "Lukt het niet alleen?", tekst: "Allesis verzorgt ook woningontruimingen, in Amsterdam en omgeving. Dat is een betaalde dienst en staat los van wat je hier deelt.", pad: "/dienstverlening", knop: "Bekijk de ontruiming" },
+  },
   {
     slug: "geld", naam: "Geld: wat niemand je leert", over: "geld", maand: 1, doel: 100,
     kort: "Sparen, uitgeven, schulden en spijt",
@@ -153,36 +184,42 @@ export function themaVanDeMaand(nu = new Date()): Thema {
 
 /** Vraag van de dag. Kort, en te beantwoorden in één tip. */
 export const DAGVRAGEN: { vraag: string; thema: string }[] = [
+  { vraag: "Waar begin je als een heel huis leeg moet?", thema: HOOFDTHEMA },
   { vraag: "Wat is het beste advies dat je ooit negeerde?", thema: "opnieuw-beginnen" },
   { vraag: "Welke aankoop was achteraf elke euro waard?", thema: "geld" },
   { vraag: "Wat vertel je iemand op de eerste werkdag?", thema: "eerste-baan" },
   { vraag: "Hoe maak jij het goed na een ruzie?", thema: "vriendschap-en-liefde" },
   { vraag: "Welke klus doe je nooit meer zelf?", thema: "huis-en-klussen" },
   { vraag: "Wat neem je altijd mee op reis, en waarom?", thema: "onderweg" },
+  { vraag: "Wat gooide je bij het opruimen te snel weg?", thema: HOOFDTHEMA },
   { vraag: "Waar maakte je je als ouder veel te druk over?", thema: "opvoeden" },
   { vraag: "Hoe zeg je nee zonder gedoe?", thema: "werk" },
   { vraag: "Welke digitale valkuil zag je net op tijd?", thema: "online" },
   { vraag: "Wat had je niet hoeven meeverhuizen?", thema: "verhuizen" },
   { vraag: "Hoe leerde je iets dat maar niet wilde lukken?", thema: "leren" },
   { vraag: "Wat zou je vandaag anders doen in je eerste jaar als ondernemer?", thema: "ondernemen" },
+  { vraag: "Hoe verdeel je spullen in de familie zonder ruzie?", thema: HOOFDTHEMA },
   { vraag: "Welke kleine gewoonte leverde je het meeste op?", thema: "geld" },
   { vraag: "Wat zei iemand ooit tegen je dat je nog steeds helpt?", thema: "opnieuw-beginnen" },
   { vraag: "Waaraan merk je dat een vriendschap echt is?", thema: "vriendschap-en-liefde" },
   { vraag: "Welke vraag moet je bij een sollicitatie altijd zelf stellen?", thema: "eerste-baan" },
   { vraag: "Waar kijk jij als eerste naar bij een bezichtiging?", thema: "huis-en-klussen" },
   { vraag: "Wat ging er mis op reis, en wat leerde je ervan?", thema: "onderweg" },
+  { vraag: "Welke papieren bewaar je altijd als je een huis leegruimt?", thema: HOOFDTHEMA },
   { vraag: "Wat werkt bij kinderen die niet willen slapen?", thema: "opvoeden" },
   { vraag: "Hoe houd jij een vergadering kort?", thema: "werk" },
   { vraag: "Hoe bewaar jij je foto's zodat je ze nooit kwijtraakt?", thema: "online" },
   { vraag: "Wanneer voelde een nieuwe plek voor het eerst als thuis?", thema: "verhuizen" },
   { vraag: "Wat had je willen weten voor je studiekeuze?", thema: "leren" },
   { vraag: "Welke klant had je beter kunnen weigeren, en waaraan zag je dat?", thema: "ondernemen" },
+  { vraag: "Wat doe je met spullen waar niemand plek voor heeft?", thema: HOOFDTHEMA },
   { vraag: "Waar geef je bewust geen geld meer aan uit?", thema: "geld" },
   { vraag: "Wat hielp je op een dag dat niets meezat?", thema: "opnieuw-beginnen" },
   { vraag: "Hoe blijf je bevriend met iemand die ver weg woont?", thema: "vriendschap-en-liefde" },
   { vraag: "Wat leerde je van je slechtste bijbaantje?", thema: "eerste-baan" },
   { vraag: "Welk gereedschap zou iedereen in huis moeten hebben?", thema: "huis-en-klussen" },
   { vraag: "Welke plek viel mee terwijl je er niets van verwachtte?", thema: "onderweg" },
+  { vraag: "Wat kostte bij het leegruimen van een huis meer tijd dan je dacht?", thema: HOOFDTHEMA },
   { vraag: "Hoe praat je met een puber die niet wil praten?", thema: "opvoeden" },
   { vraag: "Wanneer wist je dat je van baan moest wisselen?", thema: "werk" },
   { vraag: "Wat leg jij je ouders uit over internet?", thema: "online" },

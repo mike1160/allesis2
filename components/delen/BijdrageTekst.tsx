@@ -1,8 +1,8 @@
-import { WIJSHEID_DELEN, type Soort } from "@/lib/delen/soorten";
+import { TEKST_KOPPEN, type Soort } from "@/lib/delen/soorten";
 
 /** Toont de tekst als gewone alinea's. Links of opmaak van de schrijver worden nooit uitgevoerd. */
 export default function BijdrageTekst({ soort, tekst }: { soort: Soort; tekst: string }) {
-  const koppen: string[] = soort === "wijsheid" ? WIJSHEID_DELEN.map((d) => d.kop) : [];
+  const koppen: string[] = soort === "wijsheid" || soort === "verhaal" ? TEKST_KOPPEN : [];
   return (
     <div className="font-lato space-y-5 text-lg leading-relaxed text-[#0b1220] md:text-xl md:leading-relaxed">
       {tekst.split(/\n{2,}/).map((blok, i) => {

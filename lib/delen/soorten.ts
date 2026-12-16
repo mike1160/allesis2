@@ -1,3 +1,5 @@
+import { THEMAS } from "@/lib/delen/themas";
+
 /** De soorten bijdragen. Alles loopt door dezelfde controle, toestemming en intrekking. */
 export const SOORTEN = ["tip", "verhaal", "brief", "wijsheid", "ingesproken", "vraag", "antwoord"] as const;
 export type Soort = (typeof SOORTEN)[number];
@@ -22,6 +24,9 @@ export const WIJSHEID_DELEN = [
   { id: "tip", kop: "Mijn tip", vraag: "Wat zou je een vriend vertellen?", hulp: "Maak het zo concreet als je kunt." },
 ] as const;
 
+/** Regels die we zelf als kopje boven een stuk tekst zetten. Ze horen niet in een titel, kaart of samenvatting. */
+export const TEKST_KOPPEN: string[] = [...WIJSHEID_DELEN.map((d) => d.kop), ...THEMAS.flatMap((t) => t.stappen?.map((s) => s.kop) ?? [])];
+
 export type WijsheidVelden = Record<(typeof WIJSHEID_DELEN)[number]["id"], string>;
 
 export function wijsheidTekst(v: WijsheidVelden): string {
@@ -31,8 +36,7 @@ export function wijsheidTekst(v: WijsheidVelden): string {
 /** Een titel uit de eerste zin, afgekapt op een heel woord. */
 export function titelUit(tekst: string, max = 80): string {
   const regels = tekst.split("\n").map((r) => r.trim()).filter(Boolean);
-  const koppen: string[] = WIJSHEID_DELEN.map((d) => d.kop);
-  const eerste = (regels.find((r) => !koppen.includes(r)) ?? "").match(/^.*?[.!?](?=\s|$)|^.+$/)?.[0] ?? "";
+  const eerste = (regels.find((r) => !TEKST_KOPPEN.includes(r)) ?? "").match(/^.*?[.!?](?=\s|$)|^.+$/)?.[0] ?? "";
   const zin = eerste.replace(/\.$/, "").trim();
   if (zin.length <= max) return zin;
   const kort = zin.slice(0, max - 1);

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SOORT_INFO, padVan, titelUit, WIJSHEID_DELEN } from "@/lib/delen/soorten";
+import { SOORT_INFO, padVan, titelUit, TEKST_KOPPEN } from "@/lib/delen/soorten";
 import { themaVan } from "@/lib/delen/themas";
 import type { Bijdrage } from "@/lib/delen/opslag";
 
@@ -11,7 +11,7 @@ export function TeamLabel() {
 export const hielpTekst = (n: number) => (n === 1 ? "Hielp 1 keer iemand" : `Hielp ${n} keer iemand`);
 
 export default function BijdrageKaart({ b, metThema = false, onder, kop: Kop = "h3" }: { b: Bijdrage; metThema?: boolean; onder?: string; kop?: "h2" | "h3" | "h4" }) {
-  const koppen: string[] = WIJSHEID_DELEN.map((d) => d.kop);
+  const koppen: string[] = TEKST_KOPPEN;
   const tekst = b.tekst.split("\n").filter((r) => r.trim() && !koppen.includes(r.trim())).join(" ");
   // Bij een korte tip is de titel het begin van de tekst zelf: dan één keer laten zien.
   const dubbel = b.titel === titelUit(b.tekst) || tekst.startsWith(b.titel.replace(/…$/, ""));

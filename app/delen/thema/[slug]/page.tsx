@@ -52,6 +52,25 @@ export default async function ThemaPagina({ params }: Props) {
           {aantal > 0 && <Doel aantal={aantal} doel={t.doel} over={t.over} />}
         </div>
 
+        {(t.stappen || t.letOp) && (
+          <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
+            {t.stappen && (
+              <section className="rounded-3xl bg-[#F4F8EC] p-6 md:p-9" aria-labelledby="verhaal">
+                <h2 id="verhaal" className={KOP2}>Vertel het hele verhaal</h2>
+                <p className="font-lato mt-3 text-lg leading-relaxed text-slate-700">We stellen je vier vragen. Een paar zinnen per antwoord is genoeg, en overslaan mag.</p>
+                <ol className="font-lato mt-5 list-decimal space-y-2 pl-5 text-lg leading-relaxed text-[#0b1220]">{t.stappen.map((s) => <li key={s.kop} className="pl-1">{s.vraag}</li>)}</ol>
+                <Link href={`/delen/verhaal?thema=${t.slug}`} className={`${KNOP} mt-7`}>Begin met vraag 1</Link>
+              </section>
+            )}
+            {t.letOp && (
+              <section aria-labelledby="let-op" className="lg:py-9">
+                <h2 id="let-op" className={KOP2}>Voordat je begint</h2>
+                <ul className="font-lato mt-4 divide-y divide-slate-200 border-y border-slate-200 text-lg leading-relaxed text-slate-700">{t.letOp.map((r) => <li key={r} className="py-4">{r}</li>)}</ul>
+              </section>
+            )}
+          </div>
+        )}
+
         {top.length > 0 && (
           <section className="mt-14" aria-labelledby="top">
             <h2 id="top" className={KOP2}>Meest behulpzaam</h2>
@@ -66,6 +85,13 @@ export default async function ThemaPagina({ params }: Props) {
             <p className="font-lato mt-3 max-w-2xl text-lg leading-relaxed text-slate-700">Hier staat nog niets, en dat zeggen we liever dan dat we iets verzinnen. De eerste tip over {t.over} kan die van jou zijn.</p>
           )}
         </section>
+        {t.dienst && (
+          <section className="mt-14 max-w-2xl" aria-labelledby="dienst">
+            <h2 id="dienst" className={KOP2}>{t.dienst.kop}</h2>
+            <p className="font-lato mt-3 text-lg leading-relaxed text-slate-700">{t.dienst.tekst}</p>
+            <Link href={t.dienst.pad} className={`font-lato mt-2 inline-flex min-h-[44px] items-center text-lg ${LINK}`}>{t.dienst.knop}</Link>
+          </section>
+        )}
         <nav className="mt-14 border-t border-slate-200 pt-8" aria-label="Andere onderwerpen">
           <h2 className="font-sora text-lg font-bold text-[#0b1220]">Andere onderwerpen</h2>
           <ul className="font-lato mt-3 flex flex-wrap gap-x-6">
