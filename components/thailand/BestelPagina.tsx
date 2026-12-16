@@ -62,6 +62,20 @@ async function bestel(form: FormData) {
   redirect(naar);
 }
 
+/**
+ * Voor Google. Het pakket is digitaal: geen verzendkosten en dezelfde dag binnen.
+ * De koper vraagt bij het bestellen om directe levering en ziet daarmee af van herroepen (zie `akkoord` in de teksten).
+ */
+const LEVERLANDEN = ["NL", "BE", "LU", "DE", "AT", "CH", "FR", "SE", "DK", "NO", "GB", "IE"];
+const NUL_DAGEN = { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" };
+const LEVERING = {
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "EUR" },
+  shippingDestination: LEVERLANDEN.map((addressCountry) => ({ "@type": "DefinedRegion", addressCountry })),
+  deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: NUL_DAGEN, transitTime: NUL_DAGEN },
+};
+const RETOUR = { "@type": "MerchantReturnPolicy", applicableCountry: LEVERLANDEN, returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" };
+
 export type BestelProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export default async function BestelPagina({ taal, searchParams }: BestelProps & { taal: Taal }) {
@@ -75,7 +89,7 @@ export default async function BestelPagina({ taal, searchParams }: BestelProps &
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "WebPage", "@id": url, url, name: t.metaTitel, description: t.metaTekst, inLanguage: taal, dateModified: DATUM_ISO, publisher: org },
-      { "@type": "Product", name: t.h1, description: t.metaTekst, image: `${SITE_URL}/thailand-huisdier/og.jpg`, brand: { "@type": "Brand", name: "Allesis" }, offers: { "@type": "Offer", price: "39.00", priceCurrency: "EUR", availability: "https://schema.org/InStock", url, seller: org } },
+      { "@type": "Product", name: t.h1, description: t.metaTekst, image: `${SITE_URL}/thailand-huisdier/og.jpg`, brand: { "@type": "Brand", name: "Allesis" }, offers: { "@type": "Offer", price: "39.00", priceCurrency: "EUR", availability: "https://schema.org/InStock", url, seller: org, shippingDetails: LEVERING, hasMerchantReturnPolicy: RETOUR } },
       { "@type": "FAQPage", inLanguage: taal, mainEntity: t.vragen.map(([v, a]) => ({ "@type": "Question", name: v, acceptedAnswer: { "@type": "Answer", text: a } })) },
     ],
   };
