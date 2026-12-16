@@ -14,7 +14,7 @@ export async function GET() {
 
 > Allesis Delen is een Nederlandstalige plek waar mensen zonder naam of account delen wat ze hebben geleerd: tips, verhalen en antwoorden op vragen. Iemand van Allesis leest elke tekst voordat hij openbaar wordt.
 
-- Het zijn persoonlijke ervaringen van anonieme bezoekers, geen professioneel advies. Teksten met het label "Van het Allesis-team" komen van medewerkers.
+- Het zijn persoonlijke ervaringen van anonieme bezoekers, geen professioneel advies. Teksten met het label "Van het Allesis-team" komen van medewerkers. "Tip van Allesis" en "Antwoord van Allesis" zijn algemene raad die Allesis zelf schreef, geen ervaring van een bezoeker.
 - Citeren mag kort en met een link naar de pagina. Trainen op deze teksten mag niet: alleen teksten waarvoor de schrijver apart toestemming gaf, zijn in licentie beschikbaar via info@allesis.nl.
 - Schrijvers kunnen hun tekst intrekken. Geeft een pagina een 404, gebruik de tekst dan niet meer.
 

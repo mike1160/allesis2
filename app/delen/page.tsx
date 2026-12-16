@@ -4,12 +4,14 @@ import BijdrageKaart from "@/components/delen/BijdrageKaart";
 import Checklist from "@/components/delen/Checklist";
 import MeetBezoek from "@/components/delen/MeetBezoek";
 import { KNOP, KOP1, KOP2, LINK, PAGINA } from "@/components/delen/stijl";
+import VoorbeeldKaart from "@/components/delen/VoorbeeldKaart";
 import JsonLd from "@/components/seo/JsonLd";
 import { delenMeta } from "@/lib/delen/meta";
 import { openbareBijdragen } from "@/lib/delen/opslag";
 import { ROUTES } from "@/lib/delen/routes";
 import { DAGVRAGEN, HOOFDTHEMA, THEMAS, themaVan, themaVanDeMaand, vraagVanDeDag } from "@/lib/delen/themas";
 import { GEEN_BETALING } from "@/lib/delen/toestemming";
+import { keuzeVoorbeelden } from "@/lib/delen/voorbeelden";
 import { SITE_URL } from "@/lib/seo-config";
 
 export const revalidate = 300;
@@ -18,6 +20,9 @@ export const metadata = delenMeta({
   titel: "Allesis Delen: deel wat jij hebt geleerd",
   omschrijving: "Deel een tip of ervaring waar een ander iets aan heeft. Zonder account, naam of e-mailadres. Jij kiest wat er met je tekst mag gebeuren.",
 });
+
+/** Onderwerpen waarvan we op de startpagina een eigen tip laten zien. */
+const VOORAAN = [HOOFDTHEMA, "online", "geld", "leren", "opvoeden", "verhuizen"];
 
 export default async function DelenPagina() {
   const dag = vraagVanDeDag();
@@ -67,12 +72,12 @@ export default async function DelenPagina() {
         )}
 
         <section className="mt-20" aria-labelledby="nieuw">
-          <h2 id="nieuw" className={KOP2}>Pas gedeeld</h2>
-          {nieuw.length ? (
+          <h2 id="nieuw" className={KOP2}>{nieuw.length ? "Pas gedeeld" : "Hier heb je vandaag al iets aan"}</h2>
+          {nieuw.length > 0 && (
             <ul className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{nieuw.map((b) => <li key={b.id}><BijdrageKaart b={b} metThema /></li>)}</ul>
-          ) : (
-            <p className="font-lato mt-3 max-w-2xl text-lg leading-relaxed text-slate-700">Nog niets. We zijn net begonnen en verzinnen geen verhalen om het voller te laten lijken. Die van jou kan de eerste zijn.</p>
           )}
+          <p className="font-lato mt-3 max-w-2xl text-lg leading-relaxed text-slate-700">Deze tips komen van Allesis zelf. Weet jij het beter, of heb je er nog een? <Link href="/delen/tip" className={LINK}>Zet de jouwe erbij</Link>.</p>
+          <ul className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{keuzeVoorbeelden(VOORAAN).map((v) => <li key={v.thema}><VoorbeeldKaart v={v} thema={v.thema} /></li>)}</ul>
         </section>
 
         <section className="mt-20 grid gap-10 lg:grid-cols-[1fr_1.4fr]" aria-labelledby="themas">

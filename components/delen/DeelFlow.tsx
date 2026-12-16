@@ -6,6 +6,7 @@ import Klaar, { type Ontvangst } from "@/components/delen/Klaar";
 import { meet, stuur } from "@/components/delen/meet";
 import { SchrijfContext } from "@/components/delen/schrijf";
 import { KNOP, KNOP_STIL, KOP1 } from "@/components/delen/stijl";
+import SchrijfVoorbeeld from "@/components/delen/SchrijfVoorbeeld";
 import TekstVeld from "@/components/delen/TekstVeld";
 import ToestemmingStap from "@/components/delen/ToestemmingStap";
 import ZorgKaart from "@/components/delen/ZorgKaart";
@@ -192,6 +193,7 @@ export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro,
               </div>
             </>
           )}
+          <SchrijfVoorbeeld soort={soort} thema={thema} />
           <Checklist tekst={`${titel}\n${tekst}`} className="mt-8 border-t border-slate-200 pt-6" />
         </div>
       )}

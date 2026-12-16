@@ -6,11 +6,13 @@ import Kruimels from "@/components/delen/Kruimels";
 import MeetBezoek from "@/components/delen/MeetBezoek";
 import Doel from "@/components/delen/Doel";
 import { KNOP, KOP1, KOP2, LINK, PAGINA } from "@/components/delen/stijl";
+import VoorbeeldKaart from "@/components/delen/VoorbeeldKaart";
 import JsonLd from "@/components/seo/JsonLd";
 import { delenMeta } from "@/lib/delen/meta";
 import { aantalOpenbaar, openbareBijdragen } from "@/lib/delen/opslag";
 import { kruimels } from "@/lib/delen/schema-org";
 import { THEMAS, THEMA_SLUGS, themaVan } from "@/lib/delen/themas";
+import { VOORBEELDEN } from "@/lib/delen/voorbeelden";
 import { SITE_URL } from "@/lib/seo-config";
 
 export const revalidate = 300;
@@ -78,12 +80,12 @@ export default async function ThemaPagina({ params }: Props) {
           </section>
         )}
         <section className="mt-14" aria-labelledby="nieuw">
-          <h2 id="nieuw" className={KOP2}>{nieuw.length ? "Alle tips en ervaringen" : "Nog leeg"}</h2>
-          {nieuw.length ? (
+          <h2 id="nieuw" className={KOP2}>{nieuw.length ? "Alle tips en ervaringen" : `Drie tips over ${t.over}`}</h2>
+          {nieuw.length > 0 && (
             <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{nieuw.filter((b) => !topIds.has(b.id)).map((b) => <li key={b.id}><BijdrageKaart b={b} /></li>)}</ul>
-          ) : (
-            <p className="font-lato mt-3 max-w-2xl text-lg leading-relaxed text-slate-700">Hier staat nog niets, en dat zeggen we liever dan dat we iets verzinnen. De eerste tip over {t.over} kan die van jou zijn.</p>
           )}
+          <p className="font-lato mt-3 max-w-2xl text-lg leading-relaxed text-slate-700">Deze tips komen van Allesis zelf. Heb jij het meegemaakt? Dan is jouw tip nog meer waard. <Link href={`/delen/tip?thema=${t.slug}`} className={LINK}>Zet hem erbij</Link>.</p>
+          <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{(VOORBEELDEN[t.slug] ?? []).map((v) => <li key={v.titel}><VoorbeeldKaart v={v} /></li>)}</ul>
         </section>
         {t.dienst && (
           <section className="mt-14 max-w-2xl" aria-labelledby="dienst">
