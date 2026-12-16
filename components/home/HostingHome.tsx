@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import CookieConsent from "@/components/CookieConsent";
 import LiveBalk from "@/components/home/LiveBalk";
+import Voorbeeldwinkel from "@/components/home/Voorbeeldwinkel";
 import { HOME_FAQ } from "@/lib/faq-data";
 import { BACKUP_UITLEG, DEFINITIE, HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
 import { GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website";
@@ -288,6 +289,8 @@ export default function HostingHome() {
           </p>
         </div>
       </section>
+
+      <Voorbeeldwinkel />
 
       {/* Hoe het werkt */}
       <section className="border-y border-slate-200 bg-slate-50 px-6 py-20 md:px-10 md:py-24">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BrancheHero from "@/components/BrancheHero";
 import FAQGrid from "@/components/FAQGrid";
 import BrancheCTA from "@/components/BrancheCTA";
+import Voorbeeldwinkel from "@/components/home/Voorbeeldwinkel";
 import FeatureGrid from "@/components/FeatureGrid";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
@@ -30,6 +31,7 @@ export default function WebshopPage() {
         foto="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=75"
         gradient="from-violet-900 via-violet-800/80 to-violet-700/20"
       />
+      <Voorbeeldwinkel />
       <FeatureGrid
         titel="Wat zit er in uw webshop?"
         gradient="from-violet-900/90 via-violet-900/50 to-transparent"
