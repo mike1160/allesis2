@@ -7,6 +7,7 @@ import BijdrageTekst from "@/components/delen/BijdrageTekst";
 import Kruimels from "@/components/delen/Kruimels";
 import MeetBezoek from "@/components/delen/MeetBezoek";
 import MeldKnop from "@/components/delen/MeldKnop";
+import ReactieKnoppen from "@/components/delen/ReactieKnoppen";
 import { KNOP, KOP1, KOP2, LINK, PAGINA } from "@/components/delen/stijl";
 import JsonLd from "@/components/seo/JsonLd";
 import { INDEX_DREMPEL } from "@/lib/delen/kwaliteit";
@@ -14,6 +15,7 @@ import { delenMeta } from "@/lib/delen/meta";
 import { bijdrageOpId, bijdrageOpSlug, verwant } from "@/lib/delen/opslag";
 import { bijdrageSchema, kruimels } from "@/lib/delen/schema-org";
 import { padVan, SOORT_INFO, titelUit } from "@/lib/delen/soorten";
+import { SITE_URL } from "@/lib/seo-config";
 import { themaVan } from "@/lib/delen/themas";
 
 export const revalidate = 300;
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return { title: "Niet gevonden", robots: { index: false } };
   const { b, vraag } = r;
   // Een antwoord hoort bij zijn vraag: die pagina is dan het origineel.
-  return delenMeta({ pad: vraag ? padVan(vraag) : padVan(b), titel: b.titel, omschrijving: kort(b.tekst), index: !b.vraag_id && b.kwaliteit >= INDEX_DREMPEL, type: "article" });
+  return delenMeta({ pad: vraag ? padVan(vraag) : padVan(b), titel: b.titel, omschrijving: kort(b.tekst), index: !b.vraag_id && b.kwaliteit >= INDEX_DREMPEL, type: "article", afbeelding: `${SITE_URL}/delen/og/${b.slug}` });
 }
 
 export default async function ErvaringPagina({ params }: Props) {
@@ -66,6 +68,7 @@ export default async function ErvaringPagina({ params }: Props) {
             {b.herkomst === "team" ? "Geschreven door het Allesis-team" : "Gedeeld zonder naam"}, op <time dateTime={b.gepubliceerd_op}>{new Date(b.gepubliceerd_op).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Amsterdam" })}</time>
           </p>
         </article>
+        <div className="mt-8"><ReactieKnoppen id={b.id} aantallen={{ hielp: b.aantal_hielp, herken: b.aantal_herken, dank: b.aantal_dank }} /></div>
         <div className="mt-4"><MeldKnop id={b.id} /></div>
         <p className="font-lato mt-2 text-sm leading-relaxed text-slate-600">Dit is een persoonlijke ervaring, geen professioneel advies.</p>
 

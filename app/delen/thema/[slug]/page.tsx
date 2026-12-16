@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import BijdrageKaart from "@/components/delen/BijdrageKaart";
 import Kruimels from "@/components/delen/Kruimels";
 import MeetBezoek from "@/components/delen/MeetBezoek";
+import Doel from "@/components/delen/Doel";
 import { KNOP, KOP1, KOP2, LINK, PAGINA } from "@/components/delen/stijl";
 import JsonLd from "@/components/seo/JsonLd";
 import { delenMeta } from "@/lib/delen/meta";
-import { openbareBijdragen } from "@/lib/delen/opslag";
+import { aantalOpenbaar, openbareBijdragen } from "@/lib/delen/opslag";
 import { kruimels } from "@/lib/delen/schema-org";
 import { THEMAS, THEMA_SLUGS, themaVan } from "@/lib/delen/themas";
 import { SITE_URL } from "@/lib/seo-config";
@@ -20,15 +21,16 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = themaVan((await params).slug);
   if (!t) return { title: "Niet gevonden", robots: { index: false } };
-  return delenMeta({ pad: `/delen/thema/${t.slug}`, titel: `${t.naam}: tips en ervaringen`, omschrijving: `${t.kort}. Lees wat anderen leerden over ${t.over}, en deel zelf een tip zonder naam of account.` });
+  return delenMeta({ pad: `/delen/thema/${t.slug}`, titel: `${t.naam}: tips en ervaringen`, omschrijving: `${t.kort}. Lees wat anderen leerden over ${t.over}, en deel zelf een tip zonder naam of account.`, afbeelding: `${SITE_URL}/delen/og/thema-${t.slug}` });
 }
 
 export default async function ThemaPagina({ params }: Props) {
   const t = themaVan((await params).slug);
   if (!t) notFound();
-  const [nieuw, top] = await Promise.all([
+  const [nieuw, top, aantal] = await Promise.all([
     openbareBijdragen({ thema: t.slug, soorten: ["tip", "verhaal", "brief", "wijsheid", "ingesproken"], max: 60 }),
     openbareBijdragen({ thema: t.slug, soorten: ["tip", "verhaal", "brief", "wijsheid", "ingesproken"], volgorde: "behulpzaam", max: 3 }),
+    aantalOpenbaar(t.slug),
   ]);
   const topIds = new Set(top.map((b) => b.id));
   const i = THEMA_SLUGS.indexOf(t.slug);
@@ -47,6 +49,7 @@ export default async function ThemaPagina({ params }: Props) {
           <h1 className={KOP1}>{t.naam}</h1>
           {t.inleiding.map((p) => <p key={p} className="font-lato mt-5 text-lg leading-relaxed text-slate-700">{p}</p>)}
           <Link href={`/delen/tip?thema=${t.slug}`} className={`${KNOP} mt-7`}>Deel jouw tip over {t.over}</Link>
+          {aantal > 0 && <Doel aantal={aantal} doel={t.doel} over={t.over} />}
         </div>
 
         {top.length > 0 && (

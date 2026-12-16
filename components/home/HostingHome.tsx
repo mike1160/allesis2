@@ -1,3 +1,4 @@
+import VraagVanDeDag from "@/components/delen/VraagVanDeDag";
 import CaseKaart from "@/components/branche/CaseKaart";
 import { CASES, CASE_VOLGORDE } from "@/lib/klantcases";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
@@ -459,6 +460,8 @@ export default function HostingHome() {
           </div>
         </div>
       </section>
+
+      <VraagVanDeDag />
 
       {/* Meer diensten + gratis checks */}
       <section className="px-6 py-20 md:px-10 md:py-24">

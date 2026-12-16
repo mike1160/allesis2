@@ -59,6 +59,14 @@ export async function antwoordenOp(vraagId: string): Promise<Bijdrage[]> {
   ) as Bijdrage[];
 }
 
+/** Het echte aantal openbare ervaringen, zonder vragen. Met thema: alleen dat onderwerp. */
+export async function aantalOpenbaar(thema?: string): Promise<number> {
+  let q = leesDb().from("delen_bijdragen").select("id", { count: "exact", head: true }).neq("soort", "vraag");
+  if (thema) q = q.eq("thema", thema);
+  const { count, error } = await q;
+  return error ? 0 : (count ?? 0);
+}
+
 export async function aantalAntwoorden(vraagIds: string[]): Promise<Map<string, number>> {
   const n = new Map<string, number>();
   if (!vraagIds.length) return n;

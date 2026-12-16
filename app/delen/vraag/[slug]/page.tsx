@@ -6,6 +6,7 @@ import { TeamLabel } from "@/components/delen/BijdrageKaart";
 import Kruimels from "@/components/delen/Kruimels";
 import MeetBezoek from "@/components/delen/MeetBezoek";
 import MeldKnop from "@/components/delen/MeldKnop";
+import ReactieKnoppen from "@/components/delen/ReactieKnoppen";
 import { KNOP, KOP1, KOP2, LINK, PAGINA } from "@/components/delen/stijl";
 import JsonLd from "@/components/seo/JsonLd";
 import { INDEX_DREMPEL } from "@/lib/delen/kwaliteit";
@@ -13,6 +14,7 @@ import { delenMeta } from "@/lib/delen/meta";
 import { antwoordenOp, bijdrageOpSlug } from "@/lib/delen/opslag";
 import { kruimels, vraagSchema } from "@/lib/delen/schema-org";
 import { padVan } from "@/lib/delen/soorten";
+import { SITE_URL } from "@/lib/seo-config";
 import { themaVan } from "@/lib/delen/themas";
 
 export const revalidate = 300;
@@ -30,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { v, antwoorden } = r;
   const begin = (antwoorden[0]?.tekst ?? v.tekst).replace(/\s+/g, " ").slice(0, 150);
   return delenMeta({
-    pad: padVan(v), titel: v.titel, type: "article",
+    pad: padVan(v), titel: v.titel, type: "article", afbeelding: `${SITE_URL}/delen/og/${v.slug}`,
     omschrijving: begin || `Een vraag over ${themaVan(v.thema)?.over}. Weet jij het antwoord?`,
     // Pas in zoekmachines als er een antwoord staat waar een ander iets aan heeft.
     index: antwoorden.some((a) => a.kwaliteit >= INDEX_DREMPEL),
@@ -66,6 +68,7 @@ export default async function VraagPagina({ params }: Props) {
               <li key={a.id} id={a.slug} className="scroll-mt-28 border-l-4 border-primary/40 pl-5 md:pl-7">
                 {a.herkomst === "team" && <div className="mb-3"><TeamLabel /></div>}
                 <p className="font-lato whitespace-pre-line break-words text-lg leading-relaxed text-[#0b1220]">{a.tekst}</p>
+                <div className="mt-4"><ReactieKnoppen id={a.id} aantallen={{ hielp: a.aantal_hielp, herken: a.aantal_herken, dank: a.aantal_dank }} /></div>
                 <MeldKnop id={a.id} />
               </li>
             ))}

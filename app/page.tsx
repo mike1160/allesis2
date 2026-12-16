@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   },
 };
 
+/** Elk uur opnieuw, voor de vraag van de dag. */
+export const revalidate = 3600;
+
 export default function Home() {
   return (
     <>

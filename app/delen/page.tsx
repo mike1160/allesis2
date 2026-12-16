@@ -93,6 +93,7 @@ export default async function DelenPagina() {
           <p className="font-lato mt-4 text-lg leading-relaxed text-slate-700">{GEEN_BETALING}</p>
           <ul className="font-lato mt-5 flex flex-col gap-x-8 sm:flex-row sm:flex-wrap">
             <li><Link href="/delen/wat-gebeurt-er-met-mijn-tekst" className={`inline-flex min-h-[44px] items-center ${LINK}`}>Wat gebeurt er met mijn tekst?</Link></li>
+            <li><Link href="/delen/themamail" className={`inline-flex min-h-[44px] items-center ${LINK}`}>Elke maand het thema in je mail</Link></li>
             <li><Link href="/delen/mijn" className={`inline-flex min-h-[44px] items-center ${LINK}`}>Ik heb een intrekcode</Link></li>
           </ul>
         </section>

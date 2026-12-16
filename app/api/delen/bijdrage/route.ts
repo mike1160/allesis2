@@ -2,8 +2,9 @@ import { z } from "zod";
 import { controleerVooraf, InzendingSchema, verwerk } from "@/lib/delen/inzenden";
 import { teVaak } from "@/lib/delen/limiet";
 import { modereer } from "@/lib/delen/moderatie";
-import { beheerDb, goed, tel } from "@/lib/delen/opslag";
+import { beheerDb, goed, tel, verwant, type Bijdrage } from "@/lib/delen/opslag";
 import { json, leesInvoer, mis, ROBOT, TE_VAAK } from "@/lib/delen/route";
+import { quotesUit } from "@/lib/delen/quotes";
 import { validateTurnstile } from "@/lib/validate-turnstile";
 
 export const maxDuration = 60;
@@ -29,5 +30,9 @@ export async function POST(request: Request) {
   });
   if (!uit.ok) return afgekeurd(uit);
   await tel(data.soort, "afgerond");
-  return json({ ok: true, code: uit.code, bestaandeCode: uit.bestaandeCode });
+  let anderen: Bijdrage[] = [];
+  try { anderen = await verwant(data.thema, null); } catch {} // een extraatje: de bijdrage is al veilig opgeslagen
+  // Een kaart alleen als de automatische controle niets vond. Dan heeft nog geen mens de tekst gelezen.
+  const quotes = uit.moderatie === "schoon" && data.soort !== "vraag" ? quotesUit(uit.tekst) : [];
+  return json({ ok: true, code: uit.code, bestaandeCode: uit.bestaandeCode, quotes, verwant: anderen });
 }

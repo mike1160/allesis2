@@ -202,7 +202,7 @@ export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro,
         </div>
       )}
 
-      {stap === "klaar" && ontvangst && <div className="mt-6"><Klaar ontvangst={ontvangst} keuzes={keuzes} nogEen={nogEen} /></div>}
+      {stap === "klaar" && ontvangst && <div className="mt-6"><Klaar ontvangst={ontvangst} keuzes={keuzes} soort={soort} thema={thema} nogEen={nogEen} /></div>}
     </div>
   );
 }
