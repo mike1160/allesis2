@@ -105,7 +105,7 @@ export default function Gesprek({ aiAan }: { aiAan: boolean }) {
             <div className="rounded-2xl border border-slate-300 p-5 md:p-6">
               <h2 className="font-sora text-xl font-bold text-[#0b1220]">Met een AI die doorvraagt</h2>
               <p className="font-lato mt-2 leading-relaxed text-slate-700">De vragen sluiten aan op wat je vertelt, en de AI zet je antwoorden in een lopende tekst. Je antwoorden gaan daarvoor naar Anthropic in de Verenigde Staten. Wij bewaren het gesprek niet.</p>
-              <div className="mt-4"><TurnstileWidget onToken={setToken} /></div>
+              <div className="-mx-4 mt-4 sm:mx-0"><TurnstileWidget onToken={setToken} /></div>
               <button type="button" onClick={metAi} disabled={bezig} className={`${KNOP} mt-4 w-full sm:w-auto`}>{bezig ? "Even wachten…" : "Begin het gesprek"}</button>
             </div>
             <div className="rounded-2xl border border-slate-300 p-5 md:p-6">
