@@ -2,6 +2,9 @@
 
 Zolang `DELEN_AAN` niet op `1` staat, geeft `/delen` een 404 en blijven homepage, footer, Mijn Allesis, privacyverklaring en voorwaarden zoals ze waren. Twee dingen zijn niet aan die schakelaar gekoppeld: `robots.txt`, `llms.txt` en `ai.txt` noemen `/delen` meteen na het samenvoegen, en de dagelijkse taak in `vercel.json` draait dan al (en doet niets).
 
+**Let op: allesis.nl draait in het Vercel-team "Allesis websites" (sffs), project `allesis2`.** Het project `allesis2-ydh2` in het team van mike1160 is een kopie die ook bij elke push bouwt. Zet variabelen dus in het eerste project.
+
+
 ## 1. Database
 
 Draai in de SQL-editor van Supabase, in deze volgorde en elk één keer:
