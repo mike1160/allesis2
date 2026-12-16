@@ -3,7 +3,7 @@ import type { BrancheConfig } from "@/components/branche/BranchePageLayout";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 const ACCENT = {
-  blue: "#3B6D11",
+  blue: "#0B4FD0",
   orchid: "#C2449F",
   amber: "#d97706",
   green: "#16a34a",

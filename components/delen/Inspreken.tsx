@@ -84,7 +84,7 @@ export default function Inspreken() {
   return (
     <div>
       {kan === false ? (
-        <p className="font-lato mb-6 rounded-2xl bg-[#F4F8EC] px-5 py-4 text-lg leading-relaxed text-[#0b1220]">Deze browser kan niet meeschrijven. Op een telefoon kun je het microfoontje op je toetsenbord gebruiken: tik in het vak en praat. Typen mag natuurlijk ook.</p>
+        <p className="font-lato mb-6 rounded-2xl bg-[#EFF5FF] px-5 py-4 text-lg leading-relaxed text-[#0b1220]">Deze browser kan niet meeschrijven. Op een telefoon kun je het microfoontje op je toetsenbord gebruiken: tik in het vak en praat. Typen mag natuurlijk ook.</p>
       ) : (
         <div className="mb-8">
           <button type="button" onClick={aan ? stop : start} disabled={kan === null} className={`${aan ? KNOP_STIL : KNOP} !min-h-[64px] w-full sm:w-auto`}>

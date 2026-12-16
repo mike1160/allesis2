@@ -22,7 +22,7 @@ export function ThemamailFormulier() {
     if (r.ok) setKlaar(true); else { setFout(r.fout); setToken(null); setWidget((w) => w + 1); }
   }
 
-  if (klaar) return <p role="status" className="font-lato rounded-2xl bg-[#F4F8EC] p-6 text-lg leading-relaxed text-[#0b1220]">Kijk in je mail en tik op de link om het te bevestigen. Niets gekregen? Kijk bij de ongewenste mail. Stond je al op de lijst, dan krijg je geen nieuwe mail.</p>;
+  if (klaar) return <p role="status" className="font-lato rounded-2xl bg-[#EFF5FF] p-6 text-lg leading-relaxed text-[#0b1220]">Kijk in je mail en tik op de link om het te bevestigen. Niets gekregen? Kijk bij de ongewenste mail. Stond je al op de lijst, dan krijg je geen nieuwe mail.</p>;
   return (
     <form onSubmit={aanmelden} noValidate>
       <label htmlFor={id} className="font-sora block text-lg font-bold text-[#0b1220]">Je e-mailadres</label>
@@ -44,7 +44,7 @@ export function ThemamailLink({ doel, id, s }: { doel: "bevestigen" | "afmelden"
     const r = await stuur("themamail", { actie: doel, id, s });
     if (r.ok) setStand("klaar"); else { setFout(r.fout); setStand("open"); }
   }
-  if (stand === "klaar") return <p role="status" className="font-lato rounded-2xl bg-[#F4F8EC] p-6 text-lg text-[#0b1220]">{doel === "bevestigen" ? "Gelukt. Aan het begin van de maand krijg je het nieuwe thema." : "Je bent afgemeld en je adres is gewist."}</p>;
+  if (stand === "klaar") return <p role="status" className="font-lato rounded-2xl bg-[#EFF5FF] p-6 text-lg text-[#0b1220]">{doel === "bevestigen" ? "Gelukt. Aan het begin van de maand krijg je het nieuwe thema." : "Je bent afgemeld en je adres is gewist."}</p>;
   return (
     <div>
       <button type="button" onClick={doe} disabled={stand === "bezig"} className={KNOP}>{doel === "bevestigen" ? "Ja, stuur mij de themamail" : "Meld mij af"}</button>

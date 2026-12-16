@@ -280,7 +280,7 @@ export default function MigratieAanvragenClient() {
             Wij nemen binnen één werkdag contact op met een vrijblijvende offerte voor uw migratie van{" "}
             {gekozenPlatform?.label ?? "uw huidige platform"}.
           </p>
-          <Link href="/" className="font-bold text-[#3B6D11] hover:underline">
+          <Link href="/" className="font-bold text-[#0B4FD0] hover:underline">
             ← Terug naar homepage
           </Link>
         </div>
@@ -307,11 +307,11 @@ export default function MigratieAanvragenClient() {
         <FrostedPlatformLogos dark />
 
         <div className="relative z-10 mx-auto w-full max-w-3xl text-center">
-          <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[#3B6D11]">⚡ Migratie service</p>
+          <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[#0B4FD0]">⚡ Migratie service</p>
           <h1 className="font-sora mb-6 text-5xl font-black leading-tight text-white">
             Weg van uw huidige platform.
             <br />
-            <span className="text-[#C8FF00]">Naar iets beters.</span>
+            <span className="text-[#FF9A3D]">Naar iets beters.</span>
           </h1>
           <p className="font-lato mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-gray-200">
             WordPress, Wix, Shopify of iets anders — Allesis migreert uw website naar Next.js. Razendsnel, veilig en
@@ -319,9 +319,9 @@ export default function MigratieAanvragenClient() {
           </p>
           <div className="flex flex-wrap justify-center gap-10">
             {[
-              { getal: "€299", label: "Vanaf", kleur: "text-[#C8FF00]" },
+              { getal: "€299", label: "Vanaf", kleur: "text-[#FF9A3D]" },
               { getal: "<3s", label: "Laadtijd", kleur: "text-green-400" },
-              { getal: "95+", label: "PageSpeed", kleur: "text-[#3B6D11]" },
+              { getal: "95+", label: "PageSpeed", kleur: "text-[#0B4FD0]" },
               { getal: "100%", label: "SEO behoud", kleur: "text-white" },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
@@ -346,7 +346,7 @@ export default function MigratieAanvragenClient() {
                 onClick={() => setPlatform(p.value)}
                 className={`rounded-2xl border-2 p-4 text-left transition-all ${
                   platform === p.value
-                    ? "scale-105 border-[#3B6D11] bg-[#F4F8EC] shadow-lg"
+                    ? "scale-105 border-[#0B4FD0] bg-[#EFF5FF] shadow-lg"
                     : "border-gray-200 bg-white hover:border-gray-300"
                 }`}
               >
@@ -450,7 +450,7 @@ export default function MigratieAanvragenClient() {
               <button
                 type="submit"
                 disabled={loading || !turnstileToken}
-                className="w-full rounded-xl bg-[#3B6D11] py-4 text-base font-black text-white transition-colors hover:bg-[#2F5610] disabled:opacity-60"
+                className="w-full rounded-xl bg-[#0B4FD0] py-4 text-base font-black text-white transition-colors hover:bg-[#083A9C] disabled:opacity-60"
               >
                 {loading
                   ? "Versturen..."
@@ -459,7 +459,7 @@ export default function MigratieAanvragenClient() {
 
               <p className="mt-4 text-center text-xs text-gray-400">
                 Vrijblijvende offerte binnen één werkdag ·
-                <Link href="/voorwaarden" className="ml-1 text-[#3B6D11] hover:underline">
+                <Link href="/voorwaarden" className="ml-1 text-[#0B4FD0] hover:underline">
                   Voorwaarden
                 </Link>
               </p>
@@ -521,7 +521,7 @@ export default function MigratieAanvragenClient() {
                     <td className="px-6 py-4 text-sm text-gray-600">{row.probleem}</td>
                   </tr>
                 ))}
-                <tr className="bg-[#3B6D11] text-white">
+                <tr className="bg-[#0B4FD0] text-white">
                   <td className="px-6 py-4 font-black">⚡ Next.js via Allesis</td>
                   <td className="px-6 py-4 font-black">
                     €20
@@ -538,7 +538,7 @@ export default function MigratieAanvragenClient() {
           </p>
           <p className="mt-6 text-center text-gray-600">
             Klaar met betalen?
-            <Link href="/migratie-aanvragen" className="ml-1 font-bold text-[#3B6D11] hover:underline">
+            <Link href="/migratie-aanvragen" className="ml-1 font-bold text-[#0B4FD0] hover:underline">
               Migratie vanaf €299 eenmalig →
             </Link>
           </p>

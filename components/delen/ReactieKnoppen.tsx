@@ -40,7 +40,7 @@ export default function ReactieKnoppen({ id, aantallen }: { id: string; aantalle
         {REACTIES.map(({ soort, naam, icoon: Icoon }) => {
           const al = getikt(soort), n = Math.max(extra[soort] ?? 0, aantallen[soort]);
           return (
-            <button key={soort} type="button" onClick={() => tik(soort)} aria-pressed={al} className={`inline-flex min-h-[48px] items-center gap-2 rounded-full border px-5 font-bold transition focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary ${al ? "border-primary bg-[#EAF3DE] text-primary-dark" : "cursor-pointer border-slate-300 bg-white text-[#0b1220] hover:border-primary hover:bg-[#F4F8EC]"}`}>
+            <button key={soort} type="button" onClick={() => tik(soort)} aria-pressed={al} className={`inline-flex min-h-[48px] items-center gap-2 rounded-full border px-5 font-bold transition focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary ${al ? "border-primary bg-[#DCE9FF] text-primary-dark" : "cursor-pointer border-slate-300 bg-white text-[#0b1220] hover:border-primary hover:bg-[#EFF5FF]"}`}>
               <Icoon className="h-4 w-4" aria-hidden />{naam}{n > 0 && <span className="tabular-nums">{n}</span>}
             </button>
           );

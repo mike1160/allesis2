@@ -135,11 +135,11 @@ export default function Footer() {
             {/* Brand kolom */}
             <div className="col-span-2 md:col-span-1">
               <Link href="/" className="mb-4 flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-black text-white" style={{ backgroundColor: "#3B6D11" }}>
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-black text-white" style={{ backgroundColor: "#0B4FD0" }}>
                   A
                 </div>
                 <span className="font-sora text-lg font-black text-gray-900">
-                  Allesis<span style={{ color: "#3B6D11" }}>.nl</span>
+                  Allesis<span style={{ color: "#0B4FD0" }}>.nl</span>
                 </span>
               </Link>
               <p className="font-lato mb-4 text-sm leading-relaxed text-gray-500">
@@ -155,7 +155,7 @@ export default function Footer() {
               <a
                 href="mailto:info@allesis.nl"
                 className="font-lato mt-3 block text-sm transition-colors hover:opacity-80"
-                style={{ color: "#3B6D11" }}
+                style={{ color: "#0B4FD0" }}
               >
                 info@allesis.nl
               </a>
@@ -204,7 +204,7 @@ export default function Footer() {
                 <a href="mailto:info@allesis.nl" className="font-lato text-sm text-gray-500 transition-colors hover:text-gray-900">
                   info@allesis.nl
                 </a>
-                <Link href="/contact" className="font-lato text-sm font-bold transition-colors hover:opacity-80" style={{ color: "#3B6D11" }}>
+                <Link href="/contact" className="font-lato text-sm font-bold transition-colors hover:opacity-80" style={{ color: "#0B4FD0" }}>
                   Contactpagina →
                 </Link>
                 <Link

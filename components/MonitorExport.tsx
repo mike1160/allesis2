@@ -215,7 +215,7 @@ export function MonitorExportButtons({ results, timestamp, className = "" }: Exp
         type="button"
         aria-label="Exporteer resultaten als CSV"
         onClick={() => downloadCsv(buildExportRows(results, timestamp))}
-        className="rounded-lg border border-[#3B6D11] bg-white px-4 py-2.5 font-lato text-sm font-semibold text-[#3B6D11] transition hover:bg-[#eef2ff]"
+        className="rounded-lg border border-[#0B4FD0] bg-white px-4 py-2.5 font-lato text-sm font-semibold text-[#0B4FD0] transition hover:bg-[#eef2ff]"
       >
         Exporteer als CSV
       </button>
@@ -223,7 +223,7 @@ export function MonitorExportButtons({ results, timestamp, className = "" }: Exp
         type="button"
         aria-label="Exporteer resultaten als PDF"
         onClick={() => downloadPdf(results, timestamp)}
-        className="rounded-lg bg-[#3B6D11] px-4 py-2.5 font-lato text-sm font-semibold text-white transition hover:bg-[#2F5610]"
+        className="rounded-lg bg-[#0B4FD0] px-4 py-2.5 font-lato text-sm font-semibold text-white transition hover:bg-[#083A9C]"
       >
         Exporteer als PDF
       </button>

@@ -10,7 +10,7 @@ export default function NieuwDelen() {
   if (!delenAan()) return null;
   return (
     <section aria-labelledby="nieuw-delen" className="bg-white px-6 pb-16 md:px-10 md:pb-20">
-      <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl bg-[#0b1220] text-white md:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl bg-diep text-white md:grid-cols-2">
         <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[400px]">
           {/* eslint-disable-next-line @next/next/no-img-element -- Unsplash vraagt om direct te linken naar hun CDN */}
           <img
@@ -22,7 +22,7 @@ export default function NieuwDelen() {
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-top"
           />
-          <p className="font-lato absolute bottom-0 left-0 rounded-tr-lg bg-[#0b1220]/75 px-3 py-1.5 text-xs text-white">
+          <p className="font-lato absolute bottom-0 left-0 rounded-tr-lg bg-diep/75 px-3 py-1.5 text-xs text-white">
             Foto:{" "}
             <a href={fotograafUrl(FOTO)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{FOTO.fotograaf}</a> /{" "}
             <a href={fotoPaginaUrl(FOTO)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Unsplash</a>

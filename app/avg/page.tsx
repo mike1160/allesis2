@@ -74,7 +74,7 @@ export default function AvgLandingPage() {
             <Link
               href="/contact#offerte"
               className="font-lato mt-8 inline-flex min-h-[52px] items-center justify-center rounded-xl px-10 text-base font-bold text-white transition hover:opacity-90"
-              style={{ backgroundColor: "#3B6D11" }}
+              style={{ backgroundColor: "#0B4FD0" }}
             >
               Offerte aanvragen
             </Link>

@@ -41,7 +41,7 @@ export default function IntlHomePage({ taal }: { taal: IntlTaal }) {
   return (
     <div lang={taal}>
       <JsonLd data={[buildFaqPageSchema(t.faq)]} />
-      <section className="relative overflow-hidden bg-[#0b1220] px-6 pt-36 pb-20 text-white md:px-10 md:pt-48 md:pb-28">
+      <section className="relative overflow-hidden bg-diep px-6 pt-36 pb-20 text-white md:px-10 md:pt-48 md:pb-28">
         <FotoAchtergrond foto={FOTOS.haarlem} sterkte="midden" prioriteit />
         <div className="relative mx-auto max-w-6xl">
           <h1 className="font-sora max-w-4xl text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
@@ -70,7 +70,7 @@ export default function IntlHomePage({ taal }: { taal: IntlTaal }) {
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-20 md:px-10">
+      <section className="bg-[#EFF5FF] px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl">
           <h2 className={H2}>{t.watTitel}</h2>
           <dl className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
@@ -108,7 +108,7 @@ export default function IntlHomePage({ taal }: { taal: IntlTaal }) {
         </div>
       </section>
 
-      <section id="questions" className="scroll-mt-20 bg-slate-50 px-6 py-20 md:px-10">
+      <section id="questions" className="scroll-mt-20 bg-[#EFF5FF] px-6 py-20 md:px-10">
         <div className="mx-auto max-w-3xl">
           <h2 className={H2}>{t.faqTitel}</h2>
           <dl className="mt-8 divide-y divide-slate-200">
@@ -122,7 +122,7 @@ export default function IntlHomePage({ taal }: { taal: IntlTaal }) {
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-20 bg-[#0b1220] px-6 py-20 text-white md:px-10">
+      <section id="contact" className="scroll-mt-20 bg-diep px-6 py-20 text-white md:px-10">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-sora text-3xl font-bold md:text-4xl">{t.slotTitel}</h2>
           <p className="font-lato mt-4 text-lg text-white/80">{t.slot}</p>

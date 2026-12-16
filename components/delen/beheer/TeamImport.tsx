@@ -37,7 +37,7 @@ export default function TeamImport() {
       <label className="mt-5 block font-bold text-[#0b1220]">Of plak de inhoud hier<textarea value={csv} onChange={(e) => setCsv(e.target.value)} rows={8} spellCheck={false} placeholder={SJABLOON} className={`${VELD} mt-1 !text-base`} /></label>
       <button type="button" onClick={importeer} disabled={bezig || !csv.trim()} className={`${KNOP} mt-4`}>{bezig ? "Bezig…" : "Zet in de wachtrij"}</button>
       {fout && <div role="alert" className="mt-4 text-red-900"><p className="font-bold">{fout}</p><ul className="mt-1">{fouten.map((f) => <li key={f.regel}>Tekst {f.regel}: {f.fout}</li>)}</ul></div>}
-      {klaar && <p role="status" className="mt-4 font-bold text-[#24420c]">{klaar}</p>}
+      {klaar && <p role="status" className="mt-4 font-bold text-[#062A73]">{klaar}</p>}
     </div>
   );
 }

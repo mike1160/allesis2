@@ -73,7 +73,7 @@ export default function ContactPage() {
             <PremiumCard className="!p-6">
               <div
                 className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl"
-                style={{ backgroundColor: "#EAF3DE", color: "#3B6D11" }}
+                style={{ backgroundColor: "#DCE9FF", color: "#0B4FD0" }}
               >
                 <Mail className="h-5 w-5" strokeWidth={1.75} aria-hidden />
               </div>
@@ -81,7 +81,7 @@ export default function ContactPage() {
               <a
                 href="mailto:info@allesis.nl"
                 className="font-sora mt-1 inline-block text-sm font-semibold hover:underline"
-                style={{ color: "#3B6D11" }}
+                style={{ color: "#0B4FD0" }}
               >
                 info@allesis.nl
               </a>
@@ -89,7 +89,7 @@ export default function ContactPage() {
             <PremiumCard className="!p-6">
               <div
                 className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl"
-                style={{ backgroundColor: "#EAF3DE", color: "#3B6D11" }}
+                style={{ backgroundColor: "#DCE9FF", color: "#0B4FD0" }}
               >
                 <MapPin className="h-5 w-5" strokeWidth={1.75} aria-hidden />
               </div>
@@ -103,7 +103,7 @@ export default function ContactPage() {
             </PremiumCard>
           </div>
 
-          <p className="font-lato mt-8 rounded-2xl bg-[#EAF3DE] p-6 text-neutral-dark">
+          <p className="font-lato mt-8 rounded-2xl bg-[#DCE9FF] p-6 text-neutral-dark">
             Wilt u een gratis website bij hosting?{" "}
             <Link href={AANVRAAG_PAD} className="font-bold text-primary underline">Geef uw wensen, eerste teksten en foto&apos;s door</Link>.
           </p>

@@ -68,7 +68,7 @@ function ResultCard({ site }: { site: SiteResult }) {
       >
         <div className="flex items-center gap-3">
           <div
-            className="h-5 w-5 animate-spin rounded-full border-2 border-white/20 border-t-[#3B6D11]"
+            className="h-5 w-5 animate-spin rounded-full border-2 border-white/20 border-t-[#0B4FD0]"
             role="status"
             aria-label="Laden"
           />
@@ -293,7 +293,7 @@ export default function WebsiteMonitor({ counter }: { counter?: React.ReactNode 
       <section className="px-6 py-12 md:px-10 md:py-16">
         <div className="mx-auto max-w-4xl">
           <div className="mb-8 text-center">
-            <p className="font-lato text-sm font-semibold uppercase tracking-widest text-[#e8ff47]">
+            <p className="font-lato text-sm font-semibold uppercase tracking-widest text-[#FF9A3D]">
               Gratis tool
             </p>
             <h1 className="font-sora mt-3 text-3xl font-bold text-white md:text-4xl">
@@ -318,7 +318,7 @@ export default function WebsiteMonitor({ counter }: { counter?: React.ReactNode 
               aria-selected={tab === "check"}
               onClick={() => setTab("check")}
               className={`flex-1 rounded-lg px-4 py-2.5 font-lato text-sm font-semibold transition ${
-                tab === "check" ? "bg-[#3B6D11] text-white" : "text-white/70 hover:text-white"
+                tab === "check" ? "bg-[#0B4FD0] text-white" : "text-white/70 hover:text-white"
               }`}
             >
               Controle
@@ -329,7 +329,7 @@ export default function WebsiteMonitor({ counter }: { counter?: React.ReactNode 
               aria-selected={tab === "history"}
               onClick={() => setTab("history")}
               className={`flex-1 rounded-lg px-4 py-2.5 font-lato text-sm font-semibold transition ${
-                tab === "history" ? "bg-[#3B6D11] text-white" : "text-white/70 hover:text-white"
+                tab === "history" ? "bg-[#0B4FD0] text-white" : "text-white/70 hover:text-white"
               }`}
             >
               Geschiedenis
@@ -352,7 +352,7 @@ export default function WebsiteMonitor({ counter }: { counter?: React.ReactNode 
                   rows={5}
                   placeholder={"https://voorbeeld.nl\nhttps://andere-site.com"}
                   disabled={running}
-                  className="font-lato mt-3 w-full resize-y rounded-xl border border-white/15 bg-[#0a0f1e] px-4 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-[#3B6D11] disabled:opacity-60"
+                  className="font-lato mt-3 w-full resize-y rounded-xl border border-white/15 bg-[#0a0f1e] px-4 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-[#0B4FD0] disabled:opacity-60"
                 />
                 {error && (
                   <p className="mt-3 font-lato text-sm text-red-300" role="alert">
@@ -363,7 +363,7 @@ export default function WebsiteMonitor({ counter }: { counter?: React.ReactNode 
                   type="submit"
                   disabled={running || !urlInput.trim()}
                   aria-label="Start websitecontrole"
-                  className="font-sora mt-4 w-full rounded-xl bg-[#3B6D11] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#2F5610] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                  className="font-sora mt-4 w-full rounded-xl bg-[#0B4FD0] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#083A9C] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                 >
                   {running ? "Bezig met controleren…" : "Start controle"}
                 </button>

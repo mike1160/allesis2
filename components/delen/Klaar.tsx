@@ -26,7 +26,7 @@ export default function Klaar({ ontvangst, keuzes, soort, thema, nogEen }: { ont
     <div>
       <p className="font-lato mb-7 text-xl leading-relaxed text-[#0b1220]">{keuzes.openbaar ? dankVoor(soort, thema) : "Fijn dat je dit wilde meegeven. Het komt niet op de site, want daar koos je niet voor."}</p>
 
-      <div className="rounded-2xl border-2 border-primary bg-[#F4F8EC] p-5 md:p-7">
+      <div className="rounded-2xl border-2 border-primary bg-[#EFF5FF] p-5 md:p-7">
         <h2 className="font-sora text-xl font-bold text-[#0b1220]">{ontvangst.bestaandeCode ? "Toegevoegd aan je intrekcode" : "Bewaar je intrekcode"}</h2>
         <p className="font-mono mt-3 select-all break-words text-[clamp(1.35rem,5.5vw,2rem)] font-bold tracking-wider text-[#0b1220]">{code}</p>
         <p className="font-lato mt-3 leading-relaxed text-slate-700">

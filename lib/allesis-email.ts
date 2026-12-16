@@ -29,7 +29,7 @@ function logResendFailure(context: string, error: unknown): void {
 }
 
 const BRAND = {
-  primary: "#3B6D11",
+  primary: "#0B4FD0",
   markBlue: "#1e40af",
   text: "#0f172a",
   muted: "#64748b",
@@ -117,7 +117,7 @@ function wrapEmail(inner: string, title: string, opts: { klant?: boolean } = {})
       <div style="background: #ffffff; padding: 26px 32px 20px; border-left: 1px solid #e2e6f0; border-right: 1px solid #e2e6f0;">
         <h1 style="color: #0f172a; margin: 0; font-size: 22px;">${escapeHtml(title)}</h1>
       </div>`
-    : `<div style="background: #3B6D11; padding: 24px; border-radius: 8px 8px 0 0; color: #ffffff;">
+    : `<div style="background: #0B4FD0; padding: 24px; border-radius: 8px 8px 0 0; color: #ffffff;">
         <h1 style="color: #ffffff; margin: 0; font-size: 20px;">${escapeHtml(title)}</h1>
       </div>`;
   return `
@@ -783,7 +783,7 @@ function hostingBetaaldCustomerHtml(p: BetaaldPayload): string {
       De factuur ontvangt u apart. Vragen? Beantwoord gewoon deze e-mail.
     </p>
     <p style="color:#334155;font-size:15px;line-height:1.6;margin:16px 0 0;">
-      Wilt u er een gratis website bij? <a href="${SITE_URL}/gratis-website-bij-hosting/aanvragen" style="color:#3B6D11;font-weight:700;">Geef hier uw wensen, eerste teksten en foto's door</a>. Dat geldt bij Zorgeloos en Pro.
+      Wilt u er een gratis website bij? <a href="${SITE_URL}/gratis-website-bij-hosting/aanvragen" style="color:#0B4FD0;font-weight:700;">Geef hier uw wensen, eerste teksten en foto's door</a>. Dat geldt bij Zorgeloos en Pro.
     </p>
     <p style="color:#334155;font-size:15px;line-height:1.6;margin:16px 0 0;">Met vriendelijke groet,<br />Allesis</p>`;
   return wrapEmail(inner, "Betaling ontvangen", { klant: true });

@@ -20,7 +20,7 @@ export default function Voorbeeldwinkel() {
               Typ uw bedrijfsnaam en kies een kleur. De winkel verandert terwijl u kijkt, ook als u koffie of fietsen verkoopt.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-              <a href={VOORBEELDWINKEL_URL} target="_blank" rel="noopener" className="font-lato inline-flex min-h-[56px] items-center justify-center gap-2 rounded-xl bg-[#0b1220] px-7 text-lg font-bold text-white hover:bg-[#1a2333]">
+              <a href={VOORBEELDWINKEL_URL} target="_blank" rel="noopener" className="font-lato inline-flex min-h-[56px] items-center justify-center gap-2 rounded-xl bg-diep px-7 text-lg font-bold text-white hover:bg-primary">
                 Probeer de winkel <ArrowRight className="h-5 w-5" aria-hidden />
               </a>
               <Link href="/contact" className="font-lato inline-flex min-h-[44px] items-center justify-center text-lg font-bold underline underline-offset-4">
@@ -32,7 +32,7 @@ export default function Voorbeeldwinkel() {
 
         <div className="relative mt-10 h-[300px] sm:h-[400px] md:mt-14 lg:h-[500px]">
           <div className="absolute left-6 top-0 hidden overflow-hidden rounded-t-xl bg-white shadow-[0_24px_60px_-16px_rgba(11,18,32,0.45)] ring-1 ring-[#0b1220]/10 sm:block sm:w-[88%] md:left-12 md:w-[76%]">
-            <div className="flex h-8 items-center gap-1.5 bg-[#0b1220] px-4" aria-hidden>
+            <div className="flex h-8 items-center gap-1.5 bg-diep px-4" aria-hidden>
               <span className="h-2.5 w-2.5 rounded-full bg-white/35" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/35" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/35" />

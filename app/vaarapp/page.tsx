@@ -105,13 +105,13 @@ export default function VaarAppPage() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-6xl px-6 py-12 md:px-10 md:py-16">
-          <p className="font-lato mb-4 text-xs font-bold uppercase tracking-widest text-[#C8FF00]">
+          <p className="font-lato mb-4 text-xs font-bold uppercase tracking-widest text-[#FF9A3D]">
             App · iOS · Gratis
           </p>
           <h1 className="font-sora mb-6 max-w-3xl text-4xl font-black leading-tight tracking-tight text-white md:text-5xl lg:text-6xl">
             vaarapp
             <br />
-            <span className="text-[#C8FF00]">Bruggen, sluizen &amp; havens</span>
+            <span className="text-[#FF9A3D]">Bruggen, sluizen &amp; havens</span>
           </h1>
           <p className="font-lato mb-8 max-w-xl text-lg leading-relaxed text-white/75">
             Bedieningstijden en meer — de handige navigatie-app voor watersporters. Zoek bruggen,
@@ -248,7 +248,7 @@ export default function VaarAppPage() {
       {/* Download sectie */}
       <section
         className="border-t px-6 py-16 md:px-10 md:py-20"
-        style={{ borderColor: "#EAF3DE", backgroundColor: "#F4F8EC" }}
+        style={{ borderColor: "#DCE9FF", backgroundColor: "#EFF5FF" }}
         aria-labelledby="vaarapp-download"
       >
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">

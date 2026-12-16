@@ -9,8 +9,9 @@ import { TaalDropdown, TaalRij } from "@/components/TaalKeuze";
 import { taalVanPad } from "@/lib/talen";
 
 const ORANGE_SOFT = "#FF9A4A";
-const ACCENT = "#3B6D11";
-const LIME = "#C8FF00";
+const ACCENT = "#0B4FD0";
+const ACTIE = "#FF7A00";
+const LIME = "#FF9A3D";
 
 type NavLink = { href: string; label: string; badge?: string; neon?: "lime" | "orange"; sub?: { href: string; label: string }[] };
 
@@ -77,7 +78,7 @@ function SoftBadge({
       ? { backgroundColor: LIME, color: "#0a0f1e" }
       : tone === "orange"
         ? { backgroundColor: ORANGE_SOFT, color: "#0a0f1e" }
-        : { backgroundColor: "rgba(59,109,17,0.12)", color: ACCENT };
+        : { backgroundColor: "rgba(11,79,208,0.12)", color: ACCENT };
 
   return (
     <span
@@ -354,7 +355,7 @@ export default function MainNav() {
                   Bruggen, sluizen &amp; havens — gratis download
                 </span>
               </span>
-              <span className="font-lato text-sm font-bold text-[#C8FF00]" aria-hidden>
+              <span className="font-lato text-sm font-bold text-[#FF9A3D]" aria-hidden>
                 →
               </span>
             </Link>
@@ -423,8 +424,8 @@ export default function MainNav() {
             <Link
               href={ctaHref}
               onClick={closeMenu}
-              className="font-lato flex min-h-[52px] items-center justify-center rounded-2xl px-5 text-[15px] font-bold text-white no-underline transition hover:opacity-90"
-              style={{ backgroundColor: ACCENT }}
+              className="font-lato flex min-h-[52px] items-center justify-center rounded-2xl px-5 text-[15px] font-bold text-[#0b1220] no-underline transition hover:opacity-90"
+              style={{ backgroundColor: ACTIE }}
             >
               {ctaTekst}
             </Link>
@@ -519,8 +520,8 @@ export default function MainNav() {
             <TaalDropdown />
             <Link
               href={ctaHref}
-              className="font-lato inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold text-white no-underline transition hover:opacity-90"
-              style={{ backgroundColor: ACCENT }}
+              className="font-lato inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold text-[#0b1220] no-underline transition hover:opacity-90"
+              style={{ backgroundColor: ACTIE }}
             >
               <span className="sm:hidden">{ctaKort}</span>
               <span className="hidden sm:inline">{ctaTekst}</span>

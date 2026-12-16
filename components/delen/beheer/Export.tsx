@@ -80,7 +80,7 @@ export default function Export() {
         </div>
       )}
       {fout && <p role="alert" className="mt-4 font-bold text-red-800">{fout}</p>}
-      {klaar && <p role="status" className="mt-4 font-bold text-[#24420c]">{klaar}</p>}
+      {klaar && <p role="status" className="mt-4 font-bold text-[#062A73]">{klaar}</p>}
     </div>
   );
 }

@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --blue: #3B6D11;
-  --blue-light: #4a8a16;
-  --blue-pale: #F4F8EC;
+  --blue: #0B4FD0;
+  --blue-light: #1F6FEB;
+  --blue-pale: #EFF5FF;
   --gray-50: #f8f9fc;
   --gray-100: #f1f3f9;
   --gray-200: #e2e6f0;
@@ -13,28 +13,32 @@
   --green: #16a34a;
   --red: #dc2626;
 
-  --primary: #3B6D11;
-  --primary-dark: #2F5610;
-  --accent: #e8ff47;
+  --primary: #0B4FD0;
+  --primary-dark: #083A9C;
+  --accent: #FF9A3D;
   --neutral-dark: #0a0f1e;
   --neutral-mid: #4a5568;
   --neutral-light: #f7f8fc;
   --white: #ffffff;
 
   /* Extra brand accents (naast bestaand palet, geen vervanging) */
-  --lime: #c8ff00;
+  --lime: #FF9A3D;
   --orchid: #c2449f;
   --ssf-orange: #e85d26;
 }
 
 @theme {
-  --color-primary: #3B6D11;
-  --color-primary-dark: #2F5610;
-  --color-accent: #e8ff47;
+  --color-primary: #0B4FD0;
+  --color-primary-dark: #083A9C;
+  --color-accent: #FF9A3D;
+  /* Knoppen: oranje met donkere tekst */
+  --color-actie: #FF7A00;
+  --color-actie-donker: #FF9330;
+  --color-diep: #0A1F5C;
   --color-neutral-dark: #0a0f1e;
   --color-neutral-mid: #4a5568;
   --color-neutral-light: #f7f8fc;
-  --color-lime: #c8ff00;
+  --color-lime: #FF9A3D;
   --color-orchid: #c2449f;
   --color-ssf-orange: #e85d26;
   --breakpoint-nav: 75rem;
@@ -330,7 +334,7 @@ body {
 }
 
 .nav-logo-word {
-  background: linear-gradient(90deg, #111111, #3b6d11);
+  background: linear-gradient(90deg, #111111, #0B4FD0);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -338,12 +342,12 @@ body {
 }
 
 .nav-logo-tld {
-  color: #3b6d11;
-  -webkit-text-fill-color: #3b6d11;
+  color: #0B4FD0;
+  -webkit-text-fill-color: #0B4FD0;
 }
 
 .nav-logo-dot {
-  background-color: #3b6d11;
+  background-color: #0B4FD0;
   animation: nav-logo-pulse 2s ease-in-out infinite;
 }
 
@@ -376,12 +380,12 @@ body {
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(200, 255, 0, 0.55);
+    box-shadow: 0 0 0 0 rgba(255,154,61, 0.55);
     transform: scale(1);
   }
   40% {
     opacity: 1;
-    box-shadow: 0 0 0 10px rgba(200, 255, 0, 0);
+    box-shadow: 0 0 0 10px rgba(255,154,61, 0);
     transform: scale(1.06);
   }
   55% {
@@ -408,7 +412,7 @@ body {
   }
   50% {
     transform: scale(1.06);
-    filter: brightness(1.35) drop-shadow(0 0 18px rgba(200, 255, 0, 0.55));
+    filter: brightness(1.35) drop-shadow(0 0 18px rgba(255,154,61, 0.55));
   }
 }
 
@@ -418,7 +422,7 @@ body {
     105deg,
     #ffffff 0%,
     #ffffff 35%,
-    #c8ff00 48%,
+    #FF9A3D 48%,
     #ffffff 62%,
     #ffffff 100%
   );

@@ -57,7 +57,7 @@ export default async function ThemaPagina({ params }: Props) {
         {(t.stappen || t.letOp) && (
           <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
             {t.stappen && (
-              <section className="rounded-3xl bg-[#F4F8EC] p-6 md:p-9" aria-labelledby="verhaal">
+              <section className="rounded-3xl bg-[#EFF5FF] p-6 md:p-9" aria-labelledby="verhaal">
                 <h2 id="verhaal" className={KOP2}>Vertel het hele verhaal</h2>
                 <p className="font-lato mt-3 text-lg leading-relaxed text-slate-700">We stellen je vier vragen. Een paar zinnen per antwoord is genoeg, en overslaan mag.</p>
                 <ol className="font-lato mt-5 list-decimal space-y-2 pl-5 text-lg leading-relaxed text-[#0b1220]">{t.stappen.map((s) => <li key={s.kop} className="pl-1">{s.vraag}</li>)}</ol>

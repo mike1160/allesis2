@@ -1,5 +1,5 @@
 /* Alles binnen .mnt, zodat de rest van allesis.nl er niets van merkt. */
-.mnt{--ink:#0a0f1e;--zacht:#4b5563;--lijn:#dfe3d9;--vlak:#f3f6ee;--zee:#3b6d11;--bord:#c8ff00;--wit:#fff;padding-top:4.25rem;color:var(--ink);background:#fff;line-height:1.65;font-size:1.0625rem;
+.mnt{--ink:#0a0f1e;--zacht:#4b5563;--lijn:#dfe3d9;--vlak:#f3f6ee;--zee:#0B4FD0;--bord:#FF9A3D;--wit:#fff;padding-top:4.25rem;color:var(--ink);background:#fff;line-height:1.65;font-size:1.0625rem;
 & ul{list-style:disc}& ol{list-style:decimal}
 & .subnav{border-bottom:1px solid var(--lijn)}& .subnav .in{display:flex;flex-wrap:wrap;gap:0 1.3rem;padding:.35rem 0}& .subnav a{color:var(--ink);text-decoration:none;padding:.6rem 0;font-weight:700;font-size:.98rem}& .subnav a:hover,& .subnav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--zee)}
 & .pakket .knop{justify-self:start}

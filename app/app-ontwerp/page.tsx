@@ -113,7 +113,7 @@ export default function AppOntwerpPage() {
       {/* Case: VaarApp */}
       <section
         className="px-6 py-16 md:px-10 md:py-20"
-        style={{ backgroundColor: "#F4F8EC" }}
+        style={{ backgroundColor: "#EFF5FF" }}
         aria-labelledby="case-vaarapp"
       >
         <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
@@ -217,7 +217,7 @@ export default function AppOntwerpPage() {
 
       <section
         className="border-t px-6 py-16 text-center md:px-10"
-        style={{ borderColor: "#EAF3DE", backgroundColor: "#fff" }}
+        style={{ borderColor: "#DCE9FF", backgroundColor: "#fff" }}
       >
         <h2 className="font-sora text-3xl font-black text-neutral-dark">Zelf een app laten maken?</h2>
         <p className="font-lato mx-auto mt-4 max-w-xl text-neutral-mid">

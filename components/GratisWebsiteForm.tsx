@@ -145,7 +145,7 @@ export default function GratisWebsiteForm({ aanbod = "goed-doel" }: { aanbod?: A
           titleAccent="wat u wilt."
           description="Een paar regels tekst en uw foto's zijn genoeg, de rest van de tekst schrijven wij. U betaalt nu niets. Contact gaat via WhatsApp of e-mail."
           backgroundImage="https://images.unsplash.com/photo-1573495628363-04667cedc587?auto=format&fit=crop&w=1600&q=60"
-          accentColor="#3B6D11"
+          accentColor="#0B4FD0"
         />
       ) : (
       <PageHero
@@ -154,7 +154,7 @@ export default function GratisWebsiteForm({ aanbod = "goed-doel" }: { aanbod?: A
         titleAccent="U betaalt alleen hosting."
         description="Allesis bouwt uw one-pager gratis. U betaalt alleen de hosting: €20 per maand exclusief btw, minimaal 1 jaar."
         backgroundImage="https://images.pexels.com/photos/6177645/pexels-photo-6177645.jpeg"
-        accentColor="#3B6D11"
+        accentColor="#0B4FD0"
       />
       )}
 

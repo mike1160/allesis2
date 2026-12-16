@@ -68,7 +68,7 @@ export default function ThemaPagina({ thema, titel, intro, pad }: { thema: Thema
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border-2 border-primary bg-[#F4F8EC] p-7">
+          <div className="rounded-2xl border-2 border-primary bg-[#EFF5FF] p-7">
             <h2 className="font-sora text-xl font-bold text-[#0b1220]">Wat wij anders doen</h2>
             <ul className="mt-4 space-y-3">
               {thema.anders.map((m) => (

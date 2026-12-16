@@ -72,7 +72,7 @@ export default async function ErvaringPagina({ params }: Props) {
         <div className="mt-4"><MeldKnop id={b.id} /></div>
         <p className="font-lato mt-2 text-sm leading-relaxed text-slate-600">Dit is een persoonlijke ervaring, geen professioneel advies.</p>
 
-        <section className="mt-12 rounded-2xl bg-[#F4F8EC] p-6 md:p-8">
+        <section className="mt-12 rounded-2xl bg-[#EFF5FF] p-6 md:p-8">
           <h2 className={KOP2}>{t.vraag}</h2>
           <p className="font-lato mt-2 text-lg leading-relaxed text-slate-700">Eén tip van een paar zinnen is genoeg. Zonder naam of account.</p>
           <Link href={`/delen/tip?thema=${t.slug}`} className={`${KNOP} mt-5`}>Deel jouw tip</Link>
