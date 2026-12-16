@@ -20,6 +20,19 @@ export function beheerDb(): SupabaseClient {
 }
 
 let lezer: SupabaseClient | null = null;
+
+/**
+ * Weigert de database tijdens het bouwen, dan bouwen we de pagina leeg in plaats van heel allesis.nl tegen te houden.
+ * Bij de eerstvolgende verversing (minuten tot een uur) komt de inhoud er alsnog in. Buiten het bouwen blijft een fout een fout.
+ */
+export const leesVeilig: typeof fetch = async (invoer, opties) => {
+  if (process.env.NEXT_PHASE !== "phase-production-build") return fetch(invoer, opties);
+  const r = await fetch(invoer, opties).catch(() => null);
+  if (r?.ok) return r;
+  console.warn(`[delen] database niet bereikbaar tijdens het bouwen (${r?.status ?? "geen verbinding"}): pagina wordt eerst leeg gebouwd`);
+  return new Response("[]", { status: 200, headers: { "Content-Type": "application/json", "Content-Range": "*/0" } });
+};
+
 /**
  * Alle openbare pagina's lezen met de openbare sleutel. Zo beslist de database wat zichtbaar is,
  * en kan een fout in een pagina nooit een tekst uit de wachtrij tonen.
@@ -30,7 +43,7 @@ export function leesDb(): SupabaseClient {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) throw new Error("Supabase is niet ingesteld");
-  return (lezer ??= createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } }));
+  return (lezer ??= createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: leesVeilig } }));
 }
 
 export function goed<T>(r: { data: T | null; error: { message: string; code?: string } | null }): T {
