@@ -3,7 +3,7 @@ import { BookOpen, Database, PenLine, Undo2, UserCheck } from "lucide-react";
 import { KNOP, KOP1, KOP2, LINK, PAGINA } from "@/components/delen/stijl";
 import { delenMeta } from "@/lib/delen/meta";
 import { aanbieder } from "@/lib/delen/moderatie";
-import { GEEN_BETALING } from "@/lib/delen/toestemming";
+import { GEEN_BETALING, WACHTDAGEN } from "@/lib/delen/toestemming";
 
 export const metadata = delenMeta({
   pad: "/delen/wat-gebeurt-er-met-mijn-tekst",
@@ -57,6 +57,7 @@ export default function UitlegPagina() {
           <h2 className={KOP2}>Als je kiest voor de AI-licentie</h2>
           <p className={p}>{GEEN_BETALING}</p>
           <p className={p}>AI-ontwikkelaars kunnen zo&apos;n dataset gebruiken om modellen te trainen of te testen. Vóór levering controleren we de tekst nog een keer op persoonsgegevens. We leveren de tekst, het soort bijdrage en het thema. Geen datum, geen code en niets over jou.</p>
+          <p className={p}>Wie een dataset krijgt, zetten we minstens {WACHTDAGEN} dagen van tevoren op <Link href="/delen/transparantie#afnemers" className={LINK}>de pagina met onze cijfers</Link>. Zo kun je je nog bedenken. Teksten over gevoelige onderwerpen, zoals gezondheid of geloof, laten we eruit als onze controle ze herkent.</p>
           <p className={p}>Dit vinkje staat altijd uit tot jij het aanzet. Laat je het uit, dan is je bijdrage net zo welkom.</p>
         </section>
 

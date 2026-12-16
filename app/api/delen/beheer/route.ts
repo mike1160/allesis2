@@ -7,6 +7,7 @@ import { json, leesInvoer, mis, STORING } from "@/lib/delen/route";
 import { SOORTEN } from "@/lib/delen/soorten";
 import { leesTeamImport } from "@/lib/delen/team-import";
 import { stuurThemamail, themaMail } from "@/lib/delen/themamail";
+import { leverbaar, WACHTDAGEN } from "@/lib/delen/toestemming";
 import { nederlandseDatum, THEMA_SLUGS, themaVanDeMaand } from "@/lib/delen/themas";
 import { verversDelen } from "@/lib/delen/ververs";
 
@@ -67,6 +68,7 @@ export async function POST(request: Request) {
       return json({ ok: true, aantal: mee.length, uitgesloten: uitgesloten.slice(0, 100), aantalUitgesloten: uitgesloten.length });
     }
     if (data.actie === "export") {
+      if (!leverbaar().some((a) => a.naam === data.afnemer)) return mis(`Deze afnemer staat nog geen ${WACHTDAGEN} dagen op de transparantiepagina. Dat beloven we aan de schrijvers, dus leveren kan nog niet.`, 403);
       const mee = schud(kiesVoorExport(await kandidaten(data)).mee);
       if (!mee.length) return mis("Er is niets om te exporteren met deze keuze.");
       const { bestand, sha256 } = maakBestand(mee);

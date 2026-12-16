@@ -4,7 +4,7 @@ import { GEEN_BETALING } from "@/lib/delen/toestemming";
 
 /*
  * Aanvulling op de privacyverklaring en de voorwaarden. Alleen zichtbaar als Allesis Delen aan staat.
- * Concept: laat een jurist dit lezen voordat het live gaat. Wijzig je de voorwaarden inhoudelijk, verhoog dan VOORWAARDEN_VERSIE.
+ * Nog niet door een jurist beoordeeld. Wijzig je de voorwaarden inhoudelijk, verhoog dan VOORWAARDEN_VERSIE.
  */
 const LINK = "font-semibold text-primary underline underline-offset-2";
 const UITLEG = <Link href="/delen/wat-gebeurt-er-met-mijn-tekst" className={LINK}>Wat gebeurt er met mijn tekst?</Link>;
@@ -21,7 +21,7 @@ export function PrivacyDelen() {
   return (
     <section id="delen" className="scroll-mt-28 rounded-2xl border border-neutral-light bg-white p-6">
       <h2 className="font-sora text-lg font-bold text-neutral-dark">10. Allesis Delen</h2>
-      <P>Op allesis.nl/delen kunt u zonder naam, account of e-mailadres een ervaring delen. Dit artikel geldt daar naast de rest van deze verklaring. In gewone taal staat het op {UITLEG}</P>
+      <P>Op allesis.nl/delen kunt u zonder naam, account of e-mailadres een ervaring delen. Dit artikel geldt daar naast de rest van deze verklaring, en gaat voor als het iets anders zegt. Dat is van belang bij artikel 6: wij verkopen geen gegevens van klanten of bezoekers, maar geven teksten van Allesis Delen wel tegen betaling in licentie als de schrijver daar apart voor koos. In gewone taal staat het op {UITLEG}</P>
 
       <Kop>Wat wij verwerken</Kop>
       <Lijst items={[
@@ -37,6 +37,7 @@ export function PrivacyDelen() {
       <Lijst items={[
         "Uw tekst openbaar tonen: uw toestemming (eerste vinkje).",
         "Uw geanonimiseerde tekst opnemen in een dataset die wij in licentie geven aan AI-ontwikkelaars: uw aparte toestemming (tweede vinkje). Zonder dat vinkje gebeurt dit niet.",
+        "Schrijft u iets gevoeligs over uzelf, bijvoorbeeld over uw gezondheid of geloof, dan verwerken wij dat alleen op basis van uw uitdrukkelijke toestemming met het vinkje. In een dataset nemen wij zulke teksten niet op als onze controle ze herkent.",
         "Teksten controleren, meldingen behandelen en misbruik tegengaan: ons gerechtvaardigd belang bij een veilige site.",
         "Vastleggen wie wat goedkeurde en aan wie een dataset is geleverd: ons gerechtvaardigd belang om dit te kunnen verantwoorden.",
         "De themamail: uw toestemming, die u via een link in een mail bevestigt.",
@@ -49,8 +50,8 @@ export function PrivacyDelen() {
         "Kiest u voor het gesprek met AI, dan gaan uw antwoorden naar Anthropic in de Verenigde Staten om een volgende vraag en een tekstvoorstel te maken. Wij bewaren het gesprek niet. U kunt ook zonder AI schrijven.",
         "Bij Inspreken zet uw eigen browser spraak om in tekst. Sommige browsers sturen het geluid daarvoor naar hun maker. Wij ontvangen geen geluid.",
         "Is uw tekst openbaar, dan kan iedereen hem lezen, ook zoekmachines en AI-assistenten.",
-        "Gaf u toestemming voor de AI-licentie, dan krijgen afnemers van de dataset uw tekst met soort en thema. Geen datum, code of andere gegevens.",
-        "Wij gebruiken Supabase voor de database, Vercel voor hosting, Cloudflare voor beveiliging en Resend voor mail.",
+        "Gaf u toestemming voor de AI-licentie, dan krijgen afnemers van de dataset uw tekst met soort en thema. Geen datum, code of andere gegevens. Wie de afnemers zijn, staat minstens 14 dagen voor de eerste levering op onze pagina met cijfers, zodat u zich nog kunt bedenken.",
+        "Wij gebruiken Supabase voor de database, Vercel voor hosting, Cloudflare voor beveiliging en Resend voor mail. Voor verwerking buiten de EU geldt artikel 6.",
       ]} />
 
       <Kop>Hoe lang</Kop>
@@ -59,6 +60,7 @@ export function PrivacyDelen() {
         "Afgekeurde teksten: wij wissen de inhoud 30 dagen na de beoordeling.",
         "Teksten die de automatische controle weigert: die slaan wij niet op.",
         "Ingetrokken teksten: wij wissen de inhoud direct. Er blijft een lege regel over met de keuzes en tijdstippen, voor onze cijfers en om te kunnen aantonen wat er is gebeurd. Back-ups van de database verlopen daarna vanzelf.",
+        "Het logboek van onze beoordelingen en leveringen: zolang Allesis Delen bestaat. Daarin staat niet de tekst van uw bijdrage.",
         "De toelichting bij een melding: tot 90 dagen nadat wij de melding hebben afgehandeld.",
         "Uw e-mailadres voor de themamail: tot u zich afmeldt. Bevestigt u de aanmelding niet, dan wissen wij het na 7 dagen.",
       ]} />
@@ -66,6 +68,7 @@ export function PrivacyDelen() {
       <Kop>Intrekken en uw rechten</Kop>
       <P>Met uw intrekcode kunt u uw bijdrage op elk moment bekijken of intrekken via <Link href="/delen/mijn" className={LINK}>Mijn bijdragen</Link>. Wat al in een geleverde dataset zit, kunnen wij niet terughalen. Een AI-model dat er al mee is getraind, vergeet de tekst niet. Wij houden wel bij welke teksten zijn ingetrokken en vragen afnemers die te verwijderen.</P>
       <P>Omdat wij niet weten wie u bent, kunnen wij zonder code meestal niet nagaan welke tekst van u is. Bent u uw code kwijt, of staat er iets over u in een tekst van een ander? Gebruik de meldknop bij de tekst of mail naar {MAIL}.</P>
+      <P>Uw overige rechten en de mogelijkheid om een klacht in te dienen bij de Autoriteit Persoonsgegevens staan in artikel 7. Weigert de automatische controle uw tekst en bent u het daar niet mee eens, mail ons dan. Een medewerker kijkt er dan naar.</P>
     </section>
   );
 }
@@ -88,6 +91,7 @@ export function VoorwaardenDelen() {
         "U blijft de maker. U geeft ons alleen toestemming voor wat u aanvinkt, niet exclusief en voor gebruik wereldwijd.",
         "Vinkt u openbaar aan, dan mogen wij de tekst tonen op Allesis Delen en op kaarten en overzichten die daarnaar verwijzen.",
         "Vinkt u de AI-licentie aan, dan mogen wij de geanonimiseerde tekst opnemen in datasets en die in licentie geven aan AI-ontwikkelaars, om modellen te trainen en te testen.",
+        "Voordat wij aan een afnemer leveren, staat die minstens 14 dagen op onze pagina met cijfers. Wij spreken met afnemers af dat zij niet proberen te achterhalen wie iets schreef.",
         "Wij mogen een tekst weigeren, weghalen of terugzetten in de wachtrij, bijvoorbeeld na een melding. Wij veranderen niets aan de inhoud.",
       ]} />
       <Kop>10.4 Geen betaling</Kop>
@@ -96,8 +100,11 @@ export function VoorwaardenDelen() {
       <P>Met uw intrekcode trekt u een toestemming of uw hele bijdrage in, zonder opgave van reden. Vanaf dat moment gebruiken wij de tekst niet meer. Datasets die al geleverd zijn, kunnen wij niet terughalen. Bewaar de code goed: wij kunnen hem niet opnieuw geven.</P>
       <Kop>10.6 Ervaringen, geen advies</Kop>
       <P>Op Allesis Delen staan persoonlijke ervaringen van bezoekers en van ons team. Het is geen medisch, juridisch of financieel advies. Bent u in nood? Bel 112. Denkt u aan zelfdoding, bel dan 113 of gratis 0800-0113, of chat op <a href="https://www.113.nl" className={LINK}>113.nl</a>.</P>
-      <Kop>10.7 Klopt er iets niet?</Kop>
-      <P>Gebruik de meldknop bij de tekst of mail naar {MAIL}. Wordt een tekst drie keer gemeld, dan halen wij hem van de site tot iemand van ons ernaar heeft gekeken.</P>
+      <Kop>10.7 Hoe wij controleren</Kop>
+      <P>Een automatische controle houdt duidelijk verboden teksten en noodsignalen tegen. Alle andere teksten leest een medewerker voordat wij ze plaatsen of gebruiken. Keurt een medewerker uw tekst af, dan leest u met uw intrekcode waarom.</P>
+      <Kop>10.8 Iets melden of het oneens zijn</Kop>
+      <P>Ziet u iets dat volgens u verboden is of waarin u te herkennen bent? Gebruik de meldknop bij de tekst of mail naar {MAIL}, met het adres van de pagina en de reden. Mailt u, dan laten wij u weten wat wij besluiten. Wordt een tekst drie keer gemeld, dan halen wij hem van de site tot iemand van ons ernaar heeft gekeken.</P>
+      <P>Bent u het niet eens met een weigering of verwijdering? Mail ons dan uw uitleg. Een medewerker bekijkt het opnieuw en antwoordt met een reden. Ook autoriteiten kunnen ons op dit adres bereiken, in het Nederlands of Engels. U kunt altijd naar de rechter.</P>
     </section>
   );
 }

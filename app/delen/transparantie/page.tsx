@@ -3,6 +3,7 @@ import MeetBezoek from "@/components/delen/MeetBezoek";
 import { KOP1, LINK, PAGINA } from "@/components/delen/stijl";
 import { delenMeta } from "@/lib/delen/meta";
 import { goed, leesDb } from "@/lib/delen/opslag";
+import { AFNEMERS, WACHTDAGEN } from "@/lib/delen/toestemming";
 
 export const revalidate = 3600;
 export const metadata = delenMeta({ pad: "/delen/transparantie", titel: "Onze cijfers per kwartaal", omschrijving: "Hoeveel teksten Allesis Delen kreeg, plaatste, afwees, in een dataset leverde en op verzoek introk. Per kwartaal, rechtstreeks uit de database." });
@@ -39,6 +40,13 @@ export default async function TransparantiePagina() {
             ))}
           </div>
         ) : <p className="font-lato mt-10 text-lg text-slate-700">Er is nog geen cijfer om te laten zien. Zodra de eerste tekst binnen is, staat hij hier in de telling.</p>}
+        <section id="afnemers" className="mt-14 max-w-2xl scroll-mt-28" aria-labelledby="afnemers-kop">
+          <h2 id="afnemers-kop" className="font-sora text-2xl font-bold text-[#0b1220]">Wie krijgt een dataset?</h2>
+          {AFNEMERS.length ? (
+            <ul className="font-lato mt-4 space-y-3 text-lg leading-relaxed text-slate-700">{AFNEMERS.map((a) => <li key={a.naam}><strong>{a.naam}</strong>: {a.doel}. Staat hier sinds {new Date(a.bekendSinds).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}.</li>)}</ul>
+          ) : <p className="font-lato mt-4 text-lg leading-relaxed text-slate-700">Op dit moment niemand.</p>}
+          <p className="font-lato mt-3 text-lg leading-relaxed text-slate-700">Komt er een afnemer bij, dan staat die hier minstens {WACHTDAGEN} dagen voordat we iets leveren. Wil je dat niet, trek dan je toestemming in <Link href="/delen/mijn" className={LINK}>met je intrekcode</Link>.</p>
+        </section>
         <p className="font-lato mt-10 max-w-2xl leading-relaxed text-slate-700">&quot;Direct geweigerd&quot; zijn teksten die de automatische controle tegenhield, ook als iemand schreef in nood te zijn. Die bewaren we niet, we tellen ze alleen. <Link href="/delen/wat-gebeurt-er-met-mijn-tekst" className={LINK}>Wat gebeurt er met mijn tekst?</Link></p>
       </div>
     </div>

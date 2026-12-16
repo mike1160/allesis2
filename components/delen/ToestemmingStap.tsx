@@ -72,7 +72,7 @@ export default function ToestemmingStap({ soort, titel, tekst, code, onCode, bez
         <button type="button" onClick={onTerug} disabled={bezig} className={KNOP_STIL}>Terug</button>
       </div>
       <p className="font-lato mt-4 text-sm leading-relaxed text-slate-600">
-        Delen kan vanaf 16 jaar. Met insturen ga je akkoord met de <a href="/voorwaarden#delen" target="_blank" className="underline">spelregels</a>. Hoe we met gegevens omgaan staat in de <a href="/privacy#delen" target="_blank" className="underline">privacyverklaring</a>.
+        Met insturen bevestig je dat je 16 jaar of ouder bent, dat je de tekst zelf schreef en dat er niemand in te herkennen is. Je gaat ook akkoord met de <a href="/voorwaarden#delen" target="_blank" className="underline">spelregels</a>. Hoe we met gegevens omgaan staat in de <a href="/privacy#delen" target="_blank" className="underline">privacyverklaring</a>. Voor een automatische controle kan je tekst naar een AI-dienst in de Verenigde Staten gaan, zonder gegevens over jou.
       </p>
     </div>
   );

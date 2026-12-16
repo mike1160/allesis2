@@ -5,6 +5,7 @@ import { stuur } from "@/components/delen/meet";
 import { KNOP, KNOP_STIL, VELD } from "@/components/delen/stijl";
 import { SOORT_INFO, SOORTEN } from "@/lib/delen/soorten";
 import { THEMAS } from "@/lib/delen/themas";
+import { leverbaar, WACHTDAGEN } from "@/lib/delen/toestemming";
 
 type Voorbeeld = { aantal: number; aantalUitgesloten: number; uitgesloten: { id: string; titel: string; reden: string }[] };
 const KIES = `${VELD} mt-1 !py-2.5 !text-base`;
@@ -20,6 +21,7 @@ export default function Export() {
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState("");
   const [klaar, setKlaar] = useState("");
+  const afnemers = leverbaar();
   const filter = { thema: thema || null, soort: soort || null, minKwaliteit };
   const wijzig = <T,>(f: (v: T) => void) => (v: T) => { f(v); setVoorbeeld(null); setKlaar(""); };
 
@@ -66,9 +68,10 @@ export default function Export() {
               <ul className="mt-1 max-h-72 space-y-1 overflow-y-auto text-slate-700">{voorbeeld.uitgesloten.map((u) => <li key={u.id}>{u.titel}: {u.reden}</li>)}</ul>
             </details>
           )}
-          {voorbeeld.aantal > 0 && (
+          {!afnemers.length && <p className="mt-4 max-w-3xl rounded-xl bg-amber-50 px-4 py-3 leading-relaxed text-amber-950">Leveren kan nog niet. Eerst moet er een getekend licentiecontract zijn, en moet de afnemer {WACHTDAGEN} dagen op de transparantiepagina staan. Zo kan een schrijver zich nog bedenken.</p>}
+          {voorbeeld.aantal > 0 && afnemers.length > 0 && (
             <form onSubmit={(e) => { e.preventDefault(); void maak(); }} className="mt-5 space-y-4">
-              <label className="block font-bold text-[#0b1220]">Aan wie lever je dit?<input required minLength={2} maxLength={200} value={afnemer} onChange={(e) => setAfnemer(e.target.value)} className={KIES} /></label>
+              <label className="block font-bold text-[#0b1220]">Aan wie lever je dit?<select required value={afnemer} onChange={(e) => setAfnemer(e.target.value)} className={KIES}><option value="">Kies een afnemer</option>{afnemers.map((a) => <option key={a.naam}>{a.naam}</option>)}</select></label>
               <label className="block font-bold text-[#0b1220]">Waarvoor mag de afnemer het gebruiken?<input required minLength={2} maxLength={500} value={doel} onChange={(e) => setDoel(e.target.value)} className={KIES} /></label>
               <p className="text-slate-700">Deze export wordt vastgelegd met jouw naam, het moment en de afnemer. Dat kun je later niet wissen.</p>
               <button type="submit" disabled={bezig} className={KNOP}>{bezig ? "Bezig…" : `Leg vast en download ${voorbeeld.aantal}`}</button>

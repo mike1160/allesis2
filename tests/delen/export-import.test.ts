@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { kiesVoorExport, maakBestand, schud, type Kandidaat } from "@/lib/delen/export";
+import { AFNEMERS, leverbaar } from "@/lib/delen/toestemming";
 import { IMPORT_MAX, leesCsv, leesTeamImport } from "@/lib/delen/team-import";
 
 beforeAll(() => { vi.stubEnv("DELEN_GEHEIM", "x".repeat(40)); });
@@ -7,6 +8,12 @@ beforeAll(() => { vi.stubEnv("DELEN_GEHEIM", "x".repeat(40)); });
 const rij = (o: Partial<Kandidaat> = {}): Kandidaat => ({ id: "00000000-0000-4000-8000-000000000001", soort: "tip", thema: "geld", titel: "Bewaar je bonnen", tekst: "Bewaar je bonnen een paar jaar, dat scheelt gedoe.", status: "goedgekeurd", ai_licentie: true, herkomst: "bezoeker", ...o });
 
 describe("exportfilter", () => {
+  it("levert alleen aan wie al 14 dagen op de site staat", () => {
+    const lijst = [{ naam: "Test", doel: "testen", bekendSinds: "2027-01-01" }];
+    expect(leverbaar(new Date("2027-01-14T12:00:00Z"), lijst)).toEqual([]);
+    expect(leverbaar(new Date("2027-01-15T12:00:00Z"), lijst)).toEqual(lijst);
+    for (const a of AFNEMERS) expect(Date.parse(a.bekendSinds)).not.toBeNaN();
+  });
   it("laat alleen goedgekeurd én met toestemming door", () => {
     const { mee, uitgesloten } = kiesVoorExport([rij(), rij({ ai_licentie: false }), ...["in_wacht", "afgewezen", "ingetrokken"].map((status) => rij({ status }))]);
     expect(mee).toHaveLength(1);

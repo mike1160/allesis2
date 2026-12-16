@@ -48,7 +48,7 @@ Kans en ernst zijn een eerste inschatting (laag, midden, hoog).
 |---|---|---|---|---|
 | Iemand is herkenbaar in een openbare tekst | midden | hoog | Controle in browser en op de server, mens keurt alles goed, meldknop, na drie meldingen automatisch offline | **[INVULLEN]** |
 | Persoonsgegevens in een dataset | laag | hoog | Alleen goedgekeurd en met toestemming, tweede strengere scan, vijf velden, willekeurige volgorde | **[INVULLEN]** |
-| Intrekken na levering werkt niet volledig | hoog | midden | Vooraf gemeld op drie plekken, lijst met ingetrokken nummers per export | Contract met verwijderplicht |
+| Intrekken na levering werkt niet volledig | hoog | midden | Levering is technisch geblokkeerd tot de afnemer 14 dagen op de transparantiepagina staat (`AFNEMERS` in `lib/delen/toestemming.ts`); vooraf gemeld op drie plekken, lijst met ingetrokken nummers per export | Contract met verwijderplicht |
 | Iemand in nood stuurt een tekst in | midden | hoog | Herkenning, direct 113 en MIND in beeld, niet opslaan of plaatsen | Herkenning mist gevallen. Werkafspraak voor medewerkers: **[INVULLEN]** |
 | Intrekcode kwijt of geraden | midden / zeer laag | midden | Waarschuwing en opslaan als bestand; 16 tekens, alleen als HMAC bewaard, limiet op pogingen | Bezoeker kan zonder code niet zelf intrekken |
 | Datalek in de database | laag | midden | RLS, schrijven alleen via de server, geen IP of contactgegevens bij teksten, beheer met 2FA | **[INVULLEN]** |
@@ -56,7 +56,9 @@ Kans en ernst zijn een eerste inschatting (laag, midden, hoog).
 | Trainingsbots kopiëren openbare teksten | hoog | midden | robots.txt vraagt ze weg te blijven, eerlijk vermeld op de uitlegpagina | Niet af te dwingen |
 | Kinderen sturen iets in | midden | midden | Leeftijdsgrens vermeld, menselijke controle | **[INVULLEN]** |
 
-## 6. Wat nog geregeld moet zijn vóór livegang
+## 6. Wat nog geregeld moet zijn
+
+Mike koos er op 16 december 2026 voor om live te gaan vóór de beoordeling door een jurist. Deze punten staan daarom nog open. Lever geen dataset zolang dat zo is.
 
 - [ ] Verwerkersovereenkomsten met Supabase, Vercel, Cloudflare, Resend, Anthropic en eventueel OpenAI
 - [ ] Contractueel vastgelegd dat AI-diensten de teksten niet voor training gebruiken
