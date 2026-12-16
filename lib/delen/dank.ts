@@ -17,7 +17,7 @@ const VOOR_WIE: Record<string, string> = {
 };
 
 const VORM: Record<Soort, string> = {
-  tip: "Een paar zinnen, en het is van een ander.", verhaal: "Je nam de tijd om het hele verhaal te vertellen.", brief: "Een brief aan jezelf laten lezen is best spannend.",
+  tip: "In een paar zinnen gaf je iets door.", verhaal: "Je nam de tijd om het hele verhaal te vertellen.", brief: "Een brief aan jezelf laten lezen is best spannend.",
   wijsheid: "Je vertelde ook wat er misging. Dat durft niet iedereen.", ingesproken: "Je zei het gewoon hardop.", vraag: "Een vraag stellen is ook iets geven: een ander met dezelfde vraag leest straks mee.",
   antwoord: "Iemand stelde een vraag en jij liet die niet liggen.",
 };

@@ -1,4 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { notFound } from "next/navigation";
+import { delenAan } from "@/lib/delen/aan";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import type { Soort } from "@/lib/delen/soorten";
 
@@ -21,8 +23,10 @@ let lezer: SupabaseClient | null = null;
 /**
  * Alle openbare pagina's lezen met de openbare sleutel. Zo beslist de database wat zichtbaar is,
  * en kan een fout in een pagina nooit een tekst uit de wachtrij tonen.
+ * Staat Delen uit, dan vragen we niets op: de tabellen bestaan dan misschien nog niet en de build van de hele site zou mislukken.
  */
 export function leesDb(): SupabaseClient {
+  if (!delenAan()) notFound();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) throw new Error("Supabase is niet ingesteld");

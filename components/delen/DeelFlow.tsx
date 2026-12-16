@@ -101,6 +101,15 @@ export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro,
     if (!r.ok) {
       setWidget((w) => w + 1); // een Turnstile-token werkt maar één keer
       if (r.reden === "zorg") { setStap("zorg"); return; }
+      let onthouden = "";
+      try { onthouden = sessionStorage.getItem(CODE_SLEUTEL) ?? ""; } catch {}
+      if (r.reden === "code" && code === onthouden) {
+        // Deze code vulden wij zelf in. Dan hoort de bezoeker er geen last van te hebben.
+        try { sessionStorage.removeItem(CODE_SLEUTEL); } catch {}
+        setCode("");
+        setFout("Je vorige intrekcode werkt niet meer. Druk nog een keer op Insturen, dan krijg je een nieuwe.");
+        return;
+      }
       setFout(r.fout);
       return;
     }

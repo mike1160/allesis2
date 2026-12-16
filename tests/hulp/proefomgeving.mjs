@@ -21,7 +21,7 @@ const kind = spawn("npx", ["next", ...taak], {
   env: {
     ...process.env,
     NODE_OPTIONS: `--import ${fileURLToPath(new URL("nep-diensten.mjs", import.meta.url))}`,
-    DELEN_AAN: "1",
+    DELEN_AAN: process.env.DELEN_AAN ?? "1",
     DELEN_GEHEIM: "alleen-voor-de-lokale-proefomgeving-0000",
     DELEN_MODERATIE: "anthropic",
     ANTHROPIC_API_KEY: "proef",

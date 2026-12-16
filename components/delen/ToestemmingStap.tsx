@@ -58,7 +58,7 @@ export default function ToestemmingStap({ soort, titel, tekst, code, onCode, bez
       </fieldset>
       <p className="font-lato mt-4 leading-relaxed text-slate-600">{GEEN_BETALING}</p>
 
-      <details className="font-lato mt-5">
+      <details open={!!code || undefined} className="font-lato mt-5">
         <summary className="min-h-[44px] cursor-pointer py-2 font-bold text-[#0b1220]">Ik heb al een intrekcode van een eerdere bijdrage</summary>
         <label htmlFor={`${id}c`} className="mt-2 block text-slate-600">Vul hem in, dan vallen al je bijdragen onder dezelfde code. Niet verplicht.</label>
         <input id={`${id}c`} value={code} onChange={(e) => onCode(e.target.value)} placeholder="ABCD-EFGH-JKMN-PQRS" autoComplete="off" autoCapitalize="characters" spellCheck={false} className={`${VELD} mt-2 uppercase placeholder:normal-case`} />
