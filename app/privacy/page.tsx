@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PrivacyDelen } from "@/components/delen/Juridisch";
 import PremiumCard from "@/components/subpage/PremiumCard";
 import { Reveal } from "@/components/subpage/Reveal";
 import SubpageHero from "@/components/subpage/SubpageHero";
+import { delenAan } from "@/lib/delen/aan";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
@@ -118,6 +120,7 @@ export default function PrivacyPage() {
               ))}
             </PremiumCard>
           ))}
+          {delenAan() && <PrivacyDelen />}
 
           <p className="font-lato pt-6 text-center text-sm text-neutral-mid">
             Vragen?{" "}

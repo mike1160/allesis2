@@ -1,3 +1,5 @@
+import { delenAan } from "@/lib/delen/aan";
+import { THEMAS as DELEN_THEMAS } from "@/lib/delen/themas";
 import { BESTEL_PAD } from "@/lib/thailand-pakket/pakket";
 import { PAD, THAILAND_PAGINAS } from "@/lib/thailand-huisdier";
 import { VAK_SLUGS } from "@/lib/vak-paginas";
@@ -189,6 +191,12 @@ function paginas(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),
+
+    // Allesis Delen: vaste pagina's. De bijdragen zelf staan per thema in /delen/sitemap.xml
+    ...(delenAan()
+      ? ["", "/tip", "/verhaal", "/brief", "/wijsheid", "/inspreken", "/vragen", "/wat-gebeurt-er-met-mijn-tekst", "/transparantie", ...DELEN_THEMAS.map((t) => `/thema/${t.slug}`)]
+          .map((p) => ({ url: `${baseUrl}/delen${p}`, changeFrequency: "weekly" as const, priority: p ? 0.6 : 0.8 }))
+      : []),
 
     // Juridisch
     { url: `${baseUrl}/voorwaarden`, changeFrequency: "yearly", priority: 0.3 },

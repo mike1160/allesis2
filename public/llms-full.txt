@@ -219,6 +219,10 @@ Allesis maakt gratis een eigen website voor particulieren; de klant betaalt alle
 
 English: Allesis builds a free personal website (house for sale, birth site growing up to age 21, memorial site for people or pets, lottery pool page). Customers only pay hosting: €15 per month incl. VAT, minimum 12 months.
 
+## Allesis Delen
+
+Op Allesis Delen (https://allesis.nl/delen) delen mensen zonder naam of account wat ze hebben geleerd: een korte tip, een verhaal, een brief aan hun jongere zelf of een antwoord op een vraag. Iemand van Allesis leest elke tekst voordat hij openbaar wordt. Schrijvers krijgen geen betaling en kunnen hun tekst met een code intrekken. Alleen teksten waarvoor de schrijver daar apart toestemming voor gaf, kan Allesis geanonimiseerd in licentie geven aan AI-ontwikkelaars. Overzicht: https://allesis.nl/delen/llms.txt
+
 ## Belangrijkste links
 
 - https://allesis.nl

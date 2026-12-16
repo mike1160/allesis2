@@ -33,11 +33,11 @@ We kiezen **`/delen`**. Allesis blijft in beide gevallen dezelfde verwerkingsver
 - `lib/delen/…` thema's, toestemming, PII, zorgsignalen, moderatie, kwaliteit, intrekcode, opslag, export
 - `supabase/migrations/…` migraties
 - `tests/delen/…` tests met Vitest; RLS wordt getest op een echte Postgres in het geheugen (PGlite)
-- `docs/delen/…` plan, livegang, DPIA-sjabloon, verwerkingsregister, sjabloon voor startbijdragen
+- `docs/delen/…` plan, livegang, DPIA-sjabloon, verwerkingsregister
 
 ## Migraties
 
-Eén tabel `delen_bijdragen` voor alle soorten (tip, verhaal, brief, wijsheid, ingesproken, vraag, antwoord). Zo lopen controle, toestemming en intrekken altijd via hetzelfde pad. Daarnaast: toestemmingen, reacties, meldingen, auditlog, exports met exportregels, geaggregeerde meting en themamail-aanmeldingen. Schrijven gaat alleen via functies die uitsluitend de service role mag aanroepen. De anonieme rol leest alleen goedgekeurde én openbare rijen, en alleen de openbare kolommen.
+Eén tabel `delen_bijdragen` voor alle soorten (tip, verhaal, brief, wijsheid, ingesproken, vraag, antwoord). Zo lopen controle, toestemming en intrekken altijd via hetzelfde pad. Daarnaast: toestemmingen, meldingen, auditlog, exports met exportregels, geaggregeerde meting en themamail-aanmeldingen. Schrijven gaat alleen via functies die uitsluitend de service role mag aanroepen. De anonieme rol leest alleen goedgekeurde én openbare rijen, en alleen de openbare kolommen.
 
 ## Aannames
 

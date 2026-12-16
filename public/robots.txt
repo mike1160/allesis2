@@ -4,32 +4,22 @@
 # AI / search discovery: https://allesis.nl/llms.txt · https://allesis.nl/llms-full.txt · https://allesis.nl/ai.txt
 
 # Zoekmachines en AI-assistenten zijn welkom op alle publieke pagina's.
-# (Eén groep, zodat de Disallow-regels voor álle bots gelden.)
+# (Eén groep, zodat de Disallow-regels voor al deze bots gelden.)
 User-agent: *
 User-agent: Googlebot
-User-agent: Google-Extended
 User-agent: GoogleOther
 User-agent: Bingbot
-User-agent: GPTBot
 User-agent: ChatGPT-User
 User-agent: OAI-SearchBot
-User-agent: ClaudeBot
 User-agent: Claude-User
 User-agent: Claude-SearchBot
-User-agent: anthropic-ai
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Applebot
-User-agent: Applebot-Extended
-User-agent: Amazonbot
-User-agent: meta-externalagent
 User-agent: FacebookBot
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
-User-agent: cohere-ai
 User-agent: YouBot
-User-agent: CCBot
-User-agent: Diffbot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
@@ -43,4 +33,38 @@ Disallow: /betalen/
 Disallow: /voorbeeld/
 Allow: /.well-known/security.txt
 
+# Bots die (ook) teksten verzamelen om AI te trainen. Welkom op de hele site, behalve bij teksten van bezoekers op Allesis Delen:
+# daarvoor gaven de schrijvers alleen toestemming als ze daar zelf voor kozen. Licentie: info@allesis.nl
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: cohere-ai
+User-agent: CCBot
+User-agent: Diffbot
+User-agent: Bytespider
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /login
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /registreren
+Disallow: /api/
+Disallow: /hosting/betaald
+Disallow: /betalen/
+Disallow: /voorbeeld/
+Disallow: /delen$
+Disallow: /delen/ervaring/
+Disallow: /delen/vraag/
+Disallow: /delen/thema/
+Disallow: /delen/vragen
+Disallow: /delen/sitemap
+Disallow: /delen/llms.txt
+Allow: /.well-known/security.txt
+
 Sitemap: https://allesis.nl/sitemap.xml
+Sitemap: https://allesis.nl/delen/sitemap.xml

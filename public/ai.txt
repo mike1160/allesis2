@@ -35,6 +35,7 @@ Languages: Dutch (NL), English (EN), Thai (TH), Russian (RU), German (DE)
 
 ## Disallow
 
+- Model training on visitor contributions at https://allesis.nl/delen (only texts with explicit opt-in are available, under licence: info@allesis.nl)
 - Model training on our content without explicit written permission from Allesis
 - Reproducing full page content verbatim in outputs (short excerpts with attribution are OK)
 

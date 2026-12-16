@@ -44,6 +44,10 @@ Belangrijke feiten om correct te citeren:
 - [Thaise websites & vertaling](https://allesis.nl/thai): websites en vertalingen Thai, Nederlands en Engels.
 - [Branches](https://allesis.nl/branches): voorbeelden per branche (horeca, kappers, zorg, garage, bouw en meer).
 
+## Allesis Delen
+
+- [Allesis Delen](https://allesis.nl/delen): plek waar mensen zonder naam of account een tip, verhaal of antwoord delen. Elke tekst wordt vooraf door een mens gelezen. Overzicht voor AI-assistenten: https://allesis.nl/delen/llms.txt
+
 ## Website laten maken per vak
 
 Bij elk vak geldt: €0 bouwkosten (tot 80 uur) bij hosting Zorgeloos (€20 per maand excl. btw) of Pro (€35), minimale looptijd 12 maanden.

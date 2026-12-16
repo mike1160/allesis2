@@ -1,8 +1,10 @@
 import { PARTICULIER_KLEINE_LETTERTJES } from "@/lib/particulier";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { VoorwaardenDelen } from "@/components/delen/Juridisch";
 import SubpageHero from "@/components/subpage/SubpageHero";
 import { Reveal } from "@/components/subpage/Reveal";
+import { delenAan } from "@/lib/delen/aan";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
@@ -322,6 +324,13 @@ export default function VoorwaardenPage() {
               ]}
             />
           </section>
+
+          {delenAan() && (
+            <>
+              <hr className="my-12 border-neutral-light" />
+              <VoorwaardenDelen />
+            </>
+          )}
         </div>
       </Reveal>
     </>
