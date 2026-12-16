@@ -57,7 +57,9 @@ export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro,
   useEffect(() => {
     if (eerste.current) { eerste.current = false; return; }
     kopRef.current?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: "instant" });
+    // Pas na het tekenen scrollen: het nieuwe scherm is vaak korter, en dan verschuift de browser zelf nog.
+    const f = requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    return () => cancelAnimationFrame(f);
   }, [stap]);
 
   const schrijf = useCallback((t: string) => { setTekst(t); if (t.trim()) meet(soort, "gestart"); }, [soort]);
@@ -162,7 +164,7 @@ export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro,
                     {t.starters.map((s) => (
                       <button key={s} type="button" onClick={() => { schrijf(s); requestAnimationFrame(() => { veld.current?.focus(); veld.current?.setSelectionRange(s.length, s.length); }); }}
                         className="font-lato min-h-[48px] cursor-pointer rounded-full border border-primary/50 bg-[#F4F8EC] px-5 py-2 text-left text-base font-bold text-primary-dark transition hover:border-primary hover:bg-[#EAF3DE] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                        {s.trim()}…
+                        {s.trim().replace(/:$/, "")}…
                       </button>
                     ))}
                   </div>

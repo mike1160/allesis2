@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Lato, Sora } from "next/font/google";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/next";
+import BezoekMeting from "@/components/BezoekMeting";
 import MainNav from "@/components/MainNav";
 import SeizoensPopup from "@/components/SeizoensPopup";
 import Footer from "@/components/Footer";
@@ -181,7 +181,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PaginaInfo />
         <Footer />
         <SeizoensPopup />
-        <Analytics />
+        <BezoekMeting />
       </body>
     </html>
   );

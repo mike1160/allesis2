@@ -37,7 +37,7 @@ export default function ToestemmingStap({ soort, titel, tekst, code, onCode, bez
 
       <fieldset className="mt-8">
         <legend className="font-sora text-xl font-bold text-[#0b1220]">Wat mogen wij ermee doen?</legend>
-        <p className="font-lato mt-2 leading-relaxed text-slate-600">Jij kiest. Eén vinkje is genoeg, en je kunt later alles weer intrekken.</p>
+        <p className="font-lato mt-2 leading-relaxed text-slate-600">Jij kiest. Eén vinkje is genoeg, en je kunt je later bedenken.</p>
         <div className="mt-4 space-y-3">
           {(Object.keys(TOESTEMMINGEN) as ToestemmingSoort[]).map((s) => {
             const t = TOESTEMMINGEN[s];
