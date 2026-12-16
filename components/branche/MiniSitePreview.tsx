@@ -71,13 +71,6 @@ export default function MiniSitePreview({
           </div>
         ))}
       </div>
-
-      <div className="mt-3 flex items-center gap-2 rounded-lg border border-[#FED7AA] bg-[#FFF8F0] p-2">
-        <span className="text-sm" aria-hidden>
-          🐾
-        </span>
-        <span className="font-lato text-[11px] text-[#B45309]">Steunt Saved Souls Foundation</span>
-      </div>
     </div>
   );
 }

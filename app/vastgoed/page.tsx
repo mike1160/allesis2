@@ -88,7 +88,7 @@ export default function VastgoedPage() {
           },
           {
             vraag: "Is er een gratis optie?",
-            antwoord: "Ja. Gratis one-pager beschikbaar met SSF-donatie link en Allesis-branding.*",
+            antwoord: "Ja. Gratis one-pager beschikbaar, met een Allesis-vermelding in de footer. Hosting €20 per maand excl. btw.*",
             foto: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600&q=70",
           },
           {

@@ -63,7 +63,7 @@ export default function WordpressNaarNextjsPage() {
             href="/gratis-website"
             className="font-lato rounded-xl bg-[#C8FF00] px-6 py-3 font-black text-gray-900"
           >
-            🐾 Gratis one-pager*
+            Gratis one-pager*
           </Link>
         </div>
       </BrancheHero>
