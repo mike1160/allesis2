@@ -71,7 +71,7 @@ export default function UitlegPagina() {
           <h2 className={KOP2}>Wat we wel en niet bewaren</h2>
           <p className={p}>Bij je bijdrage bewaren we de tekst, het onderwerp, je keuzes en het moment waarop je ze maakte. We slaan er geen IP-adres, browser of apparaat bij op. Je intrekcode bewaren we alleen als onleesbare controlewaarde.</p>
           <p className={p}>Helemaal onherkenbaar kunnen we je niet beloven. Wie jou goed kent, kan een verhaal soms toch herkennen. En zoals bij elke website verwerken onze hostingpartij Vercel en de robotcontrole van Cloudflare technische gegevens, zoals je IP-adres, om de site te laten werken en misbruik tegen te houden. Laat dus weg wat jou of een ander herkenbaar maakt.</p>
-          <p className="font-lato mt-5 flex flex-wrap gap-x-8 text-lg"><Link href="/privacy#delen" className={LINK}>Privacyverklaring</Link><Link href="/voorwaarden#delen" className={LINK}>Voorwaarden</Link></p>
+          <p className="font-lato mt-5 flex flex-wrap gap-x-8 text-lg"><Link href="/privacy#delen" className={LINK}>Privacyverklaring</Link><Link href="/voorwaarden#delen" className={LINK}>Voorwaarden</Link><Link href="/delen/transparantie" className={LINK}>Onze cijfers per kwartaal</Link></p>
         </section>
 
         <div className="mt-16 rounded-3xl bg-[#F4F8EC] p-7 md:p-9">

@@ -7,7 +7,7 @@ import { padVan, SOORT_INFO, type Soort } from "@/lib/delen/soorten";
 
 type Eigen = {
   id: string; slug: string | null; soort: Soort; titel: string; tekst: string; status: "in_wacht" | "goedgekeurd" | "afgewezen"; reden: string | null;
-  openbaar: boolean; ai_licentie: boolean; aantal_hielp: number; aantal_herken: number; aantal_dank: number; ontvangen_op: string;
+  openbaar: boolean; ai_licentie: boolean; aantal_hielp: number; aantal_herken: number; aantal_dank: number; ontvangen_op: string; geleverd: boolean;
 };
 type Actie = "intrekken" | "ai_uit" | "openbaar_uit";
 type Vraag = { actie: Actie; id: string | null };
@@ -93,7 +93,7 @@ export default function MijnBijdragen() {
                     {b.aantal_hielp + b.aantal_herken + b.aantal_dank === 0 ? "Nog geen reacties. Dat zegt niets: de meeste mensen lezen en nemen het gewoon mee." : `Dit hielp mij: ${b.aantal_hielp} · Ik herken dit: ${b.aantal_herken} · Dankjewel: ${b.aantal_dank}`}
                   </p>
                 )}
-                <p className="font-lato mt-3 text-sm text-slate-600">Openbaar tonen: {b.openbaar ? "ja" : "nee"} · AI-licentie: {b.ai_licentie ? "ja" : "nee"}</p>
+                <p className="font-lato mt-3 text-sm text-slate-600">Openbaar tonen: {b.openbaar ? "ja" : "nee"} · AI-licentie: {b.ai_licentie ? "ja" : "nee"}{b.geleverd ? " · Zat al in een geleverde dataset" : ""}</p>
                 {vraag?.id === b.id ? bevestiging(vraag) : (
                   <div className="font-lato mt-3 flex flex-wrap gap-x-6">
                     {b.status === "goedgekeurd" && b.openbaar && b.slug && <Link href={padVan({ soort: b.soort, slug: b.slug })} className={`inline-flex min-h-[44px] items-center ${LINK}`}>Bekijk de pagina</Link>}

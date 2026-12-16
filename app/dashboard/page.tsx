@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase-server";
+import { delenAan } from "@/lib/delen/aan";
 import DashboardClient from "@/components/dashboard/DashboardClient";
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default async function DashboardPage({ searchParams }: Props) {
       isAdmin={user.email === process.env.ADMIN_EMAIL || user.email === "info@allesis.nl"}
       pakketten={pakketten || []}
       domeinen={domeinen || []}
+      toonDelen={delenAan()}
       tweeStapsVerplicht={sp["2fa"] === "verplicht"}
     />
   );

@@ -1,8 +1,14 @@
 import Link from "next/link";
+import Cijfers from "@/components/delen/beheer/Cijfers";
+import Export from "@/components/delen/beheer/Export";
+import MailVersturen from "@/components/delen/beheer/MailVersturen";
+import TeamImport from "@/components/delen/beheer/TeamImport";
 import Wachtrij from "@/components/delen/beheer/Wachtrij";
 import type { BeheerRij } from "@/components/delen/beheer/types";
 import { eisBeheerder } from "@/lib/delen/beheer";
 import { beheerDb, goed } from "@/lib/delen/opslag";
+import { themaMail } from "@/lib/delen/themamail";
+import { nederlandseDatum, themaVanDeMaand } from "@/lib/delen/themas";
 
 export const dynamic = "force-dynamic";
 
@@ -14,11 +20,16 @@ const TABS = [
   { id: "meldingen", naam: "Meldingen" },
   { id: "goedgekeurd", naam: "Goedgekeurd" },
   { id: "afgewezen", naam: "Afgewezen" },
+  { id: "cijfers", naam: "Cijfers" },
+  { id: "team", naam: "Team" },
+  { id: "export", naam: "Export" },
+  { id: "themamail", naam: "Themamail" },
   { id: "logboek", naam: "Logboek" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
-const ACTIES: Record<Exclude<Tab, "logboek">, ("goedgekeurd" | "afgewezen" | "in_wacht")[]> = {
+type Lijst = "wachtrij" | "meldingen" | "goedgekeurd" | "afgewezen";
+const ACTIES: Record<Lijst, ("goedgekeurd" | "afgewezen" | "in_wacht")[]> = {
   wachtrij: ["goedgekeurd", "afgewezen"],
   meldingen: ["goedgekeurd", "in_wacht", "afgewezen"],
   goedgekeurd: ["in_wacht", "afgewezen"],
@@ -53,7 +64,7 @@ async function tel(status: string): Promise<number> {
   return r.count ?? 0;
 }
 
-type Props = { searchParams: Promise<{ tab?: string; p?: string }> };
+type Props = { searchParams: Promise<{ tab?: string; p?: string; dagen?: string }> };
 
 export default async function DelenBeheer({ searchParams }: Props) {
   await eisBeheerder();
@@ -73,12 +84,16 @@ export default async function DelenBeheer({ searchParams }: Props) {
           </Link>
         ))}
       </nav>
-      <div className="mt-6"><Inhoud tab={tab} pagina={pagina} gemeld={gemeld} /></div>
+      <div className="mt-6"><Inhoud tab={tab} pagina={pagina} gemeld={gemeld} dagen={[7, 30, 90, 365].find((x) => String(x) === sp.dagen) ?? 30} /></div>
     </>
   );
 }
 
-async function Inhoud({ tab, pagina, gemeld }: { tab: Tab; pagina: number; gemeld: string[] }) {
+async function Inhoud({ tab, pagina, gemeld, dagen }: { tab: Tab; pagina: number; gemeld: string[]; dagen: number }) {
+  if (tab === "cijfers") return <Cijfers dagen={dagen} />;
+  if (tab === "team") return <TeamImport />;
+  if (tab === "export") return <ExportTab />;
+  if (tab === "themamail") return <MailTab />;
   if (tab === "logboek") return <Logboek pagina={pagina} />;
   const rijen =
     tab === "wachtrij" ? await lijst({ status: "in_wacht", pagina })
@@ -128,5 +143,50 @@ async function Logboek({ pagina }: { pagina: number }) {
       </div>
       <Bladeren tab="logboek" pagina={pagina} meer={regels.length === 100} />
     </>
+  );
+}
+
+const moment = (t: string) => new Date(t).toLocaleString("nl-NL", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Amsterdam" });
+
+async function ExportTab() {
+  const db = beheerDb();
+  const exports = goed(await db.from("delen_exports").select("*").order("gemaakt_op", { ascending: false }).limit(100)) as { id: string; gemaakt_op: string; actor: string; afnemer: string; doel: string; aantal: number; sha256: string }[];
+  const ingetrokken = goed<{ export_id: string; nrs: number[] }[]>(await db.rpc("delen_export_ingetrokken"));
+  return (
+    <>
+      <Export />
+      <h2 className="font-sora mt-10 text-xl font-bold text-[#0b1220]">Eerdere exports</h2>
+      {!exports.length && <p className="font-lato mt-2 text-slate-700">Nog niets geleverd.</p>}
+      <ul className="font-lato mt-4 space-y-4">
+        {exports.map((e) => {
+          const weg = ingetrokken.find((i) => i.export_id === e.id)?.nrs ?? [];
+          return (
+            <li key={e.id} className="rounded-2xl border border-slate-200 bg-white p-5 text-[#0b1220]">
+              <p><strong>{e.afnemer}</strong>, {e.aantal} {e.aantal === 1 ? "tekst" : "teksten"}. {moment(e.gemaakt_op)}, door {e.actor}</p>
+              <p className="mt-1 text-slate-700">Doel: {e.doel}</p>
+              {weg.length > 0 && <p className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-amber-950">Later ingetrokken: nummer {weg.join(", ")}. Vraag de afnemer deze nummers te verwijderen en niet meer te gebruiken.</p>}
+              <p className="mt-2 break-all font-mono text-xs text-slate-600">allesis-delen-{e.id.slice(0, 8)}.jsonl, SHA-256 {e.sha256}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
+async function MailTab() {
+  const db = beheerDb();
+  const [jaar, m] = nederlandseDatum();
+  const maand = `${jaar}-${String(m).padStart(2, "0")}`;
+  const lezers = goed(await db.from("delen_themamail").select("laatste_maand").not("bevestigd_op", "is", null).limit(10_000)) as { laatste_maand: string | null }[];
+  const nog = lezers.filter((l) => l.laatste_maand !== maand).length;
+  const mail = themaMail(themaVanDeMaand(), "00000000-0000-4000-8000-000000000000");
+  return (
+    <div className="font-lato rounded-2xl border border-slate-200 bg-white p-5 md:p-7">
+      <h2 className="font-sora text-xl font-bold text-[#0b1220]">Themamail van deze maand</h2>
+      <p className="mt-2 text-slate-700">{lezers.length} {lezers.length === 1 ? "bevestigde lezer" : "bevestigde lezers"}. {nog} kregen deze maand nog geen mail.</p>
+      <MailVersturen maand={maand} nog={nog} />
+      <div className="mt-6 max-w-2xl rounded-xl border border-slate-200 p-5"><p className="font-bold text-[#0b1220]">Onderwerp: {mail.onderwerp}</p><p className="mt-3 whitespace-pre-line break-words text-slate-700">{mail.tekst.replace(/https:\S*doel=afmelden\S*/, "[persoonlijke afmeldlink]")}</p></div>
+    </div>
   );
 }

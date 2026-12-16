@@ -33,7 +33,9 @@ export async function POST(request: Request) {
         .eq("code_hash", hash).neq("status", "ingetrokken").order("ontvangen_op", { ascending: false }),
     );
     if (!rijen.length && !geraakt) return mis(ONBEKEND, 404);
-    return json({ bijdragen: rijen, geraakt });
+    const ids = rijen.map((r) => r.id as string);
+    const geleverd = new Set(ids.length ? goed<{ bijdrage_id: string }[]>(await db.from("delen_export_regels").select("bijdrage_id").in("bijdrage_id", ids)).map((r) => r.bijdrage_id) : []);
+    return json({ bijdragen: rijen.map((r) => ({ ...r, geleverd: geleverd.has(r.id as string) })), geraakt });
   } catch {
     return mis(STORING, 503);
   }

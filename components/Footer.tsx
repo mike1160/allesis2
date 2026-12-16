@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import TechIcon from "@/components/TechIcon";
 import { GROEP_LABEL, techPerGroep, type TechGroep } from "@/lib/technologie";
+import { delenAan } from "@/lib/delen/aan";
 import { BLUR_DATA_URL } from "@/lib/image-placeholders";
 
 const TECH_GROEPEN: TechGroep[] = ["gebouwd", "ai", "standaard"];
@@ -176,7 +177,7 @@ export default function Footer() {
             <div>
               <p className="font-lato mb-4 text-xs font-bold uppercase tracking-widest text-gray-400">Diensten</p>
               <div className="flex flex-col gap-2">
-                {dienstLinks.map(([label, href]) => (
+                {[...dienstLinks, ...(delenAan() ? [["Allesis Delen", "/delen"] as [string, string]] : [])].map(([label, href]) => (
                   <Link key={href} href={href} className="font-lato text-sm text-gray-500 transition-colors hover:text-gray-900">
                     {label}
                   </Link>

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import TweeStapsInstellingen from "@/components/auth/TweeStapsInstellingen";
+import DelenUitnodiging from "@/components/dashboard/DelenUitnodiging";
 import { createClient } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -22,7 +23,8 @@ const opzegStijl = {
   textUnderlineOffset: 3,
 } as const;
 
-export default function DashboardClient({ user, isAdmin, pakketten, domeinen, tweeStapsVerplicht = false }: {
+export default function DashboardClient({ user, isAdmin, pakketten, domeinen, tweeStapsVerplicht = false, toonDelen = false }: {
+  toonDelen?: boolean;
   tweeStapsVerplicht?: boolean;
   user: { email: string; naam: string };
   isAdmin: boolean;
@@ -101,6 +103,7 @@ export default function DashboardClient({ user, isAdmin, pakketten, domeinen, tw
                 </Link>
               </div>
             )}
+            {toonDelen && <DelenUitnodiging />}
           </div>
         )}
 
