@@ -25,6 +25,7 @@ export const FOTOS = {
   bloemen: { id: "photo-1557153824-70aaf758721c", fotograaf: "Mitchel Boot", profiel: "valeon", pagina: "white-flowers-blooming-PM96qlpCrPA", alt: "Witte bloesem" },
   hond: { id: "photo-1672626281486-84e5b1a7c479", fotograaf: "Makayla Lowenbach", profiel: "mlowenbach", pagina: "a-dog-laying-on-the-ground-next-to-a-chair-hfTq4T4Vd78", alt: "Hond die rustig ligt" },
   loterij: { id: "photo-1518688248740-7c31f1a945c4", fotograaf: "Dylan Nolte", profiel: "dylan_nolte", pagina: "lottery-balls-in-mixing-machine-RSsqjpezn6o", alt: "Loterijballen in een trommel" },
+  vertellen: { id: "photo-1552181903-a6af3a3d159d", fotograaf: "Jessica Da Rosa", profiel: "iamdarosaa", pagina: "woman-sitting-on-the-chair-wXJViXxHP44", alt: "Iemand vertelt aan tafel een verhaal met gebarende handen" },
 } satisfies Record<string, Foto>;
 
 export function fotoUrl(f: Foto, breedte = 1600) {

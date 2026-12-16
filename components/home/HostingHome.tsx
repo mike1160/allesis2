@@ -1,3 +1,4 @@
+import NieuwDelen from "@/components/delen/NieuwDelen";
 import VraagVanDeDag from "@/components/delen/VraagVanDeDag";
 import CaseKaart from "@/components/branche/CaseKaart";
 import { CASES, CASE_VOLGORDE } from "@/lib/klantcases";
@@ -200,6 +201,8 @@ export default function HostingHome() {
           </div>
         </div>
       </section>
+
+      <NieuwDelen />
 
       {/* Keuze: bedrijven of particulieren */}
       <section id="kies" aria-labelledby="kies-titel" className="scroll-mt-24 border-t border-slate-200 bg-slate-50 px-6 py-16 md:px-10 md:py-20">
