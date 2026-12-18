@@ -9,7 +9,8 @@ export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
-  const [stap, setStap] = useState<"wachtwoord" | "code">("wachtwoord");
+  const [stap, setStap] = useState<"wachtwoord" | "code" | "vergeten">("wachtwoord");
+  const [verstuurd, setVerstuurd] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
@@ -20,6 +21,7 @@ export default function LoginForm() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- eenmalig op basis van de URL
     if (searchParams.get("stap") === "2fa") setStap("code");
+    else if (searchParams.get("stap") === "vergeten") setStap("vergeten");
   }, [searchParams]);
 
   const naarDashboard = () => {
@@ -45,6 +47,22 @@ export default function LoginForm() {
       return;
     }
     naarDashboard();
+  };
+
+  // Altijd dezelfde melding, zodat niemand kan uitzoeken welke e-mailadressen een account hebben.
+  const handleVergeten = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/nieuw-wachtwoord`,
+    });
+    setLoading(false);
+    if (error && error.status === 429) {
+      setError("U heeft het net al geprobeerd. Wacht een paar minuten en probeer het opnieuw.");
+      return;
+    }
+    setVerstuurd(true);
   };
 
   const handleCode = async (e: React.FormEvent) => {
@@ -75,7 +93,35 @@ export default function LoginForm() {
 
   return (
     <div style={{ background: "white", border: "1px solid #e2e6f0", borderRadius: 16, padding: "36px 32px", boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}>
-      {stap === "wachtwoord" ? (
+      {stap === "vergeten" ? (
+        verstuurd ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <p style={{ fontFamily: "Sora, sans-serif", fontWeight: 700, fontSize: 18, color: "#0f172a", margin: 0 }}>Kijk in uw mail</p>
+            <p style={{ fontFamily: "Lato, sans-serif", fontSize: 15, lineHeight: 1.6, color: "#475569", margin: 0 }}>
+              Heeft dit e-mailadres een account bij Allesis, dan krijgt u binnen enkele minuten een mail met een link. Via die link kiest u een nieuw wachtwoord. Niets ontvangen? Kijk ook in uw spam-map.
+            </p>
+            <button type="button" onClick={() => { setStap("wachtwoord"); setVerstuurd(false); }} style={knop}>Terug naar inloggen</button>
+          </div>
+        ) : (
+          <form onSubmit={handleVergeten} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <div>
+              <p style={{ fontFamily: "Sora, sans-serif", fontWeight: 700, fontSize: 18, color: "#0f172a", margin: "0 0 6px" }}>Wachtwoord vergeten</p>
+              <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: "#64748b", margin: 0 }}>Vul uw e-mailadres in. U krijgt een mail met een link om een nieuw wachtwoord te kiezen.</p>
+            </div>
+            <div>
+              <label style={labelStyle} htmlFor="vergeten-email">E-mailadres</label>
+              <input id="vergeten-email" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="u@bedrijf.nl" required style={inputStyle} />
+            </div>
+            {fout}
+            <button type="submit" disabled={loading} style={knop}>
+              {loading ? "Bezig..." : "Stuur mij een link →"}
+            </button>
+            <button type="button" onClick={() => { setStap("wachtwoord"); setError(""); }} style={{ background: "none", border: "none", fontFamily: "Lato, sans-serif", fontSize: 13, color: "#64748b", textDecoration: "underline", cursor: "pointer" }}>
+              Terug naar inloggen
+            </button>
+          </form>
+        )
+      ) : stap === "wachtwoord" ? (
         <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div>
             <label style={labelStyle} htmlFor="login-email">E-mailadres</label>
@@ -84,6 +130,9 @@ export default function LoginForm() {
           <div>
             <label style={labelStyle} htmlFor="login-wachtwoord">Wachtwoord</label>
             <input id="login-wachtwoord" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" required style={inputStyle} />
+            <button type="button" onClick={() => { setStap("vergeten"); setError(""); }} style={{ marginTop: 8, background: "none", border: "none", padding: 0, fontFamily: "Lato, sans-serif", fontSize: 13, fontWeight: 700, color: "#0B4FD0", cursor: "pointer" }}>
+              Wachtwoord vergeten?
+            </button>
           </div>
           {fout}
           <button type="submit" disabled={loading} style={knop}>
