@@ -35,7 +35,7 @@ export default function PageHero({
   eyebrow,
   title,
   titleAccent,
-  accentColor = "#3B6D11",
+  accentColor = "#0B4FD0",
   description,
   backgroundImage,
   imageSrc,
@@ -60,7 +60,7 @@ export default function PageHero({
             className="pointer-events-none absolute inset-x-0 top-[10%] bottom-0 opacity-60 blur-3xl"
             style={{
               background:
-                "radial-gradient(ellipse 80% 60% at 50% 45%, #EAF3DE 0%, transparent 70%)",
+                "radial-gradient(ellipse 80% 60% at 50% 45%, #DCE9FF 0%, transparent 70%)",
             }}
           />
 
@@ -235,7 +235,7 @@ export function hexToTint(hex: string, alpha = 0.18): string {
           .join("")
       : raw;
   const n = Number.parseInt(full, 16);
-  if (Number.isNaN(n)) return `rgba(59,109,17,${alpha})`;
+  if (Number.isNaN(n)) return `rgba(11,79,208,${alpha})`;
   const r = (n >> 16) & 255;
   const g = (n >> 8) & 255;
   const b = n & 255;

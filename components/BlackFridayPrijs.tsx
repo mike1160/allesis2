@@ -36,10 +36,10 @@ export default function BlackFridayPrijs({
         {prijs}
       </p>
       <p className="mt-1 flex flex-wrap items-center gap-2">
-        <span className="rounded bg-[#F4F8EC] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#3B6D11]">
+        <span className="rounded bg-[#EFF5FF] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#0B4FD0]">
           {Date.now() < new Date("2026-12-27T00:00:00+01:00").getTime() ? "🎄 Kerstactie" : "✨ Nieuwjaarsactie"}
         </span>
-        <span className={`font-sora text-2xl font-black ${licht ? "text-white" : "text-[#3B6D11]"}`}>
+        <span className={`font-sora text-2xl font-black ${licht ? "text-white" : "text-[#0B4FD0]"}`}>
           € 0,00
           <Link href="/voorwaarden#black-friday" className="align-super text-sm hover:underline" aria-label="Actievoorwaarden">
             *

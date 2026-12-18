@@ -87,7 +87,7 @@ export default function Gesprek({ aiAan }: { aiAan: boolean }) {
   if (stand?.klaar) {
     return (
       <div>
-        <p className="font-lato mb-6 rounded-2xl bg-[#F4F8EC] px-5 py-4 text-lg leading-relaxed text-[#0b1220]">
+        <p className="font-lato mb-6 rounded-2xl bg-[#EFF5FF] px-5 py-4 text-lg leading-relaxed text-[#0b1220]">
           {stand.ticket ? "Dit maakte de AI van jouw antwoorden. Lees het na: klopt alles, en klinkt het als jij? Pas aan wat je wilt." : "Dit zijn jouw antwoorden achter elkaar. Schaaf eraan tot het klopt."}
         </p>
         <TitelVeld label="Titel" waarde={s.titel} onWaarde={s.setTitel} />
@@ -128,7 +128,7 @@ export default function Gesprek({ aiAan }: { aiAan: boolean }) {
           {beantwoord.map((b, i) => (
             <li key={i}>
               <p className="font-lato text-slate-600">{b.vraag}</p>
-              <p className="font-lato ml-auto mt-2 w-fit max-w-[90%] whitespace-pre-line break-words rounded-2xl rounded-br-md bg-[#EAF3DE] px-4 py-3 leading-relaxed text-[#0b1220]">{b.antwoord}</p>
+              <p className="font-lato ml-auto mt-2 w-fit max-w-[90%] whitespace-pre-line break-words rounded-2xl rounded-br-md bg-[#DCE9FF] px-4 py-3 leading-relaxed text-[#0b1220]">{b.antwoord}</p>
             </li>
           ))}
         </ol>

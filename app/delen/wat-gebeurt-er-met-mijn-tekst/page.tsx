@@ -32,7 +32,7 @@ export default function UitlegPagina() {
           {stappen.map((s, i) => (
             <li key={s.kop} className="relative flex gap-5 pb-9 last:pb-0">
               {i < stappen.length - 1 && <span className="absolute bottom-0 left-[27px] top-14 w-0.5 bg-primary/30" aria-hidden />}
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#EAF3DE] text-primary-dark"><s.icoon className="h-6 w-6" aria-hidden /></span>
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#DCE9FF] text-primary-dark"><s.icoon className="h-6 w-6" aria-hidden /></span>
               <div className="pt-1">
                 <h2 className="font-sora text-xl font-bold text-[#0b1220]">{s.kop}</h2>
                 <p className="font-lato mt-1 text-lg leading-relaxed text-slate-700">{s.tekst}</p>
@@ -75,7 +75,7 @@ export default function UitlegPagina() {
           <p className="font-lato mt-5 flex flex-wrap gap-x-8 text-lg"><Link href="/privacy#delen" className={LINK}>Privacyverklaring</Link><Link href="/voorwaarden#delen" className={LINK}>Voorwaarden</Link><Link href="/delen/transparantie" className={LINK}>Onze cijfers per kwartaal</Link></p>
         </section>
 
-        <div className="mt-16 rounded-3xl bg-[#F4F8EC] p-7 md:p-9">
+        <div className="mt-16 rounded-3xl bg-[#EFF5FF] p-7 md:p-9">
           <p className="font-sora text-2xl font-bold text-[#0b1220]">Klinkt dat goed?</p>
           <p className="font-lato mt-2 text-lg text-slate-700">Begin met één tip. Je ziet je tekst en je keuzes nog een keer voordat je iets instuurt.</p>
           <Link href="/delen/tip" className={`${KNOP} mt-5`}>Deel een tip</Link>

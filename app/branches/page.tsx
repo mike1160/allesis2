@@ -376,7 +376,7 @@ export default function BranchesPage() {
     <main>
       <section className="bg-white px-6 pb-12 pt-28 md:px-10 md:pb-16 md:pt-32" style={{ minHeight: "auto" }}>
         <div className="mx-auto max-w-6xl text-center">
-          <p className="font-lato mb-4 text-xs font-bold uppercase tracking-widest" style={{ color: "#3B6D11" }}>
+          <p className="font-lato mb-4 text-xs font-bold uppercase tracking-widest" style={{ color: "#0B4FD0" }}>
             Branches
           </p>
           <h1 className="font-sora text-4xl font-black tracking-tight text-neutral-dark md:text-5xl">
@@ -408,7 +408,7 @@ export default function BranchesPage() {
                       backgroundSize: "cover",
                       backgroundPosition: "center",
                     }
-                  : { backgroundColor: "#EAF3DE" }),
+                  : { backgroundColor: "#DCE9FF" }),
               }}
             >
               {branch.foto && (
@@ -422,7 +422,7 @@ export default function BranchesPage() {
               {branch.badge && (
                 <span
                   className="font-lato absolute left-3 top-3 z-10 rounded-full px-2.5 py-1 text-[11px] font-bold text-white"
-                  style={{ backgroundColor: "#3B6D11" }}
+                  style={{ backgroundColor: "#0B4FD0" }}
                 >
                   {branch.badge}
                 </span>
@@ -436,7 +436,7 @@ export default function BranchesPage() {
                   className={`font-sora text-base font-bold leading-snug md:text-lg ${
                     branch.foto ? "text-white" : ""
                   }`}
-                  style={branch.foto ? undefined : { color: "#3B6D11" }}
+                  style={branch.foto ? undefined : { color: "#0B4FD0" }}
                 >
                   {branch.naam}
                 </h2>
@@ -444,7 +444,7 @@ export default function BranchesPage() {
                   className={`mt-2 text-xs font-semibold transition group-hover:translate-x-0.5 ${
                     branch.foto ? "text-white" : ""
                   }`}
-                  style={branch.foto ? undefined : { color: "#3B6D11" }}
+                  style={branch.foto ? undefined : { color: "#0B4FD0" }}
                 >
                   Bekijk →
                 </span>

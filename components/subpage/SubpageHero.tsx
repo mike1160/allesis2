@@ -8,7 +8,7 @@ export default function SubpageHero({
   subtitle,
   children,
   className = "",
-  accentColor = "#3B6D11",
+  accentColor = "#0B4FD0",
   backgroundImage,
   imageSrc,
   imageLayout,

@@ -20,16 +20,16 @@ export default function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 1000, background: "#0f172a", color: "white", padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", boxShadow: "0 -4px 24px rgba(0,0,0,0.2)" }}>
-      <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: "#94a3b8", margin: 0, maxWidth: 700, lineHeight: 1.6 }}>
+    <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 1000, background: "#0A1F5C", color: "white", padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", boxShadow: "0 -4px 24px rgba(0,0,0,0.2)" }}>
+      <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: "#DCE9FF", margin: 0, maxWidth: 700, lineHeight: 1.6 }}>
         Wij gebruiken cookies om uw ervaring te verbeteren en websiteverkeer te analyseren. Door verder te gaan accepteert u ons cookiebeleid. Zie onze{" "}
-        <Link href="/disclaimer" style={{ color: "#818cf8", textDecoration: "underline" }}>disclaimer</Link> voor meer informatie.
+        <Link href="/disclaimer" style={{ color: "#B5CFFF", textDecoration: "underline" }}>disclaimer</Link> voor meer informatie.
       </p>
       <div style={{ display: "flex", gap: 12 }}>
-        <button onClick={accept} style={{ padding: "10px 24px", background: "#3B6D11", color: "white", border: "none", borderRadius: 8, fontFamily: "Lato, sans-serif", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
+        <button onClick={accept} style={{ padding: "10px 24px", background: "#0B4FD0", color: "white", border: "none", borderRadius: 8, fontFamily: "Lato, sans-serif", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
           Accepteren
         </button>
-        <button onClick={() => setVisible(false)} style={{ padding: "10px 24px", background: "transparent", color: "#64748b", border: "1px solid #1e293b", borderRadius: 8, fontFamily: "Lato, sans-serif", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
+        <button onClick={() => setVisible(false)} style={{ padding: "10px 24px", background: "transparent", color: "#DCE9FF", border: "1px solid #6F8FD6", borderRadius: 8, fontFamily: "Lato, sans-serif", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
           Weigeren
         </button>
       </div>

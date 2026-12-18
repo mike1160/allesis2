@@ -5,7 +5,7 @@ import BrowserMockup from "@/components/BrowserMockup";
 import type { ExtraBrancheConfig } from "@/lib/extra-branches";
 import { BLUR_DATA_URL } from "@/lib/image-placeholders";
 
-const ACCENT = "#3B6D11";
+const ACCENT = "#0B4FD0";
 
 const PAKKETTEN = [
   {

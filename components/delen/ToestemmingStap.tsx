@@ -42,7 +42,7 @@ export default function ToestemmingStap({ soort, titel, tekst, code, onCode, bez
           {(Object.keys(TOESTEMMINGEN) as ToestemmingSoort[]).map((s) => {
             const t = TOESTEMMINGEN[s];
             return (
-              <div key={s} className="rounded-2xl border border-slate-300 p-5 has-[:checked]:border-primary has-[:checked]:bg-[#F4F8EC]">
+              <div key={s} className="rounded-2xl border border-slate-300 p-5 has-[:checked]:border-primary has-[:checked]:bg-[#EFF5FF]">
                 <label className="font-lato flex cursor-pointer items-start gap-4">
                   <input type="checkbox" checked={keuzes[s]} onChange={(e) => { setKeuzes({ ...keuzes, [s]: e.target.checked }); setEigen(""); }} aria-describedby={`${id}${s}`} className="mt-0.5 h-7 w-7 shrink-0 cursor-pointer accent-primary" />
                   <span className="text-lg font-bold leading-snug text-[#0b1220]">{t.label}</span>

@@ -28,7 +28,7 @@ export async function stuurPakketMail(order: IngOrder) {
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(klant)) {
     const { error } = await resend.emails.send({
       from, to: [klant], replyTo: zaak, subject: `${test}${p.onderwerp}`,
-      html: `<div lang="${b.taal}" style="max-width:560px;margin:0 auto;padding:24px;font-family:Arial,Helvetica,sans-serif">${al(p.hallo)}${al(p.tekst)}<p style="margin:0 0 24px"><a href="${esc(url)}" style="display:inline-block;background:#3b6d11;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:14px 22px;border-radius:8px">${esc(p.knop)}</a></p>${al(p.bewaar)}${al(`${p.afstand} ${p.factuur}`)}${al(p.groet)}<p style="margin:24px 0 0;color:#6b7280;font-size:13px">${esc(voet)}</p></div>`,
+      html: `<div lang="${b.taal}" style="max-width:560px;margin:0 auto;padding:24px;font-family:Arial,Helvetica,sans-serif">${al(p.hallo)}${al(p.tekst)}<p style="margin:0 0 24px"><a href="${esc(url)}" style="display:inline-block;background:#0B4FD0;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:14px 22px;border-radius:8px">${esc(p.knop)}</a></p>${al(p.bewaar)}${al(`${p.afstand} ${p.factuur}`)}${al(p.groet)}<p style="margin:24px 0 0;color:#6b7280;font-size:13px">${esc(voet)}</p></div>`,
       text: [p.hallo, p.tekst, `${p.knop}: ${url}`, p.bewaar, p.afstand, p.factuur, p.groet, voet].join("\n\n"),
     });
     if (error) console.error("[thailand-pakket] mail naar koper mislukt", ref, error.message);

@@ -209,14 +209,14 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
               type="checkbox"
               checked={form.mail}
               onChange={(e) => setForm({ ...form, mail: e.target.checked })}
-              style={{ marginTop: 3, width: 16, height: 16, accentColor: "#3B6D11" }}
+              style={{ marginTop: 3, width: 16, height: 16, accentColor: "#0B4FD0" }}
             />
             <span>
               <strong>Mailhosting erbij</strong> — zakelijke e-mail op uw eigen domein, {MAIL_PRIJS_TEKST} ex btw
             </span>
           </label>
         ) : gekozen?.id === "pro" ? (
-          <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: "#3B6D11", margin: 0 }}>
+          <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: "#0B4FD0", margin: 0 }}>
             ✓ Mailhosting zit bij Pro inbegrepen.
           </p>
         ) : null}
@@ -359,7 +359,7 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
           disabled={submitDisabled}
           style={{
             padding: "14px",
-            background: "#3B6D11",
+            background: "#0B4FD0",
             color: "white",
             border: "none",
             borderRadius: 8,

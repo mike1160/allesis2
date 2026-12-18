@@ -75,7 +75,7 @@ export default function MijnBijdragen() {
       </form>
       <div aria-live="polite">
         {fout && <p role="alert" className="font-lato mt-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 leading-relaxed text-red-900">{fout}</p>}
-        {klaar && <p role="status" className="font-lato mt-4 rounded-xl border border-primary/50 bg-[#F4F8EC] px-4 py-3 font-bold text-[#0b1220]">{klaar}</p>}
+        {klaar && <p role="status" className="font-lato mt-4 rounded-xl border border-primary/50 bg-[#EFF5FF] px-4 py-3 font-bold text-[#0b1220]">{klaar}</p>}
       </div>
 
       {lijst && (

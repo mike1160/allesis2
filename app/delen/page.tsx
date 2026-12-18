@@ -42,7 +42,7 @@ export default async function DelenPagina() {
             <p className="font-lato mt-5 max-w-xl text-lg leading-relaxed text-slate-700">Een fout die je nooit meer maakt, een truc die altijd werkt. Schrijf het op in een paar zinnen. Iemand die er nu middenin zit, is er blij mee.</p>
             <Checklist className="mt-7" />
           </div>
-          <div className="rounded-3xl bg-[#F4F8EC] p-6 md:p-9">
+          <div className="rounded-3xl bg-[#EFF5FF] p-6 md:p-9">
             <h2 className="font-lato font-bold text-slate-700">Hier beginnen we mee: {hoofd.over}</h2>
             <p className="font-sora mt-2 text-[clamp(1.5rem,3.4vw,2.1rem)] font-bold leading-tight tracking-tight text-[#0b1220]">{hoofd.vraag}</p>
             <Link href={`/delen/tip?thema=${hoofd.slug}`} className={`${KNOP} mt-6 w-full sm:w-auto`}>Deel één tip <ArrowRight className="h-4 w-4" aria-hidden /></Link>

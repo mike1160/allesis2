@@ -72,7 +72,7 @@ export default function BranchePageLayout({ config }: { config: BrancheConfig })
         <div className="flex flex-wrap gap-3">
           <Link
             href={`/gratis-website?branche=${config.pakketSlug}`}
-            className="font-lato inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#C8FF00] px-6 py-3 text-base font-black text-gray-900 transition hover:brightness-95"
+            className="font-lato inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#FF9A3D] px-6 py-3 text-base font-black text-gray-900 transition hover:brightness-95"
           >
             Gratis one-pager*
           </Link>

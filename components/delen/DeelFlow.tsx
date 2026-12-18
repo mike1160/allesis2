@@ -150,7 +150,7 @@ export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro,
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {THEMAS.map((x) => (
               <li key={x.slug}>
-                <button type="button" onClick={() => kiesThema(x.slug)} className="group flex h-full min-h-[84px] w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-slate-300 bg-white px-5 py-4 text-left transition hover:border-primary hover:bg-[#F4F8EC] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <button type="button" onClick={() => kiesThema(x.slug)} className="group flex h-full min-h-[84px] w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-slate-300 bg-white px-5 py-4 text-left transition hover:border-primary hover:bg-[#EFF5FF] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary">
                   <span>
                     <span className="font-sora block text-lg font-bold leading-snug text-[#0b1220]">{x.naam}</span>
                     <span className="font-lato mt-0.5 block text-base leading-snug text-slate-600">{x.kort}</span>
@@ -175,7 +175,7 @@ export default function DeelFlow({ soort, thema: vastThema, vraagId, kop, intro,
                   <div className="flex flex-col items-start gap-2">
                     {t.starters.map((s) => (
                       <button key={s} type="button" onClick={() => { schrijf(s); requestAnimationFrame(() => { veld.current?.focus(); veld.current?.setSelectionRange(s.length, s.length); }); }}
-                        className="font-lato min-h-[48px] cursor-pointer rounded-full border border-primary/50 bg-[#F4F8EC] px-5 py-2 text-left text-base font-bold text-primary-dark transition hover:border-primary hover:bg-[#EAF3DE] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                        className="font-lato min-h-[48px] cursor-pointer rounded-full border border-primary/50 bg-[#EFF5FF] px-5 py-2 text-left text-base font-bold text-primary-dark transition hover:border-primary hover:bg-[#DCE9FF] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary">
                         {s.trim().replace(/:$/, "")}…
                       </button>
                     ))}

@@ -70,7 +70,7 @@ export default function LoginForm() {
 
   const inputStyle = { width: "100%", padding: "12px 14px", border: "1px solid #e2e6f0", borderRadius: 8, fontFamily: "Lato, sans-serif", fontSize: 15, color: "#0f172a", outline: "none", background: "#f8f9fc", boxSizing: "border-box" as const };
   const labelStyle = { fontFamily: "Lato, sans-serif", fontSize: 13, fontWeight: 700, color: "#374151", display: "block", marginBottom: 6 };
-  const knop = { padding: "13px", background: "#3B6D11", color: "white", border: "none", borderRadius: 8, fontFamily: "Lato, sans-serif", fontWeight: 700, fontSize: 15, cursor: loading ? "not-allowed" : "pointer", opacity: loading ? 0.7 : 1 } as const;
+  const knop = { padding: "13px", background: "#0B4FD0", color: "white", border: "none", borderRadius: 8, fontFamily: "Lato, sans-serif", fontWeight: 700, fontSize: 15, cursor: loading ? "not-allowed" : "pointer", opacity: loading ? 0.7 : 1 } as const;
   const fout = error ? <p role="alert" style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: "#dc2626", background: "#fef2f2", padding: "10px 14px", borderRadius: 8, margin: 0 }}>{error}</p> : null;
 
   return (
@@ -127,7 +127,7 @@ export default function LoginForm() {
       <div style={{ marginTop: 24, textAlign: "center" }}>
         <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: "#64748b" }}>
           Nog geen account?{" "}
-          <Link href="/registreren" style={{ color: "#3B6D11", fontWeight: 700, textDecoration: "none" }}>Registreer hier</Link>
+          <Link href="/registreren" style={{ color: "#0B4FD0", fontWeight: 700, textDecoration: "none" }}>Registreer hier</Link>
         </p>
       </div>
     </div>

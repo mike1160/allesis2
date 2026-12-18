@@ -94,7 +94,7 @@ export default function WensenVelden({
         <legend className={labelClass}>Wat moet erop?</legend>
         <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {functies.map((f) => (
-            <label key={f} className="font-lato flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border border-gray-200 px-3 text-sm text-gray-700 has-[:checked]:border-primary has-[:checked]:bg-[#EAF3DE]">
+            <label key={f} className="font-lato flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border border-gray-200 px-3 text-sm text-gray-700 has-[:checked]:border-primary has-[:checked]:bg-[#DCE9FF]">
               <input type="checkbox" name="functies" value={f} className="h-4 w-4 accent-primary" />
               {f}
             </label>

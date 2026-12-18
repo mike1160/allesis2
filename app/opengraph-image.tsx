@@ -27,12 +27,12 @@ export default function Image() {
             fontWeight: 900,
           }}
         >
-          Allesis<span style={{ color: "#3B6D11" }}>.nl</span>
+          Allesis<span style={{ color: "#0B4FD0" }}>.nl</span>
         </div>
         <div style={{ color: "#94A3B8", fontSize: 28, marginTop: 16 }}>
           Webdesign · Hosting · AVG · SEO
         </div>
-        <div style={{ color: "#C8FF00", fontSize: 22, marginTop: 24 }}>
+        <div style={{ color: "#FF9A3D", fontSize: 22, marginTop: 24 }}>
           🐾 Elke website doet ook goed
         </div>
       </div>

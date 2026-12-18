@@ -95,7 +95,7 @@ export default function WebdesignPage() {
         title="Nieuwe website laten maken?"
         subtitle="Allesis bouwt snelle, moderne websites voor het MKB — inclusief SEO, hosting en AVG-compliant privacybeleid."
         imageSrc="/hero-webdesign.jpg"
-        accentColor="#3B6D11"
+        accentColor="#0B4FD0"
       />
 
       <FeatureGrid

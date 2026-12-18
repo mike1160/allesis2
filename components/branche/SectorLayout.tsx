@@ -9,7 +9,7 @@ import { buildFaqPageSchema, buildServiceSchema } from "@/lib/json-ld";
 import type { Sector } from "@/lib/sector-branches";
 import { SITE_URL } from "@/lib/seo-config";
 
-const GROEN = "#3B6D11";
+const GROEN = "#0B4FD0";
 
 const STAPPEN = [
   { n: "1", titel: "Uw wensen", tekst: "U vult online in wat u wilt, met uw eerste teksten en foto's. Vragen gaan via WhatsApp of mail." },

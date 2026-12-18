@@ -225,7 +225,7 @@ const PAKKETTEN = [
     ],
     cta: "Gratis aanvragen →",
     ctaHref: "/gratis-website",
-    ctaStijl: "bg-[#C8FF00] text-gray-900",
+    ctaStijl: "bg-[#FF9A3D] text-gray-900",
   },
   {
     badge: "Meest gekozen",
@@ -245,7 +245,7 @@ const PAKKETTEN = [
     ],
     cta: "Starter aanvragen →",
     ctaHref: "/contact?pakket=starter",
-    ctaStijl: "bg-white text-[#3B6D11]",
+    ctaStijl: "bg-white text-[#0B4FD0]",
   },
   {
     badge: "Zonder branding",
@@ -265,7 +265,7 @@ const PAKKETTEN = [
     ],
     cta: "Offerte aanvragen →",
     ctaHref: "/contact?pakket=maatwerk",
-    ctaStijl: "bg-[#C8FF00] text-gray-900",
+    ctaStijl: "bg-[#FF9A3D] text-gray-900",
   },
 ];
 
@@ -369,7 +369,7 @@ function MigrationStatsBackgroundLogos() {
   );
 }
 
-/* ---------- Hero — centered, accent #3B6D11 ---------- */
+/* ---------- Hero — centered, accent #0B4FD0 ---------- */
 
 const HERO_CHECKS = ["Gevonden in Google én AI", "Gratis website bij hosting €20 p/m", "Reactie binnen 1 werkdag"];
 
@@ -425,7 +425,7 @@ function OrchidHero() {
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
               href="/contact#offerte"
-              className="font-lato inline-flex min-h-[54px] items-center justify-center rounded-full bg-accent px-8 text-base font-bold text-neutral-dark shadow-[0_10px_40px_-8px_rgba(232,255,71,0.55)] transition hover:brightness-95"
+              className="font-lato inline-flex min-h-[54px] items-center justify-center rounded-full bg-accent px-8 text-base font-bold text-neutral-dark shadow-[0_10px_40px_-8px_rgba(255,154,61,0.55)] transition hover:brightness-95"
             >
               Gratis kennismaking →
             </Link>
@@ -501,9 +501,9 @@ export default function HomePageContent() {
       {/* AI vindbaarheid */}
       <div
         className="flex flex-wrap items-center justify-center gap-3"
-        style={{ backgroundColor: "#EAF3DE", padding: "14px 32px" }}
+        style={{ backgroundColor: "#DCE9FF", padding: "14px 32px" }}
       >
-        <span style={{ fontSize: 13, color: "#3B6D11", fontWeight: 500 }}>✦ Jouw website vindbaar via AI</span>
+        <span style={{ fontSize: 13, color: "#0B4FD0", fontWeight: 500 }}>✦ Jouw website vindbaar via AI</span>
         <div className="flex flex-wrap items-center justify-center gap-2">
           {AI_STRIP_ITEMS.map((item) => (
             <span
@@ -512,7 +512,7 @@ export default function HomePageContent() {
               style={{
                 height: 32,
                 fontSize: 12,
-                color: "#3B6D11",
+                color: "#0B4FD0",
                 backgroundColor: "#fff",
                 border: "1px solid #C0DD97",
                 borderRadius: 20,
@@ -577,7 +577,7 @@ export default function HomePageContent() {
                 href={d.href}
                 className="group flex gap-4 rounded-2xl border border-gray-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EAF3DE] text-2xl" aria-hidden>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#DCE9FF] text-2xl" aria-hidden>
                   {d.icon}
                 </span>
                 <span>
@@ -868,7 +868,7 @@ export default function HomePageContent() {
                 <div className="p-5">
                   <p className="font-sora text-base font-bold text-neutral-dark">{klant.naam}</p>
                   <p className="font-lato mt-1 text-sm text-neutral-mid">{klant.branche}</p>
-                  <p className="font-lato mt-3 text-sm font-semibold" style={{ color: "#3B6D11" }}>
+                  <p className="font-lato mt-3 text-sm font-semibold" style={{ color: "#0B4FD0" }}>
                     {klant.url.replace(/^https:\/\//, "").replace(/\/$/, "")} →
                   </p>
                 </div>
@@ -893,7 +893,7 @@ export default function HomePageContent() {
       <section className="border-y border-gray-100 bg-white px-6 py-16 md:px-16">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 text-center">
-            <p className="mb-3 text-xs font-bold uppercase tracking-widest" style={{ color: "#3B6D11" }}>
+            <p className="mb-3 text-xs font-bold uppercase tracking-widest" style={{ color: "#0B4FD0" }}>
               ⚡ Migratie service
             </p>
             <h2 className="font-sora mb-4 text-4xl font-black text-neutral-dark">Klaar met uw huidige platform?</h2>
@@ -911,7 +911,7 @@ export default function HomePageContent() {
                 icon: siWordpress,
                 color: "#21759B",
                 pijn: "Traag & onveilig",
-                borderKleur: "border-[#C5D9A8] hover:border-[#3B6D11]",
+                borderKleur: "border-[#B5CFFF] hover:border-[#0B4FD0]",
               },
               {
                 naam: "Wix",
@@ -981,9 +981,9 @@ export default function HomePageContent() {
             <MigrationStatsBackgroundLogos />
             <div className="relative z-10 flex flex-wrap justify-center gap-10">
               {[
-                { getal: "€299", label: "Vanaf", kleur: "text-[#C8FF00]" },
+                { getal: "€299", label: "Vanaf", kleur: "text-[#FF9A3D]" },
                 { getal: "<3s", label: "Laadtijd", kleur: "text-green-400" },
-                { getal: "95+", label: "PageSpeed", kleur: "text-[#3B6D11]" },
+                { getal: "95+", label: "PageSpeed", kleur: "text-[#0B4FD0]" },
                 { getal: "100%", label: "SEO behoud", kleur: "text-white" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
@@ -995,7 +995,7 @@ export default function HomePageContent() {
             <div className="relative z-10 flex-1 md:text-right">
               <Link
                 href="/migratie-aanvragen"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#C8FF00] px-8 py-4 text-base font-black text-gray-900 transition-colors hover:bg-[#B4EF00]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#FF9A3D] px-8 py-4 text-base font-black text-gray-900 transition-colors hover:bg-[#B4EF00]"
               >
                 ⚡ Start uw migratie →
               </Link>
@@ -1109,7 +1109,7 @@ export default function HomePageContent() {
         <div className="text-center" style={{ maxWidth: 900, margin: "0 auto" }}>
           <p
             className="font-lato"
-            style={{ color: "#3B6D11", fontSize: 12, fontWeight: 500, marginBottom: 12 }}
+            style={{ color: "#0B4FD0", fontSize: 12, fontWeight: 500, marginBottom: 12 }}
           >
             ✦ FEATURED · LIVE MUZIEK
           </p>
@@ -1155,7 +1155,7 @@ export default function HomePageContent() {
           <Link
             href="/muziek"
             className="font-lato inline-block no-underline hover:underline"
-            style={{ color: "#3B6D11", fontSize: 14 }}
+            style={{ color: "#0B4FD0", fontSize: 14 }}
           >
             Lees het volledige artikel →
           </Link>
@@ -1242,7 +1242,7 @@ export default function HomePageContent() {
           <h2 className="font-sora mb-4 text-4xl font-black leading-tight text-white md:text-5xl">
             Klaar voor een website
             <br />
-            <span className="text-[#C8FF00]">die wél gevonden wordt?</span>
+            <span className="text-[#FF9A3D]">die wél gevonden wordt?</span>
           </h2>
 
           <p className="font-lato mx-auto mb-10 max-w-xl text-lg text-white/60">
@@ -1253,13 +1253,13 @@ export default function HomePageContent() {
             <Link
               href="/contact"
               className="font-lato rounded-xl bg-white px-8 py-4 font-black transition-colors hover:bg-gray-100"
-              style={{ color: "#3B6D11" }}
+              style={{ color: "#0B4FD0" }}
             >
               Stuur een bericht →
             </Link>
             <Link
               href="/gratis-website"
-              className="font-lato rounded-xl bg-[#C8FF00] px-8 py-4 font-black text-gray-900 transition-colors hover:bg-[#B4EF00]"
+              className="font-lato rounded-xl bg-[#FF9A3D] px-8 py-4 font-black text-gray-900 transition-colors hover:bg-[#B4EF00]"
             >
               🐾 Gratis one-pager*
             </Link>
@@ -1275,7 +1275,7 @@ export default function HomePageContent() {
               <div className="font-lato mt-1 text-xs text-white/40">Jaar ervaring</div>
             </div>
             <div className="text-center">
-              <div className="font-sora text-3xl font-black text-[#C8FF00]">24u**</div>
+              <div className="font-sora text-3xl font-black text-[#FF9A3D]">24u**</div>
               <div className="font-lato mt-1 text-xs text-white/40">Online mogelijk</div>
             </div>
             <div className="text-center">

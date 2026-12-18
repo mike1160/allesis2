@@ -7,7 +7,7 @@ import { LINK } from "@/components/delen/stijl";
 export default function VoorbeeldKaart({ v, thema, label = "Tip van Allesis" }: { v: Voorbeeld; thema?: string; label?: string }) {
   const t = thema ? themaVan(thema) : undefined;
   return (
-    <article className="flex h-full flex-col rounded-2xl bg-[#F4F8EC] p-5 md:p-6">
+    <article className="flex h-full flex-col rounded-2xl bg-[#EFF5FF] p-5 md:p-6">
       <p className="font-lato text-sm font-bold text-primary-dark">{label}</p>
       <h3 className="font-sora mt-2 text-xl font-bold leading-snug text-[#0b1220]">{v.titel}</h3>
       <p className="font-lato mt-2 leading-relaxed text-slate-700">{v.tekst}</p>

@@ -4,14 +4,14 @@ import Link from "next/link";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 const HERO_IMG = "/images/nene-royal-hero.jpg";
-const ACCENT = "#3B6D11";
+const ACCENT = "#0B4FD0";
 
 const h2Style = {
   color: ACCENT,
   fontSize: 26,
   marginTop: 56,
   marginBottom: 16,
-  borderBottom: "2px solid #EAF3DE",
+  borderBottom: "2px solid #DCE9FF",
   paddingBottom: 8,
 } as const;
 
@@ -155,7 +155,7 @@ export default function MuziekPage() {
             <blockquote
               className="font-sora"
               style={{
-                borderLeft: "4px solid #3B6D11",
+                borderLeft: "4px solid #0B4FD0",
                 paddingLeft: 24,
                 fontSize: 22,
                 fontStyle: "italic",
@@ -273,7 +273,7 @@ export default function MuziekPage() {
                   key={item}
                   className="font-lato flex items-start gap-3"
                   style={{
-                    backgroundColor: "#EAF3DE",
+                    backgroundColor: "#DCE9FF",
                     borderRadius: 12,
                     padding: "16px 20px",
                     fontSize: 15,

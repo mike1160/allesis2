@@ -9,7 +9,7 @@ import { padVan, SOORT_INFO } from "@/lib/delen/soorten";
 import { themaVan } from "@/lib/delen/themas";
 
 const MODERATIE = {
-  schoon: { tekst: "Automatische controle: niets gevonden", stijl: "bg-[#EAF3DE] text-[#24420c]" },
+  schoon: { tekst: "Automatische controle: niets gevonden", stijl: "bg-[#DCE9FF] text-[#062A73]" },
   twijfel: { tekst: "Automatische controle: twijfel", stijl: "bg-amber-100 text-amber-950" },
   niet_gecontroleerd: { tekst: "Niet automatisch gecontroleerd", stijl: "bg-slate-200 text-slate-800" },
 };
@@ -52,7 +52,7 @@ export default function Wachtrij({ rijen, acties, leeg }: { rijen: BeheerRij[]; 
       <div className="sticky top-20 z-10 rounded-2xl border border-slate-300 bg-white p-4">
         <div className="font-lato flex flex-wrap items-center gap-3">
           <label className="flex min-h-[44px] cursor-pointer items-center gap-3 font-bold text-[#0b1220]">
-            <input type="checkbox" className="h-5 w-5 accent-[#3B6D11]" checked={ids.length > 0 && ids.length === rijen.length} disabled={!rijen.length} onChange={(e) => setGekozen(e.target.checked ? rijen.map((r) => r.id) : [])} />
+            <input type="checkbox" className="h-5 w-5 accent-[#0B4FD0]" checked={ids.length > 0 && ids.length === rijen.length} disabled={!rijen.length} onChange={(e) => setGekozen(e.target.checked ? rijen.map((r) => r.id) : [])} />
             {ids.length ? `${ids.length} gekozen` : "Alles kiezen"}
           </label>
           {acties.map((a) => <button key={a} type="button" disabled={bezig || !ids.length} onClick={() => beoordeel(ids, a)} className={`${a === "goedgekeurd" ? KNOP : KNOP_STIL} !min-h-[44px] !px-4`}>{KNOPTEKST[a]}</button>)}
@@ -63,7 +63,7 @@ export default function Wachtrij({ rijen, acties, leeg }: { rijen: BeheerRij[]; 
           )}
         </div>
         <div aria-live="polite" className="font-lato">
-          {melding && <p className="mt-2 font-bold text-[#24420c]">{melding}</p>}
+          {melding && <p className="mt-2 font-bold text-[#062A73]">{melding}</p>}
           {fout && <p role="alert" className="mt-2 font-bold text-red-800">{fout}</p>}
         </div>
       </div>
@@ -73,7 +73,7 @@ export default function Wachtrij({ rijen, acties, leeg }: { rijen: BeheerRij[]; 
         {rijen.map((r) => (
           <li key={r.id} className={`rounded-2xl border bg-white p-5 ${ids.includes(r.id) ? "border-primary" : "border-slate-200"}`}>
             <div className="flex gap-4">
-              <input type="checkbox" aria-label={`Kies: ${r.titel}`} className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#3B6D11]" checked={ids.includes(r.id)} onChange={(e) => setGekozen((g) => (e.target.checked ? [...g, r.id] : g.filter((x) => x !== r.id)))} />
+              <input type="checkbox" aria-label={`Kies: ${r.titel}`} className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#0B4FD0]" checked={ids.includes(r.id)} onChange={(e) => setGekozen((g) => (e.target.checked ? [...g, r.id] : g.filter((x) => x !== r.id)))} />
               <div className="min-w-0 flex-1">
                 <p className="font-lato flex flex-wrap items-center gap-2 text-sm text-slate-700">
                   <strong>{SOORT_INFO[r.soort].naam}</strong> {themaVan(r.thema)?.naam}

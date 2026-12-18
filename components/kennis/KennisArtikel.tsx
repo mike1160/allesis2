@@ -152,7 +152,7 @@ export default function KennisArtikel({
                   </div>
                 );
               return (
-                <div key={i} className="mt-5 rounded-xl border-l-4 border-primary bg-[#F4F8EC] px-5 py-4">
+                <div key={i} className="mt-5 rounded-xl border-l-4 border-primary bg-[#EFF5FF] px-5 py-4">
                   <p className="font-sora font-bold text-[#0b1220]">{b.titel}</p>
                   <p className="font-lato mt-1 text-[16px] leading-relaxed text-slate-700">{b.tekst}</p>
                 </div>

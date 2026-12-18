@@ -157,7 +157,7 @@ export default function Navigation() {
                             {sub.badge ? (
                               <span
                                 style={{
-                                  background: "#e8ff47",
+                                  background: "#FF9A3D",
                                   color: "#0a0f1e",
                                   fontSize: "11px",
                                   fontWeight: 700,
@@ -291,7 +291,7 @@ export default function Navigation() {
                           {sub.badge ? (
                             <span
                               style={{
-                                background: "#e8ff47",
+                                background: "#FF9A3D",
                                 color: "#0a0f1e",
                                 fontSize: "11px",
                                 fontWeight: 700,

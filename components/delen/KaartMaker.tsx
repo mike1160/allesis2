@@ -34,7 +34,7 @@ export default function KaartMaker({ quotes }: { quotes: Quote[] }) {
         <legend className="font-lato leading-relaxed text-slate-700">Kies een zin. Zet je hem op sociale media, dan ziet iedereen daar natuurlijk wel dat hij van jou komt.</legend>
         <div className="mt-3 space-y-2">
           {quotes.map((q, i) => (
-            <label key={q.handtekening} className="font-lato flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border border-slate-300 px-4 py-3 leading-relaxed text-[#0b1220] has-[:checked]:border-primary has-[:checked]:bg-[#F4F8EC]">
+            <label key={q.handtekening} className="font-lato flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border border-slate-300 px-4 py-3 leading-relaxed text-[#0b1220] has-[:checked]:border-primary has-[:checked]:bg-[#EFF5FF]">
               <input type="radio" name="kaart" checked={gekozen === i} onChange={() => { setGekozen(i); setAdres(""); setBestand(null); }} className="mt-1 h-5 w-5 shrink-0 accent-primary" />{q.tekst}
             </label>
           ))}

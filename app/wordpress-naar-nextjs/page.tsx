@@ -61,7 +61,7 @@ export default function WordpressNaarNextjsPage() {
           </Link>
           <Link
             href="/gratis-website"
-            className="font-lato rounded-xl bg-[#C8FF00] px-6 py-3 font-black text-gray-900"
+            className="font-lato rounded-xl bg-[#FF9A3D] px-6 py-3 font-black text-gray-900"
           >
             Gratis one-pager*
           </Link>
@@ -75,7 +75,7 @@ export default function WordpressNaarNextjsPage() {
           <h2 className="font-sora mt-6 mb-4 text-3xl font-black">
             Allesis regelt de migratie.
             <br />
-            <span className="text-[#3B6D11]">U regelt uw bedrijf.</span>
+            <span className="text-[#0B4FD0]">U regelt uw bedrijf.</span>
           </h2>
           <p className="font-lato text-lg leading-relaxed text-gray-500">
             Uw bestaande content, pagina&apos;s en SEO-waarde blijven behouden. Wij bouwen uw site opnieuw op in

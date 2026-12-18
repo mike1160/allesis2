@@ -177,7 +177,7 @@ export default function OpzegForm() {
                 value={d}
                 checked={form.domeinWens === d}
                 onChange={set("domeinWens")}
-                className="mt-1 h-4 w-4 accent-[#3B6D11]"
+                className="mt-1 h-4 w-4 accent-[#0B4FD0]"
               />
               {d}
             </label>
@@ -201,11 +201,11 @@ export default function OpzegForm() {
 
       <div className="space-y-3 rounded-xl bg-neutral-light p-4">
         <label className="font-lato flex cursor-pointer items-start gap-2.5 text-sm text-gray-700">
-          <input type="checkbox" checked={bevestigd} onChange={(e) => setBevestigd(e.target.checked)} className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#3B6D11]" />
+          <input type="checkbox" checked={bevestigd} onChange={(e) => setBevestigd(e.target.checked)} className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#0B4FD0]" />
           Ik wil bovenstaande dienst opzeggen en begrijp dat de website en/of e-mail na de einddatum niet meer bereikbaar zijn.
         </label>
         <label className="font-lato flex cursor-pointer items-start gap-2.5 text-sm text-gray-700">
-          <input type="checkbox" checked={privacy} onChange={(e) => setPrivacy(e.target.checked)} className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#3B6D11]" />
+          <input type="checkbox" checked={privacy} onChange={(e) => setPrivacy(e.target.checked)} className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#0B4FD0]" />
           <span>
             Ik ga akkoord met de verwerking van mijn gegevens volgens de{" "}
             <Link href="/privacy" className="font-semibold text-primary underline-offset-2 hover:underline">

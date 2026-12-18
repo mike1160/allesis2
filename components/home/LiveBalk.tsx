@@ -72,7 +72,7 @@ export default function LiveBalk() {
   const duur = Math.max(40, nieuws.reduce((n, i) => n + i.titel.length, 0) / 9);
 
   return (
-    <div className="border-b border-white/10 bg-[#0b1220] text-[13px] text-slate-300">
+    <div className="border-b border-white/10 bg-diep text-[13px] text-slate-300">
       <div className="mx-auto flex h-11 max-w-6xl items-stretch gap-4 px-4 md:px-6">
         {/* Weerbericht */}
         <div
