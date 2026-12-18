@@ -396,6 +396,7 @@ export const ARTIKELEN: Artikel[] = [
       },
     ],
     gerelateerd: [
+      { titel: "Datalek: wie is verantwoordelijk?", href: "/datalek" },
       { titel: "AVG & privacy bij Allesis", href: "/avg" },
       { titel: "Gratis AVG-check", href: "/avg-check" },
       ...GERELATEERD_BASIS,

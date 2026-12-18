@@ -51,6 +51,7 @@ export const SITEMAP_PRIORITY: Record<
   "/tools/website-monitor": { priority: 0.9, changeFrequency: "weekly" },
   "/avg-regelgeving": { priority: 0.7, changeFrequency: "monthly" },
   "/avg-boetes": { priority: 0.7, changeFrequency: "monthly" },
+  "/datalek": { priority: 0.7, changeFrequency: "monthly" },
   "/dienstverlening": { priority: 0.6, changeFrequency: "monthly" },
   "/disclaimer": { priority: 0.5, changeFrequency: "yearly" },
   "/voorwaarden": { priority: 0.5, changeFrequency: "yearly" },

@@ -50,6 +50,7 @@ function paginas(): MetadataRoute.Sitemap {
     "avg",
     "avg-regelgeving",
     "avg-boetes",
+    "datalek",
     "avg-check",
     "domeinen",
     "vertaling",
