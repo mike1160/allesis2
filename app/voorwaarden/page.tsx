@@ -296,103 +296,140 @@ export default function VoorwaardenPage() {
 
           <section id="aansprakelijkheid" className="scroll-mt-28">
             <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">9. Verantwoordelijkheid en aansprakelijkheid</h2>
-            <p className="font-lato mt-6 leading-relaxed text-neutral-mid">
-              Dit artikel geldt voor alle diensten van Allesis: bouw, hosting, mailhosting, onderhoud en advies, betaald of
-              zonder vergoeding.
-            </p>
-
-            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.1 Waar u zelf verantwoordelijk voor bent</h3>
-            <Bullets
-              items={[
-                "De inhoud van uw website: teksten, foto's, prijzen, producten en alles wat u aanlevert of laat plaatsen. U zorgt dat u het recht heeft om die inhoud te gebruiken.",
-                "Dat uw website voldoet aan de wet, zoals de AVG, de regels voor cookies en webwinkels, en uw eigen voorwaarden en privacyverklaring.",
-                "Welke persoonsgegevens uw website verzamelt, waarvoor u ze gebruikt en hoe lang u ze bewaart. U bent daarvoor de verwerkingsverantwoordelijke volgens de AVG.",
-                "Het melden van een datalek bij de Autoriteit Persoonsgegevens en het informeren van de betrokkenen, als dat nodig is.",
-                "Het geheimhouden van uw wachtwoorden en inlogcodes, en het gebruik van inloggen in twee stappen waar Allesis of een leverancier dat aanbiedt.",
-                "Het bewaren van een eigen kopie van gegevens die belangrijk voor u zijn, zoals bestellingen, klantgegevens en teksten.",
-                "Het nakijken van uw website bij oplevering en na elke wijziging. Ziet u een fout, meld die dan direct.",
-              ]}
-            />
-
-            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.2 Wat Allesis doet</h3>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.1 Verantwoordelijkheid van de klant</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">De klant is zelf verantwoordelijk voor:</p>
+            <ol className="font-lato mt-3 list-[lower-alpha] space-y-2 pl-6 leading-relaxed text-neutral-mid">
+                <li>de inhoud van zijn site en het gebruik daarvan;</li>
+                <li>naleving van wet- en regelgeving, waaronder de AVG, cookieregels en het consumentenrecht voor webwinkels;</li>
+                <li>de gegevens die hij verzamelt en verwerkt, en het melden van een datalek aan de toezichthouder en aan betrokkenen;</li>
+                <li>het veilig bewaren van zijn wachtwoorden en inloggegevens;</li>
+                <li>een eigen kopie (back-up) van belangrijke gegevens.</li>
+            </ol>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.2 Inspanningsverplichting</h3>
             <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              Allesis doet haar werk zo goed als redelijkerwijs mogelijk is en gebruikt daarbij gangbare beveiliging. Dat is
-              een inspanningsverplichting: Allesis garandeert niet dat een website of dienst altijd beschikbaar, foutloos of
-              onkwetsbaar voor aanvallen en datalekken is.
+              Allesis voert haar diensten uit met de zorg van een redelijk handelend, vakbekwaam dienstverlener. Allesis garandeert niet dat de dienst ononderbroken of foutloos werkt, of dat de site niet wordt gehackt of misbruikt.
             </p>
-
-            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.3 Grens aan de aansprakelijkheid</h3>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.3 Maximum</h3>
             <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              Is Allesis toch aansprakelijk, dan alleen voor directe schade en tot hoogstens het bedrag dat u in de twaalf
-              maanden voor de gebeurtenis aan Allesis heeft betaald voor de dienst waar de schade mee te maken heeft. Bij een
-              dienst zonder vergoeding is dat hoogstens € 100. Heeft Allesis een verzekering die de schade dekt, dan is de
-              aansprakelijkheid in elk geval beperkt tot wat de verzekeraar in dat geval uitkeert.
+              De totale aansprakelijkheid van Allesis is per gebeurtenis, of reeks samenhangende gebeurtenissen, beperkt tot het bedrag dat de klant in de 12 maanden voorafgaand aan de gebeurtenis voor de betrokken dienst aan Allesis heeft betaald. Bij een gratis dienst is dat maximum € 100.
             </p>
-
-            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.4 Schade waarvoor Allesis niet aansprakelijk is</h3>
-            <Bullets
-              items={[
-                "Indirecte schade en gevolgschade, zoals gemiste omzet of winst, gemiste besparingen, stilstand van uw bedrijf en schade aan uw naam.",
-                "Verlies of beschadiging van gegevens.",
-                "Boetes, dwangsommen en andere maatregelen die een toezichthouder aan u oplegt.",
-                "Schade door een aanval, hack of datalek dat ondanks gangbare beveiliging plaatsvindt.",
-                "Schade door leveranciers van Allesis, zoals hosting-, domein-, mail- en betaaldiensten, en door software van derden.",
-                "Schade die ontstaat door inhoud, gegevens, instructies of handelingen van u of van mensen die namens u werken.",
-              ]}
-            />
-
-            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.5 Wanneer de grenzen niet gelden</h3>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.4 Uitgesloten schade</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">Allesis is niet aansprakelijk voor:</p>
+            <ol className="font-lato mt-3 list-[lower-alpha] space-y-2 pl-6 leading-relaxed text-neutral-mid">
+                <li>gemiste omzet, winst of besparingen, en reputatieschade;</li>
+                <li>verlies of beschadiging van gegevens, voor zover de klant geen eigen kopie heeft;</li>
+                <li>boetes en andere sancties die een toezichthouder aan de klant oplegt;</li>
+                <li>schade door een hack of inbreuk, terwijl Allesis passende beveiligingsmaatregelen had genomen;</li>
+                <li>tekortkomingen van derden die Allesis inschakelt, zoals hosting-, e-mail- en betaaldiensten, voor zover Allesis deze met redelijke zorg heeft gekozen;</li>
+                <li>handelen of nalaten van de klant of van personen die hij toegang heeft gegeven.</li>
+            </ol>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.5 Melding en verval</h3>
             <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              De grenzen in 9.3 en 9.4 gelden niet bij opzet of bewuste roekeloosheid van de leiding van Allesis. Bent u
-              consument, dan gelden ze alleen voor zover de wet dat toestaat.
+              De klant meldt schade schriftelijk, bijvoorbeeld per e-mail aan info@allesis.nl, binnen 30 dagen nadat hij die heeft ontdekt of had kunnen ontdekken. Een zakelijke klant kan na 12 maanden vanaf het ontstaan van de schade geen vergoeding meer vorderen.
             </p>
-
-            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.6 Op tijd melden</h3>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.6 Vrijwaring</h3>
             <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              Meld schade zo snel mogelijk, en uiterlijk binnen 30 dagen nadat u haar ontdekte, per e-mail aan
-              info@allesis.nl. Bent u ondernemer, dan vervalt uw recht op schadevergoeding een jaar nadat de schade is
-              ontstaan.
+              De zakelijke klant vrijwaart Allesis tegen aanspraken van derden die voortvloeien uit de inhoud van zijn site, zijn gegevens of zijn gebruik van de dienst in strijd met de wet of deze voorwaarden. Hij vergoedt ook de redelijke kosten van verweer. Dit geldt niet voor zover de aanspraak het gevolg is van een verwijtbare fout van Allesis.
             </p>
-
-            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.7 Aanspraken van anderen</h3>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.7 Overmacht</h3>
             <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              Bent u ondernemer, dan beschermt u Allesis tegen aanspraken van anderen, zoals uw klanten, rechthebbenden en
-              toezichthouders, die te maken hebben met uw inhoud, de gegevens die uw website verzamelt of uw eigen handelen.
-              U vergoedt Allesis de redelijke kosten daarvan, ook van juridische hulp. Dit geldt niet als de schade komt door
-              opzet of bewuste roekeloosheid van de leiding van Allesis.
+              Allesis is niet aansprakelijk voor een tekortkoming die niet aan haar is toe te rekenen, zoals uitval van internet, stroom of netwerken, storingen bij leveranciers, grootschalige cyberaanvallen die ondanks passende maatregelen optreden, en overheidsmaatregelen.
             </p>
-
-            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.8 Overmacht</h3>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.8 Uitzonderingen</h3>
             <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              Allesis is niet aansprakelijk als zij haar werk niet kan doen door omstandigheden buiten haar macht, zoals
-              storingen bij leveranciers of internetproviders, grootschalige aanvallen, stroomuitval, ziekte of
-              overheidsmaatregelen.
+              De beperkingen in dit artikel gelden niet bij opzet of bewuste roekeloosheid van Allesis of haar leidinggevenden. Ze gelden ook niet voor zover de wet dat dwingend voorschrijft. Voor een klant die consument is, blijven de wettelijke rechten onverlet.
+            </p>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.9 Derden</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Medewerkers en door Allesis ingeschakelde derden kunnen zich op dit artikel beroepen.
             </p>
           </section>
 
           <hr className="my-12 border-neutral-light" />
 
           <section id="persoonsgegevens" className="scroll-mt-28">
-            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">10. Persoonsgegevens die Allesis voor u verwerkt</h2>
-            <p className="font-lato mt-6 leading-relaxed text-neutral-mid">
-              Komen er via uw website of mail persoonsgegevens binnen, zoals berichten uit een formulier of bestellingen, dan
-              bent u de verwerkingsverantwoordelijke en is Allesis uw verwerker. Dit artikel is de verwerkersovereenkomst
-              tussen u en Allesis, zoals bedoeld in artikel 28 van de AVG.
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">10. Verwerkersovereenkomst</h2>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">10.1 Rollen</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Verwerkt Allesis bij de uitvoering persoonsgegevens in opdracht van de klant, dan is de klant verwerkingsverantwoordelijke en Allesis verwerker. Dit artikel vormt samen met de <a href="#bijlage-verwerking" className="font-semibold text-primary hover:underline">Bijlage</a> de verwerkersovereenkomst als bedoeld in artikel 28 lid 3 AVG.
             </p>
-            <Bullets
-              items={[
-                "Allesis verwerkt de gegevens alleen om de afgesproken dienst te leveren, of op uw schriftelijke instructie. Is een instructie volgens Allesis in strijd met de wet, dan laat zij u dat weten.",
-                "Wie bij Allesis met de gegevens werkt, is verplicht ze geheim te houden.",
-                "Allesis neemt passende beveiligingsmaatregelen, zoals versleutelde verbindingen, beperkte toegang en inloggen in twee stappen voor beheer.",
-                "U geeft toestemming dat Allesis leveranciers inschakelt, zoals hosting- en maildiensten. Allesis legt hun dezelfde plichten op. Een overzicht krijgt u op verzoek. Bij een nieuwe leverancier kunt u bezwaar maken.",
-                "Een leverancier kan gegevens buiten de Europese Unie verwerken. Allesis kiest dan een leverancier met de waarborgen die de AVG vraagt.",
-                "Ontdekt Allesis een datalek met uw gegevens, dan laat zij u dat zonder onredelijke vertraging weten, met de informatie die zij heeft. U beslist over een melding bij de Autoriteit Persoonsgegevens en aan de betrokkenen.",
-                "Allesis helpt u waar redelijk bij verzoeken van betrokkenen, bij een datalek en bij vragen van de toezichthouder. Werk dat verder gaat dan een paar minuten kan Allesis tegen haar gewone tarief rekenen.",
-                "U kunt Allesis vragen te laten zien dat zij zich aan dit artikel houdt. Een controle door een externe partij is op uw kosten.",
-                "Na het einde van de dienst verwijdert Allesis de gegevens binnen redelijke tijd, of geeft ze op uw verzoek terug, tenzij de wet bewaren verplicht.",
-                "Voor dit artikel gelden dezelfde grenzen aan de aansprakelijkheid als in artikel 9.",
-              ]}
-            />
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">10.2 Instructies</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Allesis verwerkt gegevens alleen om de overeengekomen dienst uit te voeren en op instructie van de klant, tenzij de wet iets anders vereist. Onderwerp, duur, aard en doel van de verwerking, de soorten gegevens en de categorieën betrokkenen staan in de Bijlage.
+            </p>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">10.3 Geheimhouding</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Allesis zorgt dat iedereen die toegang tot de gegevens heeft, gebonden is aan geheimhouding.
+            </p>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">10.4 Beveiliging</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Allesis treft passende technische en organisatorische maatregelen (artikel 32 AVG), zoals beschreven in de Bijlage. De klant beoordeelt zelf of dit niveau past bij de gegevens die hij laat verwerken.
+            </p>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">10.5 Subverwerkers</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              De klant geeft algemene toestemming voor het inschakelen van subverwerkers, zoals hosting-, e-mail- en betaalpartijen. Op verzoek verstrekt Allesis een lijst. Bij wijzigingen informeert Allesis de klant, die binnen 14 dagen gemotiveerd bezwaar kan maken. Allesis legt subverwerkers dezelfde verplichtingen op.
+            </p>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">10.6 Datalek</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              De klant beslist of en hoe een datalek wordt gemeld aan de toezichthouder en aan betrokkenen, en doet die melding zelf. Allesis informeert de klant zonder onredelijke vertraging, en streeft naar uiterlijk 48 uur nadat zij van het datalek kennis heeft genomen. Zij verstrekt daarbij de informatie die zij dan heeft.
+            </p>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">10.7 Hulp</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Allesis helpt de klant redelijkerwijs bij verzoeken van betrokkenen, bij een gegevensbeschermingseffectbeoordeling en bij het melden van datalekken. Het verstrekken van de informatie over een datalek (10.6) is inbegrepen. Overige hulp wordt vergoed tegen het geldende uurtarief, na voorafgaande melding van Allesis.
+            </p>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">10.8 Einde</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Na afloop van de overeenkomst geeft Allesis de gegevens op verzoek terug of verwijdert ze binnen 30 dagen, tenzij de wet bewaring verplicht. Back-ups verdwijnen in de reguliere cyclus.
+            </p>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">10.9 Controle</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Allesis stelt de informatie beschikbaar die nodig is om naleving aan te tonen. Een audit is maximaal eens per jaar mogelijk, met 30 dagen aankondiging, op kosten van de klant, onder geheimhouding en zonder onredelijke verstoring van de bedrijfsvoering.
+            </p>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">10.10 Buiten de EER</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Allesis geeft gegevens alleen door naar landen buiten de Europese Economische Ruimte met de wettelijk vereiste waarborgen.
+            </p>
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">10.11 Aansprakelijkheid</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Artikel 9 geldt ook voor deze verwerkersovereenkomst. Rechten van betrokkenen volgens de wet blijven onverlet.
+            </p>
+
+            <div id="bijlage-verwerking" className="mt-8 scroll-mt-28 rounded-2xl border border-neutral-light bg-neutral-50 p-6">
+              <h3 className="font-sora text-base font-bold text-neutral-dark">Bijlage bij artikel 10: wat Allesis verwerkt en hoe</h3>
+              <h4 className="font-sora mt-5 text-sm font-bold text-neutral-dark">Onderwerp, aard en doel</h4>
+              <ul className="font-lato mt-2 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-neutral-mid">
+                <li>Het bouwen, hosten en onderhouden van de website van de klant en, als de klant dat afneemt, het hosten van zijn e-mail.</li>
+                <li>Het opslaan, tonen en doorsturen van gegevens die via de website of e-mail van de klant binnenkomen, alleen om die diensten te leveren.</li>
+              </ul>
+              <h4 className="font-sora mt-5 text-sm font-bold text-neutral-dark">Duur</h4>
+              <ul className="font-lato mt-2 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-neutral-mid">
+                <li>Zolang de dienst loopt, plus de termijn uit artikel 10.8.</li>
+              </ul>
+              <h4 className="font-sora mt-5 text-sm font-bold text-neutral-dark">Soorten persoonsgegevens</h4>
+              <ul className="font-lato mt-2 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-neutral-mid">
+                <li>Naam en contactgegevens, zoals e-mailadres, telefoonnummer en adres.</li>
+                <li>Berichten en andere inhoud die via formulieren of e-mail binnenkomen.</li>
+                <li>Bestel- en factuurgegevens, als de site een webwinkel of boekingssysteem heeft.</li>
+                <li>Inloggegevens van gebruikers, als de site accounts heeft.</li>
+                <li>Technische gegevens, zoals IP-adressen en tijdstippen in logbestanden van de hosting.</li>
+              </ul>
+              <h4 className="font-sora mt-5 text-sm font-bold text-neutral-dark">Categorieën betrokkenen</h4>
+              <ul className="font-lato mt-2 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-neutral-mid">
+                <li>Bezoekers van de website van de klant.</li>
+                <li>Klanten, leden en contactpersonen van de klant.</li>
+                <li>Medewerkers van de klant die toegang hebben tot de site of e-mail.</li>
+              </ul>
+              <h4 className="font-sora mt-5 text-sm font-bold text-neutral-dark">Beveiligingsmaatregelen</h4>
+              <ul className="font-lato mt-2 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-neutral-mid">
+                <li>Alle verbindingen met de website lopen versleuteld (HTTPS).</li>
+                <li>Gangbare beveiligingsinstellingen in de website, tegen onder meer het inladen in vreemde pagina&apos;s en het onterecht uitvoeren van scripts.</li>
+                <li>Alleen mensen die het voor hun werk nodig hebben, krijgen toegang tot beheeromgevingen. Daarvoor gebruikt Allesis inloggen in twee stappen waar de leverancier dat aanbiedt.</li>
+                <li>De software van websites wordt regelmatig bijgewerkt als er bekende zwakke plekken zijn.</li>
+                <li>Hosting en e-mail lopen via gevestigde leveranciers die zelf beveiligingsmaatregelen en reservekopie&euml;n hebben.</li>
+                <li>Iedereen die namens Allesis met de gegevens werkt, is aan geheimhouding gebonden.</li>
+                <li>Allesis houdt een overzicht bij van beveiligingsincidenten en datalekken.</li>
+              </ul>
+            </div>
           </section>
 
           <hr className="my-12 border-neutral-light" />
