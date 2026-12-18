@@ -21,6 +21,7 @@ import {
 import CookieConsent from "@/components/CookieConsent";
 import LiveBalk from "@/components/home/LiveBalk";
 import Voorbeeldwinkel from "@/components/home/Voorbeeldwinkel";
+import DatalekBlok from "@/components/home/DatalekBlok";
 import { HOME_FAQ } from "@/lib/faq-data";
 import { BACKUP_UITLEG, DEFINITIE, HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
 import { GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website";
@@ -300,6 +301,7 @@ export default function HostingHome() {
       </section>
 
       <Voorbeeldwinkel />
+      <DatalekBlok />
       <section className="px-6 pb-20 md:px-10 md:pb-24" aria-labelledby="scheep-titel">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-8 rounded-3xl bg-[#0B3B46] p-8 text-white md:p-12">
           <div className="max-w-xl">
