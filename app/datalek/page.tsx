@@ -233,7 +233,8 @@ export default function DatalekPagina() {
           <p className={`${P} max-w-3xl`}>
             De eindverantwoordelijkheid ligt dus bij u als eigenaar. Maar de verwerker blijft verantwoordelijk voor zijn
             eigen taken. Heeft die zijn werk niet goed gedaan, dan kan ook hij aansprakelijk zijn. Zo staat het in de{" "}
-            <a href={AVG} className={LINK} rel="noopener" target="_blank">AVG</a>, artikel 28, 33 en 82.
+            <a href={AVG} className={LINK} rel="noopener" target="_blank">AVG</a>, artikel 28, 33 en 82. Bent u klant van Allesis? Dan staan de afspraken in{" "}
+            <Link href="/voorwaarden#aansprakelijkheid" className={LINK}>artikel 9 en 10 van onze voorwaarden</Link>.
           </p>
         </div>
       </section>

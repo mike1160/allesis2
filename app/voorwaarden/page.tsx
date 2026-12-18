@@ -10,7 +10,7 @@ import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 export const metadata: Metadata = {
   title: "Voorwaarden & Disclaimer — gratis one-pager",
   description:
-    "Voorwaarden van Allesis: capaciteitsvoorbehoud voor het gratis one-pager pakket, de 24-uurs belofte en algemene disclaimer.",
+    "Voorwaarden van Allesis: gratis pakketten, de 24-uurs belofte, aansprakelijkheid, verwerking van persoonsgegevens en de algemene disclaimer.",
   alternates: pageAlternates("/voorwaarden"),
   openGraph: {
     images: ["/opengraph-image"],
@@ -56,7 +56,7 @@ export default function VoorwaardenPage() {
   return (
     <>
       <SubpageHero
-        eyebrow="Allesis.nl · KvK 52339831 · Versie november 2026"
+        eyebrow="Allesis.nl · KvK 52339831 · Versie december 2026"
         title="Voorwaarden &"
         titleAccent="Disclaimer"
         subtitle="De volledige voorwaarden rondom ons gratis one-pager pakket, de 24-uurs belofte en de algemene disclaimer."
@@ -294,9 +294,112 @@ export default function VoorwaardenPage() {
 
           <hr className="my-12 border-neutral-light" />
 
-          {/* 9. CONTACT */}
+          <section id="aansprakelijkheid" className="scroll-mt-28">
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">9. Verantwoordelijkheid en aansprakelijkheid</h2>
+            <p className="font-lato mt-6 leading-relaxed text-neutral-mid">
+              Dit artikel geldt voor alle diensten van Allesis: bouw, hosting, mailhosting, onderhoud en advies, betaald of
+              zonder vergoeding.
+            </p>
+
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.1 Waar u zelf verantwoordelijk voor bent</h3>
+            <Bullets
+              items={[
+                "De inhoud van uw website: teksten, foto's, prijzen, producten en alles wat u aanlevert of laat plaatsen. U zorgt dat u het recht heeft om die inhoud te gebruiken.",
+                "Dat uw website voldoet aan de wet, zoals de AVG, de regels voor cookies en webwinkels, en uw eigen voorwaarden en privacyverklaring.",
+                "Welke persoonsgegevens uw website verzamelt, waarvoor u ze gebruikt en hoe lang u ze bewaart. U bent daarvoor de verwerkingsverantwoordelijke volgens de AVG.",
+                "Het melden van een datalek bij de Autoriteit Persoonsgegevens en het informeren van de betrokkenen, als dat nodig is.",
+                "Het geheimhouden van uw wachtwoorden en inlogcodes, en het gebruik van inloggen in twee stappen waar Allesis of een leverancier dat aanbiedt.",
+                "Het bewaren van een eigen kopie van gegevens die belangrijk voor u zijn, zoals bestellingen, klantgegevens en teksten.",
+                "Het nakijken van uw website bij oplevering en na elke wijziging. Ziet u een fout, meld die dan direct.",
+              ]}
+            />
+
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.2 Wat Allesis doet</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Allesis doet haar werk zo goed als redelijkerwijs mogelijk is en gebruikt daarbij gangbare beveiliging. Dat is
+              een inspanningsverplichting: Allesis garandeert niet dat een website of dienst altijd beschikbaar, foutloos of
+              onkwetsbaar voor aanvallen en datalekken is.
+            </p>
+
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.3 Grens aan de aansprakelijkheid</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Is Allesis toch aansprakelijk, dan alleen voor directe schade en tot hoogstens het bedrag dat u in de twaalf
+              maanden voor de gebeurtenis aan Allesis heeft betaald voor de dienst waar de schade mee te maken heeft. Bij een
+              dienst zonder vergoeding is dat hoogstens € 100. Heeft Allesis een verzekering die de schade dekt, dan is de
+              aansprakelijkheid in elk geval beperkt tot wat de verzekeraar in dat geval uitkeert.
+            </p>
+
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.4 Schade waarvoor Allesis niet aansprakelijk is</h3>
+            <Bullets
+              items={[
+                "Indirecte schade en gevolgschade, zoals gemiste omzet of winst, gemiste besparingen, stilstand van uw bedrijf en schade aan uw naam.",
+                "Verlies of beschadiging van gegevens.",
+                "Boetes, dwangsommen en andere maatregelen die een toezichthouder aan u oplegt.",
+                "Schade door een aanval, hack of datalek dat ondanks gangbare beveiliging plaatsvindt.",
+                "Schade door leveranciers van Allesis, zoals hosting-, domein-, mail- en betaaldiensten, en door software van derden.",
+                "Schade die ontstaat door inhoud, gegevens, instructies of handelingen van u of van mensen die namens u werken.",
+              ]}
+            />
+
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.5 Wanneer de grenzen niet gelden</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              De grenzen in 9.3 en 9.4 gelden niet bij opzet of bewuste roekeloosheid van de leiding van Allesis. Bent u
+              consument, dan gelden ze alleen voor zover de wet dat toestaat.
+            </p>
+
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.6 Op tijd melden</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Meld schade zo snel mogelijk, en uiterlijk binnen 30 dagen nadat u haar ontdekte, per e-mail aan
+              info@allesis.nl. Bent u ondernemer, dan vervalt uw recht op schadevergoeding een jaar nadat de schade is
+              ontstaan.
+            </p>
+
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.7 Aanspraken van anderen</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Bent u ondernemer, dan beschermt u Allesis tegen aanspraken van anderen, zoals uw klanten, rechthebbenden en
+              toezichthouders, die te maken hebben met uw inhoud, de gegevens die uw website verzamelt of uw eigen handelen.
+              U vergoedt Allesis de redelijke kosten daarvan, ook van juridische hulp. Dit geldt niet als de schade komt door
+              opzet of bewuste roekeloosheid van de leiding van Allesis.
+            </p>
+
+            <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">9.8 Overmacht</h3>
+            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
+              Allesis is niet aansprakelijk als zij haar werk niet kan doen door omstandigheden buiten haar macht, zoals
+              storingen bij leveranciers of internetproviders, grootschalige aanvallen, stroomuitval, ziekte of
+              overheidsmaatregelen.
+            </p>
+          </section>
+
+          <hr className="my-12 border-neutral-light" />
+
+          <section id="persoonsgegevens" className="scroll-mt-28">
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">10. Persoonsgegevens die Allesis voor u verwerkt</h2>
+            <p className="font-lato mt-6 leading-relaxed text-neutral-mid">
+              Komen er via uw website of mail persoonsgegevens binnen, zoals berichten uit een formulier of bestellingen, dan
+              bent u de verwerkingsverantwoordelijke en is Allesis uw verwerker. Dit artikel is de verwerkersovereenkomst
+              tussen u en Allesis, zoals bedoeld in artikel 28 van de AVG.
+            </p>
+            <Bullets
+              items={[
+                "Allesis verwerkt de gegevens alleen om de afgesproken dienst te leveren, of op uw schriftelijke instructie. Is een instructie volgens Allesis in strijd met de wet, dan laat zij u dat weten.",
+                "Wie bij Allesis met de gegevens werkt, is verplicht ze geheim te houden.",
+                "Allesis neemt passende beveiligingsmaatregelen, zoals versleutelde verbindingen, beperkte toegang en inloggen in twee stappen voor beheer.",
+                "U geeft toestemming dat Allesis leveranciers inschakelt, zoals hosting- en maildiensten. Allesis legt hun dezelfde plichten op. Een overzicht krijgt u op verzoek. Bij een nieuwe leverancier kunt u bezwaar maken.",
+                "Een leverancier kan gegevens buiten de Europese Unie verwerken. Allesis kiest dan een leverancier met de waarborgen die de AVG vraagt.",
+                "Ontdekt Allesis een datalek met uw gegevens, dan laat zij u dat zonder onredelijke vertraging weten, met de informatie die zij heeft. U beslist over een melding bij de Autoriteit Persoonsgegevens en aan de betrokkenen.",
+                "Allesis helpt u waar redelijk bij verzoeken van betrokkenen, bij een datalek en bij vragen van de toezichthouder. Werk dat verder gaat dan een paar minuten kan Allesis tegen haar gewone tarief rekenen.",
+                "U kunt Allesis vragen te laten zien dat zij zich aan dit artikel houdt. Een controle door een externe partij is op uw kosten.",
+                "Na het einde van de dienst verwijdert Allesis de gegevens binnen redelijke tijd, of geeft ze op uw verzoek terug, tenzij de wet bewaren verplicht.",
+                "Voor dit artikel gelden dezelfde grenzen aan de aansprakelijkheid als in artikel 9.",
+              ]}
+            />
+          </section>
+
+          <hr className="my-12 border-neutral-light" />
+
+          {/* 11. CONTACT */}
           <section>
-            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">9. Contact</h2>
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">11. Contact</h2>
             <p className="font-lato mt-6 leading-relaxed text-neutral-mid">Vragen over deze voorwaarden? Neem contact op:</p>
             <Bullets
               items={[

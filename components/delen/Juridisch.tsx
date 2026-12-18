@@ -76,17 +76,17 @@ export function PrivacyDelen() {
 export function VoorwaardenDelen() {
   return (
     <section id="delen" className="scroll-mt-28">
-      <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">10. Allesis Delen</h2>
+      <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">12. Allesis Delen</h2>
       <P>Deze spelregels gelden voor wie iets instuurt op allesis.nl/delen. Voor de rest van onze diensten gelden ze niet.</P>
-      <Kop>10.1 Wie mag meedoen</Kop>
+      <Kop>12.1 Wie mag meedoen</Kop>
       <P>Iedereen van 16 jaar of ouder. Meedoen is gratis en verplicht u tot niets.</P>
-      <Kop>10.2 Wat u instuurt</Kop>
+      <Kop>12.2 Wat u instuurt</Kop>
       <Lijst items={[
         "U schrijft de tekst zelf en vertelt iets dat u zelf heeft meegemaakt of geleerd. Hulp van onze AI bij het formuleren mag.",
         "U laat weg wat uzelf of een ander herkenbaar maakt, zoals namen, adressen, telefoonnummers en herkenbare details over iemands gezondheid, geloof, afkomst of seksualiteit.",
         "Haat, discriminatie, bedreiging, reclame, illegale inhoud en teksten van anderen zonder toestemming plaatsen wij niet.",
       ]} />
-      <Kop>10.3 Wat wij ermee mogen</Kop>
+      <Kop>12.3 Wat wij ermee mogen</Kop>
       <Lijst items={[
         "U blijft de maker. U geeft ons alleen toestemming voor wat u aanvinkt, niet exclusief en voor gebruik wereldwijd.",
         "Vinkt u openbaar aan, dan mogen wij de tekst tonen op Allesis Delen en op kaarten en overzichten die daarnaar verwijzen.",
@@ -94,15 +94,15 @@ export function VoorwaardenDelen() {
         "Voordat wij aan een afnemer leveren, staat die minstens 14 dagen op onze pagina met cijfers. Wij spreken met afnemers af dat zij niet proberen te achterhalen wie iets schreef.",
         "Wij mogen een tekst weigeren, weghalen of terugzetten in de wachtrij, bijvoorbeeld na een melding. Wij veranderen niets aan de inhoud.",
       ]} />
-      <Kop>10.4 Geen betaling</Kop>
+      <Kop>12.4 Geen betaling</Kop>
       <P>{GEEN_BETALING.replace("Je krijgt", "U krijgt").replace("helpt je bijdrage", "helpt uw bijdrage").replace("jouw toestemming", "uw toestemming")}</P>
-      <Kop>10.5 Intrekken</Kop>
+      <Kop>12.5 Intrekken</Kop>
       <P>Met uw intrekcode trekt u een toestemming of uw hele bijdrage in, zonder opgave van reden. Vanaf dat moment gebruiken wij de tekst niet meer. Datasets die al geleverd zijn, kunnen wij niet terughalen. Bewaar de code goed: wij kunnen hem niet opnieuw geven.</P>
-      <Kop>10.6 Ervaringen, geen advies</Kop>
+      <Kop>12.6 Ervaringen, geen advies</Kop>
       <P>Op Allesis Delen staan persoonlijke ervaringen van bezoekers en van ons team. Het is geen medisch, juridisch of financieel advies. Bent u in nood? Bel 112. Denkt u aan zelfdoding, bel dan 113 of gratis 0800-0113, of chat op <a href="https://www.113.nl" className={LINK}>113.nl</a>.</P>
-      <Kop>10.7 Hoe wij controleren</Kop>
+      <Kop>12.7 Hoe wij controleren</Kop>
       <P>Een automatische controle houdt duidelijk verboden teksten en noodsignalen tegen. Alle andere teksten leest een medewerker voordat wij ze plaatsen of gebruiken. Keurt een medewerker uw tekst af, dan leest u met uw intrekcode waarom.</P>
-      <Kop>10.8 Iets melden of het oneens zijn</Kop>
+      <Kop>12.8 Iets melden of het oneens zijn</Kop>
       <P>Ziet u iets dat volgens u verboden is of waarin u te herkennen bent? Gebruik de meldknop bij de tekst of mail naar {MAIL}, met het adres van de pagina en de reden. Mailt u, dan laten wij u weten wat wij besluiten. Wordt een tekst drie keer gemeld, dan halen wij hem van de site tot iemand van ons ernaar heeft gekeken.</P>
       <P>Bent u het niet eens met een weigering of verwijdering? Mail ons dan uw uitleg. Een medewerker bekijkt het opnieuw en antwoordt met een reden. Ook autoriteiten kunnen ons op dit adres bereiken, in het Nederlands of Engels. U kunt altijd naar de rechter.</P>
     </section>
