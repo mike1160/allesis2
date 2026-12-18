@@ -93,14 +93,14 @@ const FAQ: FaqItem[] = [
 
 const P = "font-lato mt-4 text-lg leading-relaxed text-slate-300";
 const H2 = "font-sora text-[clamp(1.6rem,3.4vw,2.3rem)] font-bold leading-tight tracking-tight text-white";
-const LINK = "font-bold text-[#9fd36a] underline underline-offset-4 hover:text-white";
+const LINK = "font-bold text-[#FF9A3D] underline underline-offset-4 hover:text-white";
 
 function Lijst({ items, teken = "•" }: { items: string[]; teken?: string }) {
   return (
     <ul className="font-lato mt-5 space-y-3 text-lg leading-relaxed text-slate-300">
       {items.map((x) => (
         <li key={x} className="flex gap-3">
-          <span className="shrink-0 font-bold text-[#9fd36a]" aria-hidden>{teken}</span>
+          <span className="shrink-0 font-bold text-[#FF9A3D]" aria-hidden>{teken}</span>
           <span>{x}</span>
         </li>
       ))}
@@ -131,7 +131,7 @@ export default function DatalekPagina() {
       <section className="px-6 pb-12 pt-28 md:px-10 md:pt-36">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <p className="font-lato font-bold text-[#9fd36a]">Privacy en beveiliging</p>
+            <p className="font-lato font-bold text-[#FF9A3D]">Privacy en beveiliging</p>
             <h1 className="font-sora mt-3 text-[clamp(2.2rem,5.5vw,3.6rem)] font-bold leading-[1.08] tracking-tight">
               Datalek: wat is het en wat doet u eraan?
             </h1>
@@ -139,7 +139,7 @@ export default function DatalekPagina() {
               Een lek is snel gebeurd, en dan telt elk uur. Lees wat een datalek is, wat de gevolgen zijn, wat u in de
               eerste 72 uur doet en wie waarvoor verantwoordelijk is.
             </p>
-            <a href="#stappen" className="font-lato mt-8 inline-flex min-h-[52px] items-center rounded-xl bg-[#9fd36a] px-7 font-bold text-black transition hover:bg-white">
+            <a href="#stappen" className="font-lato mt-8 inline-flex min-h-[52px] items-center rounded-xl bg-[#FF9A3D] px-7 font-bold text-black transition hover:bg-white">
               Naar het stappenplan
             </a>
           </div>
@@ -185,7 +185,7 @@ export default function DatalekPagina() {
           <ol className="mt-8 space-y-4">
             {stappen.map(([kop, tekst], i) => (
               <li key={kop} className="flex gap-5 rounded-2xl border border-white/15 bg-white/[0.04] p-6">
-                <span className="font-sora flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#9fd36a] text-lg font-bold text-black" aria-hidden>{i + 1}</span>
+                <span className="font-sora flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FF9A3D] text-lg font-bold text-black" aria-hidden>{i + 1}</span>
                 <div>
                   <h3 className="font-sora text-xl font-bold">{kop}</h3>
                   <p className="font-lato mt-2 text-lg leading-relaxed text-slate-300">{tekst}</p>
@@ -265,7 +265,7 @@ export default function DatalekPagina() {
       </section>
 
       <section className="border-t border-white/10 px-6 py-16 md:px-10">
-        <div className="mx-auto max-w-3xl rounded-3xl bg-[#9fd36a] p-8 text-black md:p-10">
+        <div className="mx-auto max-w-3xl rounded-3xl bg-[#FF9A3D] p-8 text-black md:p-10">
           <h2 className="font-sora text-3xl font-bold leading-tight">Twijfelt u of er iets is gelekt?</h2>
           <p className="font-lato mt-3 text-lg leading-relaxed">
             Stuur ons een bericht. We kijken met u mee wat er gebeurde en wat u moet doen. Dit is algemene informatie en
