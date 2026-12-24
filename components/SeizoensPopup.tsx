@@ -174,7 +174,7 @@ export default function SeizoensPopup() {
     });
     const gesloten = Number(localStorage.getItem(STORAGE_KEY) || 0);
     const timer =
-      !geforceerd && gesloten && Date.now() - gesloten < OPNIEUW_NA_MS ? undefined : window.setTimeout(() => setOpen(true), geforceerd ? 300 : pathname === "/" ? 20000 : 3000);
+      !geforceerd && gesloten && Date.now() - gesloten < OPNIEUW_NA_MS ? undefined : window.setTimeout(() => setOpen(true), geforceerd ? 300 : pathname === "/" ? 45000 : 3000);
     return () => {
       window.cancelAnimationFrame(frame);
       if (timer) window.clearTimeout(timer);

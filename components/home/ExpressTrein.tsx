@@ -62,24 +62,24 @@ export default function ExpressTrein({ mailPrijs }: { mailPrijs: string }) {
       <div className="border-t-4 border-[#ffd400]">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-6 md:px-10 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 id="express-titel" className="font-sora text-xl font-extrabold leading-snug md:text-2xl">
-              Express-aanbieding voor de eerste 50 aanmeldingen<Ster />
+            <h2 id="express-titel" className="font-sora text-2xl font-extrabold leading-tight md:text-3xl">
+              Gratis website. Eerste jaar hosting <span className="whitespace-nowrap text-[#ffd400]">€ 99 ex btw.</span>
             </h2>
-            <p className="font-lato mt-1.5 text-[17px] leading-relaxed text-slate-200">
-              Gratis website en hosting voor <strong className="text-[#ffd400]">€ 99 ex btw</strong> de eerste 12 maanden. Daarna slechts € 20 ex btw per maand<Ster />.
-            </p>
-            <p className="font-lato mt-2 text-sm leading-relaxed text-slate-300">
-              (*) <Link href="/voorwaarden#express" className="font-bold text-white underline underline-offset-2">Lees de voorwaarden</Link>. Ook zakelijke mail?{" "}
-              <Link href="/hosting?pakket=express&mail=ja#hosting-bestellen" className="font-bold text-white underline underline-offset-2">Neem het mailpakket erbij voor {mailPrijs} ex btw</Link>.
+            <p className="font-lato mt-2 text-[17px] leading-relaxed text-slate-200">
+              Voor de eerste 50 aanmeldingen. Daarna € 20 ex btw per maand.
+              <Link href="/voorwaarden#express" aria-label="Bekijk de voorwaarden" className="px-1 text-[#ffd400] hover:underline">(*)</Link>
             </p>
           </div>
-          <Link href="/hosting?pakket=express#hosting-bestellen" className="font-lato inline-flex min-h-[54px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#ffd400] px-7 text-base font-bold text-[#0b1220] transition hover:bg-[#ffe04d]">
-            Bestel voor € 99 <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
+          <div className="flex shrink-0 flex-col gap-2 text-center">
+            <Link href="/hosting?pakket=express#hosting-bestellen" className="font-lato inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-[#ffd400] px-8 text-base font-bold text-[#0b1220] transition hover:bg-[#ffe04d]">
+              Bestel voor € 99 <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link href="/hosting?pakket=express&mail=ja#hosting-bestellen" className="font-lato py-1 text-sm text-slate-200 underline underline-offset-4 hover:text-white">
+              Met zakelijke mail, + {mailPrijs} ex btw
+            </Link>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
-const Ster = () => <Link href="/voorwaarden#express" aria-label="Bekijk de voorwaarden" className="text-[#ffd400] no-underline hover:underline">(*)</Link>;
