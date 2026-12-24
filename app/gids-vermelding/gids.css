@@ -1,4 +1,4 @@
-.gids { max-width: 620px; margin: 0 auto; padding: clamp(3rem, 8vw, 5.5rem) 1.25rem; font-size: 1.1rem; line-height: 1.6; color: #14233f; }
+.gids { max-width: 620px; margin: 0 auto; padding: clamp(6.5rem, 12vw, 8rem) 1.25rem clamp(3rem, 8vw, 5.5rem); font-size: 1.1rem; line-height: 1.6; color: #14233f; }
 .gids h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.15; margin: 0 0 1.2rem; }
 .gids p { margin: 0 0 1.1rem; }
 .gids a { color: #0b4fd0; text-decoration: underline; }
