@@ -11,3 +11,7 @@
 .gids :is(a, button, input):focus-visible { outline: 3px solid #14233f; outline-offset: 2px; }
 .gids .fout { color: #b3261e; font-weight: 700; }
 .gids .klein { font-size: 1rem; color: #4a5a78; }
+.gids .gegevens td { white-space: normal; overflow-wrap: anywhere; }
+.gids .gegevens th { font-weight: 700; padding-right: 1.2rem; vertical-align: top; }
+.gids .knoppen { display: flex; flex-wrap: wrap; gap: 0 .8rem; }
+.gids button.licht { background: #fff; color: #14233f; box-shadow: inset 0 0 0 1.5px #7386a8; }

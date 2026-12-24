@@ -57,7 +57,7 @@ export async function stuurGidsMail(order: IngOrder, taal: Taal, verlengd: boole
   if (!key) return console.error("[gids] geen mail: RESEND_API_KEY ontbreekt");
   const t = GIDS_TEKST[taal];
   const b = bedragen();
-  const zaak = process.env.BUSINESS_EMAIL || "info@allesis.nl";
+  const zaak = "info@allesis.nl";
   const from = process.env.RESEND_FROM?.trim() || "Allesis <info@allesis.nl>";
   const klant = order.customer?.email?.trim() ?? "";
   const test = order.integration?.test ? "[TEST] " : "";
