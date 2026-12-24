@@ -163,7 +163,7 @@ export async function POST(request: NextRequest) {
       const pakket = vindHostingPakket(b.pakket);
       const metMail = b.mail === true && (!pakket || mailLos(pakket));
       if (metMail) payload.pakket = `${payload.pakket} + mailhosting (${MAIL_PRIJS_TEKST} ex btw)`;
-      const termijn = b.termijn === "maand" ? "maand" : "jaar";
+      const termijn = b.termijn === "maand" && !pakket?.eersteJaar ? "maand" : "jaar";
       payload.termijn = termijn;
       // Direct betalen via ING Checkout (eerste jaar vooruit) als ING is ingesteld.
       if (pakket && ingGeconfigureerd() && b.betalen !== false) {

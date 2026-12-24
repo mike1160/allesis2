@@ -25,9 +25,11 @@ export const DEFINITIE =
   "Allesis is een digitaal bureau in Haarlem dat hosting levert met een gratis website voor mkb en particulieren.";
 
 export type HostingPakket = {
-  id: "basis" | "zorgeloos" | "pro" | "particulier";
+  id: "basis" | "zorgeloos" | "pro" | "particulier" | "express";
   naam: string;
   prijs: number;
+  /** Actieprijs ex btw voor de eerste 12 maanden samen. Zo'n pakket is alleen per jaar te bestellen. */
+  eersteJaar?: number;
   /** Weergaveprijs, bv. "17,50". */
   prijsTekst: string;
   tagline: string;
@@ -115,8 +117,23 @@ export const PARTICULIER_PAKKET: HostingPakket = {
   ],
 };
 
+/**
+ * Express-aanbieding voor de eerste 50 aanmeldingen: Zorgeloos, met het eerste jaar voor € 99 ex btw.
+ * Zijn er 50 binnen, zet dit dan op false: de trein op de homepage en de keuze in het bestelformulier verdwijnen dan.
+ */
+export const EXPRESS_ACTIEF: boolean = true;
+export const EXPRESS_PAKKET: HostingPakket = {
+  ...HOSTING_PAKKETTEN.find((p) => p.id === "zorgeloos")!,
+  id: "express",
+  naam: "Express",
+  eersteJaar: 99,
+  tagline: "Gratis website en het eerste jaar hosting voor € 99.",
+  formLabel: "Express-aanbieding (€99 ex btw eerste 12 maanden, daarna €20 p/m)",
+  aanbevolen: false,
+};
+
 /** Alle pakketten (zakelijk + particulier) voor bestellen en betalen. */
-export const ALLE_PAKKETTEN: HostingPakket[] = [...HOSTING_PAKKETTEN, PARTICULIER_PAKKET];
+export const ALLE_PAKKETTEN: HostingPakket[] = [...(EXPRESS_ACTIEF ? [EXPRESS_PAKKET] : []), ...HOSTING_PAKKETTEN, PARTICULIER_PAKKET];
 
 /** Mail los te bestellen? Bij Pro zit mailhosting er al bij; de particuliere site heeft geen mail-optie. */
 export function mailLos(p: HostingPakket) {
@@ -125,7 +142,7 @@ export function mailLos(p: HostingPakket) {
 
 /** Eerste jaar vooruit, incl. 21% btw, in centen (plus mailhosting als gekozen). */
 export function eersteJaarCenten(p: HostingPakket, mail = false) {
-  const exBtw = p.prijs * 12 + (mail && mailLos(p) ? MAIL_PRIJS_JAAR : 0);
+  const exBtw = (p.eersteJaar ?? p.prijs * 12) + (mail && mailLos(p) ? MAIL_PRIJS_JAAR : 0);
   return Math.round(exBtw * 1.21 * 100);
 }
 

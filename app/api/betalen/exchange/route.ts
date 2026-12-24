@@ -3,7 +3,7 @@ import { sendAllesisEmail } from "@/lib/allesis-email";
 import { GIDS_CENTEN, isGidsRef, isTaal, meldBijGids, stuurGidsMail } from "@/lib/gids";
 import { stuurPakketMail } from "@/lib/thailand-pakket/mail";
 import { PRIJS_CENTEN } from "@/lib/thailand-pakket/pakket";
-import { ALLE_PAKKETTEN } from "@/lib/hosting-pakketten";
+import { ALLE_PAKKETTEN, EXPRESS_PAKKET } from "@/lib/hosting-pakketten";
 import { euro, haalOrderStatus, handtekeningGeldig, ingGeconfigureerd, isBetaald } from "@/lib/ing-checkout";
 
 /**
@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
   const delen = referentie.split("-");
   const pakketId = delen[1]?.toLowerCase();
   const termijn = delen[2] === "M" ? "maand" : "jaar";
-  const pakket = ALLE_PAKKETTEN.find((p) => p.id === pakketId);
+  const pakket = [...ALLE_PAKKETTEN, EXPRESS_PAKKET].find((p) => p.id === pakketId);
   const email = order.customer?.email?.trim() || "";
   const naam = [order.customer?.firstName, order.customer?.lastName].filter(Boolean).join(" ");
 

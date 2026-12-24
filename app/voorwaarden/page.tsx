@@ -264,6 +264,21 @@ export default function VoorwaardenPage() {
                 "Allesis kan een aanvraag zonder opgave van reden weigeren.",
               ]}
             />
+            <div id="express" className="scroll-mt-28">
+              <h3 className="font-sora mt-10 text-xl font-bold text-neutral-dark">Express-aanbieding: eerste 12 maanden voor € 99</h3>
+              <p className="font-lato mt-4 leading-relaxed text-neutral-mid">
+                Voor de eerste 50 aanmeldingen kost het pakket Zorgeloos, met gratis website, het eerste jaar € 99 exclusief btw. De voorwaarden
+                hierboven gelden ook, met deze afwijkingen:
+              </p>
+              <Bullets
+                items={[
+                  "U betaalt de eerste 12 maanden ineens: € 99 exclusief btw (€ 119,79 inclusief 21% btw).",
+                  "Vanaf maand 13 kost de hosting € 20 exclusief btw per maand (€ 24,20 inclusief btw). U kunt de hosting opzeggen tegen het einde van de eerste 12 maanden en daarna elk jaar.",
+                  "De aanbieding geldt voor de eerste 50 aanmeldingen, op volgorde van binnenkomst. Zijn die vergeven, dan halen we de aanbieding van de site.",
+                  "Mailhosting is niet inbegrepen. Het mailpakket op uw eigen domeinnaam kunt u erbij nemen voor € 15 exclusief btw per jaar (€ 18,15 inclusief btw).",
+                ]}
+              />
+            </div>
           </section>
 
           <hr className="my-12 border-neutral-light" />

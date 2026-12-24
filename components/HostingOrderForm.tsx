@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import FormConsentFields from "@/components/forms/FormConsentFields";
 import TurnstileWidget from "@/components/forms/TurnstileWidget";
 import { PRIVACY_CONSENT_ERROR } from "@/lib/form-consent";
@@ -50,10 +51,12 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
     const gevonden = vindHostingPakket(searchParams.get("pakket"));
     const t = searchParams.get("termijn");
     const thema = searchParams.get("thema")?.replace(/[^\p{L}\p{N} -]/gu, "").slice(0, 40);
-    if (gevonden || t || thema) {
+    const metMail = searchParams.get("mail") === "ja";
+    if (gevonden || t || thema || metMail) {
       setForm((f) => ({
         ...f,
         ...(gevonden ? { pakket: gevonden.formLabel } : {}),
+        ...(metMail ? { mail: true } : {}),
         ...(t === "maand" || t === "jaar" ? { termijn: t } : {}),
         ...(thema && !f.bericht ? { bericht: `Thema: ${thema}\n` } : {}),
       }));
@@ -74,7 +77,7 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
       const res = await fetch("/api/send-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "hosting_order", turnstileToken, privacyAccepted: true, nieuwsbrief, ...form }),
+        body: JSON.stringify({ type: "hosting_order", turnstileToken, privacyAccepted: true, nieuwsbrief, ...form, termijn }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -127,7 +130,10 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
           : "Aanvraag versturen";
   const gekozen = vindHostingPakket(form.pakket);
   const mailKeuze = gekozen ? mailLos(gekozen) : true;
-  const bedrag = eersteBedrag(form.pakket, form.mail && mailKeuze, form.termijn);
+  /* een actieprijs geldt voor het hele eerste jaar, dus dan valt er geen termijn te kiezen */
+  const alleenJaar = Boolean(gekozen?.eersteJaar);
+  const termijn: Termijn = alleenJaar ? "jaar" : form.termijn;
+  const bedrag = eersteBedrag(form.pakket, form.mail && mailKeuze, termijn);
   const jaarTotaal = eersteBedrag(form.pakket, form.mail && mailKeuze, "jaar");
   const maandTotaal = eersteBedrag(form.pakket, form.mail && mailKeuze, "maand");
 
@@ -220,7 +226,13 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
             ✓ Mailhosting zit bij Pro inbegrepen.
           </p>
         ) : null}
-        <fieldset style={{ border: "none", padding: 0, margin: 0 }}>
+        {alleenJaar && (
+          <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, lineHeight: 1.6, color: "#334155", margin: 0, background: "#fff8d6", borderRadius: 10, padding: "12px 14px" }}>
+            U betaalt de eerste 12 maanden ineens. Daarna kost de hosting €20 ex btw per maand. Voor de eerste 50 aanmeldingen.{" "}
+            <Link href="/voorwaarden#express" style={{ color: "#0B4FD0", fontWeight: 700, textDecoration: "underline" }}>Voorwaarden</Link>
+          </p>
+        )}
+        <fieldset hidden={alleenJaar} style={{ border: "none", padding: 0, margin: 0 }}>
           <legend style={labelStyle}>Hoe wilt u betalen? *</legend>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
             {(
@@ -345,12 +357,12 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, color: "#0f172a" }}>
-              <span>{form.termijn === "maand" ? "Nu te betalen: eerste maand" : "Eerste jaar vooruit"}</span>
+              <span>{termijn === "maand" ? "Nu te betalen: eerste maand" : "Eerste jaar vooruit"}</span>
               <span>€ {bedrag}</span>
             </div>
             <div style={{ marginTop: 4, fontSize: 12, color: "#64748b" }}>
               Incl. 21% btw. Veilig betalen via ING Checkout (o.a. iDEAL).{" "}
-              {form.termijn === "maand" ? "Minimaal 12 maanden; volgende maanden per factuur met betaallink." : "De factuur volgt per e-mail."}
+              {termijn === "maand" ? "Minimaal 12 maanden; volgende maanden per factuur met betaallink." : "De factuur volgt per e-mail."}
             </div>
           </div>
         )}

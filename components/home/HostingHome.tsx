@@ -20,10 +20,11 @@ import {
 } from "lucide-react";
 import CookieConsent from "@/components/CookieConsent";
 import LiveBalk from "@/components/home/LiveBalk";
+import ExpressTrein from "@/components/home/ExpressTrein";
 import Voorbeeldwinkel from "@/components/home/Voorbeeldwinkel";
 import DatalekBlok from "@/components/home/DatalekBlok";
 import { HOME_FAQ } from "@/lib/faq-data";
-import { BACKUP_UITLEG, DEFINITIE, HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
+import { BACKUP_UITLEG, DEFINITIE, EXPRESS_ACTIEF, HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
 import { GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website";
 
 /*
@@ -108,6 +109,7 @@ export default function HostingHome() {
     <div className="pt-[4.25rem]">
       <CookieConsent />
       <LiveBalk />
+      {EXPRESS_ACTIEF && <ExpressTrein mailPrijs={MAIL_PRIJS_TEKST} />}
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#DCE9FF] via-[#EFF5FF] to-white">
