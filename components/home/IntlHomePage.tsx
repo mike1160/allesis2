@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Mail, MessageCircle } from "lucide-react";
+import ExpressTrein from "@/components/home/ExpressTrein";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
 import JsonLd from "@/components/seo/JsonLd";
 import { CONTACT_EMAIL } from "@/lib/contact-kanalen";
 import { FOTOS } from "@/lib/fotos";
+import { EXPRESS_ACTIEF } from "@/lib/hosting-pakketten";
 import { INTL_HOME } from "@/lib/intl-home";
 import { buildFaqPageSchema } from "@/lib/json-ld";
 import { CASES } from "@/lib/klantcases";
@@ -41,7 +43,8 @@ export default function IntlHomePage({ taal }: { taal: IntlTaal }) {
   return (
     <div lang={taal}>
       <JsonLd data={[buildFaqPageSchema(t.faq)]} />
-      <section className="relative overflow-hidden bg-diep px-6 pt-36 pb-20 text-white md:px-10 md:pt-48 md:pb-28">
+      {EXPRESS_ACTIEF && <div className="pt-[4.25rem]"><ExpressTrein taal={taal} /></div>}
+      <section className={`relative overflow-hidden bg-diep px-6 pb-20 text-white md:px-10 md:pb-28 ${EXPRESS_ACTIEF ? "pt-20 md:pt-28" : "pt-36 md:pt-48"}`}>
         <FotoAchtergrond foto={FOTOS.haarlem} sterkte="midden" prioriteit />
         <div className="relative mx-auto max-w-6xl">
           <h1 className="font-sora max-w-4xl text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">

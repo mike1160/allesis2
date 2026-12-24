@@ -109,7 +109,7 @@ export default function HostingHome() {
     <div className="pt-[4.25rem]">
       <CookieConsent />
       <LiveBalk />
-      {EXPRESS_ACTIEF && <ExpressTrein mailPrijs={MAIL_PRIJS_TEKST} />}
+      {EXPRESS_ACTIEF && <ExpressTrein />}
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#DCE9FF] via-[#EFF5FF] to-white">

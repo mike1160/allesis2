@@ -3,6 +3,8 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { LINE_URL, LINE_QR, WHATSAPP_URL, type Lang } from '@/lib/translations'
 import ThaiContactForm from '@/components/ThaiContactForm'
+import ExpressTrein from '@/components/home/ExpressTrein'
+import { EXPRESS_ACTIEF } from '@/lib/hosting-pakketten'
 import JsonLd from '@/components/seo/JsonLd'
 import { buildFaqPageSchema } from '@/lib/json-ld'
 
@@ -342,6 +344,7 @@ function SpeedBar({ lang }: { lang: Lang }) {
 export default function ThPage() {
   const [lang, setLang] = useState<Lang>('th')
   const [scrollY, setScrollY] = useState(0)
+  const hero = useRef<HTMLElement>(null)
 
   // URL-sync: lees ?lang= bij laden
   useEffect(() => {
@@ -351,7 +354,7 @@ export default function ThPage() {
   }, [])
 
   useEffect(() => {
-    const fn = () => setScrollY(window.scrollY)
+    const fn = () => setScrollY(Math.max(0, window.scrollY - (hero.current?.offsetTop ?? 0)))
     window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
@@ -371,8 +374,10 @@ export default function ThPage() {
   return (
     <main className="min-h-screen bg-white text-zinc-900">
 
+      {EXPRESS_ACTIEF && <div className="pt-[4.25rem]"><ExpressTrein taal={lang} /></div>}
+
       {/* HERO — donker met parallax */}
-      <section className="relative min-h-screen flex flex-col overflow-hidden">
+      <section ref={hero} className="relative min-h-screen flex flex-col overflow-hidden">
         <div
           className="absolute bg-cover bg-center will-change-transform"
           style={{
@@ -383,7 +388,7 @@ export default function ThPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/45 via-zinc-900/35 to-zinc-950/70" />
 
-        <div className="relative z-20 flex justify-between items-center px-6 py-5 pt-24 md:pt-5 max-w-6xl mx-auto w-full">
+        <div className="relative z-20 flex justify-between items-center px-6 py-5 max-w-6xl mx-auto w-full">
           <Link href="/?prefer=nl" className="text-white/60 hover:text-amber-400 text-sm transition-colors font-medium">
             ← allesis.nl
           </Link>
