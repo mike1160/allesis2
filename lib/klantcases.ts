@@ -89,3 +89,38 @@ export const CASES = {
 export type CaseId = keyof typeof CASES;
 /** Volgorde op de homepage en het portfolio. */
 export const CASE_VOLGORDE: CaseId[] = ["natureofthings", "voque", "holla", "geluk", "qualiphied", "renjitang", "shuxin", "carvon"];
+
+/** Projecten waar we nog aan werken: alleen op het portfolio, los van de opgeleverde websites hierboven. */
+export type LopendProject = KlantCase & { linkTekst: string };
+export const LOPENDE_PROJECTEN: LopendProject[] = [
+  {
+    naam: "Goede Acupunctuur",
+    branche: "Online gids",
+    plaats: "Nederland, België en Duitsland",
+    url: "https://www.goedeacupunctuur.nl/",
+    foto: "/klanten/goedeacupunctuur.webp",
+    linkTekst: "Bezoek website",
+    omschrijving:
+      "Gids voor acupunctuur, massage, schoonheid, kappers en barbiers. Bezoekers zoeken op een kaart in 3D en zaken melden zichzelf aan. De gids staat online en groeit nog door.",
+  },
+  {
+    naam: "KMM Services",
+    branche: "Villabeheer",
+    plaats: "Phuket, Thailand",
+    url: "https://kmm-services.vercel.app/",
+    foto: "/klanten/kmm.webp",
+    linkTekst: "Bekijk de demo",
+    omschrijving:
+      "Nieuwe website voor een beheerder van luxe villa's, in vier talen. Met een 3D-kaart van de villa's, een opbrengstcheck voor eigenaren en actueel weer, nieuws en wisselkoersen.",
+  },
+  {
+    naam: "Technical Pools",
+    branche: "Zwembadbouw & onderhoud",
+    plaats: "Phuket, Thailand",
+    url: "https://technical-pools.vercel.app/en/",
+    foto: "/klanten/technicalpools.webp",
+    linkTekst: "Bekijk de demo",
+    omschrijving:
+      "Ontwerp in het Thais en Engels voor een zwembadbedrijf. De homepage is een bewegend zwembad met werkende schakelkast, en met de watertest zien bezoekers wat hun zwembad nodig heeft.",
+  },
+];

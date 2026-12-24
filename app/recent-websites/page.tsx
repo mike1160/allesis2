@@ -5,7 +5,7 @@ import { ExternalLink } from "lucide-react";
 import PremiumCard from "@/components/subpage/PremiumCard";
 import { Reveal } from "@/components/subpage/Reveal";
 import SubpageHero from "@/components/subpage/SubpageHero";
-import { CASES, CASE_VOLGORDE, type KlantCase } from "@/lib/klantcases";
+import { CASES, CASE_VOLGORDE, LOPENDE_PROJECTEN, type KlantCase } from "@/lib/klantcases";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 import { BLUR_DATA_URL } from "@/lib/image-placeholders";
 
@@ -114,6 +114,41 @@ export default function RecentWebsitesPage() {
               </div>
             </PremiumCard>
           </Link>
+        </div>
+      </Reveal>
+
+      <Reveal className="bg-white px-6 pb-16 md:px-10 md:pb-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-sora text-center text-2xl font-bold text-neutral-dark">Lopende projecten</h2>
+          <p className="font-lato mx-auto mt-3 max-w-xl text-center text-neutral-mid">Hier werken we nu aan. U kunt alvast meekijken.</p>
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
+            {LOPENDE_PROJECTEN.map((p) => (
+              <Link key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="group block no-underline">
+                <PremiumCard className="flex h-full flex-col overflow-hidden !p-0">
+                  <div className="relative aspect-[16/10] w-full bg-neutral-light">
+                    <Image
+                      src={p.foto}
+                      alt={`Screenshot van ${p.naam}`}
+                      fill
+                      loading="lazy"
+                      placeholder="blur"
+                      blurDataURL={BLUR_DATA_URL}
+                      className="object-cover object-top transition duration-300 group-hover:scale-[1.02]"
+                      sizes="(max-width: 768px) 100vw, 380px"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="font-sora text-xl font-bold text-neutral-dark">{p.naam}</h3>
+                    <p className="font-lato mt-1 text-sm font-semibold" style={{ color: "#0B4FD0" }}>{`${p.branche} — ${p.plaats}`}</p>
+                    <p className="font-lato mt-3 text-sm leading-relaxed text-neutral-mid">{p.omschrijving}</p>
+                    <span className="font-lato mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold group-hover:underline" style={{ color: "#0B4FD0" }}>
+                      {p.linkTekst} <ExternalLink className="h-4 w-4" aria-hidden />
+                    </span>
+                  </div>
+                </PremiumCard>
+              </Link>
+            ))}
+          </div>
         </div>
       </Reveal>
 
