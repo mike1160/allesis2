@@ -90,7 +90,7 @@ export type CaseId = keyof typeof CASES;
 /** Volgorde op de homepage en het portfolio. */
 export const CASE_VOLGORDE: CaseId[] = ["natureofthings", "voque", "holla", "geluk", "qualiphied", "renjitang", "shuxin", "carvon"];
 
-/** Projecten waar we nog aan werken: alleen op het portfolio, los van de opgeleverde websites hierboven. */
+/** Projecten waar we nog aan werken: op de homepage en het portfolio, boven de opgeleverde websites hierboven. */
 export type LopendProject = KlantCase & { linkTekst: string };
 export const LOPENDE_PROJECTEN: LopendProject[] = [
   {

@@ -11,7 +11,9 @@ type Opties = { compact: boolean; letter: string; klaar?: () => void };
 const ROOD = "#c4101f", DONKERROOD = "#7d0a16", GEEL = "#ffd400", INKT = "#0b1220", GLAS = "#0a0d13";
 const LENGTE = 24; // eerste rijtuig, met neus
 const HOOG = 4.3;
-const DUUR = 7.2;
+/* Vier shots: lampen in de storm en rakelings voorbij, voor de neus uit, vanuit de lucht, en remmen tot stilstand. */
+const DUUR = 15.4, SNEL = 55, REM = 10.8, CUT = [5.4, 8.1, 10.6];
+const REMWEG = (SNEL * (DUUR - REM)) / 2;
 
 const klem = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const zacht = (a: number, b: number, v: number) => { const t = klem((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -84,8 +86,8 @@ function lak(lengte: number, neus: boolean, compact: boolean, letter: string, br
   const vlak = (kleur: string | CanvasGradient, pts: [number, number][]) => {
     g.fillStyle = kleur; g.beginPath(); pts.forEach(([s, y], i) => (i ? g.lineTo(X(s), Y(y)) : g.moveTo(X(s), Y(y)))); g.closePath(); g.fill();
   };
-  const [onder, boven] = compact ? [0.82, 2.72] : [0.98, 2.42];
-  const [raamO, raamB] = compact ? [2.94, 3.42] : [2.72, 3.36];
+  const [onder, boven] = compact ? [0.82, 2.72] : [0.9, 2.56];
+  const [raamO, raamB] = compact ? [2.94, 3.42] : [2.84, 3.4];
   const v = g.createLinearGradient(0, Y(4.1), 0, Y(0.4));
   v.addColorStop(0, "#4a4f58"); v.addColorStop(0.11, "#4a4f58"); v.addColorStop(0.125, DONKERROOD); v.addColorStop(0.2, ROOD); v.addColorStop(0.8, ROOD); v.addColorStop(1, DONKERROOD);
   g.fillStyle = v; g.fillRect(0, 0, c.width, c.height);
@@ -120,21 +122,25 @@ function lak(lengte: number, neus: boolean, compact: boolean, letter: string, br
     /* lamphuis */
     vlak("#0d1016", [[0.34, 1.2], [0.6, 1.5], [1.5, 1.72], [1.62, 1.6], [1.1, 1.3], [0.55, 1.12]]);
 
-    const regels = compact
-      ? ["EXPRESS-AANBIEDING(*)", "voor de eerste 50 aanmeldingen", "Gratis website + hosting", "€ 99 ex btw, eerste 12 maanden!", "Daarna € 20 ex btw per maand(*)"]
-      : ["EXPRESS-AANBIEDING voor de eerste 50 aanmeldingen(*)", "Gratis website en hosting € 99 ex btw de eerste 12 maanden!", "Daarna slechts € 20 ex btw per maand(*)"];
-    const [vak, start, groot] = compact ? [6.1, 7.55, [0.41, 0.28, 0.36, 0.32, 0.31]] : [11.4, 6.95, [0.42, 0.38, 0.34]];
-    const lucht = compact ? 0.045 : 0.06;
-    const maten = regels.map((t, i) => { g.font = `800 ${groot[i] * m}px ${letter}`; return groot[i] * Math.min(1, (vak * m) / g.measureText(t).width); });
-    const totaal = maten.reduce((a, b) => a + b, 0) + lucht * (regels.length - 1);
-    let y = (boven + onder) / 2 + totaal / 2;
+    /* kort en groot; de volledige aanbieding staat als gewone tekst onder de trein */
+    const zet = (t: string, s: number, y: number, hoog: number, kleur: string, breed = 99) => {
+      g.font = `800 ${hoog * m}px ${letter}`;
+      const maat = hoog * Math.min(1, (breed * m) / g.measureText(t).width);
+      g.font = `800 ${maat * m}px ${letter}`; g.fillStyle = kleur; g.fillText(t, X(s), Y(y));
+      return g.measureText(t).width / m;
+    };
     g.textAlign = "left"; g.textBaseline = "middle";
-    regels.forEach((t, i) => {
-      g.font = `800 ${maten[i] * m}px ${letter}`;
-      g.fillStyle = i === 0 ? "#a80c1a" : INKT;
-      g.fillText(t, X(start + vak), Y(y - maten[i] / 2));
-      y -= maten[i] + lucht;
-    });
+    if (compact) {
+      zet("GRATIS WEBSITE", 13.65, 2.33, 0.62, INKT, 6);
+      const b = zet("€ 99", 13.65, 1.42, 1.28, "#b00d1c", 3.9);
+      zet("(*)", 13.65 - b - 0.08, 1.78, 0.44, "#b00d1c");
+      zet("1e jaar", 13.65 - b - 0.12, 1.32, 0.44, INKT, 1.95); zet("ex btw", 13.65 - b - 0.12, 0.99, 0.3, INKT);
+    } else {
+      zet("GRATIS WEBSITE", 18.75, 2.08, 0.8, INKT, 6.9);
+      zet("+ hosting, 1e jaar", 18.75, 1.36, 0.56, INKT, 6.9);
+      const b = zet("€ 99", 11.5, 1.68, 1.55, "#b00d1c", 3.7);
+      zet("(*)", 11.5 - b - 0.08, 2.14, 0.42, "#b00d1c"); zet("ex btw", 11.5 - b - 0.1, 1.24, 0.27, INKT, 0.95);
+    }
   } else {
     g.font = `800 ${0.8 * m}px ${letter}`; g.fillStyle = INKT; g.textAlign = "center"; g.textBaseline = "middle";
     for (const s of [lengte * 0.25, lengte * 0.75]) g.fillText("ALLESIS EXPRESS", X(s), Y((onder + boven) / 2));
@@ -206,6 +212,21 @@ void main(){
   vA = (1. - f) * uKracht * .3;
 }`;
 
+const VONK_VERT = `
+attribute vec4 aRand; attribute float aEind; uniform float uTijd, uTrein, uKracht, uMaat; varying float vA, vF;
+void main(){
+  float f = fract(aRand.x + uTijd * (1.5 + aRand.y)) + aEind * .045;
+  float n = floor(aRand.z * 4.); float s = n < 1. ? 4.6 : n < 2. ? 7.2 : n < 3. ? 19.8 : 22.4;
+  float w = fract(aRand.w * 7.3), h = fract(aRand.z * 13.7);
+  vec3 p = vec3(uTrein - s - .2 - f * (2.5 + 6. * w), .12 + f * (1.1 + 3.2 * h) - f * f * 3.4, 1.05 + f * (.2 + 2.2 * fract(aRand.y * 5.1)));
+  p.y = abs(p.y);
+  vec4 mv = viewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
+  gl_PointSize = clamp(uMaat * .8 * (1. - f) / max(-mv.z, .5), 1., 14.);
+  vA = step(aRand.w, uKracht) * (1. - f) * step(.01, uKracht); vF = f;
+}`;
+/* bij losse punten rond en zacht, bij strepen niet: daar bestaat gl_PointCoord niet */
+const vonkFrag = (rond: boolean) => `varying float vA, vF; void main(){ gl_FragColor = vec4(mix(vec3(1., .72, .28), vec3(1., .24, .02), vF) * 1.7, vA${rond ? " * smoothstep(.5, .1, length(gl_PointCoord - .5))" : ""}); }`;
+
 export function maakTrein(doek: HTMLCanvasElement, { compact, letter, klaar }: Opties): Besturing {
   const renderer = new THREE.WebGLRenderer({ canvas: doek, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -228,13 +249,37 @@ export function maakTrein(doek: HTMLCanvasElement, { compact, letter, klaar }: O
   const hemel = new THREE.HemisphereLight("#cfe0ff", "#7d8ca8", 1.1); scene.add(hemel);
   const maan = new THREE.DirectionalLight("#ffffff", 2.1); maan.position.set(4, 7, 11); scene.add(maan);
 
-  /* spoor in de sneeuw */
-  const grond = new THREE.Mesh(new THREE.PlaneGeometry(400, 120), new THREE.MeshStandardMaterial({ color: "#c3d2ea", roughness: 1 }));
-  grond.rotation.x = -Math.PI / 2; grond.position.y = -0.02; grond.material.depthWrite = false; grond.renderOrder = -1; scene.add(grond);
+  /* De omgeving herhaalt zich elke 120 meter en schuift met de camera mee, zodat de rit eindeloos lijkt. */
+  const VAK = 120;
+  const wereld = new THREE.Group(), spoor = new THREE.Group(), verte = new THREE.Group(); scene.add(wereld, spoor, verte);
+  const grond = new THREE.Mesh(new THREE.PlaneGeometry(700, 500), new THREE.MeshStandardMaterial({ color: "#c3d2ea", roughness: 1 }));
+  grond.rotation.x = -Math.PI / 2; grond.position.y = -0.02; grond.material.depthWrite = false; grond.renderOrder = -1; verte.add(grond);
   const staal = new THREE.MeshStandardMaterial({ color: "#59616e", roughness: 0.35, metalness: 0.8 });
-  for (const z of [-0.75, 0.75]) { const r = new THREE.Mesh(new THREE.BoxGeometry(400, 0.14, 0.09), staal); r.position.set(0, 0.07, z); scene.add(r); }
-  const hout = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.06, 2.5), new THREE.MeshStandardMaterial({ color: "#7f8ba0", roughness: 1 }), 240);
-  const mat = new THREE.Matrix4(); for (let i = 0; i < 240; i++) hout.setMatrixAt(i, mat.makeTranslation(-110 + i * 0.7, 0.01, 0)); scene.add(hout);
+  for (const z of [-0.75, 0.75]) { const r = new THREE.Mesh(new THREE.BoxGeometry(500, 0.14, 0.09), staal); r.position.set(0, 0.07, z); verte.add(r); }
+  const draad = new THREE.Mesh(new THREE.BoxGeometry(500, 0.03, 0.03), new THREE.MeshBasicMaterial({ color: "#1c2536" })); draad.position.y = 5.5; verte.add(draad);
+  const mat = new THREE.Matrix4(), q0 = new THREE.Quaternion(), plek3 = new THREE.Vector3(), maat3 = new THREE.Vector3();
+  const hout = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.06, 2.5), new THREE.MeshStandardMaterial({ color: "#7f8ba0", roughness: 1 }), 400);
+  for (let i = 0; i < 400; i++) hout.setMatrixAt(i, mat.makeTranslation((i - 200) * 0.7, 0.01, 0)); hout.frustumCulled = false; spoor.add(hout);
+  /* masten van de bovenleiding, aan de overkant van het spoor */
+  const mastMat = new THREE.MeshStandardMaterial({ color: "#2b3446", roughness: 0.7 });
+  const masten = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 7, 0.2).translate(0, 3.5, -2.9), mastMat, 12), armen = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.12, 3.1).translate(0, 5.9, -1.4), mastMat, 12);
+  for (let i = 0; i < 12; i++) { mat.makeTranslation((i - 6) * 40 + 15, 0, 0); masten.setMatrixAt(i, mat); armen.setMatrixAt(i, mat); }
+  /* besneeuwde dennen: aan de camerakant pas ver weg, zodat ze nooit voor de trein staan */
+  let zaad = 11; const wk = () => ((zaad = (zaad * 16807) % 2147483647) / 2147483647);
+  const PER = compact ? 60 : 110, KOPIE = 4;
+  const naald = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: "#1f3a3c", roughness: 1, flatShading: true }), PER * KOPIE * 3);
+  const wit = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: "#dfe9fb", roughness: 1, flatShading: true }), PER * KOPIE * 3);
+  for (let b = 0, n = 0; b < PER; b++) {
+    const x = wk() * VAK, ver = b % 3 ? -(6.5 + wk() * 42) : 24 + wk() * 34, h = 5 + wk() * 7, d = h * (0.2 + wk() * 0.07);
+    for (let k = 0; k < KOPIE; k++) for (let l = 0; l < 3; l++, n++) {
+      const b1 = d * (1 - l * 0.27), h1 = h * 0.5, y = h * (0.08 + l * 0.24);
+      naald.setMatrixAt(n, mat.compose(plek3.set(x + (k - 2) * VAK, y, ver), q0, maat3.set(b1, h1, b1)));
+      wit.setMatrixAt(n, mat.compose(plek3.set(x + (k - 2) * VAK, y + h1 * 0.36, ver), q0, maat3.set(b1 * 0.7, h1 * 0.68, b1 * 0.7)));
+    }
+  }
+  for (const o of [masten, armen, naald, wit]) { o.frustumCulled = false; wereld.add(o); }
+  const berg = new THREE.MeshStandardMaterial({ color: "#a9bfe2", roughness: 1, flatShading: true });
+  for (let i = 0; i < 11; i++) { const h = 24 + wk() * 34, b = new THREE.Mesh(new THREE.ConeGeometry(h * 1.25, h, 6), berg); b.position.set(-230 + i * 46 + wk() * 20, h / 2 - 4, -120 - wk() * 40); b.rotation.y = wk() * 3; verte.add(b); }
 
   /* trein */
   const trein = new THREE.Group(); scene.add(trein);
@@ -243,7 +288,7 @@ export function maakTrein(doek: HTMLCanvasElement, { compact, letter, klaar }: O
   trein.add(new THREE.Mesh(huid(LENGTE, true), verf(lak(LENGTE, true, compact, letter, maxTex))));
   const wagen = huid(19, false), wagenVerf = verf(lak(19, false, compact, letter, 2048));
   const zwart = new THREE.MeshStandardMaterial({ color: "#12151b", roughness: 0.85 });
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 6; i++) {
     const x = -LENGTE - 0.5 - i * 19.5;
     const w = new THREE.Mesh(wagen, wagenVerf); w.position.x = x; trein.add(w);
     const balg = new THREE.Mesh(new THREE.BoxGeometry(0.6, 3.2, 2.5), zwart); balg.position.set(x + 0.25, 2.2, 0); trein.add(balg);
@@ -294,6 +339,14 @@ export function maakTrein(doek: HTMLCanvasElement, { compact, letter, klaar }: O
   const stuifMat = new THREE.ShaderMaterial({ vertexShader: STUIF_VERT, fragmentShader: SNEEUW_FRAG, transparent: true, depthWrite: false, uniforms: { uTijd: { value: 0 }, uNeus: { value: 0 }, uKracht: { value: 1 }, uMaat: maat, uDek: { value: 1 } } });
   const deeltjes = [new THREE.Points(willekeur(compact ? 1500 : 3000), vlokMat), new THREE.LineSegments(willekeur(compact ? 380 : 800, 2), streepMat), new THREE.Points(willekeur(compact ? 420 : 900), stuifMat)];
   deeltjes.forEach((d) => { d.frustumCulled = false; d.renderOrder = 3; scene.add(d); });
+  const vonkMat = new THREE.ShaderMaterial({ vertexShader: VONK_VERT, fragmentShader: vonkFrag(false), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uTijd: { value: 0 }, uTrein: { value: 0 }, uKracht: { value: 0 }, uMaat: maat } });
+  const vonkPunt = vonkMat.clone(); vonkPunt.fragmentShader = vonkFrag(true); vonkPunt.uniforms = vonkMat.uniforms;
+  for (const o of [new THREE.LineSegments(willekeur(compact ? 420 : 900, 2), vonkMat), new THREE.Points(willekeur(compact ? 260 : 560), vonkPunt)]) { o.frustumCulled = false; o.renderOrder = 4; scene.add(o); }
+  const vuur = new THREE.PointLight("#ff9a3c", 0, 14, 1.6); vuur.position.set(-6, 0.7, 2.4); trein.add(vuur);
+  /* wolk sneeuw over het hele beeld: verbergt de overgang tussen twee shots */
+  const waas = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: { uDek: { value: 0 } },
+    vertexShader: "void main(){ gl_Position = vec4(position.xy, 0., 1.); }", fragmentShader: "uniform float uDek; void main(){ gl_FragColor = vec4(.86, .91, .98, uDek); }" }));
+  waas.frustumCulled = false; waas.renderOrder = 10; scene.add(waas);
   const wolkTex = wolk();
   const wolken = Array.from({ length: 9 }, (_, i) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(26, 11), new THREE.MeshBasicMaterial({ map: wolkTex, color: "#b4c8ea", transparent: true, depthWrite: false, fog: false, opacity: 0.6 }));
@@ -303,58 +356,96 @@ export function maakTrein(doek: HTMLCanvasElement, { compact, letter, klaar }: O
   /* verloop: t = seconden sinds de start */
   let tijd = 0, nu = 0, vorige = 0, frame = 0, stil = false, weg_ = false, gemeld = false;
   const kijk = new THREE.Vector3(), van = new THREE.Vector3(), naar = new THREE.Vector3();
-  const plek = (t: number) => -120 * Math.pow(1 - klem(t / DUUR), 2.7);
+  const plek = (t: number) => (t < REM ? -REMWEG - SNEL * (REM - t) : -REMWEG * (1 - klem((t - REM) / (DUUR - REM))) ** 2);
+  const oud = new THREE.Vector3(), rel = new THREE.Vector3(), doel = new THREE.Vector3();
+  const mix = THREE.MathUtils.lerp;
 
   function stand(t: number, dt: number) {
-    const x = plek(t), snel = klem((plek(t + 0.02) - x) / 0.02 / 50);
-    const rust = zacht(DUUR * 0.55, DUUR * 1.02, t);
-    trein.position.x = x;
-    trein.position.y = Math.sin(nu * 31) * 0.012 * snel;
+    const x = plek(t), snel = klem((plek(t + 0.02) - x) / 0.02 / SNEL);
+    const rust = zacht(REM + 2, DUUR + 0.4, t);
+    trein.position.set(x, Math.sin(nu * 31) * 0.012 * snel, 0);
     wielen.forEach((w) => (w.rotation.z = -x / 0.44));
 
-    /* camera: eerst laag langs het spoor, de koplampen recht in beeld; daarna zwaait hij opzij naar de gele streep */
-    const beeld = camera.aspect;
-    const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const [span, hart] = compact ? [6.75, -10.65] : [18.9, -9.05];
-    const afstand = Math.max(span / (2 * tan * beeld), (compact ? 4.9 : 5) / (2 * tan)) + 1.46;
-    const zwaai = zacht(DUUR * 0.53, DUUR * 0.99, t);
-    van.set(5.5, 1.25, compact ? 1.7 : 2.5); naar.set(hart + (compact ? 1.4 : 1.1), compact ? 2.25 : 2.3, afstand);
-    camera.position.lerpVectors(van, naar, zwaai);
-    camera.position.z += Math.sin(zwaai * Math.PI) * 3;
-    const tril = snel * 0.05 * zacht(-60, -4, x);
-    camera.position.x += Math.sin(nu * 47) * tril; camera.position.y += Math.sin(nu * 61) * tril + Math.sin(nu * 0.6) * 0.03 * rust;
-    kijk.set(THREE.MathUtils.lerp(Math.min(x * 0.5, -4), hart, zwaai), THREE.MathUtils.lerp(1.9, compact ? 2.1 : 2.05, zwaai), 0);
-    camera.lookAt(kijk);
+    const shot = t < CUT[0] ? 0 : t < CUT[1] ? 1 : t < CUT[2] ? 2 : 3;
+    let fov = 38, tril = 0;
+    if (shot === 0) {
+      /* laag naast het spoor: eerst alleen twee lampen, dan dendert de trein rakelings langs */
+      const cx = plek(4.05);
+      const h = mix(Math.PI * 0.975, Math.PI * 0.2, zacht(3.72, 4.7, t));
+      camera.position.set(cx, 1.25, compact ? 3 : 3.2);
+      kijk.set(cx + Math.cos(h) * 10, mix(1.9, 2.3, zacht(3.4, 4.2, t)), camera.position.z - Math.sin(h) * 10);
+      fov = mix(34, compact ? 66 : 54, zacht(3.1, 4.2, t));
+      tril = 0.13 * zacht(2.4, 4, t);
+    } else if (shot === 1) {
+      /* vlak voor de neus uit, op volle snelheid */
+      const u = (t - CUT[0]) / (CUT[1] - CUT[0]);
+      rel.set(mix(19, 6.5, zacht(0, 1, u)), mix(0.75, 1.9, u), mix(-1.2, 5.2, zacht(0.1, 1, u)));
+      camera.position.set(x + rel.x, rel.y, rel.z); kijk.set(x - 4.5, 2, 0);
+      fov = compact ? 62 : 48; tril = 0.05;
+    } else if (shot === 2) {
+      /* vanuit de lucht, schuin naar beneden */
+      const u = (t - CUT[1]) / (CUT[2] - CUT[1]);
+      rel.set(mix(22, -4, u), mix(15, 6, zacht(0, 1, u)), mix(21, 14, u));
+      camera.position.set(x + rel.x, rel.y, rel.z); kijk.set(x - mix(12, 9, u), 1.8, 0);
+      fov = compact ? 60 : 44; tril = 0.03;
+    } else {
+      /* bij de wielen, waar de vonken vliegen; daarna naar het eindbeeld met de tekst */
+      const tan = Math.tan(THREE.MathUtils.degToRad(19));
+      const [span, hart] = compact ? [6.75, -10.65] : [18.9, -9.05];
+      const afstand = Math.max(span / (2 * tan * camera.aspect), (compact ? 4.9 : 5) / (2 * tan)) + 1.46;
+      const zwaai = zacht(REM + 1.5, DUUR - 0.1, t);
+      van.set(-1.2, 0.75, 4.2); naar.set(hart + (compact ? 1.4 : 1.1), compact ? 2.25 : 2.3, afstand);
+      rel.lerpVectors(van, naar, zwaai); rel.z += Math.sin(zwaai * Math.PI) * 2.5; rel.y += Math.sin(zwaai * Math.PI) * 0.7;
+      camera.position.set(x + rel.x, rel.y + Math.sin(nu * 0.6) * 0.03 * rust, rel.z);
+      kijk.set(x + mix(-6.4, hart, zwaai), mix(0.95, compact ? 2.1 : 2.05, zwaai), 0);
+      fov = mix(compact ? 60 : 50, 38, zwaai); tril = 0.05 * snel;
+    }
+    camera.position.y += Math.sin(nu * 61) * tril; camera.position.z += Math.sin(nu * 47) * tril * 0.6;
+    if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
+    camera.lookAt(kijk); camera.rotateZ(Math.sin(nu * 38) * tril * 0.08);
 
-    mist.density = THREE.MathUtils.lerp(0.045, 0.008, rust);
-    const dag = zacht(DUUR * 0.3, DUUR * 0.95, t);
+    wereld.position.x = Math.round(camera.position.x / VAK) * VAK; spoor.position.x = Math.round(camera.position.x / 0.7) * 0.7; verte.position.x = camera.position.x;
+    const flits0 = (m: number, voor: number, na: number) => zacht(m - voor, m, t) * (1 - zacht(m, m + na, t));
+    (waas.material as THREE.ShaderMaterial).uniforms.uDek.value = Math.max(1 - zacht(0, 0.5, t), flits0(CUT[0], 0.45, 0.5), flits0(CUT[1], 0.22, 0.4), flits0(CUT[2], 0.22, 0.35));
+
+    mist.density = shot === 0 ? 0.021 : shot === 1 ? 0.015 : shot === 2 ? 0.0095 : mix(0.013, 0.006, rust);
+    const dag = zacht(CUT[1], DUUR, t);
     MIST.lerpColors(NACHT, DAG, dag); mist.color.copy(MIST); lucht.copy(MIST);
-    hemel.intensity = THREE.MathUtils.lerp(0.35, 1.5, dag); maan.intensity = THREE.MathUtils.lerp(0.7, 2.2, dag); scene.environmentIntensity = THREE.MathUtils.lerp(0.35, 0.8, dag);
-    const kracht = THREE.MathUtils.lerp(1, 0.24, rust);
-    weg.x += dt * THREE.MathUtils.lerp(17, 2.6, rust); weg.y -= dt * THREE.MathUtils.lerp(4.4, 1.5, rust); weg.z += dt * THREE.MathUtils.lerp(4, 0.5, rust);
+    hemel.intensity = mix(0.4, 1.5, dag); maan.intensity = mix(0.8, 2.2, dag); scene.environmentIntensity = mix(0.4, 0.8, dag);
+
+    /* wind min de snelheid van de camera: zo scheert de sneeuw langs als de camera meerijdt */
     midden.set(camera.position.x * 0.8 + kijk.x * 0.2, 4.6, camera.position.z - 9);
-    streepMat.uniforms.uRicht.value.set(-1.15, 0.3, -0.27).multiplyScalar(kracht);
-    streepMat.uniforms.uDek.value = 0.75 * (1 - rust); vlokMat.uniforms.uDek.value = THREE.MathUtils.lerp(1, 0.62, rust);
+    const cam = dt > 0 ? klem((midden.x - oud.x) / dt, 0, SNEL) : 0; oud.copy(midden);
+    doel.set(mix(19, 2.6, rust) - cam, -mix(4.6, 1.5, rust), mix(4, 0.5, rust));
+    weg.addScaledVector(doel, dt);
+    streepMat.uniforms.uRicht.value.copy(doel).multiplyScalar(-Math.min(0.055, 2.6 / Math.max(1, doel.length())));
+    streepMat.uniforms.uDek.value = 0.85 * (1 - rust); vlokMat.uniforms.uDek.value = mix(1, 0.62, rust) * (cam > 20 ? 0.6 : 1);
     stuifMat.uniforms.uTijd.value = nu; stuifMat.uniforms.uNeus.value = x; stuifMat.uniforms.uKracht.value = klem(snel * 2.4);
+    const vonk = zacht(REM - 0.2, REM + 0.3, t) * (1 - zacht(DUUR - 1.5, DUUR - 0.5, t));
+    vonkMat.uniforms.uTijd.value = nu; vonkMat.uniforms.uTrein.value = x; vonkMat.uniforms.uKracht.value = vonk;
+    vuur.intensity = vonk * (11 + 10 * Math.sin(nu * 53) * Math.sin(nu * 37));
     wolken.forEach(({ m, fase, y }) => {
-      const f = (fase + nu * THREE.MathUtils.lerp(0.2, 0.03, rust)) % 1;
+      const f = (fase + nu * mix(0.2, 0.03, rust)) % 1;
       const z = fase * 9 - 5;
       m.position.set(kijk.x * 0.6 + camera.position.x * 0.4 - 20 + f * 40, y, z > 1 ? Math.min(z, camera.position.z - 1.5) : z - 2);
       m.quaternion.copy(camera.quaternion);
-      (m.material as THREE.MeshBasicMaterial).opacity = Math.sin(f * Math.PI) * THREE.MathUtils.lerp(0.42, z > 1 ? 0.05 : 0.4, rust);
+      m.visible = shot === 0 || shot === 3;
+      (m.material as THREE.MeshBasicMaterial).opacity = Math.sin(f * Math.PI) * mix(shot === 0 ? 0.42 : 0.12, z > 1 ? 0.05 : 0.3, rust);
     });
 
+    /* groet met de lampen zodra hij stilstaat */
+    const groet = Math.max(...[0.25, 0.65].map((p) => Math.exp(-(((t - DUUR - p) / 0.1) ** 2))));
     /* de lampen verblinden als je er recht voor staat */
     for (const l of lampen) {
       l.halo.getWorldPosition(van);
       naar.copy(camera.position).sub(van); const d = naar.length(), recht = klem(naar.x / d);
-      const f = 0.25 + 0.75 * recht ** 1.5;
+      const f = 0.25 + 0.75 * recht ** 1.5 + groet * 0.9;
       /* de lamp aan de andere kant schijnt niet door de trein heen */
       const zicht = l.halo.position.z < 0 ? zacht(0.45, 0.8, recht) : 1;
-      l.halo.scale.setScalar((1.5 + d * 0.085) * (0.55 + f)); l.halo.material.opacity = klem(0.35 + f) * zicht;
+      l.halo.scale.setScalar((1.5 + d * 0.05) * (0.55 + f)); l.halo.material.opacity = klem(0.35 + f) * zicht;
       l.streep.scale.set((5 + d * 0.22) * f, 0.26 + d * 0.006, 1); l.streep.material.opacity = 0.75 * f * zicht;
     }
-    bundelMat.uniforms.uDek.value = THREE.MathUtils.lerp(0.42, 0.2, rust);
+    bundelMat.uniforms.uDek.value = mix(0.42, 0.2, rust) + groet * 0.4;
     if (t >= DUUR && !gemeld) { gemeld = true; klaar?.(); }
   }
   function maten() {

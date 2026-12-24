@@ -1,7 +1,7 @@
 import NieuwDelen from "@/components/delen/NieuwDelen";
 import VraagVanDeDag from "@/components/delen/VraagVanDeDag";
 import CaseKaart from "@/components/branche/CaseKaart";
-import { CASES, CASE_VOLGORDE } from "@/lib/klantcases";
+import { CASES, CASE_VOLGORDE, LOPENDE_PROJECTEN } from "@/lib/klantcases";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
 import { FOTOS } from "@/lib/fotos";
 import Link from "next/link";
@@ -475,7 +475,13 @@ export default function HostingHome() {
       {/* Klanten */}
       <section className="border-t border-slate-200 bg-[#EFF5FF] px-6 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-6xl">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <Sectiekop label="Hier werken we nu aan" titel="Lopende projecten" />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {LOPENDE_PROJECTEN.map((p) => (
+              <CaseKaart key={p.url} c={p} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+            ))}
+          </div>
+          <div className="mt-20 flex flex-wrap items-end justify-between gap-6">
             <Sectiekop label="Recent opgeleverd" titel="Ondernemers die u voorgingen" />
             <Link href="/recent-websites" className="font-lato inline-flex items-center gap-2 font-bold text-[#0b1220] hover:underline">
               Alle projecten <ArrowRight className="h-4 w-4" aria-hidden />
