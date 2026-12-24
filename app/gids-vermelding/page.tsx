@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { bedragen, GIDS_CENTEN, GIDS_TEKST, GIDS_URL, isGidsRef, isTaal, type Taal } from "@/lib/gids";
+import { bedragen, GIDS_URL, gidsTekst, isGidsRef, isTaal, type Soort, type Taal } from "@/lib/gids";
 import { ingGeconfigureerd, testModus, verstuurOrder } from "@/lib/ing-checkout";
 import { SITE_URL } from "@/lib/seo-config";
 import "./gids.css";
@@ -14,7 +14,8 @@ async function betaal(form: FormData) {
   const v = (k: string) => String(form.get(k) ?? "").trim();
   const taal: Taal = isTaal(v("taal")) ? (v("taal") as Taal) : "nl";
   const [ref, zaak, email] = [v("ref"), v("zaak").slice(0, 90), v("email").slice(0, 200)];
-  const terug = (fout: string) => redirect(`/gids-vermelding?${new URLSearchParams({ ref, zaak, taal, fout })}`);
+  const soort: Soort = v("soort") === "prime" ? "prime" : "basis";
+  const terug = (fout: string) => redirect(`/gids-vermelding?${new URLSearchParams({ ref, zaak, taal, soort, fout })}`);
   if (!isGidsRef(ref)) terug("");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) terug("email");
   if (!ingGeconfigureerd()) terug("betaal");
@@ -22,9 +23,9 @@ async function betaal(form: FormData) {
   try {
     const r = await verstuurOrder({
       serviceId: process.env.ING_SL_CODE!.trim(),
-      description: "Gidsvermelding 1 jaar",
+      description: soort === "prime" ? "Prime in de gids 1 jaar" : "Gidsvermelding 1 jaar",
       reference: ref,
-      amount: { value: GIDS_CENTEN, currency: "EUR" },
+      amount: { value: bedragen(soort).centen, currency: "EUR" },
       returnUrl: `${SITE_URL}/gids-vermelding/betaald?taal=${taal}`,
       exchangeUrl: `${SITE_URL}/api/betalen/exchange?taal=${taal}`,
       customer: { email },
@@ -43,8 +44,9 @@ export default async function GidsVermelding({ searchParams }: Props) {
   const sp = await searchParams;
   const q = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const taal: Taal = isTaal(q("taal")) ? (q("taal") as Taal) : "nl";
-  const t = GIDS_TEKST[taal];
-  const b = bedragen();
+  const soort: Soort = q("soort") === "prime" ? "prime" : "basis";
+  const t = gidsTekst(taal, soort);
+  const b = bedragen(soort);
   const [ref, zaak] = [q("ref"), q("zaak").slice(0, 90)];
   return (
     <div className="gids" lang={taal}>
@@ -62,7 +64,7 @@ export default async function GidsVermelding({ searchParams }: Props) {
           <p>{t.stop}</p>
           {q("fout") && <p role="alert" className="fout">{q("fout") === "email" ? t.fout : t.foutBetaal}</p>}
           <form action={betaal}>
-            <input type="hidden" name="taal" value={taal} /><input type="hidden" name="ref" value={ref} /><input type="hidden" name="zaak" value={zaak} />
+            <input type="hidden" name="taal" value={taal} /><input type="hidden" name="soort" value={soort} /><input type="hidden" name="ref" value={ref} /><input type="hidden" name="zaak" value={zaak} />
             <label htmlFor="email">{t.email}</label>
             <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} />
             <button type="submit">{t.knop}</button>

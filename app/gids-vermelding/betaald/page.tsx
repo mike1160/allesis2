@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Herladen from "@/app/hosting/betaald/Herladen";
-import { GIDS_TEKST, GIDS_URL, isGidsRef, isTaal, type Taal } from "@/lib/gids";
+import { GIDS_URL, gidsTekst, isGidsRef, isTaal, soortVan, type Taal } from "@/lib/gids";
 import { haalOrderStatus, ingGeconfigureerd, isBetaald } from "@/lib/ing-checkout";
 import "../gids.css";
 
@@ -11,9 +11,9 @@ export default async function Betaald({ searchParams }: { searchParams: Promise<
   const sp = await searchParams;
   const q = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const taal: Taal = isTaal(q("taal")) ? (q("taal") as Taal) : "nl";
-  const t = GIDS_TEKST[taal];
   const id = q("id") || q("orderId");
   const order = id && ingGeconfigureerd() ? await haalOrderStatus(id).catch(() => null) : null;
+  const t = gidsTekst(taal, soortVan(order?.amount?.value));
   const bekend = isGidsRef(order?.reference ?? "");
   const staat = !id || (order && !bekend) ? "ongeldig" : order && isBetaald(order.status) ? "ok" : order && order.status.code < 0 ? "mis" : "bezig";
   const [kop, tekst] = { ok: [t.ok, t.okTekst], mis: [t.mis, t.misTekst], bezig: [t.bezig, t.bezigTekst], ongeldig: [t.titel, t.ongeldig] }[staat];

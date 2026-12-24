@@ -85,10 +85,10 @@ export async function POST(req: NextRequest) {
   // Jaarvermelding op goedeacupunctuur.nl: de gids verlengt zelf nadat die de status hier heeft opgevraagd.
   if (isGidsRef(referentie)) {
     if ((order.amount?.value ?? 0) < GIDS_CENTEN) return ok("Bedrag te laag, niet verlengd");
-    const uitslag = await meldBijGids(id);
+    const { uitslag, zaak } = await meldBijGids(id);
     if (uitslag === "fout") return opnieuw("Gids niet bereikbaar");
     const wens = req.nextUrl.searchParams.get("taal") ?? "";
-    if (uitslag !== "verwerkt") after(() => stuurGidsMail(order, isTaal(wens) ? wens : "nl", uitslag === "nieuw").catch((e) => console.error("[gids] mail mislukt", referentie, e)));
+    if (uitslag !== "verwerkt") after(() => stuurGidsMail(order, isTaal(wens) ? wens : "nl", uitslag === "nieuw", zaak).catch((e) => console.error("[gids] mail mislukt", referentie, e)));
     return ok("Betaald, vermelding verwerkt");
   }
 

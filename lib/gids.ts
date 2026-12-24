@@ -8,7 +8,10 @@ import { euro, type IngOrder } from "@/lib/ing-checkout";
  */
 export const GIDS_URL = process.env.GIDS_URL?.trim() || "https://www.goedeacupunctuur.nl";
 export const GIDS_CENTEN = 2299; // € 19,00 + 21% btw
-const EX = 1900;
+/** Het betaalde bedrag bepaalt wat de gids toekent: een jaar vermelding of een jaar prime. */
+const PRIJS = { basis: { ex: 1900, totaal: GIDS_CENTEN }, prime: { ex: 4900, totaal: 5929 } } as const;
+export type Soort = keyof typeof PRIJS;
+export const soortVan = (centen = 0): Soort => (centen >= PRIJS.prime.totaal ? "prime" : "basis");
 export const isGidsRef = (s: string) => /^GID-[0-9A-F]{16}$/.test(s);
 
 export const TALEN = ["nl", "vl", "de", "fr"] as const;
@@ -36,27 +39,48 @@ const fr: typeof nl = {
   ok: "Votre inscription est prolongée", okTekst: "Merci, votre paiement est reçu. Vous recevez une preuve de paiement par e-mail. La nouvelle date de fin s'affiche via votre lien personnel.", bezig: "Nous vérifions votre paiement", bezigTekst: "Cela prend généralement quelques secondes.", mis: "Le paiement a échoué", misTekst: "Rien n'a été débité. Ouvrez votre lien personnel pour réessayer.",
   mail: "Preuve de paiement pour votre inscription", mailTekst: "Merci pour votre paiement. Votre inscription sur goedeacupunctuur.nl est prolongée de 12 mois. Elle s'arrête d'elle-même, vous n'avez rien à résilier.", factuur: "Besoin d'une facture avec les données de votre entreprise ? Répondez à cet e-mail.",
 };
-export const GIDS_TEKST: Record<Taal, typeof nl> = { nl, vl: nl, de, fr };
-export const bedragen = () => ({ ex: euro(EX), btw: euro(GIDS_CENTEN - EX), totaal: euro(GIDS_CENTEN) });
+const TEKST: Record<Taal, typeof nl> = { nl, vl: nl, de, fr };
+
+const primeNl: Partial<typeof nl> = {
+  titel: "Prime afsluiten", voor: "Prime op goedeacupunctuur.nl voor", regel: "Prime vermelding, 12 maanden", stop: "Je betaalt eenmalig voor 12 maanden. Prime wordt niet automatisch verlengd.", ongeldig: "Deze betaallink klopt niet. Kies je zaak opnieuw op goedeacupunctuur.nl/prime.",
+  ok: "Je zaak is nu prime", okTekst: "Bedankt, we hebben je betaling ontvangen. Je krijgt een betaalbewijs per e-mail. Je zaak staat binnen enkele minuten als prime in de gids.", misTekst: "Er is niets afgeschreven. Ga naar goedeacupunctuur.nl/prime om het opnieuw te proberen.",
+  mail: "Betaalbewijs voor je prime vermelding", mailTekst: "Bedankt voor je betaling. Je zaak staat 12 maanden als prime op goedeacupunctuur.nl. Had je nog een gratis prime plek, dan gaan de 12 maanden daarna pas in. Het stopt vanzelf, je hoeft niets op te zeggen.",
+};
+const PRIME: Record<Taal, Partial<typeof nl>> = {
+  nl: primeNl, vl: primeNl,
+  de: {
+    titel: "Prime buchen", voor: "Prime auf goedeacupunctuur.nl für", regel: "Prime-Eintrag, 12 Monate", stop: "Sie zahlen einmalig für 12 Monate. Prime verlängert sich nicht automatisch.", ongeldig: "Dieser Zahlungslink stimmt nicht. Wählen Sie Ihren Betrieb erneut auf goedeacupunctuur.nl/de/prime.",
+    ok: "Ihr Betrieb ist jetzt Prime", okTekst: "Vielen Dank, Ihre Zahlung ist eingegangen. Sie erhalten einen Zahlungsbeleg per E-Mail. Ihr Betrieb erscheint in wenigen Minuten als Prime im Verzeichnis.", misTekst: "Es wurde nichts abgebucht. Gehen Sie zu goedeacupunctuur.nl/de/prime, um es erneut zu versuchen.",
+    mail: "Zahlungsbeleg für Ihren Prime-Eintrag", mailTekst: "Vielen Dank für Ihre Zahlung. Ihr Betrieb steht 12 Monate als Prime auf goedeacupunctuur.nl. Hatten Sie noch einen kostenlosen Prime-Platz, beginnen die 12 Monate erst danach. Prime endet von selbst, Sie müssen nicht kündigen.",
+  },
+  fr: {
+    titel: "Choisir Prime", voor: "Prime sur goedeacupunctuur.nl pour", regel: "Inscription Prime, 12 mois", stop: "Vous payez une seule fois pour 12 mois. Prime n'est pas prolongé automatiquement.", ongeldig: "Ce lien de paiement n'est pas correct. Choisissez à nouveau votre établissement sur goedeacupunctuur.nl/fr/prime.",
+    ok: "Votre établissement est maintenant Prime", okTekst: "Merci, votre paiement est reçu. Vous recevez une preuve de paiement par e-mail. Votre établissement apparaît comme Prime dans le guide d'ici quelques minutes.", misTekst: "Rien n'a été débité. Allez sur goedeacupunctuur.nl/fr/prime pour réessayer.",
+    mail: "Preuve de paiement pour votre inscription Prime", mailTekst: "Merci pour votre paiement. Votre établissement figure pendant 12 mois comme Prime sur goedeacupunctuur.nl. Si vous aviez encore une place Prime gratuite, les 12 mois commencent ensuite. Prime s'arrête de lui-même, vous n'avez rien à résilier.",
+  },
+};
+export const gidsTekst = (taal: Taal, soort: Soort = "basis") => (soort === "prime" ? { ...TEKST[taal], ...PRIME[taal] } : TEKST[taal]);
+export const bedragen = (soort: Soort = "basis") => { const { ex, totaal } = PRIJS[soort]; return { ex: euro(ex), btw: euro(totaal - ex), totaal: euro(totaal), centen: totaal }; };
 
 /** Meldt de betaling bij de gids. 'nieuw' = nu verlengd, 'verwerkt' = was al verlengd. */
-export async function meldBijGids(id: string): Promise<"nieuw" | "verwerkt" | "onbekend" | "fout"> {
+export async function meldBijGids(id: string): Promise<{ uitslag: "nieuw" | "verwerkt" | "onbekend" | "fout"; zaak?: string }> {
   try {
     const r = await fetch(`${GIDS_URL}/api/betaald`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }), cache: "no-store", signal: AbortSignal.timeout(15000) });
-    const { uitslag } = (await r.json()) as { uitslag?: string };
-    return uitslag === "nieuw" || uitslag === "verwerkt" || uitslag === "onbekend" ? uitslag : "fout";
+    const { uitslag, zaak } = (await r.json()) as { uitslag?: string; zaak?: string };
+    return { uitslag: uitslag === "nieuw" || uitslag === "verwerkt" || uitslag === "onbekend" ? uitslag : "fout", zaak };
   } catch (e) {
     console.error("[gids] melden mislukt", e instanceof Error ? e.message : e);
-    return "fout";
+    return { uitslag: "fout" };
   }
 }
 
 /** Betaalbewijs naar de klant en een melding naar Allesis. */
-export async function stuurGidsMail(order: IngOrder, taal: Taal, verlengd: boolean) {
+export async function stuurGidsMail(order: IngOrder, taal: Taal, verlengd: boolean, zaakInGids = "") {
   const key = process.env.RESEND_API_KEY?.trim();
   if (!key) return console.error("[gids] geen mail: RESEND_API_KEY ontbreekt");
-  const t = GIDS_TEKST[taal];
-  const b = bedragen();
+  const soort = soortVan(order.amount?.value);
+  const t = gidsTekst(taal, soort);
+  const b = bedragen(soort);
   const zaak = "info@allesis.nl";
   const from = process.env.RESEND_FROM?.trim() || "Allesis <info@allesis.nl>";
   const klant = order.customer?.email?.trim() ?? "";
@@ -70,8 +94,8 @@ export async function stuurGidsMail(order: IngOrder, taal: Taal, verlengd: boole
     if (error) console.error("[gids] mail naar klant mislukt", order.reference, error.message);
   }
   const { error } = await resend.emails.send({
-    from, to: [zaak], ...(klant ? { replyTo: klant } : {}), subject: `${test}Gidsvermelding betaald: ${b.totaal}${verlengd ? "" : " (NIET verlengd, kijk dit na)"}`,
-    text: `Kenmerk: ${order.reference}\nOrder: ${order.orderId || order.id}\nE-mail klant: ${klant || "onbekend"}\nVerlengd in de gids: ${verlengd ? "ja" : "nee, het kenmerk is daar onbekend"}`,
+    from, to: [zaak], ...(klant ? { replyTo: klant } : {}), subject: `${test}${soort === "prime" ? "Prime in de gids" : "Gidsvermelding"} betaald: ${b.totaal}${verlengd ? "" : " (NIET verwerkt, kijk dit na)"}`,
+    text: `Soort: ${t.regel}\nZaak: ${zaakInGids || "onbekend"}\nKenmerk: ${order.reference}\nOrder: ${order.orderId || order.id}\nE-mail klant: ${klant || "onbekend"}\nVerwerkt in de gids: ${verlengd ? "ja" : "nee, het kenmerk is daar onbekend"}`,
   });
   if (error) console.error("[gids] melding mislukt", order.reference, error.message);
 }
