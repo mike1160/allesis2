@@ -60,12 +60,47 @@ export default function RecentWebsitesPage() {
       <SubpageHero
         eyebrow="Portfolio & cases"
         title="Recent gemaakte websites aangepast aan vindbaarheid in AI en large language models"
-        subtitle="Steeds vaker zoeken mensen via AI-assistenten en grote taalmodellen. Wij bouwen en optimaliseren websites zodat ze niet alleen goed scoren in Google, maar ook correct worden weergegeven in ChatGPT, Perplexity en vergelijkbare tools. Hieronder ons uitgelichte project en meer recent werk."
+        subtitle="Steeds vaker zoeken mensen via AI-assistenten en grote taalmodellen. Wij bouwen en optimaliseren websites zodat ze niet alleen goed scoren in Google, maar ook correct worden weergegeven in ChatGPT, Perplexity en vergelijkbare tools. Hieronder waar we nu aan werken, ons uitgelichte project en meer recent werk."
         accentColor="#0B4FD0"
         imageSrc="/hero-portfolio.jpg"
         imageLayout="cloud"
         compact
       />
+
+      <section id="lopend" className="scroll-mt-24 bg-white px-6 pt-12 md:px-10 md:pt-16">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-sora text-center text-2xl font-bold text-neutral-dark">Lopende projecten</h2>
+          <p className="font-lato mx-auto mt-3 max-w-xl text-center text-neutral-mid">Hier werken we nu aan. U kunt alvast meekijken.</p>
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            {LOPENDE_PROJECTEN.map((p) => (
+              <Link key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="group block no-underline">
+                <PremiumCard className="flex h-full flex-col overflow-hidden !p-0">
+                  <div className="relative aspect-[16/10] w-full bg-neutral-light">
+                    <Image
+                      src={p.foto}
+                      alt={`Screenshot van ${p.naam}`}
+                      fill
+                      loading="lazy"
+                      placeholder="blur"
+                      blurDataURL={BLUR_DATA_URL}
+                      className="object-cover object-top transition duration-300 group-hover:scale-[1.02]"
+                      sizes="(max-width: 768px) 100vw, 560px"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="font-sora text-xl font-bold text-neutral-dark">{p.naam}</h3>
+                    <p className="font-lato mt-1 text-sm font-semibold" style={{ color: "#0B4FD0" }}>{`${p.branche} — ${p.plaats}`}</p>
+                    <p className="font-lato mt-3 text-sm leading-relaxed text-neutral-mid">{p.omschrijving}</p>
+                    <span className="font-lato mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold group-hover:underline" style={{ color: "#0B4FD0" }}>
+                      {p.linkTekst} <ExternalLink className="h-4 w-4" aria-hidden />
+                    </span>
+                  </div>
+                </PremiumCard>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <Reveal className="bg-white px-6 py-16 md:px-10 md:py-12">
         <div className="mx-auto max-w-4xl">
@@ -114,41 +149,6 @@ export default function RecentWebsitesPage() {
               </div>
             </PremiumCard>
           </Link>
-        </div>
-      </Reveal>
-
-      <Reveal className="bg-white px-6 pb-16 md:px-10 md:pb-20">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="font-sora text-center text-2xl font-bold text-neutral-dark">Lopende projecten</h2>
-          <p className="font-lato mx-auto mt-3 max-w-xl text-center text-neutral-mid">Hier werken we nu aan. U kunt alvast meekijken.</p>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {LOPENDE_PROJECTEN.map((p) => (
-              <Link key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="group block no-underline">
-                <PremiumCard className="flex h-full flex-col overflow-hidden !p-0">
-                  <div className="relative aspect-[16/10] w-full bg-neutral-light">
-                    <Image
-                      src={p.foto}
-                      alt={`Screenshot van ${p.naam}`}
-                      fill
-                      loading="lazy"
-                      placeholder="blur"
-                      blurDataURL={BLUR_DATA_URL}
-                      className="object-cover object-top transition duration-300 group-hover:scale-[1.02]"
-                      sizes="(max-width: 768px) 100vw, 380px"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-sora text-xl font-bold text-neutral-dark">{p.naam}</h3>
-                    <p className="font-lato mt-1 text-sm font-semibold" style={{ color: "#0B4FD0" }}>{`${p.branche} — ${p.plaats}`}</p>
-                    <p className="font-lato mt-3 text-sm leading-relaxed text-neutral-mid">{p.omschrijving}</p>
-                    <span className="font-lato mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold group-hover:underline" style={{ color: "#0B4FD0" }}>
-                      {p.linkTekst} <ExternalLink className="h-4 w-4" aria-hidden />
-                    </span>
-                  </div>
-                </PremiumCard>
-              </Link>
-            ))}
-          </div>
         </div>
       </Reveal>
 

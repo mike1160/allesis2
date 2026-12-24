@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/seo-config";
  * De gids geeft alleen een geheim kenmerk door; de inhoud halen we op bij het vaste adres hieronder.
  * De mail gaat altijd naar info@allesis.nl, dus dit is niet te misbruiken om anderen te mailen.
  */
-export const BS_URL = process.env.BELASTINGSUPPORT_URL?.trim() || "https://belastingsupport-nl.vercel.app";
+export const BS_URL = process.env.BELASTINGSUPPORT_URL?.trim() || "https://belastingsupport.nl";
 const NAAR = "info@allesis.nl";
 export const isKenmerk = (s: unknown): s is string => typeof s === "string" && /^[\w-]{32}$/.test(s);
 export type BsMelding = {

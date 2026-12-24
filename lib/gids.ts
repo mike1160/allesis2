@@ -1,8 +1,9 @@
 import { Resend } from "resend";
+import { BS_URL } from "@/lib/belastingsupport";
 import { euro, type IngOrder } from "@/lib/ing-checkout";
 
 /**
- * Jaarvermelding op goedeacupunctuur.nl. De gids maakt het betaalkenmerk (GID-…) en stuurt de
+ * Jaarvermelding op goedeacupunctuur.nl (GID-…) en belastingsupport.nl (BSG-…). De gids maakt het betaalkenmerk en stuurt de
  * eigenaar naar /gids-vermelding. Na betaling melden we alleen het order-id bij de gids; die haalt
  * de status zelf op via /api/gids/status. Er is dus geen gedeeld geheim nodig.
  */
@@ -12,7 +13,14 @@ export const GIDS_CENTEN = 2299; // € 19,00 + 21% btw
 const PRIJS = { basis: { ex: 1900, totaal: GIDS_CENTEN }, prime: { ex: 4900, totaal: 5929 } } as const;
 export type Soort = keyof typeof PRIJS;
 export const soortVan = (centen = 0): Soort => (centen >= PRIJS.prime.totaal ? "prime" : "basis");
-export const isGidsRef = (s: string) => /^GID-[0-9A-F]{16}$/.test(s);
+export const isGidsRef = (s: string) => /^(GID|BSG)-[0-9A-F]{16}$/.test(s);
+
+/** Het begin van het kenmerk zegt bij welke gids een betaling hoort. */
+const GIDSEN = {
+  GID: { naam: "goedeacupunctuur.nl", url: GIDS_URL },
+  BSG: { naam: "belastingsupport.nl", url: BS_URL },
+} as const;
+export const gidsVan = (ref?: string | null) => (ref?.startsWith("BSG") ? GIDSEN.BSG : GIDSEN.GID);
 
 export const TALEN = ["nl", "vl", "de", "fr"] as const;
 export type Taal = (typeof TALEN)[number];
@@ -59,13 +67,17 @@ const PRIME: Record<Taal, Partial<typeof nl>> = {
     mail: "Preuve de paiement pour votre inscription Prime", mailTekst: "Merci pour votre paiement. Votre établissement figure pendant 12 mois comme Prime sur goedeacupunctuur.nl. Si vous aviez encore une place Prime gratuite, les 12 mois commencent ensuite. Prime s'arrête de lui-même, vous n'avez rien à résilier.",
   },
 };
-export const gidsTekst = (taal: Taal, soort: Soort = "basis") => (soort === "prime" ? { ...TEKST[taal], ...PRIME[taal] } : TEKST[taal]);
+/** De teksten noemen goedeacupunctuur.nl; voor een andere gids komt daar de eigen naam te staan. */
+export const gidsTekst = (taal: Taal, soort: Soort = "basis", ref?: string | null): typeof nl => {
+  const t = soort === "prime" ? { ...TEKST[taal], ...PRIME[taal] } : TEKST[taal];
+  return Object.fromEntries(Object.entries(t).map(([k, v]) => [k, v.replaceAll(GIDSEN.GID.naam, gidsVan(ref).naam)])) as typeof nl;
+};
 export const bedragen = (soort: Soort = "basis") => { const { ex, totaal } = PRIJS[soort]; return { ex: euro(ex), btw: euro(totaal - ex), totaal: euro(totaal), centen: totaal }; };
 
 /** Meldt de betaling bij de gids. 'nieuw' = nu verlengd, 'verwerkt' = was al verlengd. */
-export async function meldBijGids(id: string): Promise<{ uitslag: "nieuw" | "verwerkt" | "onbekend" | "fout"; zaak?: string }> {
+export async function meldBijGids(id: string, ref: string): Promise<{ uitslag: "nieuw" | "verwerkt" | "onbekend" | "fout"; zaak?: string }> {
   try {
-    const r = await fetch(`${GIDS_URL}/api/betaald`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }), cache: "no-store", signal: AbortSignal.timeout(15000) });
+    const r = await fetch(`${gidsVan(ref).url}/api/betaald`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }), cache: "no-store", signal: AbortSignal.timeout(15000) });
     const { uitslag, zaak } = (await r.json()) as { uitslag?: string; zaak?: string };
     return { uitslag: uitslag === "nieuw" || uitslag === "verwerkt" || uitslag === "onbekend" ? uitslag : "fout", zaak };
   } catch (e) {
@@ -79,7 +91,7 @@ export async function stuurGidsMail(order: IngOrder, taal: Taal, verlengd: boole
   const key = process.env.RESEND_API_KEY?.trim();
   if (!key) return console.error("[gids] geen mail: RESEND_API_KEY ontbreekt");
   const soort = soortVan(order.amount?.value);
-  const t = gidsTekst(taal, soort);
+  const t = gidsTekst(taal, soort, order.reference);
   const b = bedragen(soort);
   const zaak = "info@allesis.nl";
   const from = process.env.RESEND_FROM?.trim() || "Allesis <info@allesis.nl>";
@@ -94,8 +106,8 @@ export async function stuurGidsMail(order: IngOrder, taal: Taal, verlengd: boole
     if (error) console.error("[gids] mail naar klant mislukt", order.reference, error.message);
   }
   const { error } = await resend.emails.send({
-    from, to: [zaak], ...(klant ? { replyTo: klant } : {}), subject: `${test}${soort === "prime" ? "Prime in de gids" : "Gidsvermelding"} betaald: ${b.totaal}${verlengd ? "" : " (NIET verwerkt, kijk dit na)"}`,
-    text: `Soort: ${t.regel}\nZaak: ${zaakInGids || "onbekend"}\nKenmerk: ${order.reference}\nOrder: ${order.orderId || order.id}\nE-mail klant: ${klant || "onbekend"}\nVerwerkt in de gids: ${verlengd ? "ja" : "nee, het kenmerk is daar onbekend"}`,
+    from, to: [zaak], ...(klant ? { replyTo: klant } : {}), subject: `${test}${soort === "prime" ? "Prime in de gids" : "Gidsvermelding"} betaald op ${gidsVan(order.reference).naam}: ${b.totaal}${verlengd ? "" : " (NIET verwerkt, kijk dit na)"}`,
+    text: `Gids: ${gidsVan(order.reference).naam}\nSoort: ${t.regel}\nZaak: ${zaakInGids || "onbekend"}\nKenmerk: ${order.reference}\nOrder: ${order.orderId || order.id}\nE-mail klant: ${klant || "onbekend"}\nVerwerkt in de gids: ${verlengd ? "ja" : "nee, het kenmerk is daar onbekend"}`,
   });
   if (error) console.error("[gids] melding mislukt", order.reference, error.message);
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { bedragen, GIDS_URL, gidsTekst, isGidsRef, isTaal, type Soort, type Taal } from "@/lib/gids";
+import { bedragen, gidsTekst, gidsVan, isGidsRef, isTaal, type Soort, type Taal } from "@/lib/gids";
 import { ingGeconfigureerd, testModus, verstuurOrder } from "@/lib/ing-checkout";
 import { SITE_URL } from "@/lib/seo-config";
 import "./gids.css";
@@ -26,7 +26,7 @@ async function betaal(form: FormData) {
       description: soort === "prime" ? "Prime in de gids 1 jaar" : "Gidsvermelding 1 jaar",
       reference: ref,
       amount: { value: bedragen(soort).centen, currency: "EUR" },
-      returnUrl: `${SITE_URL}/gids-vermelding/betaald?taal=${taal}`,
+      returnUrl: `${SITE_URL}/gids-vermelding/betaald?taal=${taal}&gids=${ref.slice(0, 3)}`,
       exchangeUrl: `${SITE_URL}/api/betalen/exchange?taal=${taal}`,
       customer: { email },
       ...(testModus() ? { integration: { test: true } } : {}),
@@ -45,14 +45,14 @@ export default async function GidsVermelding({ searchParams }: Props) {
   const q = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const taal: Taal = isTaal(q("taal")) ? (q("taal") as Taal) : "nl";
   const soort: Soort = q("soort") === "prime" ? "prime" : "basis";
-  const t = gidsTekst(taal, soort);
-  const b = bedragen(soort);
   const [ref, zaak] = [q("ref"), q("zaak").slice(0, 90)];
+  const t = gidsTekst(taal, soort, ref);
+  const b = bedragen(soort);
   return (
     <div className="gids" lang={taal}>
       <h1>{t.titel}</h1>
       {!isGidsRef(ref) || !zaak ? (
-        <><p>{t.ongeldig}</p><p><a href={GIDS_URL}>{t.naarGids}</a></p></>
+        <><p>{t.ongeldig}</p><p><a href={gidsVan(ref).url}>{t.naarGids}</a></p></>
       ) : (
         <>
           <p>{t.voor} <strong>{zaak}</strong>.</p>

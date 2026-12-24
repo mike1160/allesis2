@@ -104,6 +104,16 @@ export const LOPENDE_PROJECTEN: LopendProject[] = [
       "Gids voor acupunctuur, massage, schoonheid, kappers en barbiers. Bezoekers zoeken op een kaart in 3D en zaken melden zichzelf aan. De gids staat online en groeit nog door.",
   },
   {
+    naam: "Belastingsupport",
+    branche: "Online gids",
+    plaats: "Nederland en België",
+    url: "https://belastingsupport.nl/",
+    foto: "/klanten/belastingsupport.webp",
+    linkTekst: "Bezoek website",
+    omschrijving:
+      "Gids voor belastingadviseurs, boekhouders en accountants, in het Nederlands, Vlaams en Frans. Bezoekers zoeken op hun woonplaats of op een kaart in 3D en lezen uitleg over aangifte en btw. De gids staat online en groeit nog door.",
+  },
+  {
     naam: "KMM Services",
     branche: "Villabeheer",
     plaats: "Phuket, Thailand",
