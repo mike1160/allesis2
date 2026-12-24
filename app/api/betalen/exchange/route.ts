@@ -1,5 +1,6 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import { sendAllesisEmail } from "@/lib/allesis-email";
+import { GIDS_CENTEN, isGidsRef, isTaal, meldBijGids, stuurGidsMail } from "@/lib/gids";
 import { stuurPakketMail } from "@/lib/thailand-pakket/mail";
 import { PRIJS_CENTEN } from "@/lib/thailand-pakket/pakket";
 import { ALLE_PAKKETTEN } from "@/lib/hosting-pakketten";
@@ -79,6 +80,16 @@ export async function POST(req: NextRequest) {
       }
     });
     return ok("Betaald, pakket verstuurd");
+  }
+
+  // Jaarvermelding op goedeacupunctuur.nl: de gids verlengt zelf nadat die de status hier heeft opgevraagd.
+  if (isGidsRef(referentie)) {
+    if ((order.amount?.value ?? 0) < GIDS_CENTEN) return ok("Bedrag te laag, niet verlengd");
+    const uitslag = await meldBijGids(id);
+    if (uitslag === "fout") return opnieuw("Gids niet bereikbaar");
+    const wens = req.nextUrl.searchParams.get("taal") ?? "";
+    if (uitslag !== "verwerkt") after(() => stuurGidsMail(order, isTaal(wens) ? wens : "nl", uitslag === "nieuw").catch((e) => console.error("[gids] mail mislukt", referentie, e)));
+    return ok("Betaald, vermelding verwerkt");
   }
 
   const delen = referentie.split("-");
