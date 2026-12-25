@@ -8,14 +8,14 @@ import { delenAan } from "@/lib/delen/aan";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Voorwaarden & Disclaimer — gratis one-pager",
+  title: "Voorwaarden & Disclaimer",
   description:
-    "Voorwaarden van Allesis: gratis pakketten, de 24-uurs belofte, aansprakelijkheid, verwerking van persoonsgegevens en de algemene disclaimer.",
+    "Voorwaarden van Allesis: gratis website bij hosting, de 24-uurs belofte, aansprakelijkheid, verwerking van persoonsgegevens en de algemene disclaimer.",
   alternates: pageAlternates("/voorwaarden"),
   openGraph: {
     images: ["/opengraph-image"],
     title: "Voorwaarden & Disclaimer | Allesis",
-    description: "Volledige voorwaarden rondom het gratis pakket, de 24-uurs belofte en de algemene disclaimer.",
+    description: "Volledige voorwaarden rondom de gratis website bij hosting, de 24-uurs belofte en de algemene disclaimer.",
     url: `${SITE_URL}/voorwaarden`,
     locale: "nl_NL",
     type: "website",
@@ -59,7 +59,7 @@ export default function VoorwaardenPage() {
         eyebrow="Allesis.nl · KvK 52339831 · Versie december 2026"
         title="Voorwaarden &"
         titleAccent="Disclaimer"
-        subtitle="De volledige voorwaarden rondom ons gratis one-pager pakket, de 24-uurs belofte en de algemene disclaimer."
+        subtitle="De volledige voorwaarden rondom de gratis website bij hosting, de 24-uurs belofte en de algemene disclaimer."
         backgroundImage="https://images.pexels.com/photos/5669602/pexels-photo-5669602.jpeg"
         accentColor="#0B4FD0"
       />
@@ -68,79 +68,15 @@ export default function VoorwaardenPage() {
         <div className="mx-auto max-w-3xl">
           {/* 1. GRATIS PAKKET */}
           <section>
-            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">1. Het gratis one-pager pakket*</h2>
-
-            <div className="mt-6">
-              <HighlightBox title="* Capaciteitsvoorbehoud — lees dit goed">
-                Allesis biedt een gratis one-pager aan onder de volgende voorwaarden. Door een gratis website aan te
-                vragen gaat u akkoord met deze voorwaarden. Bij twijfel kunt u contact opnemen via{" "}
-                <a href="mailto:info@allesis.nl" className="font-bold text-ssf-orange underline">
-                  info@allesis.nl
-                </a>
-                .
-              </HighlightBox>
-            </div>
-
-            <h3 className="font-sora mt-8 text-base font-bold text-neutral-dark">1.1 Wat is inbegrepen</h3>
-            <Bullets
-              items={[
-                "Bouw van een professionele one-pager (enkelvoudige pagina)",
-                "Mobielvriendelijk en AVG-compliant basisopzet",
-                "SSL-certificaat",
-                "Contactformulier",
-                "Online binnen 24 uur na tijdige aanlevering van content en logo**",
-              ]}
-            />
-
-            <h3 className="font-sora mt-8 text-base font-bold text-neutral-dark">1.2 Wat op uw site verschijnt</h3>
-            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              Op elke gratis website van Allesis verschijnt het volgende element, waar u bij de aanvraag mee akkoord gaat:
+            <h2 className="font-sora text-2xl font-extrabold text-neutral-dark">1. Alle websites gratis gemaakt</h2>
+            <p className="font-lato mt-6 leading-relaxed text-neutral-mid">
+              Allesis bouwt websites zonder bouwkosten bij hosting. Voor bedrijven gelden de voorwaarden in{" "}
+              <a href="#gratis-website-bij-hosting" className="font-semibold text-primary hover:underline">artikel 6</a>, voor
+              particulieren die in <a href="#particulier" className="font-semibold text-primary hover:underline">artikel 7</a>. Alle
+              aanvragen gebeuren op basis van acceptatie, zie <a href="#acceptatie" className="font-semibold text-primary hover:underline">artikel 8</a>.
             </p>
-            <Bullets
-              items={[
-                'Allesis-branding in de footer: "Webdesign door Allesis.nl"',
-              ]}
-            />
             <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              Deze vermelding is niet verwijderbaar binnen het gratis pakket. Wenst u een website zonder deze
-              vermelding? Kies dan voor het Starter pakket (€299 eenmalig).
-            </p>
-
-            <h3 className="font-sora mt-8 text-base font-bold text-neutral-dark">1.3 Hosting</h3>
-            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              De bouw is gratis. Hosting wordt apart gefactureerd à €20 per maand exclusief btw, inclusief SSL. Mailhosting is optioneel en kost €15 per jaar exclusief btw. Hosting is
-              jaarlijks opzegbaar na het eerste jaar.
-            </p>
-
-            <div className="mt-8">
-              <HighlightBox title="⚠️ Recht tot weigering*">
-                Allesis behoudt zich uitdrukkelijk het recht voor om een aanvraag voor een gratis website te weigeren in
-                de volgende gevallen:
-              </HighlightBox>
-            </div>
-            <Bullets
-              items={[
-                <>
-                  <strong className="text-neutral-dark">Capaciteit:</strong> Wanneer de beschikbare capaciteit het niet
-                  toelaat om binnen een redelijke termijn te leveren
-                </>,
-                <>
-                  <strong className="text-neutral-dark">Inhoud:</strong> Wanneer de gewenste website-inhoud in strijd is
-                  met onze waarden, de wet, of de AVG-regelgeving
-                </>,
-                <>
-                  <strong className="text-neutral-dark">Werkwijze:</strong> Wanneer de aanvraag niet past binnen onze
-                  werkwijze of kwaliteitsstandaarden
-                </>,
-                <>
-                  <strong className="text-neutral-dark">Misbruik:</strong> Bij herhaalde of misbruik-gerelateerde
-                  aanvragen
-                </>,
-              ]}
-            />
-            <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              Bij weigering ontvangt u hiervan bericht per e-mail, zonder verdere opgave van reden. Er bestaat geen recht
-              op compensatie bij weigering van het gratis pakket.
+              Heeft u al een website bij ons onder een eerdere aanbieding, dan blijven de afspraken gelden die wij toen met u maakten.
             </p>
           </section>
 
@@ -188,7 +124,7 @@ export default function VoorwaardenPage() {
 
             <h3 className="font-sora mt-6 text-base font-bold text-neutral-dark">3.2 Externe links</h3>
             <p className="font-lato mt-3 leading-relaxed text-neutral-mid">
-              Allesis.nl bevat links naar externe websites, waaronder savedsouls-foundation.org. Allesis is niet
+              Allesis.nl bevat links naar externe websites. Allesis is niet
               verantwoordelijk voor de inhoud van externe websites en aanvaardt hiervoor geen aansprakelijkheid.
             </p>
 

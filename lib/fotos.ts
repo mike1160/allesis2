@@ -26,6 +26,9 @@ export const FOTOS = {
   hond: { id: "photo-1672626281486-84e5b1a7c479", fotograaf: "Makayla Lowenbach", profiel: "mlowenbach", pagina: "a-dog-laying-on-the-ground-next-to-a-chair-hfTq4T4Vd78", alt: "Hond die rustig ligt" },
   loterij: { id: "photo-1518688248740-7c31f1a945c4", fotograaf: "Dylan Nolte", profiel: "dylan_nolte", pagina: "lottery-balls-in-mixing-machine-RSsqjpezn6o", alt: "Loterijballen in een trommel" },
   vertellen: { id: "photo-1552181903-a6af3a3d159d", fotograaf: "Jessica Da Rosa", profiel: "iamdarosaa", pagina: "woman-sitting-on-the-chair-wXJViXxHP44", alt: "Iemand vertelt aan tafel een verhaal met gebarende handen" },
+  bruiloft: { id: "photo-1654077284701-79369d021780", fotograaf: "Ewoud Van den Branden", profiel: "ewoet", pagina: "a-man-and-a-woman-standing-in-front-of-a-crowd-of-people-holding-sparklers-YZHAqZZc_lM", alt: "Bruidspaar tussen gasten met sterretjes" },
+  feest: { id: "photo-1574482211311-45a2169db57c", fotograaf: "Matthew Buchanan", profiel: "mthwbchn", pagina: "people-under-trees-with-string-lights-Xaz9hnAl7qg", alt: "Gasten onder bomen met lichtslingers" },
+  reis: { id: "photo-1772013971724-dba910c729d6", fotograaf: "Harry Le", profiel: "byharryle", pagina: "woman-with-backpack-looking-at-a-misty-mountain-valley-2bg-IGZI5Ow", alt: "Reiziger met rugzak kijkt uit over een dal" },
 } satisfies Record<string, Foto>;
 
 export function fotoUrl(f: Foto, breedte = 1600) {

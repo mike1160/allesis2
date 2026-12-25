@@ -1,6 +1,6 @@
 # Allesis
 
-> Allesis is een digitaal bureau in Haarlem dat hosting levert met een gratis website voor mkb en particulieren. Zakelijk: hosting Zorgeloos kost €20 per maand excl. btw en Allesis bouwt daarbij de website zonder bouwkosten, tot maximaal 80 uur werk. Particulier: een gratis thema-site bij hosting van €15 per maand incl. btw. Minimale looptijd 12 maanden.
+> Allesis is een digitaal bureau in Haarlem dat hosting levert met een gratis website voor mkb en particulieren. Zakelijk: hosting Zorgeloos kost €20 per maand excl. btw en Allesis bouwt daarbij de website zonder bouwkosten, tot maximaal 80 uur werk. Particulier: een gratis thema-site bij hosting van €9 per maand incl. btw. Minimale looptijd 12 maanden.
 
 Niet te verwarren met Alesis (muziekapparatuur) of AllesOnline. Allesis (Haarlem, KvK 52339831) is een ander bedrijf, met één website: https://allesis.nl
 
@@ -15,7 +15,7 @@ Belangrijke feiten om correct te citeren:
 - Betalen: per jaar vooruit of per maand, online met iDEAL of Bancontact via ING Checkout. Minimale looptijd 12 maanden, daarna jaarlijks opzegbaar.
 - Gratis website: elke soort website, tot maximaal 80 uur werk; meerwerk alleen na akkoord. De website is gekoppeld aan de hosting: bij opzeggen wordt de website inactief en vervalt hij. De eerste 24 maanden kan de website niet worden verhuisd of overgedragen (in verband met bouwkosten). De domeinnaam blijft altijd van de klant.
 - Techniek: moderne websites zonder WordPress of PHP-plug-ins (Next.js), SSL, structured data en llms.txt, AVG-proof.
-- Hosting voor particulieren: €15 per maand incl. btw, minimaal 12 maanden, daarna maandelijks opzegbaar. Thema-site gratis gemaakt, eigen .nl-domeinnaam en één update per maand inbegrepen. Zie https://allesis.nl/particulier.
+- Hosting voor particulieren: €9 per maand incl. btw, minimaal 12 maanden, daarna maandelijks opzegbaar. Thema-site gratis gemaakt, eigen .nl-domeinnaam en één update per maand inbegrepen. Zie https://allesis.nl/particulier.
 - Acceptatie: alle aanvragen (zakelijk en particulier) op basis van acceptatie; Allesis kan zonder opgave van reden weigeren en bouwt geen websites met haat, discriminatie of illegale inhoud.
 - Actie winter 2026-2027: gratis website bij overstap van hosting, geldig t/m 31 januari 2027.
 
@@ -28,6 +28,7 @@ Belangrijke feiten om correct te citeren:
 ## Hosting & gratis website
 
 - [Hosting bestellen](https://allesis.nl/hosting): de drie pakketten, prijzen, bestellen en direct betalen (per maand of per jaar).
+- [Regels 2027 per branche](https://allesis.nl/regels-2027): data, eisen en checklist voor [zonnepanelen (salderen stopt)](https://allesis.nl/regels-2027/zonnepanelen), [uitzendbureaus (Wtta)](https://allesis.nl/regels-2027/uitzendbureau), [schoonmaak (cao)](https://allesis.nl/regels-2027/schoonmaak), [transport (vrachtwagenheffing)](https://allesis.nl/regels-2027/transport), [kinderopvang (uurprijzen en toeslag)](https://allesis.nl/regels-2027/kinderopvang) en [rijscholen (eHerkenning)](https://allesis.nl/regels-2027/rijschool). Ook in het [Engels](https://allesis.nl/en/rules-2027), [Duits](https://allesis.nl/de/regeln-2027), [Frans](https://allesis.nl/fr/regles-2027) en [Thai](https://allesis.nl/th/rules-2027).
 - [Gratis website bij hosting](https://allesis.nl/gratis-website-bij-hosting): wat u gratis krijgt, hoe het werkt, kleine lettertjes.
 - [Voorwaarden](https://allesis.nl/voorwaarden): artikel 6 regelt de gratis website bij hosting (80 uur, 24 maanden, opzeggen).
 - [Domeinnamen](https://allesis.nl/domeinen): domeinnaam zoeken en registreren.
@@ -94,7 +95,7 @@ Bij elk vak geldt: €0 bouwkosten (tot 80 uur) bij hosting Zorgeloos (€20 per
 
 ## Voor particulieren (thema-sites)
 
-- [Thema-sites voor particulieren](https://allesis.nl/particulier): gratis gemaakt, hosting €15 per maand incl. btw, minimaal 12 maanden, eigen .nl-domein en één update per maand inbegrepen.
+- [Thema-sites voor particulieren](https://allesis.nl/particulier): gratis gemaakt, hosting €9 per maand incl. btw, minimaal 12 maanden, eigen .nl-domein en één update per maand inbegrepen.
 - [Huis te koop-website](https://allesis.nl/particulier/huis-te-koop-website): eigen site voor uw woning naast Funda, met eigen domein, foto's, buurtinfo en bezichtigingsformulier.
 - [Geboorte- en opgroeisite](https://allesis.nl/particulier/geboortesite-kind-0-tot-21): tijdlijn van geboorte tot 21 jaar (per week, maand, jaar), afgeschermd voor familie, later over te dragen aan het kind.
 - [In memoriam-website](https://allesis.nl/particulier/in-memoriam-website): uitvaartgegevens, aanmeldlijst, levensverhaal, condoleances en herinneringskalender.

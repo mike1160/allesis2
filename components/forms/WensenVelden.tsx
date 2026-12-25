@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ALLEEN_HOSTING, FUNCTIES, MAX_FOTO_BYTES, MAX_FOTOS, MAX_FOTOS_TOTAAL, STIJLEN, type Aanbod } from "@/lib/website-aanvraag";
+import { FUNCTIES, MAX_FOTO_BYTES, MAX_FOTOS, MAX_FOTOS_TOTAAL, STIJLEN } from "@/lib/website-aanvraag";
 
 export type GekozenFoto = { naam: string; data: string; bytes: number; voorbeeld: string };
 
@@ -46,12 +46,10 @@ async function verklein(file: File): Promise<GekozenFoto> {
 }
 
 export default function WensenVelden({
-  aanbod,
   inputClass,
   fotos,
   onFotos,
 }: {
-  aanbod: Aanbod;
   inputClass: string;
   fotos: GekozenFoto[];
   onFotos: (f: GekozenFoto[]) => void;
@@ -59,7 +57,7 @@ export default function WensenVelden({
   const id = useId();
   const [melding, setMelding] = useState("");
   const [bezig, setBezig] = useState(false);
-  const functies = FUNCTIES.filter((f) => aanbod === "hosting" || !ALLEEN_HOSTING.includes(f));
+  const functies = FUNCTIES;
 
   async function kies(lijst: FileList | null) {
     if (!lijst?.length) return;

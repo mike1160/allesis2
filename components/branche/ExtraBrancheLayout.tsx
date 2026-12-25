@@ -1,62 +1,26 @@
 import Image from "next/image";
+import RegelsBand from "@/components/toneel/RegelsBand";
 import Link from "next/link";
-import BlackFridayPrijs from "@/components/BlackFridayPrijs";
 import BrowserMockup from "@/components/BrowserMockup";
+import { EXPRESS_ACTIEF, EXPRESS_PAKKET, HOSTING_PAKKETTEN } from "@/lib/hosting-pakketten";
 import type { ExtraBrancheConfig } from "@/lib/extra-branches";
 import { BLUR_DATA_URL } from "@/lib/image-placeholders";
 
 const ACCENT = "#0B4FD0";
 
-const PAKKETTEN = [
-  {
-    badge: "Gratis gebouwd",
-    naam: "Gratis one-pager*",
-    prijs: "€ 0",
-    prijsDetail: "eenmalig · hosting €20/mnd incl. SSL",
-    features: [
-      "Professionele one-pager",
-      "Online binnen 24 uur**",
-      "Mobielvriendelijk & AVG-compliant",
-      "SSL & contactformulier",
-      "Allesis-vermelding in de footer",
-    ],
-    cta: "Gratis aanvragen →",
-    ctaHref: "/gratis-website",
+const PAKKETTEN = HOSTING_PAKKETTEN.map((p) => {
+  const actie = p.id === "zorgeloos" && EXPRESS_ACTIEF;
+  return {
+    badge: p.id === "basis" ? "Alleen hosting" : "Website gratis gebouwd",
+    naam: p.naam,
+    prijs: actie ? `€ ${EXPRESS_PAKKET.eersteJaar}` : `€ ${p.prijsTekst} p/m`,
+    prijsDetail: actie ? `eerste jaar, ex btw · daarna € ${p.prijsTekst} per maand · eerste 50 aanmeldingen` : "ex btw · minimaal 12 maanden",
+    features: p.kenmerken.filter((k) => k.inbegrepen).map((k) => k.tekst),
+    cta: actie ? "Bestel voor € 99 →" : `Kies ${p.naam} →`,
+    ctaHref: `/hosting?pakket=${actie ? "express" : p.id}`,
     ctaStijl: "bg-white text-gray-900",
-  },
-  {
-    badge: "Meest gekozen",
-    naam: "Starter",
-    prijs: "€ 299",
-    prijsDetail: "eenmalig · zonder verplichte branding",
-    features: [
-      "Meerdere pagina's",
-      "Eigen huisstijl & design",
-      "SEO-basis inbegrepen",
-      "Google Analytics koppeling",
-      "Geen Allesis-vermelding",
-    ],
-    cta: "Starter aanvragen →",
-    ctaHref: "/contact?pakket=starter",
-    ctaStijl: "bg-white text-gray-900",
-  },
-  {
-    badge: "Zonder branding",
-    naam: "Maatwerk",
-    prijs: "Op maat",
-    prijsDetail: "offerte op basis van wensen",
-    features: [
-      "Volledig maatwerk in Next.js",
-      "Boekingen, webshop of integraties",
-      "Meertalig mogelijk",
-      "Uitgebreide SEO & performance",
-      "Persoonlijke begeleiding",
-    ],
-    cta: "Offerte aanvragen →",
-    ctaHref: "/contact?pakket=maatwerk",
-    ctaStijl: "bg-white text-gray-900",
-  },
-];
+  };
+});
 
 export default function ExtraBrancheLayout({ data }: { data: ExtraBrancheConfig }) {
   return (
@@ -84,11 +48,11 @@ export default function ExtraBrancheLayout({ data }: { data: ExtraBrancheConfig 
           <p className="font-lato mb-9 max-w-xl text-lg leading-relaxed text-white/85">{data.stat}</p>
           <div className="flex flex-wrap gap-3">
             <Link
-              href={`/gratis-website?branche=${data.slug}`}
+              href={`/gratis-website-bij-hosting/aanvragen?branche=${data.slug}`}
               className="font-lato inline-flex min-h-[48px] items-center justify-center rounded-xl px-6 py-3 text-base font-bold text-white transition hover:opacity-90"
               style={{ backgroundColor: ACCENT }}
             >
-              Gratis one-pager*
+              Gratis website, eerste jaar € 99*
             </Link>
             <Link
               href={`/contact?branche=${data.slug}`}
@@ -99,6 +63,8 @@ export default function ExtraBrancheLayout({ data }: { data: ExtraBrancheConfig 
           </div>
         </div>
       </section>
+
+      <RegelsBand slug={data.slug} />
 
       {/* WAT KRIJGT U */}
       <section className="bg-white px-6 py-16 md:px-10 md:py-20">
@@ -167,7 +133,7 @@ export default function ExtraBrancheLayout({ data }: { data: ExtraBrancheConfig 
             Een pakket voor elke {data.label.toLowerCase().split(" ")[0]}
           </h2>
           <p className="font-lato mb-10 text-center text-gray-500">
-            Van gratis one-pager tot volledig maatwerk — altijd met SEO, hosting en AVG.
+            De website bouwen wij gratis. U betaalt alleen de hosting.
           </p>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {PAKKETTEN.map((pakket) => (
@@ -178,11 +144,7 @@ export default function ExtraBrancheLayout({ data }: { data: ExtraBrancheConfig 
               >
                 <p className="mb-2 text-xs font-bold uppercase tracking-widest text-white/60">{pakket.badge}</p>
                 <h3 className="font-sora mb-1 text-xl font-black">{pakket.naam}</h3>
-                {pakket.naam === "Starter" ? (
-                  <BlackFridayPrijs prijs={pakket.prijs} className="text-3xl" />
-                ) : (
-                  <p className="mb-1 text-3xl font-black">{pakket.prijs}</p>
-                )}
+                <p className="mb-1 text-3xl font-black">{pakket.prijs}</p>
                 <p className="mb-5 text-xs text-white/50">{pakket.prijsDetail}</p>
                 <ul className="mb-6 flex flex-1 flex-col gap-2">
                   {pakket.features.map((f) => (
@@ -193,7 +155,7 @@ export default function ExtraBrancheLayout({ data }: { data: ExtraBrancheConfig 
                   ))}
                 </ul>
                 <Link
-                  href={`${pakket.ctaHref}${pakket.ctaHref.includes("?") ? "&" : "?"}branche=${data.slug}`}
+                  href={`${pakket.ctaHref}${pakket.ctaHref.includes("?") ? "&" : "?"}branche=${data.slug}#hosting-bestellen`}
                   className={`mt-auto block rounded-xl px-5 py-3 text-center font-bold transition hover:opacity-90 ${pakket.ctaStijl}`}
                 >
                   {pakket.cta}

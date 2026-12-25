@@ -1,8 +1,8 @@
 import FotoAchtergrond from "@/components/FotoAchtergrond";
+import RegelsBand from "@/components/toneel/RegelsBand";
 import { FOTOS } from "@/lib/fotos";
 import Image from "next/image";
 import Link from "next/link";
-import BlackFridayPrijs from "@/components/BlackFridayPrijs";
 import BrowserMockup from "@/components/BrowserMockup";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildFaqPageSchema, buildServiceSchema } from "@/lib/json-ld";
@@ -224,6 +224,8 @@ export default function SectorLayout({ sector: s }: { sector: Sector }) {
         </div>
       </section>
 
+      <RegelsBand slug={s.slug} />
+
       {/* HASSLE-FREE */}
       <section className="bg-white px-6 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-6xl">
@@ -247,12 +249,13 @@ export default function SectorLayout({ sector: s }: { sector: Sector }) {
           <div className="mt-10 grid gap-4 rounded-3xl bg-neutral-dark p-7 text-white md:grid-cols-3 md:p-9">
             <div>
               <p className="font-lato text-xs font-bold uppercase tracking-widest text-white/50">Website</p>
-              <BlackFridayPrijs prijs="Vanaf €299" className="font-sora mt-1 text-2xl" />
+              <p className="font-sora mt-1 text-2xl font-black">Gratis gebouwd</p>
+              <p className="font-lato text-sm text-white/60">tot 80 uur werk, bij onze hosting</p>
             </div>
             <div>
               <p className="font-lato text-xs font-bold uppercase tracking-widest text-white/50">Hosting</p>
-              <p className="font-sora mt-1 text-2xl font-black">€20 p/m</p>
-              <p className="font-lato text-sm text-white/60">ex btw · incl. aparte mail &amp; SSL</p>
+              <p className="font-sora mt-1 text-2xl font-black">Eerste jaar € 99</p>
+              <p className="font-lato text-sm text-white/60">ex btw, eerste 50 aanmeldingen. Daarna € 20 per maand</p>
             </div>
             <div className="flex items-center md:justify-end">
               <Link

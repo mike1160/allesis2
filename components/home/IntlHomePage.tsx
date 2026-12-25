@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Mail, MessageCircle } from "lucide-react";
 import ExpressTrein from "@/components/home/ExpressTrein";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
+import Branches2027 from "@/components/toneel/Branches2027";
 import JsonLd from "@/components/seo/JsonLd";
 import { CONTACT_EMAIL } from "@/lib/contact-kanalen";
 import { FOTOS } from "@/lib/fotos";
@@ -56,6 +57,8 @@ export default function IntlHomePage({ taal }: { taal: IntlTaal }) {
           {knoppen}
         </div>
       </section>
+
+      <Branches2027 taal={taal} />
 
       <section id="work" className="scroll-mt-20 bg-white px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl">

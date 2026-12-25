@@ -15,7 +15,7 @@ const lato = Lato({ subsets: ["latin"], weight: ["300", "400", "700"], variable:
 
 const defaultTitle = "Allesis — Webdesign Haarlem | Hosting, SEO & AVG";
 const defaultDescription =
-  "Allesis bouwt snelle websites voor het MKB — hosting, SEO en AVG inbegrepen. Gratis one-pager beschikbaar. Persoonlijk bureau uit Haarlem.";
+  "Allesis bouwt snelle websites voor het MKB — hosting, SEO en AVG inbegrepen. Elke website gratis gemaakt bij hosting. Persoonlijk bureau uit Haarlem.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

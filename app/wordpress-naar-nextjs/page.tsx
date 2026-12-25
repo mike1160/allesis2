@@ -60,10 +60,10 @@ export default function WordpressNaarNextjsPage() {
             Migratie aanvragen →
           </Link>
           <Link
-            href="/gratis-website"
+            href="/gratis-website-bij-hosting/aanvragen"
             className="font-lato rounded-xl bg-[#FF9A3D] px-6 py-3 font-black text-gray-900"
           >
-            Gratis one-pager*
+            Gratis website bij hosting
           </Link>
         </div>
       </BrancheHero>

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, Check, X } from "lucide-react";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
+import ThemaProef from "@/components/particulier/ThemaProef";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildFaqPageSchema } from "@/lib/json-ld";
 import { DIEREN, PARTICULIER_BESTEL, PARTICULIER_KLEINE_LETTERTJES, type Thema } from "@/lib/particulier";
+import { PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
 import { SITE_URL } from "@/lib/seo-config";
 
 /** Landingspagina voor één particulier thema (optioneel toegespitst op een diersoort). */
@@ -18,9 +20,9 @@ export default function ThemaPagina({ thema, titel, intro, pad }: { thema: Thema
     areaServed: { "@type": "Country", name: "Nederland" },
     offers: {
       "@type": "Offer",
-      price: "15.00",
+      price: PARTICULIER_PRIJS_INCL.toFixed(2),
       priceCurrency: "EUR",
-      priceSpecification: { "@type": "UnitPriceSpecification", price: "15.00", priceCurrency: "EUR", unitCode: "MON", valueAddedTaxIncluded: true },
+      priceSpecification: { "@type": "UnitPriceSpecification", price: PARTICULIER_PRIJS_INCL.toFixed(2), priceCurrency: "EUR", unitCode: "MON", valueAddedTaxIncluded: true },
       eligibleDuration: { "@type": "QuantitativeValue", value: 12, unitCode: "MON" },
     },
   };
@@ -49,12 +51,14 @@ export default function ThemaPagina({ thema, titel, intro, pad }: { thema: Thema
               Gratis laten maken <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link href={thema.voorbeeld} className="font-lato inline-flex items-center rounded-xl border border-white/30 px-6 py-3.5 font-bold text-white transition hover:bg-white/10">
-              Bekijk de voorbeeldsite
+              {thema.voorbeeld.startsWith("#") ? "Probeer het uit" : "Bekijk de voorbeeldsite"}
             </Link>
           </div>
-          <p className="font-lato mt-4 text-sm text-slate-300">Gratis gemaakt · €15 per maand incl. btw · minimaal 1 jaar</p>
+          <p className="font-lato mt-4 text-sm text-slate-300">Gratis gemaakt. €9 per maand incl. btw, zonder mail, minimaal 1 jaar.</p>
         </div>
       </section>
+
+      <ThemaProef vast={thema.slug} />
 
       <section className="px-6 py-16 md:px-10 md:py-20">
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
@@ -93,7 +97,7 @@ export default function ThemaPagina({ thema, titel, intro, pad }: { thema: Thema
             ))}
           </div>
           <Link href={thema.voorbeeld} className="font-lato mt-8 inline-flex items-center gap-2 font-bold text-primary">
-            Zie het in de voorbeeldsite <ArrowRight className="h-4 w-4" aria-hidden />
+            {thema.voorbeeld.startsWith("#") ? "Probeer het met uw eigen naam" : "Zie het in de voorbeeldsite"} <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
       </section>
@@ -128,7 +132,7 @@ export default function ThemaPagina({ thema, titel, intro, pad }: { thema: Thema
           </div>
 
           <div className="mt-12 rounded-2xl bg-[#0b1220] p-8 text-white">
-            <p className="font-sora text-2xl font-bold">Gratis gemaakt. €15 per maand.</p>
+            <p className="font-sora text-2xl font-bold">Gratis gemaakt. €9 per maand incl. btw.</p>
             <p className="font-lato mt-2 text-slate-300">Inclusief eigen .nl-domeinnaam, SSL, back-ups en één update per maand.</p>
             <Link href={PARTICULIER_BESTEL(thema.naam)} className="font-lato mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-bold text-[#0b1220] transition hover:bg-slate-100">
               Bestel met iDEAL <ArrowRight className="h-4 w-4" aria-hidden />

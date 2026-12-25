@@ -262,9 +262,9 @@ export function buildSiteGraphSchema(extraNodes: Record<string, unknown>[] = [])
 }
 
 export const PARTICULIER_OMSCHRIJVING =
-  "Gratis een eigen website voor bijzondere momenten: huis te koop, geboorte en opgroeien tot 21 jaar, in memoriam voor mens en huisdier, of een loterijpot. Wij maken hem gratis, u betaalt alleen €15 per maand hosting (incl. btw, minimaal 12 maanden).";
+  "Gratis een eigen website voor bijzondere momenten: huis te koop, geboorte en opgroeien tot 21 jaar, in memoriam voor mens en huisdier, of een loterijpot. Wij maken hem gratis, u betaalt alleen €9 per maand hosting (incl. btw, minimaal 12 maanden).";
 
-/** Hosting met gratis thema-site voor particulieren (€15 p/m incl. btw). */
+/** Hosting met gratis thema-site voor particulieren (€9 p/m incl. btw). */
 export function buildParticulierServiceSchema() {
   return {
     "@context": "https://schema.org",

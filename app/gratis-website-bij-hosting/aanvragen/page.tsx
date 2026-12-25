@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function AanvragenPage() {
   return (
     <Suspense fallback={<FormulierTekst titel="Gratis website aanvragen bij hosting" tekst="Geef uw wensen, een paar regels tekst en uw foto's door. Wij schrijven en bouwen de rest en reageren binnen één werkdag via WhatsApp of e-mail." punten={["€0 bouwkosten, tot maximaal 80 uur werk", "Hosting Zorgeloos €20 per maand excl. btw, minimaal 12 maanden", "Aanvragen is vrijblijvend en op basis van acceptatie"]} />}>
-      <GratisWebsiteForm aanbod="hosting" />
+      <GratisWebsiteForm />
     </Suspense>
   );
 }

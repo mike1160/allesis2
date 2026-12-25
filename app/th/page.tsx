@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { LINE_URL, LINE_QR, WHATSAPP_URL, type Lang } from '@/lib/translations'
 import ThaiContactForm from '@/components/ThaiContactForm'
 import ExpressTrein from '@/components/home/ExpressTrein'
+import Branches2027 from '@/components/toneel/Branches2027'
 import { EXPRESS_ACTIEF } from '@/lib/hosting-pakketten'
 import JsonLd from '@/components/seo/JsonLd'
 import { buildFaqPageSchema } from '@/lib/json-ld'
@@ -462,6 +463,9 @@ export default function ThPage() {
           <SpeedBar lang={lang} />
         </div>
       </section>
+
+      <Branches2027 taal={lang === 'ru' ? 'en' : lang} />
+
 
       {/* BRANCHES — wit, foto kaarten */}
       <section className="bg-white px-6 py-24">

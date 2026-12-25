@@ -9,7 +9,7 @@ import { homeAlternates } from "@/lib/talen";
 export const metadata: Metadata = {
   title: { absolute: "Hosting met gratis website voor bedrijven en particulieren | Allesis Haarlem" },
   description:
-    "Hosting met een gratis website erbij. Bedrijven: elke website gratis bij hosting vanaf €20 p/m ex btw. Particulieren: gratis thema-site (geboorte, in memoriam, huis te koop) voor €15 p/m incl. btw. iDEAL via ING, Haarlem.",
+    "Hosting met een gratis website erbij. Bedrijven: elke website gratis bij hosting vanaf €20 p/m ex btw. Particulieren: gratis thema-site (geboorte, in memoriam, huis te koop) voor €9 p/m incl. btw. iDEAL via ING, Haarlem.",
   keywords: [
     "hosting met gratis website",
     "gratis website laten maken",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
     title: "Hosting met gratis website, voor bedrijven en particulieren",
     description:
-      "Wij bouwen uw website gratis, u betaalt alleen de hosting. Zakelijk vanaf €20 p/m ex btw, particulier €15 p/m incl. btw. Vanuit Haarlem.",
+      "Wij bouwen uw website gratis, u betaalt alleen de hosting. Zakelijk vanaf €20 p/m ex btw, particulier €9 p/m incl. btw. Vanuit Haarlem.",
     url: SITE_URL,
     locale: "nl_NL",
     type: "website",

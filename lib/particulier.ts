@@ -2,7 +2,7 @@ import type { FaqItem } from "@/lib/json-ld";
 import { FOTOS, type Foto } from "@/lib/fotos";
 
 /**
- * Thema-sites voor particulieren: gratis ingericht, hosting €15 per maand incl. btw (minimaal 12 maanden).
+ * Thema-sites voor particulieren: gratis ingericht, hosting €9 per maand incl. btw (minimaal 12 maanden).
  * Eén bron voor de overzichtspagina, themapagina's, sitemap, llms.txt en de popup.
  */
 
@@ -11,7 +11,7 @@ export const PARTICULIER_BESTEL = (thema: string) =>
 
 export const PARTICULIER_KLEINE_LETTERTJES = [
   "Gratis ingericht op basis van het gekozen thema. Extra maatwerk in overleg.",
-  "Hosting €15 per maand incl. btw, minimaal 12 maanden. Daarna maandelijks opzegbaar.",
+  "Hosting €9 per maand incl. btw, minimaal 12 maanden. Daarna maandelijks opzegbaar. E-mail op uw eigen domeinnaam is niet inbegrepen.",
   "Inclusief eigen .nl-domeinnaam zolang de hosting loopt.",
   "Eén update per maand inbegrepen: u stuurt foto's en tekst per mail of WhatsApp, wij plaatsen ze.",
   "Stopt de hosting, dan gaat de site offline. Op verzoek ontvangt u een kopie van uw teksten en foto's.",
@@ -46,7 +46,7 @@ export const THEMAS: Thema[] = [
     emoji: "🏡",
     metaTitel: "Eigen website voor uw huis te koop, naast Funda",
     omschrijving:
-      "Een eigen website voor uw woning, met eigen adres (zoals dorpsstraat12.nl), foto's, plattegrond, buurtinformatie en een bezichtigingsformulier. Gratis gemaakt, €15 per maand.",
+      "Een eigen website voor uw woning, met eigen adres (zoals dorpsstraat12.nl), foto's, plattegrond, buurtinformatie en een bezichtigingsformulier. Gratis gemaakt, €9 per maand incl. btw.",
     intro:
       "Op Funda staat uw huis tussen duizenden andere, in hetzelfde vaste format. Met een eigen website vertelt u het hele verhaal van uw woning, onder een eigen, makkelijk te onthouden adres. Ideaal voor op het te-koopbord, in een advertentie of naast de Funda-link van uw makelaar.",
     foto: FOTOS.huis,
@@ -81,7 +81,7 @@ export const THEMAS: Thema[] = [
     emoji: "👶",
     metaTitel: "Geboortesite: een eigen website voor uw kind, van 0 tot 21 jaar",
     omschrijving:
-      "Een eigen website voor uw kind: vanaf de geboorte elke week, daarna elke maand en elk jaar een update, tot 21 jaar. Afgeschermd voor familie. Gratis gemaakt, €15 per maand.",
+      "Een eigen website voor uw kind: vanaf de geboorte elke week, daarna elke maand en elk jaar een update, tot 21 jaar. Afgeschermd voor familie. Gratis gemaakt, €9 per maand incl. btw.",
     intro:
       "Babyapps houden mijlpalen bij, maar ze zijn niet makkelijk te delen en verdwijnen als de app stopt. Wij maken een eigen website voor uw kind die meegroeit: het eerste jaar per week, daarna per maand, en vanaf 2 jaar per jaar. Tot 21 jaar. En op hun 18e of 21e geeft u de site, met eigen domeinnaam, cadeau.",
     foto: FOTOS.baby,
@@ -116,7 +116,7 @@ export const THEMAS: Thema[] = [
     emoji: "🕯️",
     metaTitel: "In memoriam-website na een overlijden: uitvaart, levensverhaal en herinneringen",
     omschrijving:
-      "Een eigen herinneringswebsite na een overlijden: uitvaartgegevens, aanmelden voor de uitvaart, levensverhaal, condoleances en een herinneringskalender. Gratis gemaakt, €15 per maand.",
+      "Een eigen herinneringswebsite na een overlijden: uitvaartgegevens, aanmelden voor de uitvaart, levensverhaal, condoleances en een herinneringskalender. Gratis gemaakt, €9 per maand incl. btw.",
     intro:
       "Na een overlijden moet er veel tegelijk geregeld en gedeeld worden. Met een eigen in memoriam-website staat alles op één plek: de gegevens van de uitvaart, wie er komt, het levensverhaal, foto's en de berichten van iedereen die wil meeleven. En daarna blijft het een plek om te herdenken, met een kalender voor de dagen die ertoe doen.",
     foto: FOTOS.kaars,
@@ -152,7 +152,7 @@ export const THEMAS: Thema[] = [
     emoji: "🐾",
     metaTitel: "In memoriam-website voor uw huisdier: hond, kat, paard, konijn en meer",
     omschrijving:
-      "Een herinneringswebsite voor uw overleden huisdier: foto's, levensverhaal, herinneringskalender en berichten van vrienden. Voor hond, kat, paard, konijn, hamster, varken, goudvis en elk ander dier. €15 per maand.",
+      "Een herinneringswebsite voor uw overleden huisdier: foto's, levensverhaal, herinneringskalender en berichten van vrienden. Voor hond, kat, paard, konijn, hamster, varken, goudvis en elk ander dier. €9 per maand.",
     intro:
       "Een huisdier is familie. Toch zijn er in Nederland nauwelijks mooie plekken om een dier te herdenken; het aanbod is vooral Engelstalig of beperkt tot een kaarsje op een forum. Wij maken een eigen herinneringssite voor uw dier, met het verhaal, de foto's en de dagen die u niet wilt vergeten.",
     foto: FOTOS.hond,
@@ -187,7 +187,7 @@ export const THEMAS: Thema[] = [
     emoji: "🎟️",
     metaTitel: "Loterijpot-pagina: samen spelen met collega's of vrienden, eerlijk bijgehouden",
     omschrijving:
-      "Een eigen pagina voor uw loterijpot met collega's, buren of vrienden: wie doet mee, wie heeft betaald, welke loten, hoe vaak gespeeld en wat er gewonnen is. Transparant en eerlijk gedeeld. €15 per maand.",
+      "Een eigen pagina voor uw loterijpot met collega's, buren of vrienden: wie doet mee, wie heeft betaald, welke loten, hoe vaak gespeeld en wat er gewonnen is. Transparant en eerlijk gedeeld. €9 per maand.",
     intro:
       "Samen meespelen in een loterij is gezellig, totdat niemand meer weet wie er heeft betaald of hoe een prijs verdeeld moet worden. Met een loterijpot-pagina ziet iedereen hetzelfde overzicht: deelnemers, inleg, loten, trekkingen en uitkeringen. Ook leuk voor uzelf: eerlijk zien hoe vaak u speelt en hoe vaak u wint.",
     foto: FOTOS.loterij,
@@ -215,6 +215,111 @@ export const THEMAS: Thema[] = [
       { question: "Is dit gokken?", answer: "De pagina is een administratie, geen kansspel. Speel bewust: deelname aan loterijen is vanaf 18 jaar. Hulp nodig? Kijk op loketkansspel.nl." },
     ],
   },
+  {
+    slug: "bruiloft-website",
+    naam: "Bruiloft-website",
+    kort: "Uitnodiging, aanmelden en foto's op één plek",
+    emoji: "💍",
+    metaTitel: "Eigen bruiloft-website met aanmelden, programma en foto's",
+    omschrijving:
+      "Een eigen website voor uw bruiloft: programma, route, aanmelden met dieetwensen, cadeautip en na afloop de foto's. Gratis gemaakt, €9 per maand incl. btw.",
+    intro:
+      "Wie komt er, wie eet vegetarisch en waar is het feest ook alweer? Zet alles op één website met jullie eigen namen. Gasten melden zich daar aan en na de grote dag vinden ze er de foto's.",
+    foto: FOTOS.bruiloft,
+    markt: [
+      "Aanmeldingen komen binnen via kaartjes, appjes en familie, en raken door elkaar.",
+      "Gasten blijven vragen naar adres, tijd en dresscode.",
+      "Foto's verdwijnen in een groepsapp.",
+    ],
+    anders: [
+      "Een adres met jullie eigen namen, om op de uitnodiging te zetten.",
+      "Aanmelden met aantal personen en dieetwensen, in één overzicht.",
+      "Na de bruiloft wordt dezelfde site jullie fotoalbum.",
+    ],
+    onderdelen: [
+      { titel: "Programma", tekst: "Ceremonie, diner en feest, met tijden en wie waarbij welkom is." },
+      { titel: "Aanmelden", tekst: "Komen ze, met hoeveel, en wat eten ze niet?" },
+      { titel: "Route en slapen", tekst: "Kaart, parkeren en tips voor een hotel." },
+      { titel: "Aftellen", tekst: "Nog zoveel dagen tot het jawoord." },
+      { titel: "Cadeautip", tekst: "Jullie wens, in jullie eigen woorden." },
+      { titel: "Foto's na afloop", tekst: "Achter een wachtwoord, alleen voor de gasten." },
+    ],
+    voorbeeld: "#proef",
+    faq: [
+      { question: "Kunnen gasten zich via de bruiloft-website aanmelden?", answer: "Ja. Gasten geven door of ze komen, met hoeveel personen en wat ze niet eten. Jullie krijgen een overzicht." },
+      { question: "Kan de site alleen voor gasten zichtbaar zijn?", answer: "Ja. We kunnen de site afschermen met een wachtwoord en vragen zoekmachines om hem niet op te nemen." },
+    ],
+  },
+  {
+    slug: "verjaardag-jubileum-website",
+    naam: "Verjaardag of jubileum",
+    kort: "Abraham, Sarah of vijftig jaar getrouwd",
+    emoji: "🎉",
+    metaTitel: "Website voor een verjaardag of jubileum: uitnodiging, verhalen en foto's",
+    omschrijving:
+      "Een feestwebsite voor een verjaardag of jubileum: uitnodiging, aanmelden, oude foto's en verhalen van familie en vrienden. Gratis gemaakt, €9 per maand incl. btw.",
+    intro:
+      "Een rond getal verdient meer dan een taart. Wij maken een website met de uitnodiging, de mooiste foto's van vroeger en de verhalen van iedereen die erbij was.",
+    foto: FOTOS.feest,
+    markt: [
+      "Een uitnodiging per app is snel weggezakt tussen andere berichten.",
+      "Mooie verhalen worden één keer verteld op het feest en daarna vergeten.",
+      "Een gedrukt fotoboek kan niemand meer aanvullen.",
+    ],
+    anders: [
+      "Familie en vrienden sturen vooraf hun foto en verhaal in.",
+      "Geheim te houden met een wachtwoord tot de grote dag.",
+      "Een blijvend cadeau met een eigen webadres.",
+    ],
+    onderdelen: [
+      { titel: "Uitnodiging", tekst: "Datum, plaats, tijd en wat gasten moeten weten." },
+      { titel: "Aanmelden", tekst: "Zo weet u hoeveel stoelen en hapjes er nodig zijn." },
+      { titel: "Toen en nu", tekst: "Een tijdlijn met foto's van vroeger tot vandaag." },
+      { titel: "Verhalenmuur", tekst: "Berichten van iedereen die iets wil vertellen." },
+      { titel: "Verrassing", tekst: "Achter een wachtwoord tot u het verklapt." },
+      { titel: "Foto's van het feest", tekst: "Na afloop op dezelfde plek terug te zien." },
+    ],
+    voorbeeld: "#proef",
+    faq: [
+      { question: "Kan het een verrassing blijven?", answer: "Ja. We zetten de site achter een wachtwoord. Alleen wie u het geeft, kan meekijken." },
+      { question: "Kunnen anderen verhalen en foto's insturen?", answer: "Ja. Berichten verschijnen pas als u of wij ze hebben goedgekeurd." },
+    ],
+  },
+  {
+    slug: "reisblog-website",
+    naam: "Reisblog",
+    kort: "Uw route, foto's en verhalen voor thuis",
+    emoji: "🧭",
+    metaTitel: "Eigen reisblog zonder advertenties: route, foto's en verhalen",
+    omschrijving:
+      "Een eigen reisblog met kaart, foto's en verhalen, zonder advertenties en onder uw eigen naam. Gratis gemaakt, €9 per maand incl. btw.",
+    intro:
+      "Thuis willen ze weten waar u bent en wat u meemaakt. Op uw eigen reisblog volgen familie en vrienden de route, zonder advertenties en zonder account.",
+    foto: FOTOS.reis,
+    markt: [
+      "Gratis blogplatforms tonen vaak advertenties tussen uw verhalen.",
+      "Op sociale media zijn oude berichten lastig terug te vinden.",
+      "Niet iedereen thuis heeft een account op dezelfde app.",
+    ],
+    anders: [
+      "Een eigen adres dat ook oma kan onthouden.",
+      "De route op een kaart, met bij elke plek een verhaal.",
+      "Af te schermen met een wachtwoord, zodat niet iedereen weet dat u weg bent.",
+    ],
+    onderdelen: [
+      { titel: "Kaart met route", tekst: "Waar u bent geweest en waar u naartoe gaat." },
+      { titel: "Verhalen", tekst: "Op volgorde, met grote foto's." },
+      { titel: "Reacties", tekst: "Thuis reageert, u keurt goed." },
+      { titel: "Praktische tips", tekst: "Slapen, eten en vervoer voor wie na u gaat." },
+      { titel: "Wachtwoord", tekst: "Alleen voor familie en vrienden, als u dat wilt." },
+      { titel: "Na thuiskomst", tekst: "Eén mooi album van de hele reis." },
+    ],
+    voorbeeld: "#proef",
+    faq: [
+      { question: "Hoe vaak kan ik een verhaal plaatsen?", answer: "Eén update per maand is inbegrepen: u stuurt tekst en foto's en wij plaatsen ze. In één update mogen meerdere verhalen zitten. Wilt u vaker plaatsen, dan spreken we dat vooraf af." },
+      { question: "Is het veilig om te laten zien dat ik op reis ben?", answer: "We raden aan de site af te schermen met een wachtwoord of verhalen later te plaatsen, zodat vreemden niet weten dat uw huis leeg staat." },
+    ],
+  },
 ];
 
 /** Dieren voor de huisdierpagina's (eigen SEO-landingspagina per dier). */
@@ -231,11 +336,8 @@ export const DIEREN: { slug: string; naam: string; meervoud: string; emoji: stri
 ];
 
 export const MEER_THEMAS = [
-  "Bruiloft-website met RSVP en cadeaulijst",
-  "Jubileum, Abraham of Sarah",
   "Reünie of klassenfeest",
   "Verbouwdagboek",
-  "Reisblog van een wereldreis",
   "Familiestamboom",
 ];
 

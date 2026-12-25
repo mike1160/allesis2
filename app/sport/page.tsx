@@ -87,12 +87,12 @@ export default function SportPage() {
           },
           {
             vraag: "Is er een gratis optie?",
-            antwoord: "Ja. Gratis one-pager beschikbaar, met een Allesis-vermelding in de footer. Hosting €20 per maand excl. btw.*",
+            antwoord: "Ja. Wij bouwen elke website gratis bij hosting Zorgeloos, tot 80 uur werk. Het eerste jaar hosting kost €99 excl. btw voor de eerste 50 aanmeldingen, daarna €20 per maand excl. btw.*",
             foto: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600&q=70",
           },
           {
             vraag: "Wat kost een sportwebsite?",
-            antwoord: "Starter vanaf €299 eenmalig. Maatwerk op aanvraag. Hosting €20/mnd incl. SSL; mailhosting €15 per jaar.",
+            antwoord: "Het bouwen is gratis, tot 80 uur werk. U betaalt alleen de hosting: het eerste jaar €99 excl. btw voor de eerste 50 aanmeldingen, daarna €20 per maand excl. btw. Mailhosting €15 per jaar.",
             foto: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=70",
           },
         ]}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
+import ThemaProef from "@/components/particulier/ThemaProef";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildFaqPageSchema, buildParticulierServiceSchema, PARTICULIER_OMSCHRIJVING } from "@/lib/json-ld";
 import { FOTOS, fotoUrl } from "@/lib/fotos";
@@ -12,7 +13,7 @@ const PAD = "/particulier";
 const OMSCHRIJVING = PARTICULIER_OMSCHRIJVING;
 
 export const metadata: Metadata = {
-  title: "Hosting met gratis website voor particulieren | €15 p/m",
+  title: "Hosting met gratis website voor particulieren | €9 p/m",
   keywords: ["gratis website particulier", "geboortesite", "in memoriam website", "huis te koop website", "website huisdier overleden", "loterijpot", "hosting particulier"],
   description: OMSCHRIJVING,
   alternates: pageAlternates(PAD),
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const FAQ = [
-  { question: "Wat kost een thema-site voor particulieren?", answer: "Het maken is gratis. U betaalt alleen de hosting: €15 per maand inclusief btw, met een minimale looptijd van 12 maanden. Een eigen .nl-domeinnaam en één update per maand zijn inbegrepen." },
+  { question: "Wat kost een thema-site voor particulieren?", answer: "Het maken is gratis. U betaalt alleen de hosting: €9 per maand inclusief btw, met een minimale looptijd van 12 maanden. Een eigen .nl-domeinnaam en één update per maand zijn inbegrepen. E-mail op uw eigen domeinnaam zit er niet bij." },
   { question: "Moet ik zelf iets technisch doen?", answer: "Nee. U stuurt foto's en tekst per mail of WhatsApp, wij zetten alles netjes online." },
   { question: "Kan iedereen mijn site zien?", answer: "Dat bepaalt u. Een huis te koop-site is juist openbaar; een geboortesite of in memoriam-site kunnen we afschermen met een wachtwoord en uit Google houden." },
   { question: "Bouwen jullie elke site?", answer: "Alles gebeurt op basis van acceptatie. Wij kunnen een aanvraag zonder opgave van reden weigeren en bouwen geen sites met haat, discriminatie of illegale inhoud." },
@@ -44,8 +45,8 @@ export default function ParticulierPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-end gap-6">
             <div>
-              <p className="font-sora text-5xl font-bold">€15</p>
-              <p className="font-lato text-sm text-slate-300">per maand incl. btw · minimaal 1 jaar</p>
+              <p className="font-sora text-5xl font-bold">€9</p>
+              <p className="font-lato text-sm text-slate-300">per maand incl. btw, zonder mail, minimaal 1 jaar</p>
             </div>
             <a href="#themas" className="font-lato inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-bold text-[#0b1220] transition hover:bg-slate-100">
               Kies uw thema <ArrowRight className="h-4 w-4" aria-hidden />
@@ -53,6 +54,8 @@ export default function ParticulierPage() {
           </div>
         </div>
       </section>
+
+      <ThemaProef />
 
       <section id="themas" className="scroll-mt-20 px-6 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-6xl">
@@ -75,7 +78,7 @@ export default function ParticulierPage() {
                     <Link href={`${PAD}/${t.slug}`} className="font-lato inline-flex items-center gap-1 font-bold text-primary">
                       Meer info <ArrowRight className="h-4 w-4" aria-hidden />
                     </Link>
-                    <Link href={t.voorbeeld} className="font-lato font-bold text-slate-600 underline underline-offset-4 hover:text-[#0b1220]">
+                    <Link href={t.voorbeeld.startsWith("#") ? `${PAD}/${t.slug}${t.voorbeeld}` : t.voorbeeld} className="font-lato font-bold text-slate-600 underline underline-offset-4 hover:text-[#0b1220]">
                       Bekijk voorbeeld
                     </Link>
                   </div>

@@ -21,6 +21,7 @@ import {
 import CookieConsent from "@/components/CookieConsent";
 import LiveBalk from "@/components/home/LiveBalk";
 import ExpressTrein from "@/components/home/ExpressTrein";
+import Branches2027 from "@/components/toneel/Branches2027";
 import Voorbeeldwinkel from "@/components/home/Voorbeeldwinkel";
 import DatalekBlok from "@/components/home/DatalekBlok";
 import { HOME_FAQ } from "@/lib/faq-data";
@@ -73,6 +74,7 @@ const VEILIGHEID = [
 
 const MEER_DIENSTEN = [
   { titel: "Website op maat", href: "/webdesign" },
+  { titel: "Regels 2027 per branche", href: "/regels-2027" },
   { titel: "Website voor uw vak", href: "/website-laten-maken" },
   { titel: "Allesis Privé", href: "/prive" },
   { titel: "Webshop", href: "/webshop" },
@@ -153,7 +155,7 @@ export default function HostingHome() {
                 href="/particulier"
                 className="font-lato inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-7 text-base font-bold text-[#0b1220] transition hover:border-slate-400 hover:bg-[#EFF5FF]"
               >
-                Particulier? Vanaf €15 p/m
+                Particulier? Vanaf €9 p/m
               </Link>
             </div>
             <p className="font-lato mt-5 max-w-xl text-[15px] leading-relaxed text-slate-700">
@@ -214,6 +216,8 @@ export default function HostingHome() {
         </div>
       </section>
 
+      <Branches2027 />
+
       <NieuwDelen />
 
       {/* Keuze: bedrijven of particulieren */}
@@ -232,8 +236,8 @@ export default function HostingHome() {
                 id: "bedrijven",
                 label: "Voor bedrijven",
                 kop: "Hosting met gratis bedrijfswebsite",
-                prijs: "€20",
-                btw: "p/m excl. btw",
+                prijs: EXPRESS_ACTIEF ? "€99" : "€20",
+                btw: EXPRESS_ACTIEF ? "eerste jaar ex btw, daarna €20 p/m" : "p/m excl. btw",
                 foto: FOTOS.webdesigner,
                 punten: [
                   `Elke website gratis: bedrijfssite, webshop of maatwerk (tot ${GRATIS_MAX_UREN} uur)`,
@@ -248,11 +252,11 @@ export default function HostingHome() {
                 id: "particulieren",
                 label: "Voor particulieren",
                 kop: "Hosting met gratis thema-site",
-                prijs: "€15",
-                btw: "p/m incl. btw",
+                prijs: "€9",
+                btw: "p/m incl. btw, zonder mail",
                 foto: FOTOS.woonkamer,
                 punten: [
-                  "Huis te koop, geboortesite (0 tot 21 jaar), in memoriam, huisdier of loterijpot",
+                  "Huis te koop, geboorte, bruiloft, jubileum, reisblog, in memoriam, huisdier of loterijpot",
                   "Eigen .nl-domeinnaam en één update per maand inbegrepen",
                   "Desgewenst afgeschermd met wachtwoord",
                 ],
@@ -268,7 +272,7 @@ export default function HostingHome() {
                     <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-white/70">{k.label}</p>
                     <h3 className="font-sora mt-2 text-2xl font-bold">{k.kop}</h3>
                     <p className="font-lato mt-4 text-sm text-white/70">Website €0, u betaalt alleen hosting:</p>
-                    <p className="font-lato mt-1 flex items-baseline gap-2 whitespace-nowrap">
+                    <p className="font-lato mt-1 flex items-baseline gap-2 flex-wrap">
                       <span className="font-sora text-3xl font-bold">{k.prijs}</span>
                       <span className="text-sm text-white/70">{k.btw}</span>
                     </p>

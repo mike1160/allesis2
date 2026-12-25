@@ -96,7 +96,7 @@ const TEKST = {
       pm: "p/m incl. btw",
       cta: "Bekijk de thema's",
       href: "/particulier",
-      kleine: "Minimaal 1 jaar hosting à €15 p/m incl. btw. Eén update per maand inbegrepen. Op basis van acceptatie.",
+      kleine: "Minimaal 1 jaar hosting à €9 p/m incl. btw. Eén update per maand inbegrepen. Op basis van acceptatie.",
     },
     website: "Website",
     tweede: "Eerst een vraag stellen",
@@ -126,7 +126,7 @@ const TEKST = {
       pm: "p/m incl. VAT",
       cta: "See the themes",
       href: "/particulier",
-      kleine: "Minimum 1 year of hosting at €15 p/m incl. VAT. One update per month included. Subject to acceptance.",
+      kleine: "Minimum 1 year of hosting at €9 p/m incl. VAT. One update per month included. Subject to acceptance.",
     },
     website: "Website",
     tweede: "Ask us a question",
@@ -212,7 +212,7 @@ export default function SeizoensPopup() {
   }
 
   const aanbod = t[tab];
-  const prijs = tab === "zakelijk" ? "€20" : "€15";
+  const prijs = tab === "zakelijk" ? "€20" : "€9";
 
   return (
     <div className="fixed inset-0 z-[1100] flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm sm:items-center sm:p-6" onClick={sluit}>

@@ -8,7 +8,6 @@ import TurnstileWidget from "@/components/forms/TurnstileWidget";
 import PageHero from "@/components/PageHero";
 import { PRIVACY_CONSENT_ERROR } from "@/lib/form-consent";
 import WensenVelden, { type GekozenFoto } from "@/components/forms/WensenVelden";
-import type { Aanbod } from "@/lib/website-aanvraag";
 
 const VERIFY_SERVER = "Verificatie mislukt. Probeer het opnieuw.";
 const VERIFY_CLIENT = "Verificatie mislukt. Vernieuw de pagina en probeer opnieuw.";
@@ -25,6 +24,9 @@ const branches = [
   { value: "vastgoed", label: "🏠 Vastgoed & makelaars" },
   { value: "sport", label: "⚽ Sport & fitness" },
   { value: "advocaat", label: "⚖️ Advocaat / juridisch" },
+  { value: "rijschool", label: "🚗 Rijschool" },
+  { value: "uitzendbureau", label: "🧑‍🏭 Uitzendbureau" },
+  { value: "schoonmaak", label: "🪟 Schoonmaakbedrijf" },
   { value: "thai", label: "🇹🇭 Thaise ondernemer in NL" },
   { value: "anders", label: "🌐 Anders / nog niet zeker" },
 ];
@@ -32,8 +34,7 @@ const branches = [
 const inputClass =
   "w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-neutral-dark focus:outline-none focus:ring-2 focus:ring-primary";
 
-export default function GratisWebsiteForm({ aanbod = "goed-doel" }: { aanbod?: Aanbod }) {
-  const hosting = aanbod === "hosting";
+export default function GratisWebsiteForm() {
   const searchParams = useSearchParams();
   const brancheRuw = searchParams.get("branche") || "";
   const brancheParam = /^[a-z0-9-]{2,40}$/.test(brancheRuw) ? brancheRuw : "";
@@ -80,7 +81,6 @@ export default function GratisWebsiteForm({ aanbod = "goed-doel" }: { aanbod?: A
           branche: formData.get("branche"),
           domein: formData.get("domein"),
           beschrijving: formData.get("beschrijving"),
-          aanbod,
           straat: formData.get("straat"),
           postcode: formData.get("postcode"),
           plaats: formData.get("plaats"),
@@ -138,8 +138,7 @@ export default function GratisWebsiteForm({ aanbod = "goed-doel" }: { aanbod?: A
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {hosting ? (
-        <PageHero
+              <PageHero
           eyebrow="Gratis website bij hosting"
           title="Vertel ons"
           titleAccent="wat u wilt."
@@ -147,58 +146,10 @@ export default function GratisWebsiteForm({ aanbod = "goed-doel" }: { aanbod?: A
           backgroundImage="https://images.unsplash.com/photo-1573495628363-04667cedc587?auto=format&fit=crop&w=1600&q=60"
           accentColor="#0B4FD0"
         />
-      ) : (
-      <PageHero
-        eyebrow="Gratis one-pager aanvragen"
-        title="Gratis website."
-        titleAccent="U betaalt alleen hosting."
-        description="Allesis bouwt uw one-pager gratis. U betaalt alleen de hosting: €20 per maand exclusief btw, minimaal 1 jaar."
-        backgroundImage="https://images.pexels.com/photos/6177645/pexels-photo-6177645.jpeg"
-        accentColor="#0B4FD0"
-      />
-      )}
 
       {/* FORMULIER */}
       <section className="px-6 py-12">
         <div className="mx-auto max-w-2xl">
-          {!hosting && <>
-          <div className="mb-10 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[
-              { icon: "⚡", label: "Online binnen 24u**" },
-              { icon: "📱", label: "Mobielvriendelijk" },
-              { icon: "🔒", label: "AVG-compliant" },
-              { icon: "✉️", label: "Contactformulier" },
-            ].map((item) => (
-              <div key={item.label} className="rounded-xl border border-gray-200 bg-white p-4 text-center">
-                <div className="mb-2 text-2xl" aria-hidden>
-                  {item.icon}
-                </div>
-                <p className="font-lato text-xs font-bold text-gray-600">{item.label}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mb-8 rounded-xl border border-amber-200 bg-amber-50 p-5">
-            <h3 className="mb-3 font-bold text-amber-800">📋 Wat verschijnt er op uw gratis website?</h3>
-            <ul className="space-y-2 text-sm text-amber-700">
-              <li className="flex items-start gap-2">
-                <span className="flex-shrink-0 font-bold text-primary" aria-hidden>
-                  A
-                </span>
-                Allesis-branding in de footer: &quot;Webdesign door Allesis.nl&quot;
-              </li>
-            </ul>
-            <p className="mt-3 text-xs text-amber-600">
-              Wilt u dit niet? Kies dan voor het{" "}
-              <Link href="/contact" className="font-bold underline">
-                Starter pakket (€299)
-              </Link>
-              .
-            </p>
-          </div>
-
-          </>}
-
           <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-gray-200 bg-white p-5 sm:p-8">
             <h2 className="font-sora mb-6 text-xl font-black text-neutral-dark">Uw gegevens</h2>
 
@@ -308,7 +259,7 @@ export default function GratisWebsiteForm({ aanbod = "goed-doel" }: { aanbod?: A
               />
             </div>
 
-            <WensenVelden aanbod={aanbod} inputClass={inputClass} fotos={fotos} onFotos={setFotos} />
+            <WensenVelden inputClass={inputClass} fotos={fotos} onFotos={setFotos} />
 
             <div className="space-y-3 pt-2">
               <label className="flex cursor-pointer items-start gap-3">
@@ -321,10 +272,10 @@ export default function GratisWebsiteForm({ aanbod = "goed-doel" }: { aanbod?: A
                 />
                 <span className="font-lato text-sm text-gray-600">
                   Ik heb de{" "}
-                  <Link href={hosting ? "/voorwaarden#gratis-website-bij-hosting" : "/voorwaarden"} target="_blank" className="font-bold text-primary hover:underline">
+                  <Link href={"/voorwaarden#gratis-website-bij-hosting"} target="_blank" className="font-bold text-primary hover:underline">
                     voorwaarden
                   </Link>{" "}
-                  {hosting ? "gelezen: gratis bij Zorgeloos of Pro, minimaal 12 maanden hosting." : "gelezen, inclusief het capaciteitsvoorbehoud* en de vermelding van Allesis in de footer."}
+                  gelezen: gratis bij Zorgeloos of Pro, minimaal 12 maanden hosting.
                 </span>
               </label>
             </div>
@@ -353,15 +304,8 @@ export default function GratisWebsiteForm({ aanbod = "goed-doel" }: { aanbod?: A
               disabled={submitDisabled}
               className="w-full rounded-xl bg-primary py-4 text-base font-black text-white transition-colors hover:bg-primary-dark disabled:opacity-60"
             >
-              {loading ? "Versturen..." : !turnstileToken ? "Bezig met verificatie..." : hosting ? "Verstuur mijn aanvraag" : "🐾 Gratis website aanvragen →"}
+              {loading ? "Versturen..." : !turnstileToken ? "Bezig met verificatie..." : "Verstuur mijn aanvraag"}
             </button>
-
-            {!hosting && <p className="text-center text-xs text-gray-400">
-              ** Online binnen 24 uur bij tijdige aanlevering van content en logo.{" "}
-              <Link href="/voorwaarden" className="text-primary hover:underline">
-                Volledige voorwaarden →
-              </Link>
-            </p>}
           </form>
         </div>
       </section>

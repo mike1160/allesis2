@@ -55,7 +55,6 @@ export const SITEMAP_PRIORITY: Record<
   "/dienstverlening": { priority: 0.6, changeFrequency: "monthly" },
   "/disclaimer": { priority: 0.5, changeFrequency: "yearly" },
   "/voorwaarden": { priority: 0.5, changeFrequency: "yearly" },
-  "/gratis-website": { priority: 0.9, changeFrequency: "weekly" },
   "/vaarapp": { priority: 0.8, changeFrequency: "monthly" },
   "/waiair": { priority: 0.8, changeFrequency: "monthly" },
   "/app-ontwerp": { priority: 0.8, changeFrequency: "monthly" },

@@ -43,7 +43,7 @@ const dienstLinks: [string, string][] = [
   ["Thaise webdiensten", "/thai"],
   ["VaarApp", "/vaarapp"],
   ["WaiAir", "/waiair"],
-  ["Gratis one-pager*", "/gratis-website"],
+  ["Regels 2027 per branche", "/regels-2027"],
 ];
 
 const avgLinks: [string, string][] = [
@@ -208,10 +208,10 @@ export default function Footer() {
                   Contactpagina →
                 </Link>
                 <Link
-                  href="/gratis-website"
+                  href="/gratis-website-bij-hosting/aanvragen"
                   className="font-lato mt-2 text-sm font-bold text-green-600 transition-colors hover:text-green-700"
                 >
-                  🐾 Gratis website*
+                  Gratis website*
                 </Link>
               </div>
 

@@ -5,6 +5,8 @@ import { PAD, THAILAND_PAGINAS } from "@/lib/thailand-huisdier";
 import { VAK_SLUGS } from "@/lib/vak-paginas";
 import { DIEREN, THEMAS } from "@/lib/particulier";
 import { ARTIKELEN } from "@/lib/kennis/artikelen";
+import { regelPad, regelTalen, VOLGORDE } from "@/lib/regel-paden";
+import { VERTAALDE_TALEN } from "@/lib/toneel-teksten";
 import { VRAGEN } from "@/lib/kennis/vragen";
 import { datumsVan } from "@/lib/pagina-datums";
 import type { MetadataRoute } from "next";
@@ -75,12 +77,15 @@ function paginas(): MetadataRoute.Sitemap {
 
     // Pakketten
     { url: `${baseUrl}/gratis-website-bij-hosting/aanvragen`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/gratis-website`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/gratis-website-bij-hosting`, changeFrequency: "monthly", priority: 0.95 },
     // Particulieren
     { url: `${baseUrl}/particulier`, changeFrequency: "monthly", priority: 0.85 },
     ...THEMAS.map((t) => ({ url: `${baseUrl}/particulier/${t.slug}`, changeFrequency: "monthly" as const, priority: 0.75 })),
     ...DIEREN.map((d) => ({ url: `${baseUrl}/particulier/huisdier-in-memoriam/${d.slug}`, changeFrequency: "monthly" as const, priority: 0.6 })),
+    // Regels voor 2027 per branche
+    ...[undefined, ...VOLGORDE].flatMap((slug) => (["nl", ...VERTAALDE_TALEN] as const).map((t) => ({
+      url: baseUrl + regelPad(t, slug), changeFrequency: "weekly" as const, priority: t === "nl" ? 0.9 : 0.75, alternates: { languages: regelTalen(slug) },
+    }))),
     // Antwoordpagina's
     { url: `${baseUrl}/vragen`, changeFrequency: "monthly", priority: 0.8 },
     ...VRAGEN.map((v) => ({ url: `${baseUrl}/vragen/${v.slug}`, changeFrequency: "monthly" as const, priority: 0.85 })),

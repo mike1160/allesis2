@@ -89,7 +89,7 @@ export default function WebshopPage() {
           },
           {
             vraag: "Is er een gratis optie voor webshops?",
-            antwoord: "Een gratis one-pager is mogelijk, maar een webshop heeft meer functionaliteit nodig. Starter vanaf €299.",
+            antwoord: "Ja. Wij bouwen ook webshops gratis bij hosting Zorgeloos, tot 80 uur werk. Het eerste jaar hosting kost €99 excl. btw voor de eerste 50 aanmeldingen, daarna €20 per maand excl. btw.*",
             foto: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600&q=70",
           },
           {

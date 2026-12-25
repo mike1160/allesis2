@@ -51,14 +51,16 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
     const gevonden = vindHostingPakket(searchParams.get("pakket"));
     const t = searchParams.get("termijn");
     const thema = searchParams.get("thema")?.replace(/[^\p{L}\p{N} -]/gu, "").slice(0, 40);
+    const branche = searchParams.get("branche")?.replace(/[^\p{L}\p{N} -]/gu, "").slice(0, 40);
     const metMail = searchParams.get("mail") === "ja";
-    if (gevonden || t || thema || metMail) {
+    if (gevonden || t || thema || branche || metMail) {
       setForm((f) => ({
         ...f,
         ...(gevonden ? { pakket: gevonden.formLabel } : {}),
         ...(metMail ? { mail: true } : {}),
         ...(t === "maand" || t === "jaar" ? { termijn: t } : {}),
         ...(thema && !f.bericht ? { bericht: `Thema: ${thema}\n` } : {}),
+        ...(branche && !thema && !f.bericht ? { bericht: `Website voor ${branche}\n` } : {}),
       }));
     }
   }, [searchParams]);

@@ -48,7 +48,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     metadata: meta(
       "/horeca",
       "Website voor horeca & restaurants",
-      "7,5 miljoen Nederlanders zoeken maandelijks naar restaurants. Staat u bovenaan? Allesis bouwt horecasites die converteren. Gratis one-pager beschikbaar.*",
+      "7,5 miljoen Nederlanders zoeken maandelijks naar restaurants. Staat u bovenaan? Allesis bouwt horecasites die converteren. Gratis gemaakt bij hosting.*",
       "Website voor horeca & restaurants",
       "7,5 miljoen Nederlanders zoeken maandelijks naar restaurants. Staat u bovenaan? Allesis bouwt horecasites die converteren.",
       ["website horeca", "restaurant website laten maken", "horecawebsite Haarlem", "online menu restaurant"]
@@ -106,7 +106,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         {
           vraag: "Hoe lang duurt het bouwen van een horecawebsite?",
           antwoord:
-            "Een gratis one-pager staat binnen 24 uur online**. Een volledige horecawebsite met reserveringssysteem duurt gemiddeld 2-3 weken.",
+            "Een volledige horecawebsite met reserveringssysteem duurt gemiddeld 2-3 weken.",
           foto: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=70",
         },
         {
@@ -122,14 +122,14 @@ export const BRANCHES: Record<string, BrancheEntry> = {
           foto: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=70",
         },
         {
-          vraag: "Wat is de gratis one-pager precies?",
+          vraag: "Is de website echt gratis?",
           antwoord:
-            "Een professionele enkelvoudige pagina met uw naam, menu en contactgegevens. Bouw gratis, hosting €20/mnd.*",
+            "Ja. Wij bouwen elke website gratis bij hosting Zorgeloos, tot 80 uur werk. U betaalt alleen de hosting: het eerste jaar €99 excl. btw voor de eerste 50 aanmeldingen, daarna €20 per maand excl. btw.*",
           foto: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=70",
         },
       ],
       ctaTitle: "Klaar voor meer gasten?",
-      ctaText: "Vraag vandaag uw horecawebsite aan. Snel online — vanaf 24 uur**. Gratis one-pager ook beschikbaar.*",
+      ctaText: "Vraag vandaag uw horecawebsite aan. Gratis gemaakt bij hosting.*",
       pakketSlug: "horeca",
       mockup: {
         url: "restaurant-dehaven.nl",
@@ -156,7 +156,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     metadata: meta(
       "/beauty",
       "Website voor beauty & schoonheidssalons",
-      "Online afspraken, behandelmenu en voor & na foto's. Allesis bouwt salonwebsites die volboeking opleveren. Gratis one-pager beschikbaar.*",
+      "Online afspraken, behandelmenu en voor & na foto's. Allesis bouwt salonwebsites die volboeking opleveren. Gratis gemaakt bij hosting.*",
       "Website voor beauty & schoonheidssalons",
       "Online afspraken, behandelmenu en voor & na foto's. Allesis bouwt salonwebsites die volboeking opleveren.",
       ["website schoonheidssalon", "beauty salon website", "online afspraken salon"]
@@ -233,12 +233,12 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         {
           vraag: "Wat kost een salonwebsite?",
           antwoord:
-            "Gratis one-pager beschikbaar* of Starter pakket vanaf €299. Maatwerk op aanvraag. Hosting €20/mnd incl. SSL; mailhosting €15 per jaar.",
+            "Het bouwen is gratis, tot 80 uur werk. U betaalt alleen de hosting: het eerste jaar €99 excl. btw voor de eerste 50 aanmeldingen, daarna €20 per maand excl. btw. Mailhosting €15 per jaar.",
           foto: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=70",
         },
       ],
       ctaTitle: "Klaar voor een volle agenda?",
-      ctaText: "Vraag vandaag uw salonwebsite aan. Snel online — vanaf 24 uur**. Gratis one-pager ook beschikbaar.*",
+      ctaText: "Vraag vandaag uw salonwebsite aan. Gratis gemaakt bij hosting.*",
       pakketSlug: "beauty",
       mockup: {
         url: "salon-bloom.nl",
@@ -265,7 +265,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     metadata: meta(
       "/bouw",
       "Website voor bouwbedrijven & vakmensen",
-      "Portfolio, offerte-aanvraag en werkgebied kaart. Allesis bouwt bouwwebsites die opdrachtgevers overtuigen. Gratis one-pager beschikbaar.*",
+      "Portfolio, offerte-aanvraag en werkgebied kaart. Allesis bouwt bouwwebsites die opdrachtgevers overtuigen. Gratis gemaakt bij hosting.*",
       "Website voor bouwbedrijven & vakmensen",
       "Portfolio, offerte-aanvraag en werkgebied kaart. Allesis bouwt bouwwebsites die opdrachtgevers overtuigen.",
       ["website bouwbedrijf", "aannemer website laten maken", "website loodgieter", "bouwwebsite Haarlem"]
@@ -325,7 +325,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         {
           vraag: "Hoe lang duurt het bouwen van een bouwwebsite?",
           antwoord:
-            "Een gratis one-pager staat binnen 24 uur online**. Een volledige bouwwebsite met portfolio duurt gemiddeld 2-4 weken.",
+            "Een volledige bouwwebsite met portfolio duurt gemiddeld 2-4 weken.",
           foto: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=70",
         },
         {
@@ -348,7 +348,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         },
       ],
       ctaTitle: "Klaar voor meer opdrachten?",
-      ctaText: "Vraag vandaag uw bouwwebsite aan. Snel online — vanaf 24 uur**. Gratis one-pager ook beschikbaar.*",
+      ctaText: "Vraag vandaag uw bouwwebsite aan. Gratis gemaakt bij hosting.*",
       pakketSlug: "bouw",
       mockup: {
         url: "vanderbergbouw.nl",
@@ -375,7 +375,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     metadata: meta(
       "/zorg",
       "Website voor zorg & coaches",
-      "Rustige, vertrouwenwekkende websites voor zorgverleners, therapeuten en coaches. Afsprakensysteem, GDPR-compliant. Vanaf €299 of gratis one-pager.*",
+      "Rustige, vertrouwenwekkende websites voor zorgverleners, therapeuten en coaches. Afsprakensysteem, GDPR-compliant. Gratis gemaakt bij hosting.*",
       "Website voor zorg & coaches | Allesis",
       "Vertrouwenwekkende websites voor zorgverleners en coaches, volledig AVG-proof."
     ),
@@ -456,7 +456,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         },
       ],
       ctaTitle: "Klaar voor meer cliënten?",
-      ctaText: "Vraag vandaag uw zorgwebsite aan. Snel online — vanaf 24 uur**. Gratis one-pager ook beschikbaar.*",
+      ctaText: "Vraag vandaag uw zorgwebsite aan. Gratis gemaakt bij hosting.*",
       pakketSlug: "zorg",
       mockup: {
         url: "praktijk-rust.nl",
@@ -483,7 +483,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     metadata: meta(
       "/zzp",
       "Website voor ZZP'ers & freelancers",
-      "Snelle, betaalbare websites voor ZZP'ers en freelancers. Portfolio, diensten, tarieven en contact. Online in een dag. Vanaf €299 of gratis one-pager.*",
+      "Snelle, betaalbare websites voor ZZP'ers en freelancers. Portfolio, diensten, tarieven en contact. Online in een dag. Gratis gemaakt bij hosting.*",
       "Website voor ZZP'ers & freelancers | Allesis",
       "Professioneel online in een dag: portfolio, diensten, tarieven en contact."
     ),
@@ -492,7 +492,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
       headlineLead: "Uw bedrijf.",
       headlineAccent: "Online in een dag.",
       intro:
-        "Als ZZP'er bent u uw eigen visitekaartje. Een professionele one-pager met uw diensten en tarieven maakt direct indruk — en is gratis beschikbaar.*",
+        "Als ZZP'er bent u uw eigen visitekaartje. Een professionele website met uw diensten en tarieven maakt direct indruk, en wij bouwen hem gratis bij hosting.*",
       accent: ACCENT.blue,
       heroFoto: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=75",
       heroGradient: "from-blue-900 via-blue-800/80 to-indigo-700/20",
@@ -541,7 +541,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         {
           vraag: "Hoe snel kan mijn ZZP-website online staan?",
           antwoord:
-            "Een gratis one-pager staat binnen 24 uur online** bij tijdige aanlevering van uw logo en tekst.",
+            "Dat hangt af van uw wensen en van hoe snel wij uw teksten en foto's hebben. U ziet de website eerst; pas na uw akkoord gaat hij live.",
           foto: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=70",
         },
         {
@@ -551,9 +551,9 @@ export const BRANCHES: Record<string, BrancheEntry> = {
           foto: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&q=70",
         },
         {
-          vraag: "Wat is het verschil tussen gratis en betaald?",
+          vraag: "Wat betaal ik voor mijn website?",
           antwoord:
-            "Gratis = one-pager met Allesis-vermelding in de footer*. Betaald = meerdere pagina's, eigen stijl, geen branding.",
+            "Niets voor het bouwen, tot 80 uur werk. U betaalt alleen de hosting: het eerste jaar €99 excl. btw voor de eerste 50 aanmeldingen, daarna €20 per maand excl. btw.*",
           foto: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=70",
         },
         {
@@ -564,7 +564,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         },
       ],
       ctaTitle: "Klaar om online te gaan?",
-      ctaText: "Vraag vandaag uw ZZP-website aan. Gratis one-pager beschikbaar, online binnen 24 uur.**",
+      ctaText: "Vraag vandaag uw ZZP-website aan. Gratis gemaakt bij hosting.*",
       pakketSlug: "zzp",
       mockup: {
         url: "jouwnaam.nl",
@@ -591,7 +591,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     metadata: meta(
       "/non-profit",
       "Website voor non-profits & stichtingen",
-      "Websites voor stichtingen en non-profits: missie, donaties, impact en vrijwilligers. Vanaf €299 of gratis one-pager.*",
+      "Websites voor stichtingen en non-profits: missie, donaties, impact en vrijwilligers. Gratis gemaakt bij hosting.*",
       "Website voor non-profits | Allesis",
       "Meer impact online: missie, donaties en verhalen die raken."
     ),
@@ -645,7 +645,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         },
       ],
       ctaTitle: "Klaar voor meer impact?",
-      ctaText: "Vraag vandaag uw non-profit website aan. Snel online — vanaf 24 uur**. Gratis one-pager ook beschikbaar.*",
+      ctaText: "Vraag vandaag uw non-profit website aan. Gratis gemaakt bij hosting.*",
       pakketSlug: "non-profit",
       mockup: {
         url: "stichting-impact.nl",
@@ -672,7 +672,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     metadata: meta(
       "/webshop",
       "Website & webshop laten maken",
-      "Webshops en e-commerce sites: productpagina's, betaalintegratie, SEO. Vanaf €299 of gratis one-pager.*",
+      "Webshops en e-commerce sites: productpagina's, betaalintegratie, SEO. Gratis gemaakt bij hosting.*",
       "Webshop & e-commerce | Allesis",
       "Meer omzet online: snelle webshops die verkopen."
     ),
@@ -695,7 +695,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         { icon: "🔒", title: "AVG & SSL", desc: "Privacybeleid, cookiebanner en veilige checkout." },
       ],
       ctaTitle: "Klaar voor meer omzet?",
-      ctaText: "Vraag vandaag uw webshop aan. Snel online — vanaf 24 uur**. Gratis one-pager ook beschikbaar.*",
+      ctaText: "Vraag vandaag uw webshop aan. Gratis gemaakt bij hosting.*",
       pakketSlug: "webshop",
       mockup: {
         url: "shop-example.nl",
@@ -722,7 +722,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     metadata: meta(
       "/tandarts",
       "Website voor tandartsen & huisartsen",
-      "Praktijkwebsites voor tandartsen en huisartsen: afspraken, team, behandelingen. AVG-proof. Vanaf €299 of gratis one-pager.*",
+      "Praktijkwebsites voor tandartsen en huisartsen: afspraken, team, behandelingen. AVG-proof. Gratis gemaakt bij hosting.*",
       "Website voor tandartsen & huisartsen | Allesis",
       "Patiënten vinden u: afspraken, team en behandelingen online."
     ),
@@ -745,7 +745,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         { icon: "🔒", title: "SSL & privacybeleid", desc: "Veilige verbinding en compleet privacybeleid." },
       ],
       ctaTitle: "Klaar voor meer patiënten?",
-      ctaText: "Vraag vandaag uw praktijkwebsite aan. Snel online — vanaf 24 uur**. Gratis one-pager ook beschikbaar.*",
+      ctaText: "Vraag vandaag uw praktijkwebsite aan. Gratis gemaakt bij hosting.*",
       pakketSlug: "tandarts",
       mockup: {
         url: "praktijk-glimlach.nl",
@@ -772,7 +772,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
     metadata: meta(
       "/vastgoed",
       "Website voor vastgoed & makelaars",
-      "Makelaar- en vastgoedwebsites: objecten, zoeken, contact. Vanaf €299 of gratis one-pager.*",
+      "Makelaar- en vastgoedwebsites: objecten, zoeken, contact. Gratis gemaakt bij hosting.*",
       "Website voor vastgoed & makelaars | Allesis",
       "Uw panden online gepresenteerd: objecten, foto's en leads."
     ),
@@ -795,7 +795,7 @@ export const BRANCHES: Record<string, BrancheEntry> = {
         { icon: "🔒", title: "AVG-compliant", desc: "Privacybeleid, cookiebanner en SSL standaard inbegrepen." },
       ],
       ctaTitle: "Klaar voor meer bezichtigingen?",
-      ctaText: "Vraag vandaag uw vastgoedwebsite aan. Snel online — vanaf 24 uur**. Gratis one-pager ook beschikbaar.*",
+      ctaText: "Vraag vandaag uw vastgoedwebsite aan. Gratis gemaakt bij hosting.*",
       pakketSlug: "vastgoed",
       mockup: {
         url: "makelaar-haarlem.nl",

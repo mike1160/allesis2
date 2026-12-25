@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/gratis-website", destination: "/gratis-website-bij-hosting/aanvragen", permanent: true },
       { source: "/thailand", destination: "/th", permanent: true },
       { source: "/thailand/garage", destination: "/th/garage", permanent: true },
       { source: "/thailand/restaurant", destination: "/th/restaurant", permanent: true },

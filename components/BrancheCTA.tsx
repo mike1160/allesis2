@@ -20,10 +20,10 @@ export function BrancheCTA({ branche }: BrancheCTAProps) {
           Website aanvragen →
         </Link>
         <Link
-          href={`/gratis-website?branche=${branche}`}
+          href={`/gratis-website-bij-hosting/aanvragen?branche=${branche}`}
           className="font-lato rounded-xl bg-[#FF9A3D] px-8 py-4 font-black text-gray-900 transition-colors hover:bg-[#B4EF00]"
         >
-          Gratis one-pager*
+          Gratis website, eerste jaar € 99*
         </Link>
       </div>
       <p className="font-lato mt-6 text-xs text-gray-400">

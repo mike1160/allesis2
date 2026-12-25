@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return {};
   const pad = `/particulier/${THEMA}/${r.d.slug}`;
   const titel = `In memoriam ${r.d.naam}: een herinneringswebsite voor uw overleden ${r.d.naam}`;
-  const omschrijving = `Uw ${r.d.naam} overleden? Maak een eigen herinneringswebsite met foto's, levensverhaal en herinneringskalender. Gratis gemaakt, €15 per maand.`;
+  const omschrijving = `Uw ${r.d.naam} overleden? Maak een eigen herinneringswebsite met foto's, levensverhaal en herinneringskalender. Gratis gemaakt, €9 per maand.`;
   return { title: titel, description: omschrijving, alternates: pageAlternates(pad), openGraph: { images: ["/opengraph-image"], title: titel, description: omschrijving, url: `${SITE_URL}${pad}`, locale: "nl_NL" } };
 }
 

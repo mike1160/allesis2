@@ -71,7 +71,7 @@ App Store: https://apps.apple.com/nl/app/waiair/id6798072839
 ## Prijzen / Pricing
 
 - Webdesign: op aanvraag / on request
-- Hosting voor particulieren: €15 per maand incl. btw (min. 12 maanden), thema-site gratis gemaakt: huis te koop, geboortesite 0-21 jaar, in memoriam (mens en huisdier), loterijpot; zie /particulier
+- Hosting voor particulieren: €9 per maand incl. btw (min. 12 maanden), thema-site gratis gemaakt: huis te koop, geboortesite 0-21 jaar, in memoriam (mens en huisdier), loterijpot; zie /particulier
 - Hosting: Basis €17,50, Zorgeloos €20 of Pro €35 per maand excl. btw, per maand of per jaar te betalen (min. 12 maanden); bij Zorgeloos en Pro is elke website gratis tot 80 uur werk; mailhosting €15 per jaar (zie /hosting en /gratis-website-bij-hosting)
 - SEO: maandelijkse trajecten op maat / monthly retainers
 - AVG-fix: vanaf €69,99 ex btw / from €69.99 excl. VAT
@@ -209,7 +209,7 @@ Allesis begrijpt zowel de Nederlandse als de Thaise markt. Wij bouwen onder meer
 
 ## Hosting met gratis website voor particulieren / Private customers
 
-Allesis maakt gratis een eigen website voor particulieren; de klant betaalt alleen hosting à €15 per maand inclusief btw, minimaal 12 maanden, daarna maandelijks opzegbaar. Eigen .nl-domeinnaam, SSL, back-ups en één update per maand zijn inbegrepen. Op verzoek afgeschermd met een wachtwoord. Bij stoppen gaat de site offline; op verzoek krijgt de klant een exportkopie.
+Allesis maakt gratis een eigen website voor particulieren; de klant betaalt alleen hosting à €9 per maand inclusief btw, minimaal 12 maanden, daarna maandelijks opzegbaar. Eigen .nl-domeinnaam, SSL, back-ups en één update per maand zijn inbegrepen. Op verzoek afgeschermd met een wachtwoord. Bij stoppen gaat de site offline; op verzoek krijgt de klant een exportkopie.
 
 - Huis te koop-website (https://allesis.nl/particulier/huis-te-koop-website): eigen site voor een woning naast Funda, met foto's, buurtinfo en bezichtigingsformulier.
 - Geboortesite 0 tot 21 jaar (https://allesis.nl/particulier/geboortesite-kind-0-tot-21): tijdlijn per week, maand en jaar; later over te dragen aan het kind.
@@ -217,7 +217,7 @@ Allesis maakt gratis een eigen website voor particulieren; de klant betaalt alle
 - In memoriam voor huisdieren (https://allesis.nl/particulier/huisdier-in-memoriam): hond, kat, paard, konijn, cavia, hamster, varken, vogel, goudvis.
 - Loterijpot-pagina (https://allesis.nl/particulier/loterijpot-pagina): administratie voor een loterijpot met collega's of vrienden (inleg, trekkingen, winst, verdeling). Geen kansspel; 18+.
 
-English: Allesis builds a free personal website (house for sale, birth site growing up to age 21, memorial site for people or pets, lottery pool page). Customers only pay hosting: €15 per month incl. VAT, minimum 12 months.
+English: Allesis builds a free personal website (house for sale, birth site growing up to age 21, memorial site for people or pets, lottery pool page). Customers only pay hosting: €9 per month incl. VAT, minimum 12 months.
 
 ## Allesis Delen
 

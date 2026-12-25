@@ -13,7 +13,7 @@ export const HOME_FAQ_GRID: FAQGridItem[] = [
   {
     vraag: "Maakt Allesis ook gratis websites voor particulieren?",
     antwoord:
-      "Ja. Voor particulieren maken wij gratis een thema-site: een huis te koop-site naast Funda, een geboortesite die meegroeit tot 21 jaar, een in memoriam-site (ook voor huisdieren) of een loterijpot-pagina. U betaalt alleen de hosting: €15 per maand inclusief btw, minimaal 12 maanden. Een eigen .nl-domeinnaam en één update per maand zijn inbegrepen. Zie allesis.nl/particulier.",
+      "Ja. Voor particulieren maken wij gratis een thema-site: een huis te koop-site naast Funda, een geboortesite die meegroeit tot 21 jaar, een in memoriam-site (ook voor huisdieren) of een loterijpot-pagina. U betaalt alleen de hosting: €9 per maand inclusief btw, minimaal 12 maanden. Een eigen .nl-domeinnaam en één update per maand zijn inbegrepen. Zie allesis.nl/particulier.",
     foto: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=70",
   },
   {
@@ -25,7 +25,7 @@ export const HOME_FAQ_GRID: FAQGridItem[] = [
   {
     vraag: "Hoe lang duurt het bouwen van een website?",
     antwoord:
-      "Een gratis one-pager kan vanaf 24 uur** online zijn bij tijdige aanlevering van content en logo. Maatwerk is meestal binnen vier weken live.",
+      "Meestal staat uw website binnen vier weken live, gerekend vanaf het moment dat wij uw teksten en foto's hebben.",
     foto: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=70",
   },
   {
@@ -39,12 +39,6 @@ export const HOME_FAQ_GRID: FAQGridItem[] = [
     antwoord:
       "Ja. Allesis levert zorgeloze hosting voor €20 per maand excl. btw (met gratis website en SSL; mailhosting €15 per jaar) en SEO-trajecten op maat voor lokale en landelijke vindbaarheid.",
     foto: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&q=70",
-  },
-  {
-    vraag: "Wat is de gratis one-pager precies?",
-    antwoord:
-      "Een professionele enkelvoudige pagina met uw bedrijfsinfo en contactformulier. Bouw gratis, hosting €20/mnd incl. SSL; mailhosting €15 per jaar. Zie voorwaarden.*",
-    foto: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=70",
   },
   {
     vraag: "Werkt Allesis ook voor Thaise ondernemers?",
@@ -64,7 +58,7 @@ export const WEBDESIGN_FAQ: FaqItem[] = [
   {
     question: "Hoe lang duurt het bouwen van een website?",
     answer:
-      "Een gratis one-pager kan vanaf 24 uur** online zijn bij tijdige aanlevering van content en logo. Maatwerk duurt gemiddeld vier weken; complexere projecten kunnen meer tijd vragen.",
+      "Een website duurt gemiddeld vier weken; complexere projecten kunnen meer tijd vragen.",
   },
   {
     question: "Wat kost een nieuwe website bij Allesis?",

@@ -457,14 +457,10 @@ function migratieCustomerConfirmationHtml(payload: {
 
 type GratisPayload = Extract<AllesisEmailPayload, { type: "gratis_website" }>;
 
-function aanbodNaam(p: GratisPayload) {
-  return p.wensen.aanbod === "hosting" ? "Gratis website bij hosting" : "Gratis one-pager";
-}
-
 function gratisWebsiteRows(p: GratisPayload): { label: string; value: string }[] {
   const w = p.wensen;
   return [
-    { label: "Aanbod", value: aanbodNaam(p) },
+    { label: "Aanbod", value: "Gratis website bij hosting" },
     { label: "Naam", value: p.naam },
     { label: "Bedrijf", value: p.bedrijf },
     { label: "Adres", value: [w.straat, [w.postcode, w.plaats].filter(Boolean).join(" ")].filter(Boolean).join(", ") || "—" },
@@ -485,10 +481,8 @@ function gratisWebsiteRows(p: GratisPayload): { label: string; value: string }[]
   ];
 }
 
-function gratisKlantVervolg(p: GratisPayload) {
-  return p.wensen.aanbod === "hosting"
-    ? "Wij bekijken uw wensen en sturen een voorstel. De website is gratis bij hostingpakket Zorgeloos of Pro. Met deze aanvraag zit u nog nergens aan vast."
-    : "De bouw is gratis, u betaalt alleen de hosting: €20 per maand exclusief btw. In de footer staat een kleine vermelding van Allesis.";
+function gratisKlantVervolg() {
+  return "Wij bekijken uw wensen en sturen een voorstel. De website is gratis bij hostingpakket Zorgeloos of Pro. Met deze aanvraag zit u nog nergens aan vast.";
 }
 
 const GRATIS_KLANT_INTRO = "Bedankt! Wij hebben uw aanvraag ontvangen en reageren binnen één werkdag per e-mail of WhatsApp. Extra foto's of teksten? Stuur ze gewoon als antwoord op deze e-mail.";
@@ -499,7 +493,7 @@ function gratisKlantRows(p: GratisPayload) {
 }
 
 function gratisWebsiteCustomerConfirmationText(p: GratisPayload): string {
-  return [`Beste ${p.naam},`, "", GRATIS_KLANT_INTRO, "", ...gratisKlantRows(p).map((r) => plainRow(r.label, r.value)), "", gratisKlantVervolg(p), "", "Allesis · info@allesis.nl · Haarlem"].join("\n");
+  return [`Beste ${p.naam},`, "", GRATIS_KLANT_INTRO, "", ...gratisKlantRows(p).map((r) => plainRow(r.label, r.value)), "", gratisKlantVervolg(), "", "Allesis · info@allesis.nl · Haarlem"].join("\n");
 }
 
 function gratisWebsiteCustomerConfirmationHtml(p: GratisPayload): string {
@@ -507,7 +501,7 @@ function gratisWebsiteCustomerConfirmationHtml(p: GratisPayload): string {
     <p style="margin:0 0 16px;color:#374151;line-height:1.7;">Beste ${escapeHtml(p.naam)},</p>
     <p style="margin:0 0 16px;color:#374151;line-height:1.7;">${escapeHtml(GRATIS_KLANT_INTRO)}</p>
     ${tableHtml(gratisKlantRows(p))}
-    <p style="margin:20px 0 0;color:#374151;line-height:1.7;">${escapeHtml(gratisKlantVervolg(p))}</p>`;
+    <p style="margin:20px 0 0;color:#374151;line-height:1.7;">${escapeHtml(gratisKlantVervolg())}</p>`;
   return wrapEmail(inner, "Aanvraag ontvangen", { klant: true });
 }
 
@@ -968,7 +962,7 @@ export async function sendAllesisEmail(
     }
     case "gratis_website": {
       replyTo = payload.email;
-      subject = `${payload.wensen.aanbod === "hosting" ? "Gratis website bij hosting" : "Gratis one-pager"} — ${payload.bedrijf} (${payload.branche})`;
+      subject = `Gratis website bij hosting — ${payload.bedrijf} (${payload.branche})`;
       const rows = [
         ...gratisWebsiteRows(payload),
         { label: "Voorwaarden", value: "Akkoord (formulier)" },

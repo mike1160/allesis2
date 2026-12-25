@@ -1,5 +1,4 @@
 /** Gedeeld door het aanvraagformulier (client) en /api/send-email (server). */
-export type Aanbod = "goed-doel" | "hosting";
 
 export const MAX_FOTOS = 8;
 /** Vercel accepteert maximaal 4,5 MB per verzoek; base64 maakt bestanden een derde groter. */
@@ -18,15 +17,12 @@ export const FUNCTIES = [
   "Meerdere talen",
   "Blog of nieuws",
 ] as const;
-/** Past niet in één gratis pagina; alleen bij de website bij hosting. */
-export const ALLEEN_HOSTING: readonly string[] = ["Online afspraken maken", "Webshop", "Meerdere talen", "Blog of nieuws"];
 
 export const STIJLEN = ["Rustig en licht", "Strak en zakelijk", "Warm en persoonlijk", "Luxe en donker", "Kleurrijk en speels", "Kies maar voor mij"] as const;
 
 export type FotoBijlage = { naam: string; data: string };
 
 export type WebsiteWensen = {
-  aanbod: Aanbod;
   straat?: string;
   postcode?: string;
   plaats?: string;
@@ -70,7 +66,6 @@ export function leesWensen(b: Record<string, unknown>): WebsiteWensen | string {
   const functies = Array.isArray(b.functies) ? b.functies.filter((f): f is string => (FUNCTIES as readonly unknown[]).includes(f)) : [];
   const stijl = tekst(b.stijl, 60);
   return {
-    aanbod: b.aanbod === "hosting" ? "hosting" : "goed-doel",
     straat: tekst(b.straat, 120),
     postcode: tekst(b.postcode, 12),
     plaats: tekst(b.plaats, 80),
