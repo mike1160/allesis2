@@ -491,7 +491,7 @@ export default function HostingHome() {
               Alle projecten <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {CASE_VOLGORDE.map((id) => (
               <CaseKaart key={id} c={CASES[id]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
             ))}

@@ -11,6 +11,15 @@ export type KlantCase = {
 };
 
 export const CASES = {
+  sdklimaat: {
+    naam: "SD Klimaattechniek",
+    branche: "Cv, warmtepomp, airco & ventilatie",
+    plaats: "Zwanenburg",
+    url: "https://www.sd-klimaattechniek.nl/",
+    foto: "/klanten/sdklimaattechniek.webp",
+    omschrijving:
+      "Website voor een installatiebedrijf met pagina's per dienst en plaats, een storingswijzer, offerte aanvragen met foto's en bewegende uitleg van cv, warmtepomp en airco.",
+  },
   natureofthings: {
     naam: "Studio Nature of Things",
     branche: "Botanische kunst & webshop",
@@ -88,7 +97,7 @@ export const CASES = {
 
 export type CaseId = keyof typeof CASES;
 /** Volgorde op de homepage en het portfolio. */
-export const CASE_VOLGORDE: CaseId[] = ["natureofthings", "voque", "holla", "geluk", "qualiphied", "renjitang", "shuxin", "carvon"];
+export const CASE_VOLGORDE: CaseId[] = ["sdklimaat", "natureofthings", "voque", "holla", "geluk", "qualiphied", "renjitang", "shuxin", "carvon"];
 
 /** Projecten waar we nog aan werken: op de homepage en het portfolio, boven de opgeleverde websites hierboven. */
 export type LopendProject = KlantCase & { linkTekst: string };
