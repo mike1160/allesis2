@@ -123,11 +123,11 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
               </button>
             </form>
             {fout && <p role="alert" className="font-lato mt-2 font-bold text-[#b91c1c]">{fout}</p>}
-            <div className="mt-3 flex flex-col items-center sm:flex-row sm:flex-wrap sm:gap-x-6">
+            <div className="mt-3 flex flex-col items-center lg:items-start">
               <Link href={bestelHref} className="font-lato inline-flex items-center gap-2 py-2 font-bold text-primary underline underline-offset-4">
-                Nog geen website? <span className="whitespace-nowrap">{bestelTekst}</span> <ArrowRight className="h-4 w-4" aria-hidden />
+                <span className="text-balance text-center">Nog geen website? <span className="whitespace-nowrap">{bestelTekst}</span></span> <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
               </Link>
-              <Link href="/particulier" className="font-lato whitespace-nowrap py-2 text-sm text-slate-600 underline underline-offset-4">Particulier? Vanaf €9 p/m</Link>
+              <Link href="/particulier" className="font-lato whitespace-nowrap py-2 text-sm text-slate-600 underline underline-offset-4">Particulier? Vanaf € 9 p/m</Link>
             </div>
             <p className="font-lato mt-2 text-center text-xs leading-relaxed text-slate-500 lg:text-left">{voorwaarden}</p>
             <ul className="mt-4 hidden gap-2 sm:grid sm:grid-cols-2">{vertrouwen}</ul>

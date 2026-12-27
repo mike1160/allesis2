@@ -28,10 +28,10 @@ import { GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website"
  */
 
 const VERTROUWEN = [
-  { Icoon: CreditCard, tekst: "Veilig betalen met iDEAL via ING" },
-  { Icoon: Lock, tekst: "SSL-certificaat inbegrepen" },
-  { Icoon: Headset, tekst: "Antwoord op uw aanvraag binnen 1 werkdag" },
-  { Icoon: MapPin, tekst: "Kantoor in Haarlem · KvK 52339831" },
+  { Icoon: CreditCard, tekst: "Betalen met iDEAL" },
+  { Icoon: Lock, tekst: "SSL inbegrepen" },
+  { Icoon: Headset, tekst: "Reactie in 1 werkdag" },
+  { Icoon: MapPin, tekst: "Haarlem · KvK 52339831" },
 ];
 
 const STAPPEN = [
@@ -118,8 +118,8 @@ export default function HostingHome() {
         bestelTekst={EXPRESS_ACTIEF ? "Bestel voor € 99" : "Bestel hosting"}
         voorwaarden={
           <>
-            {EXPRESS_ACTIEF ? "* € 99 geldt voor de eerste 50 aanmeldingen, daarna € 20 ex btw per maand. " : `* Bij hosting Zorgeloos (€${zorgeloos.prijsTekst} p/m ex btw) of Pro. `}
-            Minimaal 12 maanden en tot {GRATIS_MAX_UREN} uur bouwwerk. Stopt de hosting, dan stopt de website. De eerste {VERHUIS_BLOKKADE_MAANDEN} maanden kunt u niet verhuizen.{" "}
+            {EXPRESS_ACTIEF ? "* € 99 voor de eerste 50, daarna € 20 p/m ex btw. " : `* Bij hosting Zorgeloos (€${zorgeloos.prijsTekst} p/m ex btw) of Pro. `}
+            Min. 12 maanden, tot {GRATIS_MAX_UREN} uur bouwwerk. Stopt de hosting, dan stopt de site. {VERHUIS_BLOKKADE_MAANDEN} maanden niet verhuizen.{" "}
             <Link href={EXPRESS_ACTIEF ? "/voorwaarden#express" : "/voorwaarden#gratis-website-bij-hosting"} className="font-bold text-primary underline underline-offset-2">Alle voorwaarden</Link>
           </>
         }
