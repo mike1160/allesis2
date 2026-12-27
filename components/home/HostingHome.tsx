@@ -20,7 +20,6 @@ import LiveBalk from "@/components/home/LiveBalk";
 import ExpressTrein from "@/components/home/ExpressTrein";
 import Branches2027 from "@/components/toneel/Branches2027";
 import WebsiteCheck from "@/components/check/WebsiteCheck";
-import CartoonVerhaal from "@/components/check/CartoonVerhaal";
 import { HOME_FAQ } from "@/lib/faq-data";
 import { BACKUP_UITLEG, DEFINITIE, EXPRESS_ACTIEF, HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST } from "@/lib/hosting-pakketten";
 import { GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website";
@@ -116,7 +115,6 @@ export default function HostingHome() {
       <CookieConsent />
 
       <WebsiteCheck
-        film={EXPRESS_ACTIEF ? <ExpressTrein kolom /> : undefined}
         titel={EXPRESS_ACTIEF ? <>Gratis website. <span className="text-primary">Eerste jaar hosting € 99</span> ex&nbsp;btw.</> : <>Gratis website. <span className="text-primary">U betaalt alleen de hosting.</span></>}
         bestelHref={EXPRESS_ACTIEF ? "/hosting?pakket=express#hosting-bestellen" : "/hosting?pakket=zorgeloos#hosting-bestellen"}
         bestelTekst={EXPRESS_ACTIEF ? "Bestel voor € 99" : "Bestel hosting"}
@@ -134,6 +132,8 @@ export default function HostingHome() {
           </li>
         ))}
       />
+
+      {EXPRESS_ACTIEF && <ExpressTrein />}
 
       {/* Klanten */}
       <section className="border-t border-slate-200 bg-white px-6 py-14 md:px-10 md:py-20">
@@ -155,15 +155,10 @@ export default function HostingHome() {
       {/* Hoe het werkt */}
       <section className="border-y border-slate-200 bg-[#EFF5FF] px-6 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-6xl">
-          <div className="grid items-center gap-8 md:grid-cols-2">
-            <div>
-              <Sectiekop label="Zo werkt het" titel="In drie stappen online" tekst="Hebt u al een website? Wij regelen de overstap. U hoeft alleen één code op te vragen." />
-              <Link href="/overstappen" className="font-lato mt-5 inline-flex items-center gap-2 font-bold text-primary underline underline-offset-4">
-                Zo makkelijk stapt u over <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-            </div>
-            <CartoonVerhaal />
-          </div>
+          <Sectiekop label="Zo werkt het" titel="In drie stappen online" tekst="Hebt u al een website? Wij regelen de overstap. U hoeft alleen één code op te vragen." />
+          <Link href="/overstappen" className="font-lato mt-5 inline-flex items-center gap-2 font-bold text-primary underline underline-offset-4">
+            Zo makkelijk stapt u over <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
           <ol className="mt-12 grid gap-6 md:grid-cols-3">
             {STAPPEN.map((s, i) => (
               <li key={s.titel} className="rounded-2xl border border-slate-200 bg-white p-7">

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, Loader2, Sparkles } from "lucide-react";
-import Gordijn from "./Gordijn";
+import Gordijn, { GORDIJN_TEKST } from "./Gordijn";
 
 type Uitslag = { sleutel: Sleutel; score: number | null };
 type Sleutel = "vindbaar" | "ai" | "seo" | "avg" | "veilig" | "snel";
@@ -27,10 +27,10 @@ async function vraag(pad: string, body: object) {
   }
 }
 
-type Props = { titel: ReactNode; bestelHref: string; bestelTekst: string; voorwaarden: ReactNode; vertrouwen: ReactNode; film?: ReactNode };
+type Props = { titel: ReactNode; bestelHref: string; bestelTekst: string; voorwaarden: ReactNode; vertrouwen: ReactNode };
 
-/** Kop van de homepage: het aanbod met alle gratis checks, en daarnaast de film. */
-export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaarden, vertrouwen, film }: Props) {
+/** Kop van de homepage: het aanbod, het mannetje als blikvanger en de gratis check. */
+export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaarden, vertrouwen }: Props) {
   const [url, setUrl] = useState("");
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState("");
@@ -40,10 +40,18 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
   const gestart = domein !== "";
   const klaar = gestart && !bezig;
 
-  async function start(e?: FormEvent, adres = url) {
-    e?.preventDefault();
-    if (bezig) return;
-    const d = adres.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  const [verhaal, setVerhaal] = useState<0 | 1 | 2 | 3>(0);
+
+  /* het tekenfilmpje loopt rond zolang er nog niets gecontroleerd is */
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setVerhaal(1); return; }
+    const id = window.setInterval(() => setVerhaal((v) => ((v + 1) % 4) as 0 | 1 | 2 | 3), 2800);
+    return () => window.clearInterval(id);
+  }, []);
+
+  async function start(e: FormEvent) {
+    e.preventDefault();
+    const d = url.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
     if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) { setFout("Typ uw webadres, bijvoorbeeld uwbedrijf.nl"); return; }
     setFout(""); setDomein(d); setUitslag({}); setOnbereikbaar(false); setBezig(true);
     const zet = (x: Uitslag[]) => setUitslag((u) => ({ ...u, ...Object.fromEntries(x.map((i) => [i.sleutel, i.score])) }));
@@ -66,20 +74,6 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
     setBezig(false);
   }
 
-  /* het tweede invulvak (bij de cartoon) start dezelfde check */
-  const startRef = useRef(start);
-  startRef.current = start;
-  useEffect(() => {
-    const opVraag = (e: Event) => {
-      const adres = (e as CustomEvent<string>).detail;
-      setUrl(adres);
-      void startRef.current(undefined, adres);
-      window.setTimeout(() => document.getElementById("check-uitslag")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
-    };
-    window.addEventListener("allesis-check", opVraag);
-    return () => window.removeEventListener("allesis-check", opVraag);
-  }, []);
-
   const gemeten = VOLGORDE.filter((s) => typeof uitslag[s] === "number");
   const gemiddeld = gemeten.length ? Math.round(gemeten.reduce((t, s) => t + (uitslag[s] as number), 0) / gemeten.length) : 0;
   const winst = gemeten.filter((s) => (uitslag[s] as number) < 80).sort((a, b) => (uitslag[a] as number) - (uitslag[b] as number)).slice(0, 3);
@@ -91,34 +85,42 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
         : { kop: "Het moeilijkste heeft u al gedaan: u bent online!", twist: "Nu is het tijd voor een opfrisbeurt. Daar hoeft u niets van te weten, dat doen wij." };
 
   const gelukt = gemeten.length > 0 && !onbereikbaar;
+  const beeld: 0 | 1 | 2 | 3 = bezig ? 1 : klaar ? (gelukt ? 3 : 1) : verhaal;
 
   return (
-    <section id="websitecheck" aria-labelledby="check-titel" className="scroll-mt-20 bg-gradient-to-b from-[#FFF7EC] to-white px-6 py-8 md:px-10 md:py-14">
+    <section id="websitecheck" aria-labelledby="check-titel" className="scroll-mt-20 bg-gradient-to-b from-[#FFF1DC] to-white px-5 py-5 md:px-10 md:py-12">
       <div className="mx-auto max-w-6xl">
-        <div className="grid items-center gap-8 lg:grid-cols-2">
-          <div>
-            <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-[#b45309]">Hosting met gratis website · Haarlem</p>
-            <h1 id="check-titel" className="font-sora mt-3 text-[clamp(2rem,4.2vw,3.3rem)] font-extrabold leading-tight tracking-tight text-[#0b1220]">{titel}*</h1>
-            <p className="font-lato mt-4 text-lg text-slate-700">Hebt u al een website? Typ het adres. Wij kijken gratis hoe hij ervoor staat.</p>
-            <form onSubmit={start} className="mt-4 flex flex-col gap-3 sm:flex-row" noValidate>
+        <div className="grid gap-4 lg:grid-cols-2 lg:gap-x-12">
+          <h1 id="check-titel" className="font-sora self-end text-center text-[clamp(1.6rem,4vw,3.2rem)] font-extrabold leading-tight tracking-tight text-[#0b1220] lg:col-start-1 lg:row-start-1 lg:text-left">{titel}*</h1>
+
+          <figure className="mx-auto flex w-full max-w-[340px] flex-col lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[520px] lg:self-center">
+            <figcaption className="font-sora relative mb-3 flex min-h-[52px] items-center justify-center rounded-2xl bg-white px-4 py-2 text-center text-sm font-bold text-[#0b1220] shadow-md lg:text-lg">
+              {GORDIJN_TEKST[beeld]}
+              <span aria-hidden className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-white" />
+            </figcaption>
+            <div className="overflow-hidden rounded-3xl shadow-xl ring-4 ring-white"><Gordijn beeld={beeld} /></div>
+          </figure>
+
+          <div className="self-start lg:col-start-1 lg:row-start-2">
+            <p className="font-lato text-center text-lg font-bold text-[#0b1220] lg:text-left">Hoe staat uw website ervoor? Kijk gratis:</p>
+            <form onSubmit={start} className="mt-3 flex flex-col gap-2 sm:flex-row" noValidate>
               <label htmlFor="check-url" className="sr-only">Uw webadres</label>
-              <input id="check-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="uwbedrijf.nl" inputMode="url" autoCapitalize="none" autoCorrect="off" className="font-lato min-h-[56px] w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg text-[#0b1220] focus:border-[#ef8030] focus:outline-none" />
+              <input id="check-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="uwbedrijf.nl" inputMode="url" autoCapitalize="none" autoCorrect="off" className="font-lato min-h-[56px] w-full rounded-xl border-2 border-[#ef8030] bg-white px-4 text-lg text-[#0b1220] focus:outline-none focus:ring-4 focus:ring-[#ef8030]/30" />
               <button type="submit" disabled={bezig} className="font-lato inline-flex min-h-[56px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#ef8030] px-7 text-lg font-bold text-[#0b1220] transition hover:brightness-105 disabled:opacity-60">
                 {bezig ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Sparkles className="h-5 w-5" aria-hidden />}
                 {bezig ? "Even kijken…" : "Check mijn site"}
               </button>
             </form>
             {fout && <p role="alert" className="font-lato mt-2 font-bold text-[#b91c1c]">{fout}</p>}
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href={bestelHref} className="font-lato inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#ffd400] px-7 font-bold text-[#0b1220] transition hover:bg-[#ffe04d]">
-                {bestelTekst} <ArrowRight className="h-4 w-4" aria-hidden />
+            <div className="mt-3 flex flex-col items-center sm:flex-row sm:gap-6">
+              <Link href={bestelHref} className="font-lato inline-flex items-center gap-2 py-2 font-bold text-primary underline underline-offset-4">
+                Nog geen website? {bestelTekst} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-              <Link href="/particulier" className="font-lato py-2 text-center font-bold text-[#0b1220] underline underline-offset-4">Particulier? Vanaf €9 p/m</Link>
+              <Link href="/particulier" className="font-lato py-2 text-sm text-slate-600 underline underline-offset-4">Particulier? Vanaf €9 p/m</Link>
             </div>
-            <p className="font-lato mt-4 text-[13px] leading-relaxed text-slate-600">{voorwaarden}</p>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">{vertrouwen}</ul>
+            <p className="font-lato mt-2 text-center text-xs leading-relaxed text-slate-500 lg:text-left">{voorwaarden}</p>
+            <ul className="mt-4 hidden gap-2 sm:grid sm:grid-cols-2">{vertrouwen}</ul>
           </div>
-          {film && <div className="mx-auto w-full max-w-[560px]">{film}</div>}
         </div>
 
         {gestart && (

@@ -17,8 +17,7 @@ const GEBAREN = ["touchend", "click", "keydown"] as const;
 const FILMDUUR = 16800;
 const BEELD = "h-full w-full object-cover object-[8%_55%]";
 
-/** kolom: alleen de film (smalle versie), voor naast de tekst op de homepage. */
-export default function ExpressTrein({ taal = "nl", kolom = false }: { taal?: ExpressTaal; kolom?: boolean }) {
+export default function ExpressTrein({ taal = "nl" }: { taal?: ExpressTaal }) {
   const t = EXPRESS_TEKST[taal];
   const film = useRef<HTMLVideoElement>(null);
   const vlokken = useRef<HTMLCanvasElement>(null);
@@ -35,7 +34,7 @@ export default function ExpressTrein({ taal = "nl", kolom = false }: { taal?: Ex
       const id = requestAnimationFrame(() => einde(true));
       return () => cancelAnimationFrame(id);
     }
-    const bron = kolom || window.matchMedia(SMAL).matches ? "/express/kerstfilm-smal.mp4" : "/express/kerstfilm.mp4";
+    const bron = window.matchMedia(SMAL).matches ? "/express/kerstfilm-smal.mp4" : "/express/kerstfilm.mp4";
     v.defaultMuted = true;
     v.muted = true;
     v.src = bron;
@@ -71,7 +70,7 @@ export default function ExpressTrein({ taal = "nl", kolom = false }: { taal?: Ex
       document.removeEventListener("visibilitychange", start);
       window.removeEventListener("pageshow", start);
     };
-  }, [kolom]);
+  }, []);
 
   /* het bewegende beeld herhaalt zichzelf: na één keer naar het eindbeeld */
   useEffect(() => {
@@ -117,35 +116,30 @@ export default function ExpressTrein({ taal = "nl", kolom = false }: { taal?: Ex
   const knop = "flex h-11 w-11 items-center justify-center rounded-full bg-[#0b1220]/70 text-white transition hover:bg-[#0b1220]";
   const klaar = staat === "klaar";
 
-  const beeld = (
-    <div className={kolom ? "relative aspect-[780/708] w-full overflow-hidden rounded-3xl bg-[#12203a] shadow-xl" : "relative h-[clamp(320px,44svh,400px)] overflow-hidden bg-[#12203a] sm:h-[clamp(380px,60svh,640px)]"}>
-      <picture>
-        <source media={kolom ? "all" : SMAL} srcSet="/express/kerstfilm-smal-begin.webp" />
-        <img src="/express/kerstfilm-begin.webp" alt="" fetchPriority="high" className={`absolute inset-0 ${BEELD}`} />
-      </picture>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {filmbeeld && <img src={filmbeeld} alt="" aria-hidden onLoad={() => setStaat("rijdt")} onError={() => { setFilmbeeld(""); setStaat("klaar"); }} className={`absolute inset-0 ${BEELD}`} />}
-      <video ref={film} autoPlay muted playsInline preload="auto" aria-hidden tabIndex={-1} onPlaying={() => setStaat("rijdt")} onEnded={() => setStaat("klaar")} onError={() => setStaat("klaar")} className={`relative ${BEELD} transition-opacity duration-500 ${staat === "laden" || filmbeeld ? "opacity-0" : "opacity-100"}`} />
-      <div aria-hidden className={`absolute inset-0 transition-opacity duration-1000 ${klaar ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-        <picture>
-          <source media={kolom ? "all" : SMAL} srcSet="/express/kerstdorp-smal.webp" />
-          <img src="/express/kerstdorp.webp" alt="" className={BEELD} />
-        </picture>
-        <canvas ref={vlokken} className="absolute inset-0 h-full w-full" />
-      </div>
-      {staat !== "laden" && !stil && (
-        <div className="absolute right-3 top-3 flex gap-2">
-          {klaar && <button type="button" className={knop} aria-label={t.opnieuw} onClick={opnieuw}><RotateCcw className="h-4 w-4" aria-hidden /></button>}
-          <button type="button" className={knop} aria-label={pauze ? t.speel : t.pauzeer} onClick={() => zetPauze(!pauze)}>{pauze ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}</button>
-        </div>
-      )}
-    </div>
-  );
-  if (kolom) return beeld;
-
   return (
     <section aria-labelledby="express-titel" className="bg-[#0b1220] text-white">
-      {beeld}
+      <div className="relative h-[clamp(320px,44svh,400px)] overflow-hidden bg-[#12203a] sm:h-[clamp(380px,60svh,640px)]">
+        <picture>
+          <source media={SMAL} srcSet="/express/kerstfilm-smal-begin.webp" />
+          <img src="/express/kerstfilm-begin.webp" alt="" fetchPriority="high" className={`absolute inset-0 ${BEELD}`} />
+        </picture>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {filmbeeld && <img src={filmbeeld} alt="" aria-hidden onLoad={() => setStaat("rijdt")} onError={() => { setFilmbeeld(""); setStaat("klaar"); }} className={`absolute inset-0 ${BEELD}`} />}
+        <video ref={film} autoPlay muted playsInline preload="auto" aria-hidden tabIndex={-1} onPlaying={() => setStaat("rijdt")} onEnded={() => setStaat("klaar")} onError={() => setStaat("klaar")} className={`relative ${BEELD} transition-opacity duration-500 ${staat === "laden" || filmbeeld ? "opacity-0" : "opacity-100"}`} />
+        <div aria-hidden className={`absolute inset-0 transition-opacity duration-1000 ${klaar ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+          <picture>
+            <source media={SMAL} srcSet="/express/kerstdorp-smal.webp" />
+            <img src="/express/kerstdorp.webp" alt="" className={BEELD} />
+          </picture>
+          <canvas ref={vlokken} className="absolute inset-0 h-full w-full" />
+        </div>
+        {staat !== "laden" && !stil && (
+          <div className="absolute right-3 top-3 flex gap-2">
+            {klaar && <button type="button" className={knop} aria-label={t.opnieuw} onClick={opnieuw}><RotateCcw className="h-4 w-4" aria-hidden /></button>}
+            <button type="button" className={knop} aria-label={pauze ? t.speel : t.pauzeer} onClick={() => zetPauze(!pauze)}>{pauze ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}</button>
+          </div>
+        )}
+      </div>
 
       <div className="border-t-4 border-[#ffd400]">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-6 md:px-10 lg:flex-row lg:items-center lg:justify-between">
