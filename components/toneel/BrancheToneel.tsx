@@ -31,7 +31,7 @@ export default function BrancheToneel({ taal, branches }: { taal: ToneelTaal; br
               type="button"
               aria-pressed={i === nr}
               onClick={() => setNr(i)}
-              className={`font-sora min-h-[60px] rounded-2xl px-4 py-3 text-left text-base font-bold leading-snug transition [overflow-wrap:anywhere] md:px-5 md:text-lg ${i === nr ? "bg-actie text-[#0b1220]" : "bg-white/10 text-white hover:bg-white/20"}`}
+              className={`font-sora min-h-[60px] rounded-2xl px-2.5 py-3 text-left text-[length:clamp(10.9px,3.3vw,1rem)] font-bold leading-snug transition [overflow-wrap:anywhere] sm:px-4 sm:text-base md:px-5 md:text-lg ${i === nr ? "bg-actie text-[#0b1220]" : "bg-white/10 text-white hover:bg-white/20"}`}
             >
               {x.naam}
               <span className={`font-lato hidden text-sm font-normal sm:block ${i === nr ? "text-[#0b1220]/80" : "text-white/75"}`}>{x.opdracht}</span>
