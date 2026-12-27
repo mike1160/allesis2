@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, Check, Loader2, Sparkles } from "lucide-react";
-import Gordijn, { GORDIJN_TEKST } from "./Gordijn";
+import { ArrowRight, Loader2, Sparkles } from "lucide-react";
+import Gordijn from "./Gordijn";
 
 type Uitslag = { sleutel: Sleutel; score: number | null };
 type Sleutel = "vindbaar" | "ai" | "seo" | "avg" | "veilig" | "snel";
 
-const ONDERDELEN: Record<Sleutel, { naam: string; uitleg: string; beter: string }> = {
-  vindbaar: { naam: "Vindbaarheid", uitleg: "Kunnen mensen en zoekmachines uw site vinden?", beter: "Zoekmachines makkelijker de weg wijzen" },
-  ai: { naam: "AI-zoekers (ChatGPT e.d.)", uitleg: "Begrijpen slimme zoekprogramma's wat u doet?", beter: "Zorgen dat ChatGPT en andere AI u begrijpen" },
-  seo: { naam: "SEO (Google)", uitleg: "Is uw site netjes opgebouwd voor Google?", beter: "De pagina's netter opbouwen voor Google" },
-  avg: { naam: "Privacy (AVG)", uitleg: "Gaat u goed om met gegevens van bezoekers?", beter: "Privacytekst en cookies goed regelen" },
-  veilig: { naam: "Veiligheid", uitleg: "Zit de voordeur goed op slot?", beter: "Extra sloten op de voordeur" },
-  snel: { naam: "Snelheid op mobiel", uitleg: "Hoe snel staat de pagina op een telefoon?", beter: "De site sneller maken op de telefoon" },
+const ONDERDELEN: Record<Sleutel, { naam: string }> = {
+  vindbaar: { naam: "Vindbaarheid" },
+  ai: { naam: "AI-zoekers (ChatGPT e.d.)" },
+  seo: { naam: "SEO (Google)" },
+  avg: { naam: "Privacy (AVG)" },
+  veilig: { naam: "Veiligheid" },
+  snel: { naam: "Snelheid op mobiel" },
 };
 const VOLGORDE: Sleutel[] = ["vindbaar", "ai", "seo", "avg", "veilig", "snel"];
 
@@ -27,10 +27,10 @@ async function vraag(pad: string, body: object) {
   }
 }
 
-type Props = { titel: ReactNode; bestelHref: string; bestelTekst: string; voorwaarden: ReactNode; vertrouwen: ReactNode };
+type Props = { titel: ReactNode; bestelHref: string; bestelTekst: string; voorwaarden: ReactNode };
 
 /** Kop van de homepage: het aanbod, het mannetje als blikvanger en de gratis check. */
-export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaarden, vertrouwen }: Props) {
+export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaarden }: Props) {
   const [url, setUrl] = useState("");
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState("");
@@ -87,7 +87,6 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
 
   const gemeten = VOLGORDE.filter((s) => typeof uitslag[s] === "number");
   const gemiddeld = gemeten.length ? Math.round(gemeten.reduce((t, s) => t + (uitslag[s] as number), 0) / gemeten.length) : 0;
-  const winst = gemeten.filter((s) => (uitslag[s] as number) < 80).sort((a, b) => (uitslag[a] as number) - (uitslag[b] as number)).slice(0, 3);
   const oordeel =
     gemiddeld >= 80
       ? { kop: "Knap gedaan! Uw site staat er goed bij.", twist: "Eerlijk is eerlijk: veel hoeft er niet. Bij ons houdt u dat zo, voor een vaste lage prijs." }
@@ -104,12 +103,8 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
         <div className="grid gap-4 lg:grid-cols-2 lg:gap-x-12">
           <h1 id="check-titel" className="font-sora self-end text-center text-[clamp(1.6rem,4vw,3.2rem)] font-extrabold leading-tight tracking-tight text-[#0b1220] lg:col-start-1 lg:row-start-1 lg:text-left">{titel}*</h1>
 
-          <figure className="mx-auto flex w-full max-w-[340px] flex-col lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[520px] lg:self-center">
-            <figcaption className="font-sora relative mb-3 flex min-h-[52px] items-center justify-center rounded-2xl bg-white px-4 py-2 text-center text-sm font-bold text-[#0b1220] shadow-md lg:text-lg">
-              {GORDIJN_TEKST[beeld]}
-              <span aria-hidden className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-white" />
-            </figcaption>
-            <div className="overflow-hidden rounded-3xl shadow-xl ring-4 ring-white"><Gordijn beeld={beeld} /></div>
+          <figure className="mx-auto w-full max-w-[320px] overflow-hidden rounded-3xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[430px] lg:self-center">
+            <Gordijn beeld={beeld} />
           </figure>
 
           <div className="self-start lg:col-start-1 lg:row-start-2">
@@ -127,60 +122,47 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
               <Link href={bestelHref} className="font-lato inline-flex items-center gap-2 py-2 font-bold text-primary underline underline-offset-4">
                 <span className="text-balance text-center">Nog geen website? <span className="whitespace-nowrap">{bestelTekst}</span></span> <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
               </Link>
-              <Link href="/particulier" className="font-lato whitespace-nowrap py-2 text-sm text-slate-600 underline underline-offset-4">Particulier? Vanaf € 9 p/m</Link>
             </div>
             <p className="font-lato mt-2 text-center text-xs leading-relaxed text-slate-500 lg:text-left">{voorwaarden}</p>
-            <ul className="mt-4 hidden gap-2 sm:grid sm:grid-cols-2">{vertrouwen}</ul>
           </div>
         </div>
 
         {gestart && (
-          <div id="check-uitslag" className="mt-10 scroll-mt-24" aria-live="polite">
-            {!onbereikbaar && <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {VOLGORDE.map((s) => {
-                const score = uitslag[s];
-                const kleur = typeof score !== "number" ? "#94a3b8" : score >= 80 ? "#15803d" : score >= 55 ? "#b45309" : "#c2410c";
-                return (
-                  <li key={s} className="rounded-2xl border border-slate-200 bg-white p-4">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <p className="font-sora font-bold text-[#0b1220]">{ONDERDELEN[s].naam}</p>
-                      <p className="font-sora text-2xl font-extrabold" style={{ color: kleur }}>{score === undefined ? "…" : score === null ? "–" : score}</p>
-                    </div>
-                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full transition-all duration-700" style={{ width: `${typeof score === "number" ? score : 0}%`, background: kleur }} /></div>
-                    <p className="font-lato mt-2 text-sm text-slate-600">{score === null ? "Kon nu niet worden gemeten." : ONDERDELEN[s].uitleg}</p>
-                  </li>
-                );
-              })}
-            </ul>}
-
-            {klaar && !gelukt && <p className="font-lato mt-6 text-lg font-bold text-[#0b1220]">Wij konden {domein} nu niet controleren. Klopt het adres precies (ook streepjes en punten)? Probeer het anders later nog eens.</p>}
-
-            {klaar && gelukt && deels && <p className="font-lato mt-4 text-slate-700">Een paar onderdelen konden wij niet meten: onze robot kon uw homepage niet lezen. Dat zoeken wij graag voor u uit.</p>}
-
-            {klaar && gelukt && (
-              <div className="mt-6 grid gap-6 rounded-3xl bg-[#0b1220] p-6 text-white md:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-                <div>
-                <p className="font-lato text-sm font-bold text-white/70">{domein} · gemiddeld {gemiddeld} van 100</p>
-                <p className="font-sora mt-2 text-2xl font-extrabold md:text-3xl">{oordeel.kop}</p>
-                <p className="font-lato mt-2 text-lg text-white/85">{oordeel.twist}</p>
-                {winst.length > 0 && (
-                  <ul className="mt-5 space-y-2">
-                    {winst.map((s) => (
-                      <li key={s} className="font-lato flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-[#f6c453]" aria-hidden />{ONDERDELEN[s].beter}</li>
-                    ))}
-                  </ul>
+          <div id="check-uitslag" className="mx-auto mt-10 max-w-2xl scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-6 md:p-8" aria-live="polite">
+            {klaar && !gelukt ? (
+              <p className="font-lato text-lg font-bold text-[#0b1220]">Wij konden {domein} nu niet controleren. Klopt het adres precies (ook streepjes en punten)? Probeer het anders later nog eens.</p>
+            ) : (
+              <>
+                <p className="font-lato text-sm font-bold text-slate-500">{domein}{klaar && ` · gemiddeld ${gemiddeld} van 100`}</p>
+                <p className="font-sora mt-1 text-2xl font-extrabold text-[#0b1220]">{klaar ? oordeel.kop : "Even kijken…"}</p>
+                <ul className="mt-5 divide-y divide-slate-100">
+                  {(klaar ? gemeten : VOLGORDE).map((s) => {
+                    const score = uitslag[s];
+                    const kleur = typeof score !== "number" ? "#94a3b8" : score >= 80 ? "#15803d" : score >= 55 ? "#b45309" : "#c2410c";
+                    return (
+                      <li key={s} className="font-lato flex items-center justify-between gap-4 py-3">
+                        <span className="text-[#0b1220]">{ONDERDELEN[s].naam}</span>
+                        <span className="font-sora text-lg font-extrabold" style={{ color: kleur }}>{score === undefined ? "…" : score === null ? "–" : score}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {klaar && gemeten.length < VOLGORDE.length && (
+                  <p className="font-lato mt-2 text-sm text-slate-500">Niet gemeten: {VOLGORDE.filter((s) => !gemeten.includes(s)).map((s) => ONDERDELEN[s].naam).join(", ")}.{deels && " Onze robot kon uw homepage niet lezen."}</p>
                 )}
-                <p className="font-lato mt-6 text-lg font-bold">Wij regelen de overstap. U hoeft alleen één code op te vragen.</p>
-                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                  <Link href={`/overstappen?domein=${encodeURIComponent(domein)}`} className="font-lato inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-[#ef8030] px-7 font-bold text-[#0b1220]">
-                    Zo makkelijk stapt u over <ArrowRight className="h-4 w-4" aria-hidden />
-                  </Link>
-                  <Link href="/contact#offerte" className="font-lato inline-flex min-h-[54px] items-center justify-center rounded-xl border border-white/40 px-7 font-bold">Liever eerst een vraag</Link>
-                </div>
-                <p className="font-lato mt-4 text-xs text-white/60">Een snelle, automatische controle van uw homepage. Geen juridisch advies of volledig onderzoek.</p>
-                </div>
-                <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl"><Gordijn beeld={3} /></div>
-              </div>
+                {klaar && (
+                  <>
+                    <p className="font-lato mt-5 text-slate-700">{oordeel.twist}</p>
+                    <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:gap-6">
+                      <Link href={`/overstappen?domein=${encodeURIComponent(domein)}`} className="font-lato inline-flex min-h-[54px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#ef8030] px-7 font-bold text-[#0b1220] sm:w-auto">
+                        Zo stapt u over <ArrowRight className="h-4 w-4" aria-hidden />
+                      </Link>
+                      <Link href="/contact#offerte" className="font-lato whitespace-nowrap font-bold text-primary underline underline-offset-4">Stel een vraag</Link>
+                    </div>
+                    <p className="font-lato mt-5 text-xs text-slate-500">Automatische controle van uw homepage, geen juridisch advies.</p>
+                  </>
+                )}
+              </>
             )}
           </div>
         )}

@@ -8,9 +8,7 @@ import {
   Check,
   CreditCard,
   DatabaseBackup,
-  Headset,
   Lock,
-  MapPin,
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
@@ -26,13 +24,6 @@ import { GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website"
  * Homepage — focus op hosting met gratis website.
  * Kleur bewust ingetogen: navy (#0b1220), wit/slate en één merkkleur (primary, blauw), met oranje (actie) voor knoppen.
  */
-
-const VERTROUWEN = [
-  { Icoon: CreditCard, tekst: "Betalen met iDEAL" },
-  { Icoon: Lock, tekst: "SSL inbegrepen" },
-  { Icoon: Headset, tekst: "Reactie in 1 werkdag" },
-  { Icoon: MapPin, tekst: "Haarlem · KvK 52339831" },
-];
 
 const STAPPEN = [
   {
@@ -113,22 +104,16 @@ export default function HostingHome() {
   return (
     <div className="pt-[4.25rem]">
       <WebsiteCheck
-        titel={EXPRESS_ACTIEF ? <>Gratis website. <span className="text-primary">Eerste jaar hosting € 99</span> ex&nbsp;btw.</> : <>Gratis website. <span className="text-primary">U betaalt alleen de hosting.</span></>}
+        titel={EXPRESS_ACTIEF ? <>Gratis website. <span className="text-primary">€&nbsp;99 het eerste&nbsp;jaar.</span></> : <>Gratis website. <span className="text-primary">U betaalt alleen de hosting.</span></>}
         bestelHref={EXPRESS_ACTIEF ? "/hosting?pakket=express#hosting-bestellen" : "/hosting?pakket=zorgeloos#hosting-bestellen"}
         bestelTekst={EXPRESS_ACTIEF ? "Bestel voor € 99" : "Bestel hosting"}
         voorwaarden={
           <>
-            {EXPRESS_ACTIEF ? "* € 99 voor de eerste 50, daarna € 20 p/m ex btw. " : `* Bij hosting Zorgeloos (€${zorgeloos.prijsTekst} p/m ex btw) of Pro. `}
+            {EXPRESS_ACTIEF ? "* € 99 ex btw voor de eerste 50, daarna € 20 p/m. " : `* Bij hosting Zorgeloos (€${zorgeloos.prijsTekst} p/m ex btw) of Pro. `}
             Min. 12 maanden, tot {GRATIS_MAX_UREN} uur bouwwerk. Stopt de hosting, dan stopt de site. {VERHUIS_BLOKKADE_MAANDEN} maanden niet verhuizen.{" "}
             <Link href={EXPRESS_ACTIEF ? "/voorwaarden#express" : "/voorwaarden#gratis-website-bij-hosting"} className="font-bold text-primary underline underline-offset-2">Alle voorwaarden</Link>
           </>
         }
-        vertrouwen={VERTROUWEN.map(({ Icoon, tekst }) => (
-          <li key={tekst} className="font-lato flex items-center gap-2.5 text-sm text-slate-600">
-            <Icoon className="h-4 w-4 shrink-0 text-slate-500" aria-hidden />
-            {tekst}
-          </li>
-        ))}
       />
 
       {/* Echt gratis: wat we afspreken, in gewone taal */}

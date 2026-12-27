@@ -146,6 +146,8 @@ export default function SeizoensPopup() {
   const express = EXPRESS_ACTIEF && tab === "zakelijk" ? EXPRESS[taal] : null;
 
   if (!open) {
+    /* Op de homepage staat het aanbod al bovenaan: geen zwevende knop eroverheen. */
+    if (["/", "/en", "/de", "/fr", "/th"].includes(pathname)) return null;
     return (
       <button
         type="button"
