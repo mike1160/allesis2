@@ -228,7 +228,7 @@ export default function SeizoensPopup() {
           </div>
 
           <div className="mt-5 flex items-center justify-between">
-            <span className={`font-lato rounded-full px-2.5 py-1 text-xs font-bold ${s.pil}`}>{p.label}</span>
+            <span className="font-lato rounded-full px-2.5 py-1 text-xs font-bold" style={{ color: s.accentTekst, background: `${s.accentTekst}14` }}>{p.label}</span>
             <span className="font-lato text-xs text-slate-500">{express ? express.geldig : ""}</span>
           </div>
           <h2 className="font-sora mt-3 text-2xl font-bold text-[#0b1220]">{aanbod.kop}</h2>
