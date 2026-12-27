@@ -3,7 +3,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { BEWAARD, KEUZE_GEMAAKT } from "@/lib/cookie-keuze";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+/* meet-ID van de Google Analytics-property van allesis.nl; openbaar, geen geheim */
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-TCSW7KVZZ4";
 /* hier meten we nooit: afgeschermde pagina's en Allesis Delen */
 const PRIVE = /^\/(admin|dashboard|delen|login|account)(\/|$)/;
 
@@ -14,7 +15,6 @@ export default function GoogleMeting() {
   const pad = usePathname() || "/";
 
   useEffect(() => {
-    if (!GA_ID) return;
     const w = window as unknown as Venster;
     const bijwerken = () => {
       const mag = localStorage.getItem(BEWAARD) === "ja" && !PRIVE.test(pad);
