@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Loader2, Sparkles } from "lucide-react";
-import Gordijn from "./Gordijn";
+import Gordijn, { GORDIJN_TEKST } from "./Gordijn";
 
 type Uitslag = { sleutel: Sleutel; score: number | null };
 type Sleutel = "vindbaar" | "ai" | "seo" | "avg" | "veilig" | "snel";
@@ -103,8 +103,9 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
         <div className="grid gap-4 lg:grid-cols-2 lg:gap-x-12">
           <h1 id="check-titel" className="font-sora self-end text-center text-[clamp(1.6rem,4vw,3.2rem)] font-extrabold leading-tight tracking-tight text-[#0b1220] lg:col-start-1 lg:row-start-1 lg:text-left">{titel}*</h1>
 
-          <figure className="mx-auto w-full max-w-[320px] overflow-hidden rounded-3xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[430px] lg:self-center">
-            <Gordijn beeld={beeld} />
+          <figure className="mx-auto w-full max-w-[320px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[430px] lg:self-center">
+            <div className="overflow-hidden rounded-3xl"><Gordijn beeld={beeld} /></div>
+            <figcaption className="font-sora mt-3 flex min-h-[48px] items-start justify-center text-balance text-center text-base font-bold text-[#0b1220] lg:text-lg">{GORDIJN_TEKST[beeld]}</figcaption>
           </figure>
 
           <div className="self-start lg:col-start-1 lg:row-start-2">
