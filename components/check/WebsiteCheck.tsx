@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Loader2, Sparkles } from "lucide-react";
-import Gordijn, { GORDIJN_TEKST } from "./Gordijn";
+import Gordijn, { GORDIJN_TALEN } from "./Gordijn";
 
 type Uitslag = { sleutel: Sleutel; score: number | null };
 type Sleutel = "vindbaar" | "ai" | "seo" | "avg" | "veilig" | "snel";
@@ -38,6 +38,7 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
   const [uitslag, setUitslag] = useState<Partial<Record<Sleutel, number | null>>>({});
   const [onbereikbaar, setOnbereikbaar] = useState(false);
   const [deels, setDeels] = useState(false);
+  const [taal, setTaal] = useState(0);
   const gestart = domein !== "";
   const klaar = gestart && !bezig;
 
@@ -103,9 +104,16 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
         <div className="grid gap-4 lg:grid-cols-2 lg:gap-x-12">
           <h1 id="check-titel" className="font-sora self-end text-center text-[clamp(1.6rem,4vw,3.2rem)] font-extrabold leading-tight tracking-tight text-[#0b1220] lg:col-start-1 lg:row-start-1 lg:text-left">{titel}*</h1>
 
-          <figure className="mx-auto w-full max-w-[320px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[430px] lg:self-center">
-            <div className="overflow-hidden rounded-3xl"><Gordijn beeld={beeld} /></div>
-            <figcaption className="font-sora mt-3 flex min-h-[48px] items-start justify-center text-balance text-center text-base font-bold text-[#0b1220] lg:text-lg">{GORDIJN_TEKST[beeld]}</figcaption>
+          <figure className="mx-auto flex w-full max-w-[360px] items-start gap-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[480px] lg:self-center">
+            <div className="min-w-0 flex-1">
+              <div className="overflow-hidden rounded-3xl"><Gordijn beeld={beeld} /></div>
+              <figcaption lang={GORDIJN_TALEN[taal].code} aria-live="polite" className="font-sora mt-3 flex min-h-[56px] items-start justify-center text-balance text-center text-base font-bold text-[#0b1220] lg:text-lg">{GORDIJN_TALEN[taal].tekst[beeld]}</figcaption>
+            </div>
+            <div role="group" aria-label="Taal van de tekst" className="flex shrink-0 flex-col gap-1.5">
+              {GORDIJN_TALEN.map((t, i) => (
+                <button key={t.code} type="button" onClick={() => setTaal(i)} aria-pressed={taal === i} aria-label={t.naam} title={t.naam} style={{ backgroundColor: t.kleur }} className={`font-sora flex h-9 w-9 items-center justify-center rounded-full text-xs font-extrabold text-[#0b1220] transition hover:rotate-12 hover:scale-110 ${taal === i ? "scale-110 ring-2 ring-[#0b1220]" : "opacity-75"}`}>{t.knop}</button>
+              ))}
+            </div>
           </figure>
 
           <div className="self-start lg:col-start-1 lg:row-start-2">
