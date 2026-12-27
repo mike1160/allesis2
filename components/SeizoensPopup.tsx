@@ -4,28 +4,20 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Check, X } from "lucide-react";
-import FotoAchtergrond from "@/components/FotoAchtergrond";
-import { FOTOS, type Foto } from "@/lib/fotos";
+import PopupEffect from "@/components/PopupEffect";
+import { EXPRESS_ACTIEF } from "@/lib/hosting-pakketten";
+import { POPUP_THEMAS, popupMaand } from "@/lib/popup-themas";
 import { GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website";
 import { THEMAS } from "@/lib/particulier";
 
 /**
- * Seizoenspopup met twee aanbiedingen (bedrijven en thuis). Wisselt automatisch van sfeer:
- *  - t/m 26 december: kerst, rood met zwart
- *  - 27 december t/m 15 januari: vuurwerk en nieuwjaar
- *  - 16 t/m 31 januari: fris blauw met oranje
- * Testen kan met ?popup=kerst | nieuwjaar | januari.
+ * Pop-up met twee aanbiedingen (bedrijven en thuis). Elke maand een eigen thema, zie lib/popup-themas.ts.
+ * Zolang EXPRESS_ACTIEF aan staat, is het zakelijke aanbod het eerste jaar hosting voor € 99.
+ * Testen kan met ?popup=1 t/m ?popup=12.
  */
 
-type Periode = "kerst" | "nieuwjaar" | "januari";
 type Taal = "nl" | "en";
 type Tab = "zakelijk" | "thuis";
-
-const PERIODES: { id: Periode; tot: number }[] = [
-  { id: "kerst", tot: new Date("2026-12-27T00:00:00+01:00").getTime() },
-  { id: "nieuwjaar", tot: new Date("2027-01-16T00:00:00+01:00").getTime() },
-  { id: "januari", tot: new Date("2027-02-01T00:00:00+01:00").getTime() },
-];
 
 /** Doneerknop bij de kerst- en nieuwjaarswens. */
 const DONEER = {
@@ -37,47 +29,8 @@ const STORAGE_KEY = "seizoen-popup-gesloten";
 const OPNIEUW_NA_MS = 3 * 24 * 60 * 60 * 1000;
 const VERBORGEN_OP = ["/gids-vermelding", "/gids-afmelding", "/prive", "/website-laten-maken", "/gratis-website-bij-hosting/aanvragen", "/en", "/de", "/fr", "/sv", "/da", "/no", "/th/pets-to-thailand", "/verhuizen-naar-thailand/compleet-pakket", "/verhuizen-naar-thailand/pakket", "/admin", "/dashboard", "/login", "/registreren", "/contact", "/voorwaarden", "/opzeggen", "/hosting", "/betalen", "/voorbeeld", "/delen"];
 
-const STIJL: Record<
-  Periode,
-  { foto: Foto; kop: string; accent: string; accentTekst: string; knopTekst: string; pil: string; badgeEmoji: string; effect: "sneeuw" | "vuurwerk" | "geen" }
-> = {
-  kerst: {
-    foto: FOTOS.kerst,
-    kop: "bg-gradient-to-br from-[#7f1d1d] via-[#1a0a0a] to-black",
-    accent: "#c81e1e",
-    accentTekst: "#c81e1e",
-    knopTekst: "#ffffff",
-    pil: "bg-red-50 text-[#b91c1c]",
-    badgeEmoji: "🎄",
-    effect: "sneeuw",
-  },
-  nieuwjaar: {
-    foto: FOTOS.vuurwerk,
-    kop: "bg-gradient-to-br from-[#05060f] via-[#120a24] to-black",
-    accent: "#f5b301",
-    accentTekst: "#a16207",
-    knopTekst: "#0b1220",
-    pil: "bg-amber-50 text-amber-800",
-    badgeEmoji: "🎆",
-    effect: "vuurwerk",
-  },
-  januari: {
-    foto: FOTOS.winter,
-    kop: "bg-gradient-to-br from-[#0369a1] via-[#0284c7] to-[#38bdf8]",
-    accent: "#f97316",
-    accentTekst: "#c2410c",
-    knopTekst: "#ffffff",
-    pil: "bg-orange-50 text-orange-700",
-    badgeEmoji: "❄️",
-    effect: "geen",
-  },
-};
-
 const TEKST = {
   nl: {
-    kerst: { boven: "Allesis wenst u", groet: "Fijne feestdagen", wens: "Bedankt voor het vertrouwen dit jaar. Wij wensen u warme kerstdagen en een gezond, succesvol 2027.", label: "Kerstaanbieding", badge: "Kerstaanbieding", tot: "31 december" },
-    nieuwjaar: { boven: "Allesis wenst u", groet: "Een knallend 2027", wens: "Op een nieuw jaar vol mooie plannen. Begin het goed, met een website die voor u werkt.", label: "Nieuwjaarsaanbieding", badge: "Nieuwjaarsaanbieding", tot: "31 januari" },
-    januari: { boven: "Fris begin", groet: "Nieuw jaar, nieuwe website", wens: "Goede voornemens? Wij bouwen uw nieuwe website gratis. U betaalt alleen de hosting.", label: "Januari-aanbieding", badge: "Januari-aanbieding", tot: "31 januari" },
     tabs: { zakelijk: "Voor bedrijven", thuis: "Voor thuis" },
     zakelijk: {
       kop: "Uw nieuwe website cadeau",
@@ -101,13 +54,9 @@ const TEKST = {
     website: "Website",
     tweede: "Eerst een vraag stellen",
     sluiten: "Sluiten",
-    geldig: (tot: string) => `t/m ${tot}`,
     voorwaarden: "Voorwaarden",
   },
   en: {
-    kerst: { boven: "Allesis wishes you", groet: "Season's greetings", wens: "Thank you for your trust this year. We wish you a warm holiday season and a healthy, successful 2027.", label: "Holiday offer", badge: "Holiday offer", tot: "31 December" },
-    nieuwjaar: { boven: "Allesis wishes you", groet: "A sparkling 2027", wens: "Here's to a new year full of plans. Start it right, with a website that works for you.", label: "New Year offer", badge: "New Year offer", tot: "31 January" },
-    januari: { boven: "Fresh start", groet: "New year, new website", wens: "New Year's resolutions? We build your new website for free. You only pay for hosting.", label: "January offer", badge: "January offer", tot: "31 January" },
     tabs: { zakelijk: "For business", thuis: "For home" },
     zakelijk: {
       kop: "Your new website, on us",
@@ -131,30 +80,29 @@ const TEKST = {
     website: "Website",
     tweede: "Ask us a question",
     sluiten: "Close",
-    geldig: (tot: string) => `until ${tot}`,
     voorwaarden: "Terms",
   },
 } as const;
 
-/** Vaste posities (geen random: zelfde render op server en client). */
-const VLOKKEN = Array.from({ length: 18 }, (_, i) => ({ left: (i * 53) % 100, delay: (i * 0.7) % 6, duur: 6 + ((i * 37) % 5), grootte: 2 + (i % 3) }));
-const KNALLEN = [
-  { x: 18, y: 30, kleur: "#fbbf24", delay: 0 },
-  { x: 72, y: 22, kleur: "#f472b6", delay: 0.9 },
-  { x: 48, y: 48, kleur: "#67e8f9", delay: 1.7 },
-  { x: 86, y: 55, kleur: "#fde68a", delay: 2.4 },
-];
-
-function huidigePeriode(): Periode | null {
-  const forceer = new URLSearchParams(window.location.search).get("popup");
-  if (forceer === "kerst" || forceer === "nieuwjaar" || forceer === "januari") return forceer;
-  const nu = Date.now();
-  return PERIODES.find((p) => nu < p.tot)?.id ?? null;
-}
+/** Zakelijk aanbod zolang de eerste 50 plekken er zijn. Bedragen gelijk aan EXPRESS_PAKKET en /voorwaarden#express. */
+const EXPRESS = {
+  nl: {
+    sub: "Elke website, ook een webshop of maatwerk. Het eerste jaar hosting kost € 99.", prijsLabel: "Eerste jaar", pm: "ex btw, daarna €20 p/m",
+    punten: [`Gratis gebouwd, tot ${GRATIS_MAX_UREN} uur werk`, "SSL, dagelijkse back-ups en helpdesk", "Eerste 12 maanden ineens betalen"],
+    cta: "Bestel voor € 99", geldig: "Voor de eerste 50 aanmeldingen",
+    kleine: `€ 99 ex btw (€ 119,79 incl.) voor de eerste 12 maanden, vanaf maand 13 € 20 ex btw per maand. Opzeggen kan tegen het einde van het eerste jaar en daarna elk jaar. Bij opzeggen wordt de website inactief en vervalt deze; de eerste ${VERHUIS_BLOKKADE_MAANDEN} maanden is verhuizen niet mogelijk. Mail is niet inbegrepen (€ 15 ex btw per jaar). Op basis van acceptatie.`,
+  },
+  en: {
+    sub: "Any website, even a webshop or custom work. The first year of hosting costs € 99.", prijsLabel: "First year", pm: "excl. VAT, then €20 p/m",
+    punten: [`Built for free, up to ${GRATIS_MAX_UREN} hours of work`, "SSL, daily backups and helpdesk", "First 12 months paid in advance"],
+    cta: "Order for € 99", geldig: "For the first 50 sign-ups",
+    kleine: `€ 99 excl. VAT (€ 119.79 incl.) for the first 12 months, from month 13 € 20 a month excl. VAT. You can cancel at the end of the first year and yearly after that. If you cancel, the website becomes inactive; it cannot be moved during the first ${VERHUIS_BLOKKADE_MAANDEN} months. Email is not included (€ 15 excl. VAT a year). Subject to acceptance.`,
+  },
+} as const;
 
 export default function SeizoensPopup() {
   const pathname = usePathname() ?? "/";
-  const [periode, setPeriode] = useState<Periode | null>(null);
+  const [maand, setMaand] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
   const [taal, setTaal] = useState<Taal>("nl");
   const [tab, setTab] = useState<Tab>("zakelijk");
@@ -163,12 +111,10 @@ export default function SeizoensPopup() {
 
   useEffect(() => {
     if (verborgen) return;
-    const p = huidigePeriode();
-    if (!p) return;
     const geforceerd = new URLSearchParams(window.location.search).has("popup");
     const engels = pathname.startsWith("/th") || !navigator.language?.toLowerCase().startsWith("nl");
     const frame = window.requestAnimationFrame(() => {
-      setPeriode(p);
+      setMaand(popupMaand(new Date(), new URLSearchParams(window.location.search).get("popup")));
       setTaal(engels ? "en" : "nl");
       if (pathname.startsWith("/particulier")) setTab("thuis");
     });
@@ -193,10 +139,11 @@ export default function SeizoensPopup() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  if (!periode || verborgen) return null;
+  if (maand === null || verborgen) return null;
   const t = TEKST[taal];
-  const s = STIJL[periode];
-  const p = t[periode];
+  const s = POPUP_THEMAS[maand];
+  const p = s[taal];
+  const express = EXPRESS_ACTIEF && tab === "zakelijk" ? EXPRESS[taal] : null;
 
   if (!open) {
     return (
@@ -205,51 +152,34 @@ export default function SeizoensPopup() {
         onClick={() => setOpen(true)}
         className="font-lato fixed bottom-4 left-4 z-[990] flex items-center gap-2 rounded-full border border-slate-200 bg-white py-2 pl-2.5 pr-4 text-sm font-bold text-[#0b1220] shadow-lg transition hover:shadow-xl"
       >
-        <span aria-hidden>{s.badgeEmoji}</span>
-        {p.badge}
+        <span aria-hidden>{s.emoji}</span>
+        {EXPRESS_ACTIEF ? `${p.label}: € 99` : p.label}
       </button>
     );
   }
 
-  const aanbod = t[tab];
-  const prijs = tab === "zakelijk" ? "€20" : "€9";
+  const aanbod = express ? { ...t.zakelijk, ...express, href: "/hosting?pakket=express#hosting-bestellen" } : t[tab];
+  const prijs = express ? "€99" : tab === "zakelijk" ? "€20" : "€9";
 
   return (
-    <div className="fixed inset-0 z-[1100] flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm sm:items-center sm:p-6" onClick={sluit}>
+    <div className="fixed inset-0 z-[1100] flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm sm:items-center sm:p-6" data-popup onClick={sluit}>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="seizoen-titel"
         onClick={(e) => e.stopPropagation()}
-        className="kerst-card relative max-h-[94vh] w-full max-w-[460px] overflow-y-auto overflow-x-hidden rounded-3xl bg-white shadow-2xl"
+        className="kerst-card relative max-h-[calc(100dvh-1.5rem)] w-full max-w-[460px] overflow-y-auto overflow-x-hidden rounded-3xl bg-white shadow-2xl"
       >
+        {/* Kruisje: blijft bovenin staan, ook als u in de pop-up scrolt */}
+        <div className="sticky top-0 z-30 h-0">
+          <button type="button" onClick={sluit} className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-[#0b1220]/80 text-white shadow-lg transition hover:bg-[#0b1220]" aria-label={t.sluiten}>
+            <X className="h-5 w-5" aria-hidden />
+          </button>
+        </div>
         {/* Wens */}
-        <div className={`relative overflow-hidden px-7 pb-9 pt-8 text-white ${s.kop}`}>
-          <FotoAchtergrond foto={s.foto} sterkte="midden" breedte={900} />
-          {periode === "januari" && <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0369a1]/85 to-[#38bdf8]/40" aria-hidden />}
-          {s.effect === "sneeuw" && (
-            <div className="pointer-events-none absolute inset-0" aria-hidden>
-              {VLOKKEN.map((v, i) => (
-                <span
-                  key={i}
-                  className="kerst-vlok absolute top-[-8px] rounded-full bg-white/80"
-                  style={{ left: `${v.left}%`, width: v.grootte, height: v.grootte, animationDelay: `${v.delay}s`, animationDuration: `${v.duur}s` }}
-                />
-              ))}
-            </div>
-          )}
-          {s.effect === "vuurwerk" && (
-            <div className="pointer-events-none absolute inset-0" aria-hidden>
-              {KNALLEN.map((k, i) => (
-                <span key={i} className="vuurwerk-knal absolute" style={{ left: `${k.x}%`, top: `${k.y}%`, animationDelay: `${k.delay}s`, color: k.kleur }}>
-                  {Array.from({ length: 12 }, (_, j) => (
-                    <i key={j} style={{ transform: `rotate(${j * 30}deg)` }} />
-                  ))}
-                </span>
-              ))}
-            </div>
-          )}
-          <div className="relative flex items-start justify-between gap-4">
+        <div className="relative overflow-hidden px-7 pb-9 pt-8 text-white" style={{ background: s.achtergrond }}>
+          <PopupEffect soort={s.effect} />
+          <div className="relative flex items-start justify-between gap-4 pr-12">
             <div>
               <p className="font-lato text-xs font-bold uppercase tracking-[0.18em] text-white/70">{p.boven}</p>
               <p id="seizoen-titel" className="font-sora mt-2 text-[28px] font-bold leading-tight">{p.groet}</p>
@@ -262,13 +192,10 @@ export default function SeizoensPopup() {
                   </button>
                 ))}
               </div>
-              <button type="button" onClick={sluit} className="flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition hover:bg-white/15 hover:text-white" aria-label={t.sluiten}>
-                <X className="h-4 w-4" aria-hidden />
-              </button>
             </div>
           </div>
           <p className="font-lato relative mt-4 text-[15px] leading-relaxed text-white/85">{p.wens}</p>
-          {periode !== "januari" && (
+          {(maand === 11 || maand === 0) && (
             <div className="relative mt-5">
               <a
                 href={DONEER[taal].href}
@@ -302,7 +229,7 @@ export default function SeizoensPopup() {
 
           <div className="mt-5 flex items-center justify-between">
             <span className={`font-lato rounded-full px-2.5 py-1 text-xs font-bold ${s.pil}`}>{p.label}</span>
-            <span className="font-lato text-xs text-slate-500">{t.geldig(p.tot)}</span>
+            <span className="font-lato text-xs text-slate-500">{express ? express.geldig : ""}</span>
           </div>
           <h2 className="font-sora mt-3 text-2xl font-bold text-[#0b1220]">{aanbod.kop}</h2>
           <p className="font-lato mt-1.5 text-[15px] text-slate-600">{aanbod.sub}</p>
@@ -321,7 +248,7 @@ export default function SeizoensPopup() {
 
           {tab === "zakelijk" ? (
             <ul className="mt-5 space-y-2">
-              {t.zakelijk.punten.map((x) => (
+              {(express ?? t.zakelijk).punten.map((x) => (
                 <li key={x} className="font-lato flex items-center gap-2.5 text-[15px] text-slate-700">
                   <Check className="h-4 w-4 shrink-0" style={{ color: s.accentTekst }} aria-hidden />
                   {x}
@@ -354,7 +281,7 @@ export default function SeizoensPopup() {
 
           <p className="font-lato mt-4 border-t border-slate-100 pt-4 text-[11px] leading-relaxed text-slate-500">
             {aanbod.kleine}{" "}
-            <Link href={tab === "zakelijk" ? "/voorwaarden#black-friday" : "/voorwaarden#particulier"} onClick={sluit} className="underline">
+            <Link href={express ? "/voorwaarden#express" : tab === "zakelijk" ? "/voorwaarden#black-friday" : "/voorwaarden#particulier"} onClick={sluit} className="underline">
               {t.voorwaarden}
             </Link>
           </p>
