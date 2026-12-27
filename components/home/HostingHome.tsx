@@ -14,7 +14,6 @@ import {
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
-import CookieConsent from "@/components/CookieConsent";
 import LiveBalk from "@/components/home/LiveBalk";
 import ExpressTrein from "@/components/home/ExpressTrein";
 import Branches2027 from "@/components/toneel/Branches2027";
@@ -113,8 +112,6 @@ export default function HostingHome() {
 
   return (
     <div className="pt-[4.25rem]">
-      <CookieConsent />
-
       <WebsiteCheck
         titel={EXPRESS_ACTIEF ? <>Gratis website. <span className="text-primary">Eerste jaar hosting € 99</span> ex&nbsp;btw.</> : <>Gratis website. <span className="text-primary">U betaalt alleen de hosting.</span></>}
         bestelHref={EXPRESS_ACTIEF ? "/hosting?pakket=express#hosting-bestellen" : "/hosting?pakket=zorgeloos#hosting-bestellen"}

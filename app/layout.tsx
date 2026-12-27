@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Lato, Sora } from "next/font/google";
 import "./globals.css";
 import BezoekMeting from "@/components/BezoekMeting";
+import CookieConsent from "@/components/CookieConsent";
+import GoogleMeting from "@/components/GoogleMeting";
 import MainNav from "@/components/MainNav";
 import SeizoensPopup from "@/components/SeizoensPopup";
 import Footer from "@/components/Footer";
@@ -182,6 +184,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <SeizoensPopup />
         <BezoekMeting />
+        <CookieConsent />
+        <GoogleMeting />
       </body>
     </html>
   );

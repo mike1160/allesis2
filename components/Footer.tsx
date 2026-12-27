@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import TechIcon from "@/components/TechIcon";
+import CookieKnop from "@/components/CookieKnop";
 import { GROEP_LABEL, techPerGroep, type TechGroep } from "@/lib/technologie";
 import { delenAan } from "@/lib/delen/aan";
 import { BLUR_DATA_URL } from "@/lib/image-placeholders";
@@ -275,6 +276,7 @@ export default function Footer() {
                 {label}
               </Link>
             ))}
+            <span className="text-xs text-gray-400 hover:text-gray-700"><CookieKnop /></span>
           </div>
         </div>
       </div>
