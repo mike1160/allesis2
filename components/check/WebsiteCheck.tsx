@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, Loader2, Sparkles } from "lucide-react";
-import Gordijn, { GORDIJN_TEKST } from "./Gordijn";
+import Gordijn from "./Gordijn";
 
 type Uitslag = { sleutel: Sleutel; score: number | null };
 type Sleutel = "vindbaar" | "ai" | "seo" | "avg" | "veilig" | "snel";
@@ -27,23 +27,18 @@ async function vraag(pad: string, body: object) {
   }
 }
 
-/** Alle gratis checks op één plek, met een vriendelijk oordeel. */
-export default function WebsiteCheck() {
+type Props = { titel: ReactNode; bestelHref: string; bestelTekst: string; voorwaarden: ReactNode; vertrouwen: ReactNode; film?: ReactNode };
+
+/** Kop van de homepage: het aanbod met alle gratis checks, en daarnaast de film. */
+export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaarden, vertrouwen, film }: Props) {
   const [url, setUrl] = useState("");
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState("");
   const [domein, setDomein] = useState("");
   const [uitslag, setUitslag] = useState<Partial<Record<Sleutel, number | null>>>({});
-  const [verhaal, setVerhaal] = useState<0 | 1 | 2 | 3>(0);
   const [onbereikbaar, setOnbereikbaar] = useState(false);
   const gestart = domein !== "";
   const klaar = gestart && !bezig;
-
-  useEffect(() => {
-    if (gestart || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setVerhaal((v) => ((v + 1) % 4) as 0 | 1 | 2 | 3), 3200);
-    return () => clearInterval(id);
-  }, [gestart]);
 
   async function start(e: FormEvent) {
     e.preventDefault();
@@ -81,17 +76,16 @@ export default function WebsiteCheck() {
         : { kop: "Het moeilijkste heeft u al gedaan: u bent online!", twist: "Nu is het tijd voor een opfrisbeurt. Daar hoeft u niets van te weten, dat doen wij." };
 
   const gelukt = gemeten.length > 0 && !onbereikbaar;
-  const beeld: 0 | 1 | 2 | 3 = bezig ? 1 : klaar ? (gelukt ? 3 : 1) : verhaal;
 
   return (
-    <section id="websitecheck" aria-labelledby="check-titel" className="scroll-mt-20 bg-[#FFF7EC] px-6 py-14 md:px-10 md:py-20">
+    <section id="websitecheck" aria-labelledby="check-titel" className="scroll-mt-20 bg-gradient-to-b from-[#FFF7EC] to-white px-6 py-8 md:px-10 md:py-14">
       <div className="mx-auto max-w-6xl">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
+        <div className="grid items-center gap-8 lg:grid-cols-2">
           <div>
-            <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-[#b45309]">Gratis websitecheck</p>
-            <h2 id="check-titel" className="font-sora mt-3 text-[clamp(1.8rem,3.6vw,2.7rem)] font-extrabold leading-tight tracking-tight text-[#0b1220]">Hoe gaat het met uw website?</h2>
-            <p className="font-lato mt-3 text-lg text-slate-700">Typ uw webadres. Wij kijken voor u, u hoeft niets te snappen.</p>
-            <form onSubmit={start} className="mt-6 flex flex-col gap-3 sm:flex-row" noValidate>
+            <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-[#b45309]">Hosting met gratis website · Haarlem</p>
+            <h1 id="check-titel" className="font-sora mt-3 text-[clamp(2rem,4.2vw,3.3rem)] font-extrabold leading-tight tracking-tight text-[#0b1220]">{titel}*</h1>
+            <p className="font-lato mt-4 text-lg text-slate-700">Hebt u al een website? Typ het adres. Wij kijken gratis hoe hij ervoor staat.</p>
+            <form onSubmit={start} className="mt-4 flex flex-col gap-3 sm:flex-row" noValidate>
               <label htmlFor="check-url" className="sr-only">Uw webadres</label>
               <input id="check-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="uwbedrijf.nl" inputMode="url" autoCapitalize="none" autoCorrect="off" className="font-lato min-h-[56px] w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg text-[#0b1220] focus:border-[#ef8030] focus:outline-none" />
               <button type="submit" disabled={bezig} className="font-lato inline-flex min-h-[56px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#ef8030] px-7 text-lg font-bold text-[#0b1220] transition hover:brightness-105 disabled:opacity-60">
@@ -100,12 +94,16 @@ export default function WebsiteCheck() {
               </button>
             </form>
             {fout && <p role="alert" className="font-lato mt-2 font-bold text-[#b91c1c]">{fout}</p>}
-            <p className="font-lato mt-3 text-sm text-slate-500">Gratis en zonder account. Het kan een halve minuut duren.</p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link href={bestelHref} className="font-lato inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#ffd400] px-7 font-bold text-[#0b1220] transition hover:bg-[#ffe04d]">
+                {bestelTekst} <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link href="/particulier" className="font-lato py-2 text-center font-bold text-[#0b1220] underline underline-offset-4">Particulier? Vanaf €9 p/m</Link>
+            </div>
+            <p className="font-lato mt-4 text-[13px] leading-relaxed text-slate-600">{voorwaarden}</p>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">{vertrouwen}</ul>
           </div>
-          <figure className="mx-auto w-full max-w-[460px]">
-            <div className="overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5"><Gordijn beeld={beeld} /></div>
-            <figcaption className="font-sora mt-3 text-center text-base font-bold text-[#0b1220]">{GORDIJN_TEKST[beeld]}</figcaption>
-          </figure>
+          {film && <div className="mx-auto w-full max-w-[560px]">{film}</div>}
         </div>
 
         {gestart && (
@@ -130,7 +128,8 @@ export default function WebsiteCheck() {
             {klaar && !gelukt && <p className="font-lato mt-6 text-lg font-bold text-[#0b1220]">Wij konden {domein} nu niet controleren. Kijk of het adres klopt en probeer het later nog eens.</p>}
 
             {klaar && gelukt && (
-              <div className="mt-6 rounded-3xl bg-[#0b1220] p-6 text-white md:p-8">
+              <div className="mt-6 grid gap-6 rounded-3xl bg-[#0b1220] p-6 text-white md:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+                <div>
                 <p className="font-lato text-sm font-bold text-white/70">{domein} · gemiddeld {gemiddeld} van 100</p>
                 <p className="font-sora mt-2 text-2xl font-extrabold md:text-3xl">{oordeel.kop}</p>
                 <p className="font-lato mt-2 text-lg text-white/85">{oordeel.twist}</p>
@@ -149,6 +148,8 @@ export default function WebsiteCheck() {
                   <Link href="/contact#offerte" className="font-lato inline-flex min-h-[54px] items-center justify-center rounded-xl border border-white/40 px-7 font-bold">Liever eerst een vraag</Link>
                 </div>
                 <p className="font-lato mt-4 text-xs text-white/60">Een snelle, automatische controle van uw homepage. Geen juridisch advies of volledig onderzoek.</p>
+                </div>
+                <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl"><Gordijn beeld={3} /></div>
               </div>
             )}
           </div>
