@@ -37,6 +37,7 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
   const [domein, setDomein] = useState("");
   const [uitslag, setUitslag] = useState<Partial<Record<Sleutel, number | null>>>({});
   const [onbereikbaar, setOnbereikbaar] = useState(false);
+  const [deels, setDeels] = useState(false);
   const gestart = domein !== "";
   const klaar = gestart && !bezig;
 
@@ -53,24 +54,34 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
     e.preventDefault();
     const d = url.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
     if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) { setFout("Typ uw webadres, bijvoorbeeld uwbedrijf.nl"); return; }
-    setFout(""); setDomein(d); setUitslag({}); setOnbereikbaar(false); setBezig(true);
+    setFout(""); setDomein(d); setUitslag({}); setOnbereikbaar(false); setDeels(false); setBezig(true);
     const zet = (x: Uitslag[]) => setUitslag((u) => ({ ...u, ...Object.fromEntries(x.map((i) => [i.sleutel, i.score])) }));
 
     const avgVraag = vraag("/api/avg-check", { domain: d });
     const aiVraag = vraag("/api/ai-vindbaarheid-check", { domain: d });
+    const veiligVraag = vraag("/api/beveiligingscheck", { domein: d });
     const taken = [
       avgVraag.then((r) => zet([{ sleutel: "avg", score: r?.score ?? null }])),
       aiVraag.then((r) => zet([{ sleutel: "ai", score: r?.score ?? null }])),
-      vraag("/api/beveiligingscheck", { domein: d }).then((r) => zet([{ sleutel: "veilig", score: r?.score ?? null }])),
+      veiligVraag.then((r) => zet([{ sleutel: "veilig", score: r?.score ?? null }])),
       vraag("/api/pagespeed-check", { domain: d }).then((r) => zet([{ sleutel: "snel", score: r?.mobile?.score ?? null }, { sleutel: "seo", score: r?.mobile?.seo ?? null }])),
       Promise.all([avgVraag, aiVraag]).then(([a, i]) => {
         const ai = (id: string) => i?.checks?.find((c: { id: string; ok: boolean }) => c.id === id)?.ok;
-        if (ai("homepage-reachability") === false) setOnbereikbaar(true);
         const punten = [ai("homepage-reachability"), ai("schema-org"), a?.checks?.sitemap?.ok, a?.checks?.httpsRedirect?.ok].filter((x) => typeof x === "boolean");
         zet([{ sleutel: "vindbaar", score: punten.length ? Math.round((punten.filter(Boolean).length / punten.length) * 100) : null }]);
       }),
     ];
     await Promise.all(taken);
+
+    /* Kon onze robot de homepage niet lezen, dan zeggen privacy, AI en vindbaarheid niets: liever niets tonen dan iets onwaars. */
+    const [avg, ai, veilig] = await Promise.all([avgVraag, aiVraag, veiligVraag]);
+    const nietGelezen = ai?.checks?.find((c: { id: string; ok: boolean }) => c.id === "homepage-reachability")?.ok === false || avg?.checks?.ssl?.ok === false;
+    if (nietGelezen) {
+      if (typeof veilig?.score === "number") {
+        setDeels(true);
+        zet([{ sleutel: "avg", score: null }, { sleutel: "ai", score: null }, { sleutel: "vindbaar", score: null }]);
+      } else setOnbereikbaar(true);
+    }
     setBezig(false);
   }
 
@@ -142,7 +153,9 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
               })}
             </ul>}
 
-            {klaar && !gelukt && <p className="font-lato mt-6 text-lg font-bold text-[#0b1220]">Wij konden {domein} niet vinden. Klopt het adres precies? Let op streepjes en punten, bijvoorbeeld mijn-bedrijf.nl.</p>}
+            {klaar && !gelukt && <p className="font-lato mt-6 text-lg font-bold text-[#0b1220]">Wij konden {domein} nu niet controleren. Klopt het adres precies (ook streepjes en punten)? Probeer het anders later nog eens.</p>}
+
+            {klaar && gelukt && deels && <p className="font-lato mt-4 text-slate-700">Een paar onderdelen konden wij niet meten: onze robot kon uw homepage niet lezen. Dat zoeken wij graag voor u uit.</p>}
 
             {klaar && gelukt && (
               <div className="mt-6 grid gap-6 rounded-3xl bg-[#0b1220] p-6 text-white md:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
