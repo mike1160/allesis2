@@ -141,6 +141,34 @@ export default function HostingHome() {
         ))}
       />
 
+      {/* Echt gratis: wat we afspreken, in gewone taal */}
+      <section id="echt-gratis" aria-labelledby="gratis-titel" className="scroll-mt-24 px-5 py-10 md:px-10 md:py-14">
+        <div className="mx-auto max-w-4xl">
+          <h2 id="gratis-titel" className="font-sora text-center text-2xl font-extrabold text-[#0b1220] md:text-3xl">
+            Is de website echt gratis? <span className="text-primary">Ja, het bouwen kost € 0.</span>
+          </h2>
+          <p className="font-lato mt-2 text-center text-slate-600">U betaalt wel de hosting. Dit spreken we vooraf af:</p>
+          <dl className="mt-6 grid gap-3 md:grid-cols-2">
+            {[
+              ["Wat betaal ik?", `Alleen de hosting: Zorgeloos €${zorgeloos.prijsTekst} per maand ex btw, minimaal 12 maanden. Geen bouwkosten tot ${GRATIS_MAX_UREN} uur werk. Is er meer nodig, dan hoort u dat vooraf.`],
+              ["Wat als ik opzeg?", "Dat kan na het eerste jaar, daarna elk jaar. De website gaat dan uit en vervalt."],
+              ["Kan ik de website meenemen?", `De eerste ${VERHUIS_BLOKKADE_MAANDEN} maanden niet, omdat wij de bouwkosten dragen.`],
+              ["Van wie is mijn domeinnaam?", "Van u. Altijd."],
+            ].map(([vraag, antwoord]) => (
+              <div key={vraag} className="rounded-2xl border border-slate-200 bg-white p-4">
+                <dt className="font-sora flex items-center gap-2 font-bold text-[#0b1220]">
+                  <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden /> {vraag}
+                </dt>
+                <dd className="font-lato mt-1 text-slate-600">{antwoord}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="font-lato mt-4 text-center text-sm">
+            <Link href="/voorwaarden#gratis-website-bij-hosting" className="font-bold text-primary underline underline-offset-4">Lees alle voorwaarden</Link>
+          </p>
+        </div>
+      </section>
+
       {EXPRESS_ACTIEF && <ExpressTrein />}
 
       {/* Klanten */}
