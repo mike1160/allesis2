@@ -217,12 +217,12 @@ export default function Footer() {
 
               {/* Google reviews link */}
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Allesis%2C+Spaarndamseweg+103%2C+2025+AM+Haarlem"
+                href="https://g.page/r/CX7W-V38xbWnEBM/review"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-lato mt-6 inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 py-3 text-xs font-semibold text-gray-600 transition-colors hover:border-gray-300"
               >
-                <span aria-hidden className="text-amber-400">★</span> Bekijk onze Google reviews
+                <span aria-hidden className="text-amber-400">★</span> Beoordeel ons op Google
               </a>
             </div>
           </div>
