@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Loader2, Sparkles } from "lucide-react";
 import Gordijn, { GORDIJN_TALEN } from "./Gordijn";
+import Vlag from "./Vlag";
 
 type Uitslag = { sleutel: Sleutel; score: number | null };
 type Sleutel = "vindbaar" | "ai" | "seo" | "avg" | "veilig" | "snel";
@@ -109,9 +110,9 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
               <div className="overflow-hidden rounded-3xl"><Gordijn beeld={beeld} /></div>
               <figcaption lang={GORDIJN_TALEN[taal].code} aria-live="polite" className="font-sora mt-3 flex min-h-[56px] items-start justify-center text-balance text-center text-base font-bold text-[#0b1220] lg:text-lg">{GORDIJN_TALEN[taal].tekst[beeld]}</figcaption>
             </div>
-            <div role="group" aria-label="Taal van de tekst" className="flex shrink-0 flex-col gap-1.5">
+            <div role="group" aria-label="Taal van de tekst" className="flex shrink-0 flex-col gap-2 pr-1 pt-1">
               {GORDIJN_TALEN.map((t, i) => (
-                <button key={t.code} type="button" onClick={() => setTaal(i)} aria-pressed={taal === i} aria-label={t.naam} title={t.naam} style={{ backgroundColor: t.kleur }} className={`font-sora flex h-9 w-9 items-center justify-center rounded-full text-xs font-extrabold text-[#0b1220] transition hover:rotate-12 hover:scale-110 ${taal === i ? "scale-110 ring-2 ring-[#0b1220]" : "opacity-75"}`}>{t.knop}</button>
+                <button key={t.code} type="button" onClick={() => setTaal(i)} aria-pressed={taal === i} aria-label={t.naam} title={t.naam} className={`h-9 w-9 overflow-hidden rounded-full p-0 shadow-md transition hover:rotate-12 hover:scale-110 ${taal === i ? "scale-110 ring-[3px] ring-[#ef8030]" : "ring-2 ring-white"}`}><Vlag code={t.code} /></button>
               ))}
             </div>
           </figure>

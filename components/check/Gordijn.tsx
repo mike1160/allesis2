@@ -13,12 +13,12 @@ export const GORDIJN_TEKST = [
 
 /** Dezelfde vier zinnen in de talen van de keuzeknopjes onder het filmpje. */
 export const GORDIJN_TALEN = [
-  { code: "nl", knop: "NL", naam: "Nederlands", kleur: "#ffb26b", tekst: GORDIJN_TEKST },
-  { code: "en", knop: "EN", naam: "English", kleur: "#8fd0f0", tekst: ["Phew… everything changes so fast.", "Shall I see how my website is doing?", "Hey, not bad. Someone is helping me.", "Switched to Allesis. Nice and calm."] },
-  { code: "de", knop: "DE", naam: "Deutsch", kleur: "#ffd95a", tekst: ["Ohje… alles ändert sich so schnell.", "Soll ich mal schauen, wie meine Website dasteht?", "Hey, halb so wild. Jemand hilft mir.", "Zu Allesis gewechselt. Schön entspannt."] },
-  { code: "th", knop: "TH", naam: "ไทย", kleur: "#f7a8c4", tekst: ["โอ๊ย… ทุกอย่างเปลี่ยนเร็วจัง", "ลองดูหน่อยไหมว่าเว็บไซต์ของเราเป็นยังไง", "เฮ้ ไม่แย่นี่ มีคนช่วยเราแล้ว", "ย้ายมาอยู่กับ Allesis แล้ว สบายใจจัง"] },
-  { code: "es", knop: "ES", naam: "Español", kleur: "#a8e0a0", tekst: ["Uf… todo cambia muy rápido.", "¿Miramos cómo está mi página web?", "¡Anda, no está tan mal! Alguien me ayuda.", "Me pasé a Allesis. ¡Qué tranquilidad!"] },
-  { code: "zh", knop: "中", naam: "中文", kleur: "#c7b8ff", tekst: ["哎呀……一切变化得太快了。", "要不要看看我的网站情况如何？", "嘿，还不错。有人帮我了。", "换到 Allesis 了，真省心。"] },
+  { code: "nl", naam: "Nederlands", tekst: GORDIJN_TEKST },
+  { code: "en", naam: "English", tekst: ["Phew… everything changes so fast.", "Shall I see how my website is doing?", "Hey, not bad. Someone is helping me.", "Switched to Allesis. Nice and calm."] },
+  { code: "de", naam: "Deutsch", tekst: ["Ohje… alles ändert sich so schnell.", "Soll ich mal schauen, wie meine Website dasteht?", "Hey, halb so wild. Jemand hilft mir.", "Zu Allesis gewechselt. Schön entspannt."] },
+  { code: "th", naam: "ไทย", tekst: ["โอ๊ย… ทุกอย่างเปลี่ยนเร็วจัง", "ลองดูหน่อยไหมว่าเว็บไซต์ของเราเป็นยังไง", "เฮ้ ไม่แย่นี่ มีคนช่วยเราแล้ว", "ย้ายมาอยู่กับ Allesis แล้ว สบายใจจัง"] },
+  { code: "es", naam: "Español", tekst: ["Uf… todo cambia muy rápido.", "¿Miramos cómo está mi página web?", "¡Anda, no está tan mal! Alguien me ayuda.", "Me pasé a Allesis. ¡Qué tranquilidad!"] },
+  { code: "zh", naam: "中文", tekst: ["哎呀……一切变化得太快了。", "要不要看看我的网站情况如何？", "嘿，还不错。有人帮我了。", "换到 Allesis 了，真省心。"] },
 ] as const;
 
 const SCHRIK = [["AI?", 70, 66], ["AVG?", 322, 52], ["Cookies?", 66, 150], ["SEO?", 334, 140], ["2027?", 310, 218]] as const;
