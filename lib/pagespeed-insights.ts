@@ -7,6 +7,7 @@ export type CoreWebVitals = {
 };
 
 export type StrategyResult = {
+  seo?: number;
   score: number;
   vitals: CoreWebVitals;
 };
@@ -29,7 +30,7 @@ type PsiAudit = {
 type PsiResponse = {
   error?: { code?: number; message?: string; errors?: { message?: string }[] };
   lighthouseResult?: {
-    categories?: { performance?: { score?: number | null } };
+    categories?: { performance?: { score?: number | null }; seo?: { score?: number | null } };
     audits?: Record<string, PsiAudit>;
   };
 };
@@ -188,7 +189,9 @@ function parsePsiResponse(data: PsiResponse, resStatus: number): StrategyResult 
   const scoreRaw = data.lighthouseResult?.categories?.performance?.score;
   const audits = data.lighthouseResult?.audits;
 
+  const seoRaw = data.lighthouseResult?.categories?.seo?.score;
   return {
+    seo: seoRaw != null ? Math.round(seoRaw * 100) : undefined,
     score: scoreRaw != null ? Math.round(scoreRaw * 100) : 0,
     vitals: extractVitals(audits),
     audits,
@@ -202,6 +205,7 @@ async function fetchPageSpeed(url: string, strategy: Strategy) {
     strategy,
     category: "PERFORMANCE",
   });
+  params.append("category", "SEO");
   if (apiKey) params.set("key", apiKey);
 
   const res = await fetch(`https://pagespeedonline.googleapis.com/pagespeedonline/v5/runPagespeed?${params}`, {
@@ -223,7 +227,7 @@ export async function analyzePageSpeed(domain: string) {
   ]);
 
   return {
-    mobile: { score: mobileResult.score, vitals: mobileResult.vitals },
+    mobile: { score: mobileResult.score, vitals: mobileResult.vitals, seo: mobileResult.seo },
     desktop: { score: desktopResult.score, vitals: desktopResult.vitals },
     improvements: extractImprovements(mobileResult.audits),
   };

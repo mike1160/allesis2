@@ -22,6 +22,7 @@ import CookieConsent from "@/components/CookieConsent";
 import LiveBalk from "@/components/home/LiveBalk";
 import ExpressTrein from "@/components/home/ExpressTrein";
 import Branches2027 from "@/components/toneel/Branches2027";
+import WebsiteCheck from "@/components/check/WebsiteCheck";
 import Voorbeeldwinkel from "@/components/home/Voorbeeldwinkel";
 import DatalekBlok from "@/components/home/DatalekBlok";
 import { HOME_FAQ } from "@/lib/faq-data";
@@ -215,6 +216,8 @@ export default function HostingHome() {
           </div>
         </div>
       </section>
+
+      <WebsiteCheck />
 
       <Branches2027 />
 

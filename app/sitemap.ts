@@ -96,6 +96,7 @@ function paginas(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/techniek`, changeFrequency: "monthly", priority: 0.75 },
     { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/opzeggen`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${baseUrl}/overstappen`, changeFrequency: "monthly", priority: 0.7 },
 
     // Apps
     { url: `${baseUrl}/vaarapp`, changeFrequency: "monthly", priority: 0.8 },
