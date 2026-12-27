@@ -18,7 +18,7 @@ export type TechGroep = "gebouwd" | "ai" | "standaard";
 export const GROEP_LABEL: Record<TechGroep, string> = {
   gebouwd: "Gebouwd met",
   ai: "Vindbaar in AI",
-  standaard: "Gecertificeerd",
+  standaard: "Waar wij op letten",
 };
 
 export const GROEP_TITEL: Record<TechGroep, string> = {

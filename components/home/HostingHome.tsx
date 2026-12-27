@@ -13,7 +13,6 @@ import {
   MapPin,
   RefreshCw,
   ShieldCheck,
-  X,
 } from "lucide-react";
 import CookieConsent from "@/components/CookieConsent";
 import LiveBalk from "@/components/home/LiveBalk";
@@ -94,12 +93,6 @@ const OOK_VAN_ALLESIS = [
   { titel: "Voorbeeld: dashboard verzekeraar", href: "/voorbeeld/scheepsverzekering" },
   { titel: "Allesis Delen", href: "/delen" },
 ];
-
-const KORT: Record<string, string> = {
-  basis: "Alleen hosting, zonder gratis website.",
-  zorgeloos: "Gratis website. Alles geregeld.",
-  pro: "Gratis website, mail en voorrang bij vragen.",
-};
 
 const GOOGLE_REVIEW_URL = "https://g.page/r/CX7W-V38xbWnEBM/review";
 
@@ -232,55 +225,36 @@ export default function HostingHome() {
       <section id="pakketten" className="scroll-mt-24 px-5 py-12 md:px-10 md:py-16">
         <div className="mx-auto max-w-6xl">
           <Sectiekop
-            label="Hostingpakketten"
-            titel="Kies wat bij u past"
-            tekst={`Per maand, exclusief btw. Minimaal 12 maanden, daarna jaarlijks opzegbaar. Zakelijke mail erbij: ${MAIL_PRIJS_TEKST}.`}
+            label="Hosting"
+            titel="Eén pakket, alles geregeld"
+            tekst={`Exclusief btw. Minimaal 12 maanden, daarna jaarlijks opzegbaar. Zakelijke mail erbij: ${MAIL_PRIJS_TEKST}.`}
           />
-          <div className="mt-6 grid items-start gap-3 lg:grid-cols-3 lg:gap-5">
-            {HOSTING_PAKKETTEN.map((p) => (
-              <div
-                key={p.id}
-                className={`rounded-2xl bg-white p-4 md:p-5 ${
-                  p.aanbevolen ? "order-first border-2 border-[#ef8030] shadow-lg lg:order-none" : "border border-slate-200"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-sora text-lg font-bold text-[#0b1220]">
-                    {p.naam}
-                    {p.aanbevolen && <span className="font-lato ml-2 rounded-full bg-actie px-2 py-0.5 align-middle text-[11px] font-bold">Aanbevolen</span>}
-                  </h3>
-                  <p className="font-sora shrink-0 text-2xl font-extrabold text-[#0b1220]">
-                    €{p.prijsTekst}
-                    <span className="font-lato ml-1 text-sm font-normal text-slate-500">p/m</span>
-                  </p>
-                </div>
-                <p className="font-lato mt-1 text-sm text-slate-600">{KORT[p.id] ?? p.tagline}</p>
-                <Link
-                  href={`/hosting?pakket=${p.id}#hosting-bestellen`}
-                  className={`font-lato mt-3 flex min-h-[44px] items-center justify-center rounded-xl font-bold transition ${
-                    p.aanbevolen ? "bg-actie text-[#0b1220] hover:bg-actie-donker" : "border border-slate-300 text-[#0b1220] hover:bg-[#EFF5FF]"
-                  }`}
-                >
-                  Kies {p.naam}
-                </Link>
-                <details className="mt-2">
-                  <summary className="font-lato cursor-pointer py-1 text-center text-sm font-bold text-primary">Wat zit erbij?</summary>
-                  <ul className="mt-2 space-y-1.5">
-                    {p.kenmerken.map((k) => (
-                      <li key={k.tekst} className={`font-lato flex items-start gap-2 text-sm ${k.inbegrepen ? "text-slate-700" : "text-slate-500"}`}>
-                        {k.inbegrepen ? (
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                        ) : (
-                          <X className="mt-0.5 h-4 w-4 shrink-0 text-slate-300" aria-hidden />
-                        )}
-                        <span>{k.tekst}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              </div>
-            ))}
+          <div className="mt-6 max-w-xl rounded-2xl border-2 border-[#ef8030] bg-white p-5 shadow-lg md:p-7">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="font-sora text-xl font-bold text-[#0b1220]">{zorgeloos.naam}</h3>
+              <p className="font-sora shrink-0 text-3xl font-extrabold text-[#0b1220]">
+                €{zorgeloos.prijsTekst}
+                <span className="font-lato ml-1 text-sm font-normal text-slate-500">p/m</span>
+              </p>
+            </div>
+            <ul className="mt-4 space-y-2">
+              {zorgeloos.kenmerken.map((k) => (
+                <li key={k.tekst} className="font-lato flex items-start gap-2 text-[15px] text-slate-700">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                  <span>{k.tekst}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={`/hosting?pakket=${zorgeloos.id}#hosting-bestellen`}
+              className="font-lato mt-5 flex min-h-[52px] items-center justify-center rounded-xl bg-actie font-bold text-[#0b1220] transition hover:bg-actie-donker"
+            >
+              Kies {zorgeloos.naam}
+            </Link>
           </div>
+          <p className="font-lato mt-4 text-sm">
+            <Link href="/hosting" className="font-bold text-primary underline underline-offset-4">Andere pakketten bekijken</Link>
+          </p>
           <p className="font-lato mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-500">
             <span className="inline-flex items-center gap-2">
               <CreditCard className="h-4 w-4" aria-hidden /> Veilig afrekenen met iDEAL of Bancontact via ING Checkout
