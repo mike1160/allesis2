@@ -101,6 +101,8 @@ const KORT: Record<string, string> = {
   pro: "Gratis website, mail en voorrang bij vragen.",
 };
 
+const GOOGLE_REVIEW_URL = "https://g.page/r/CX7W-V38xbWnEBM/review";
+
 function Sectiekop({ label, titel, tekst }: { label: string; titel: string; tekst?: string }) {
   return (
     <div className="max-w-2xl">
@@ -155,6 +157,23 @@ export default function HostingHome() {
               <CaseKaart key={id} c={CASES[id]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Google-reviews */}
+      <section id="reviews" aria-labelledby="reviews-titel" className="scroll-mt-24 bg-[#FFF7EC] px-5 py-10 md:px-10 md:py-14">
+        <div className="mx-auto max-w-3xl rounded-3xl bg-white p-6 text-center shadow-lg md:p-9">
+          <p aria-hidden className="text-3xl tracking-[0.2em] text-[#fbbc04]">★★★★★</p>
+          <h2 id="reviews-titel" className="font-sora mt-3 text-2xl font-extrabold text-[#0b1220] md:text-3xl">Klant van ons? Vertel het op Google</h2>
+          <p className="font-lato mt-2 text-slate-600">Een paar zinnen is genoeg. Zo helpt u een andere ondernemer kiezen.</p>
+          <a
+            href={GOOGLE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-lato mt-5 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#1a73e8] px-7 font-bold text-white transition hover:brightness-110"
+          >
+            Schrijf een Google-review <ArrowRight className="h-4 w-4" aria-hidden />
+          </a>
         </div>
       </section>
 
