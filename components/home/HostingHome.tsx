@@ -152,8 +152,10 @@ export default function HostingHome() {
             {[
               ["Wat betaal ik?", `Alleen de hosting: Zorgeloos €${zorgeloos.prijsTekst} per maand ex btw, minimaal 12 maanden. Geen bouwkosten tot ${GRATIS_MAX_UREN} uur werk. Is er meer nodig, dan hoort u dat vooraf.`],
               ["Wat als ik opzeg?", "Dat kan na het eerste jaar, daarna elk jaar. De website gaat dan uit en vervalt."],
+              ["Kan ik zelf iets wijzigen?", "Ja. Teksten en foto’s past u zelf aan in uw eigen beheerpagina (CMS). Die is gratis."],
               ["Kan ik de website meenemen?", `De eerste ${VERHUIS_BLOKKADE_MAANDEN} maanden niet, omdat wij de bouwkosten dragen.`],
               ["Van wie is mijn domeinnaam?", "Van u. Altijd."],
+              ["Wat is een CMS?", "Uw eigen inlogpagina achter de website. Aanpassen, opslaan, klaar."],
             ].map(([vraag, antwoord]) => (
               <div key={vraag} className="rounded-2xl border border-slate-200 bg-white p-4">
                 <dt className="font-sora flex items-center gap-2 font-bold text-[#0b1220]">
