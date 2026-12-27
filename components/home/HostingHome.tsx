@@ -95,6 +95,12 @@ const OOK_VAN_ALLESIS = [
   { titel: "Allesis Delen", href: "/delen" },
 ];
 
+const KORT: Record<string, string> = {
+  basis: "Alleen hosting, zonder gratis website.",
+  zorgeloos: "Gratis website. Alles geregeld.",
+  pro: "Gratis website, mail en voorrang bij vragen.",
+};
+
 function Sectiekop({ label, titel, tekst }: { label: string; titel: string; tekst?: string }) {
   return (
     <div className="max-w-2xl">
@@ -174,61 +180,59 @@ export default function HostingHome() {
       </section>
 
       {/* Pakketten */}
-      <section id="pakketten" className="scroll-mt-24 px-6 py-20 md:px-10 md:py-28">
+      <section id="pakketten" className="scroll-mt-24 px-5 py-12 md:px-10 md:py-16">
         <div className="mx-auto max-w-6xl">
           <Sectiekop
             label="Hostingpakketten"
-            titel="Heldere prijzen, geen verrassingen"
-            tekst={`Alle prijzen per maand exclusief btw. Betaal per jaar of per maand (minimaal 12 maanden); daarna jaarlijks opzegbaar. Zakelijke mail los erbij voor ${MAIL_PRIJS_TEKST}.`}
+            titel="Kies wat bij u past"
+            tekst={`Per maand, exclusief btw. Minimaal 12 maanden, daarna jaarlijks opzegbaar. Zakelijke mail erbij: ${MAIL_PRIJS_TEKST}.`}
           />
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="mt-6 grid items-start gap-3 lg:grid-cols-3 lg:gap-5">
             {HOSTING_PAKKETTEN.map((p) => (
               <div
                 key={p.id}
-                className={`relative flex flex-col rounded-2xl bg-white p-7 md:p-8 ${
-                  p.aanbevolen ? "border-2 border-[#0b1220] shadow-[0_24px_60px_-28px_rgba(11,18,32,0.35)]" : "border border-slate-200"
+                className={`rounded-2xl bg-white p-4 md:p-5 ${
+                  p.aanbevolen ? "order-first border-2 border-[#ef8030] shadow-lg lg:order-none" : "border border-slate-200"
                 }`}
               >
-                {p.aanbevolen && (
-                  <span className="font-lato absolute -top-3 left-7 rounded-full bg-actie px-3 py-1 text-xs font-bold text-[#0b1220]">
-                    Aanbevolen · gratis website
-                  </span>
-                )}
-                <h3 className="font-sora text-xl font-bold text-[#0b1220]">{p.naam}</h3>
-                <p className="font-lato mt-1 text-slate-600">{p.tagline}</p>
-                <p className="font-sora mt-6 text-4xl font-bold tracking-tight text-[#0b1220]">
-                  €{p.prijsTekst}
-                  <span className="font-lato ml-1.5 text-base font-normal text-slate-500">p/m</span>
-                </p>
-                <ul className="mt-6 flex-1 space-y-2.5">
-                  {p.kenmerken.map((k) => (
-                    <li
-                      key={k.tekst}
-                      className={`font-lato flex items-start gap-2.5 text-[15px] ${k.inbegrepen ? "text-slate-700" : "text-slate-500"}`}
-                    >
-                      {k.inbegrepen ? (
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                      ) : (
-                        <X className="mt-0.5 h-4 w-4 shrink-0 text-slate-300" aria-hidden />
-                      )}
-                      <span>{k.tekst}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-sora text-lg font-bold text-[#0b1220]">
+                    {p.naam}
+                    {p.aanbevolen && <span className="font-lato ml-2 rounded-full bg-actie px-2 py-0.5 align-middle text-[11px] font-bold">Aanbevolen</span>}
+                  </h3>
+                  <p className="font-sora shrink-0 text-2xl font-extrabold text-[#0b1220]">
+                    €{p.prijsTekst}
+                    <span className="font-lato ml-1 text-sm font-normal text-slate-500">p/m</span>
+                  </p>
+                </div>
+                <p className="font-lato mt-1 text-sm text-slate-600">{KORT[p.id] ?? p.tagline}</p>
                 <Link
                   href={`/hosting?pakket=${p.id}#hosting-bestellen`}
-                  className={`font-lato mt-8 flex min-h-[48px] items-center justify-center rounded-xl font-bold transition ${
-                    p.aanbevolen
-                      ? "bg-actie text-[#0b1220] hover:bg-actie-donker"
-                      : "border border-slate-300 text-[#0b1220] hover:border-slate-400 hover:bg-[#EFF5FF]"
+                  className={`font-lato mt-3 flex min-h-[44px] items-center justify-center rounded-xl font-bold transition ${
+                    p.aanbevolen ? "bg-actie text-[#0b1220] hover:bg-actie-donker" : "border border-slate-300 text-[#0b1220] hover:bg-[#EFF5FF]"
                   }`}
                 >
                   Kies {p.naam}
                 </Link>
+                <details className="mt-2">
+                  <summary className="font-lato cursor-pointer py-1 text-center text-sm font-bold text-primary">Wat zit erbij?</summary>
+                  <ul className="mt-2 space-y-1.5">
+                    {p.kenmerken.map((k) => (
+                      <li key={k.tekst} className={`font-lato flex items-start gap-2 text-sm ${k.inbegrepen ? "text-slate-700" : "text-slate-500"}`}>
+                        {k.inbegrepen ? (
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                        ) : (
+                          <X className="mt-0.5 h-4 w-4 shrink-0 text-slate-300" aria-hidden />
+                        )}
+                        <span>{k.tekst}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               </div>
             ))}
           </div>
-          <p className="font-lato mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-500">
+          <p className="font-lato mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-500">
             <span className="inline-flex items-center gap-2">
               <CreditCard className="h-4 w-4" aria-hidden /> Veilig afrekenen met iDEAL of Bancontact via ING Checkout
             </span>
