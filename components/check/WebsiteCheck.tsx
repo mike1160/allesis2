@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, Loader2, Sparkles } from "lucide-react";
 import Gordijn from "./Gordijn";
 
@@ -40,9 +40,10 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
   const gestart = domein !== "";
   const klaar = gestart && !bezig;
 
-  async function start(e: FormEvent) {
-    e.preventDefault();
-    const d = url.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  async function start(e?: FormEvent, adres = url) {
+    e?.preventDefault();
+    if (bezig) return;
+    const d = adres.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
     if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) { setFout("Typ uw webadres, bijvoorbeeld uwbedrijf.nl"); return; }
     setFout(""); setDomein(d); setUitslag({}); setOnbereikbaar(false); setBezig(true);
     const zet = (x: Uitslag[]) => setUitslag((u) => ({ ...u, ...Object.fromEntries(x.map((i) => [i.sleutel, i.score])) }));
@@ -64,6 +65,20 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
     await Promise.all(taken);
     setBezig(false);
   }
+
+  /* het tweede invulvak (bij de cartoon) start dezelfde check */
+  const startRef = useRef(start);
+  startRef.current = start;
+  useEffect(() => {
+    const opVraag = (e: Event) => {
+      const adres = (e as CustomEvent<string>).detail;
+      setUrl(adres);
+      void startRef.current(undefined, adres);
+      window.setTimeout(() => document.getElementById("check-uitslag")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    };
+    window.addEventListener("allesis-check", opVraag);
+    return () => window.removeEventListener("allesis-check", opVraag);
+  }, []);
 
   const gemeten = VOLGORDE.filter((s) => typeof uitslag[s] === "number");
   const gemiddeld = gemeten.length ? Math.round(gemeten.reduce((t, s) => t + (uitslag[s] as number), 0) / gemeten.length) : 0;
@@ -107,7 +122,7 @@ export default function WebsiteCheck({ titel, bestelHref, bestelTekst, voorwaard
         </div>
 
         {gestart && (
-          <div className="mt-10" aria-live="polite">
+          <div id="check-uitslag" className="mt-10 scroll-mt-24" aria-live="polite">
             {!onbereikbaar && <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {VOLGORDE.map((s) => {
                 const score = uitslag[s];
