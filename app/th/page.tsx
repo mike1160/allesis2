@@ -375,7 +375,7 @@ export default function ThPage() {
   return (
     <main className="min-h-screen bg-white text-zinc-900">
 
-      {EXPRESS_ACTIEF && <div className="pt-[4.25rem]"><ExpressTrein taal={lang} /></div>}
+      {EXPRESS_ACTIEF && <div className="pt-(--kop)"><ExpressTrein taal={lang} /></div>}
 
       {/* HERO — donker met parallax */}
       <section ref={hero} className="relative min-h-screen flex flex-col overflow-hidden">

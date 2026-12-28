@@ -24,6 +24,7 @@ const NAV_LINKS: NavLink[] = [
   { href: "/geboekt", label: "Geboekt" },
   { href: "/vaarapp", label: "VaarApp" },
   { href: "/waiair", label: "WaiAir" },
+  { href: "/artikelen", label: "Artikelen" },
   {
     href: "/th",
     label: "Thailand",
@@ -63,6 +64,7 @@ const QUICK_LINKS: NavLink[] = [
   { href: "/seo", label: "SEO" },
   { href: "/avg", label: "AVG" },
   { href: "/branches", label: "Branches" },
+  { href: "/artikelen", label: "Artikelen" },
   { href: "/avg-check", label: "Gratis checks" },
 ];
 
@@ -451,7 +453,7 @@ export default function MainNav() {
           scrolled ? "bg-white/95 shadow-[0_1px_0_rgba(10,15,30,0.06)] backdrop-blur-md" : "bg-white/90 backdrop-blur-sm"
         }`}
       >
-        <div className="mx-auto grid h-[4.25rem] max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-6 nav:grid-cols-[auto_1fr_auto]">
+        <div className="mx-auto grid h-[4.25rem] max-w-[82rem] grid-cols-[1fr_auto] items-center gap-4 px-6 nav:grid-cols-[auto_1fr_auto]">
           <Link
             href={intl ? `/${taal}` : "/"}
             className="justify-self-start no-underline"
@@ -563,6 +565,25 @@ export default function MainNav() {
             </button>
           </div>
         </div>
+
+        {/* Kleinere schermen: hetzelfde menu als schuifbare rij, altijd in beeld */}
+        <nav className="h-11 overflow-x-auto border-t border-neutral-light nav:hidden" aria-label="Menu">
+          <ul className="flex h-full w-max items-stretch gap-1 px-3">
+            {(intl ? (intlLinks as NavLink[]) : NAV_LINKS).map((link) => (
+              <li key={link.href} className="flex">
+                <Link
+                  href={link.href}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`font-lato inline-flex items-center whitespace-nowrap px-3 text-sm font-semibold no-underline ${
+                    isActive(link.href) ? "text-primary" : "text-neutral-dark"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </header>
 
       {mounted && menuLayer ? createPortal(menuLayer, document.body) : null}

@@ -21,7 +21,7 @@ const STREKEN = [
 
 export default function HuisdierDemo() {
   return (
-    <div className="bg-[#fbf8f3] pt-[4.25rem] text-[#3b2f23]">
+    <div className="bg-[#fbf8f3] pt-(--kop) text-[#3b2f23]">
       <DemoBalk thema="In memoriam voor uw huisdier" themaHref="/particulier/huisdier-in-memoriam" />
 
       <header className="relative overflow-hidden bg-[#3b2f23] px-6 py-24 text-white md:px-10 md:py-32">

@@ -29,7 +29,7 @@ export default function ArtikelenPage() {
   };
 
   return (
-    <div className="bg-slate-50 pt-[4.25rem]">
+    <div className="bg-slate-50 pt-(--kop)">
       <JsonLd data={collectie} />
 
       <section className="relative overflow-hidden bg-[#0b1220] px-6 py-20 text-white md:px-10">

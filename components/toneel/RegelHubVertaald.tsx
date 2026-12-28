@@ -17,7 +17,7 @@ export function hubMetadata(taal: VertaaldeTaal): Metadata {
 export default function RegelHubVertaald({ taal }: { taal: VertaaldeTaal }) {
   const t = REGEL_TEKST[taal], th = taal === "th";
   return (
-    <div lang={taal} className="bg-white pt-[4.25rem]">
+    <div lang={taal} className="bg-white pt-(--kop)">
       <header className="bg-diep px-6 py-14 text-white md:px-10 md:py-20">
         <div className="mx-auto max-w-6xl">
           <h1 className={`font-sora max-w-4xl text-[clamp(2rem,5vw,3.8rem)] font-extrabold tracking-tight text-balance ${th ? "leading-[1.3]" : "leading-[1.05]"}`}>{t.hubH1}</h1>

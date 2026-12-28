@@ -41,7 +41,7 @@
   --color-lime: #FF9A3D;
   --color-orchid: #c2449f;
   --color-ssf-orange: #e85d26;
-  --breakpoint-nav: 75rem;
+  --breakpoint-nav: 80rem;
   --font-sora: var(--ff-sora), "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-lato: var(--ff-lato), "Lato", ui-sans-serif, system-ui, sans-serif;
 }
@@ -646,3 +646,7 @@ body {
   @keyframes intro-schuif { to { transform: translateX(calc(-50% - .75rem)); } }
 }
 @media (prefers-reduced-motion: reduce) { .intro-rij { animation: none; } }
+
+/* Hoogte van de vaste kop: onder 80rem komt er een menurij van 2.75rem bij. */
+:root { --kop: 7rem; }
+@media (min-width: 80rem) { :root { --kop: 4.25rem; } }

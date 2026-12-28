@@ -47,7 +47,7 @@ export default function CybersecurityPage() {
   };
 
   return (
-    <div className="bg-white pt-[4.25rem]">
+    <div className="bg-white pt-(--kop)">
       <JsonLd data={[collectie, buildFaqPageSchema(FAQ)]} />
 
       <section className="relative overflow-hidden bg-[#0b1220] px-6 py-20 text-white md:px-10 md:py-24">

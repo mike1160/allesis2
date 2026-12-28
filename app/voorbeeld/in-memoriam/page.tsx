@@ -32,7 +32,7 @@ const CONDOLEANCES = [
 
 export default function InMemoriamDemo() {
   return (
-    <div className="bg-[#f7f5f2] pt-[4.25rem] text-[#2d2a26]">
+    <div className="bg-[#f7f5f2] pt-(--kop) text-[#2d2a26]">
       <DemoBalk thema="In memoriam-website" themaHref="/particulier/in-memoriam-website" />
 
       <header className="relative overflow-hidden bg-[#1f1d1a] px-6 py-24 text-center text-white md:py-32">

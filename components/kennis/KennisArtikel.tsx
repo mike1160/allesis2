@@ -69,7 +69,7 @@ export default function KennisArtikel({
   };
 
   return (
-    <article className="bg-white pt-[4.25rem]">
+    <article className="bg-white pt-(--kop)">
       <JsonLd data={faq.length ? [artikel, buildFaqPageSchema(faq)] : artikel} />
 
       <header className="border-b border-slate-200 bg-slate-50 px-6 py-16 md:px-10 md:py-20">

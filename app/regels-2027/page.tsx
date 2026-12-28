@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="bg-white pt-[4.25rem]">
+    <div className="bg-white pt-(--kop)">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: TITEL, description: OMSCHRIJVING, url: URL_, hasPart: REGEL_BRANCHES.map((b) => ({ "@type": "Article", headline: b.h1, url: `${URL_}/${b.slug}` })) }} />
       <header className="bg-diep px-6 py-14 text-white md:px-10 md:py-20">
         <div className="mx-auto max-w-6xl">

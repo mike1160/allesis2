@@ -45,7 +45,7 @@ export default async function Page({ params }: Props) {
     buildFaqPageSchema(b.faq),
   ];
   return (
-    <div className="bg-white pt-[4.25rem]">
+    <div className="bg-white pt-(--kop)">
       <JsonLd data={schema} />
       <header className="bg-diep px-6 pb-10 pt-10 text-white md:px-10 md:pb-14 md:pt-16">
         <div className="mx-auto max-w-6xl">

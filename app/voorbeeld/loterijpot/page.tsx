@@ -49,7 +49,7 @@ export default function LoterijpotDemo() {
   const max = Math.max(...MAANDEN.flatMap((m) => [m.inleg, m.winst]));
 
   return (
-    <div className="bg-[#f3f5fb] pt-[4.25rem] text-[#1d2340]">
+    <div className="bg-[#f3f5fb] pt-(--kop) text-[#1d2340]">
       <DemoBalk thema="Loterijpot-pagina" themaHref="/particulier/loterijpot-pagina" />
 
       <header className="relative overflow-hidden bg-[#1d2340] px-6 py-20 text-white md:px-10 md:py-24">

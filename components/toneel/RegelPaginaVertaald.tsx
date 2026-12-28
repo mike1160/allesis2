@@ -33,7 +33,7 @@ export default function RegelPaginaVertaald({ taal, deel }: { taal: VertaaldeTaa
   const url = SITE_URL + regelPad(taal, slug), hub = regelPad(taal), demo = demoLink(taal, slug);
   const KOP = `font-sora text-[clamp(1.8rem,3.8vw,2.8rem)] font-extrabold tracking-tight text-[#0b1220] text-balance ${taal === "th" ? "leading-[1.35]" : "leading-tight"}`;
   return (
-    <div lang={taal} className="bg-white pt-[4.25rem]">
+    <div lang={taal} className="bg-white pt-(--kop)">
       <JsonLd data={[
         { "@context": "https://schema.org", "@type": "Article", headline: v.h1, description: v.description, datePublished: REGELS_BIJGEWERKT, dateModified: REGELS_BIJGEWERKT, inLanguage: taal, mainEntityOfPage: url, image: `${SITE_URL}/branches/demo-${slug}.webp`, author: { "@id": LOCAL_BUSINESS_ID }, publisher: { "@id": LOCAL_BUSINESS_ID }, citation: nl.bronnen.map((x) => x.url) },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Allesis", `${SITE_URL}/${taal}`], [t.kop, SITE_URL + hub], [toneel.naam, url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },

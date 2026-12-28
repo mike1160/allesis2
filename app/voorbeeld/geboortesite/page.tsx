@@ -44,7 +44,7 @@ export default function GeboortesiteDemo() {
   const min = 45;
   const punten = GROEI.map((v, i) => `${(i / (GROEI.length - 1)) * 300},${120 - ((v - min) / (max - min)) * 120}`).join(" ");
   return (
-    <div className="bg-[#f6f1ea] pt-[4.25rem] text-[#293241]">
+    <div className="bg-[#f6f1ea] pt-(--kop) text-[#293241]">
       <DemoBalk thema="Geboortesite" themaHref="/particulier/geboortesite-kind-0-tot-21" />
 
       <header className="relative overflow-hidden bg-[#293241] px-6 py-24 text-center text-white md:py-32">

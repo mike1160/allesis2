@@ -102,7 +102,9 @@ export default function HostingHome() {
   const zorgeloos = HOSTING_PAKKETTEN.find((p) => p.aanbevolen)!;
 
   return (
-    <div className="pt-[4.25rem]">
+    <div className="pt-(--kop)">
+      {/* Weer en nieuws: bovenaan, direct onder het menu */}
+      <LiveBalk />
       <WebsiteCheck
         titel={EXPRESS_ACTIEF ? <>Gratis website. <span className="text-primary">€&nbsp;99 het eerste&nbsp;jaar.</span></> : <>Gratis website. <span className="text-primary">U betaalt alleen de hosting.</span></>}
         bestelHref={EXPRESS_ACTIEF ? "/hosting?pakket=express#hosting-bestellen" : "/hosting?pakket=zorgeloos#hosting-bestellen"}
@@ -457,8 +459,6 @@ export default function HostingHome() {
           </div>
         </div>
       </section>
-      {/* Weer en nieuws: onderaan, zodat bezoekers niet meteen doorklikken naar een andere site */}
-      <LiveBalk />
     </div>
   );
 }

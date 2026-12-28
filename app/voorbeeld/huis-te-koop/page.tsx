@@ -32,7 +32,7 @@ const BUURT = [
 
 export default function HuisTeKoopDemo() {
   return (
-    <div className="bg-[#faf7f2] pt-[4.25rem] text-[#2b2118]">
+    <div className="bg-[#faf7f2] pt-(--kop) text-[#2b2118]">
       <DemoBalk thema="Huis te koop-website" themaHref="/particulier/huis-te-koop-website" />
 
       <header className="relative flex min-h-[70vh] items-end overflow-hidden bg-[#2b2118] px-6 pb-14 text-white md:px-10">

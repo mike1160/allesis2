@@ -44,7 +44,7 @@ export default function IntlHomePage({ taal }: { taal: IntlTaal }) {
   return (
     <div lang={taal}>
       <JsonLd data={[buildFaqPageSchema(t.faq)]} />
-      {EXPRESS_ACTIEF && <div className="pt-[4.25rem]"><ExpressTrein taal={taal} /></div>}
+      {EXPRESS_ACTIEF && <div className="pt-(--kop)"><ExpressTrein taal={taal} /></div>}
       <section className={`relative overflow-hidden bg-diep px-6 pb-20 text-white md:px-10 md:pb-28 ${EXPRESS_ACTIEF ? "pt-20 md:pt-28" : "pt-36 md:pt-48"}`}>
         <FotoAchtergrond foto={FOTOS.haarlem} sterkte="midden" prioriteit />
         <div className="relative mx-auto max-w-6xl">

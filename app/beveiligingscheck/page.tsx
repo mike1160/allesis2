@@ -35,7 +35,7 @@ export default function BeveiligingscheckPage() {
     provider: { "@type": "Organization", name: "Allesis", url: SITE_URL },
   };
   return (
-    <div className="bg-white pt-[4.25rem]">
+    <div className="bg-white pt-(--kop)">
       <JsonLd data={[app, buildFaqPageSchema(FAQ)]} />
       <section className="border-b border-slate-200 bg-slate-50 px-6 py-16 md:px-10 md:py-20">
         <div className="mx-auto max-w-3xl">
