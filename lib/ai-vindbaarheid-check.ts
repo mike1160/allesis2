@@ -157,17 +157,17 @@ export function homepageHasOrganizationSchema(html: string): boolean {
 
 const BOT_WHY: Record<AiBotName, string> = {
   GPTBot:
-    "OpenAI gebruikt GPTBot om sites te indexeren voor ChatGPT-zoekresultaten. Geblokkeerde sites worden minder snel geciteerd.",
+    "OpenAI gebruikt GPTBot om teksten te verzamelen voor het trainen van modellen. Voor vindbaarheid in ChatGPT-zoeken telt OAI-SearchBot.",
   "OAI-SearchBot":
-    "OAI-SearchBot voedt ChatGPT Search. Expliciete Allow in robots.txt verbetert kans op bronvermelding in AI-zoekresultaten.",
+    "OAI-SearchBot zorgt dat sites in de zoekresultaten van ChatGPT kunnen verschijnen. Blokkeert u deze bot, dan toont ChatGPT uw site niet in zoekantwoorden.",
   ClaudeBot:
-    "Anthropic gebruikt ClaudeBot voor Claude-zoekfuncties. Toegang vergroot de kans dat uw content in antwoorden verschijnt.",
+    "Anthropic gebruikt ClaudeBot om teksten te verzamelen voor het trainen van Claude. Zoeken loopt via andere bots, zoals Claude-SearchBot.",
   PerplexityBot:
     "Perplexity crawlt met PerplexityBot voor AI-antwoorden met bronvermelding. Blokkade beperkt zichtbaarheid in Perplexity.",
   "Google-Extended":
-    "Google-Extended bepaalt of content mag worden gebruikt voor Google AI Overviews en Gemini-training. Toegang ondersteunt AI-vindbaarheid.",
+    "Google-Extended bepaalt of Google uw content voor Gemini mag gebruiken. Het heeft geen invloed op Google Zoeken of AI Overviews.",
   "Applebot-Extended":
-    "Applebot-Extended bepaalt of content gebruikt mag worden voor Apple Intelligence / AI-functies naast klassieke Applebot-indexatie.",
+    "Applebot-Extended bepaalt of Apple uw content mag gebruiken om AI-modellen te trainen. Gewone vindbaarheid loopt via Applebot.",
 };
 
 const BOT_ADVICE_BLOCKED =
@@ -202,7 +202,7 @@ export async function analyzeAiVindbaarheid(domain: string): Promise<{ checks: A
     id: "llms-txt",
     ok: hasLlms,
     label: "llms.txt aanwezig",
-    why: "llms.txt geeft AI-systemen een kort, gestructureerd overzicht van uw bedrijf en diensten — vergelijkbaar met een sitemap voor LLM's.",
+    why: "llms.txt is een voorstel voor een kort overzicht van uw bedrijf voor AI-systemen. Het is een extra: Google gebruikt het niet.",
     advice: hasLlms
       ? "llms.txt is gevonden. Houd het bestand kort, feitelijk en up-to-date met links naar belangrijke pagina's."
       : "Publiceer een llms.txt in de root van uw domein (https://uwbedrijf.nl/llms.txt) met bedrijfsinfo, diensten en contact.",

@@ -103,6 +103,14 @@ Bij elk vak geldt: €0 bouwkosten (tot 80 uur) bij hosting Zorgeloos (€20 per
 - [Loterijpot-pagina](https://allesis.nl/particulier/loterijpot-pagina): administratie voor een loterijpot met collega's of vrienden: inleg, trekkingen, winst en verdeling. Geen kansspel; 18+.
 - Alle aanvragen op basis van acceptatie; geen sites met haat, discriminatie of illegale inhoud.
 
+## Artikelen voor ondernemers
+
+- [AI Act: wat moet uw website of chatbot nu regelen?](https://allesis.nl/artikelen/ai-act-website-chatbot): Gebruikt u een chatbot of AI-teksten? Dit geldt nu al, dit is uitgesteld en zo regelt u het in een middag.
+- [AI-automatisering in het mkb: 7 processen die uren kunnen besparen](https://allesis.nl/artikelen/ai-automatisering-mkb): Zeven klussen die zich goed lenen voor automatisering, en zo rekent u uit of het voor u loont.
+- [Wet DBA in 2027: wat betekent het als u zzp'ers inhuurt?](https://allesis.nl/artikelen/wet-dba-2027-zzp-inhuren): Geen verzuimboetes in 2027, wel naheffingen en vergrijpboetes. Zo controleert u uw inhuur.
+- [Meer omzet zonder extra personeel: hoe doet u dat?](https://allesis.nl/artikelen/arbeidsproductiviteit-verhogen-mkb): Vier stappen om handwerk te verminderen, zonder grote investering.
+- [Fossiele auto van de zaak in 2027: wat kost de 12%-heffing?](https://allesis.nl/artikelen/fossiele-auto-van-de-zaak-2027): Vanaf 2027 betaalt de werkgever 12% extra over fossiele auto's van de zaak. Met overgangsregeling en rekenvoorbeeld.
+
 ## Cybersecurity en techniek
 
 - [Cybersecurity bij Allesis](https://allesis.nl/cybersecurity): HTTPS en HSTS, strenge security headers (CSP), 2FA in het klantenpaneel (verplicht voor beheer), klantgegevens in een EU-database (Ierland) met toegangsregels per gebruiker, DDoS-bescherming via Vercel en Cloudflare, SPF/DKIM/DMARC.
