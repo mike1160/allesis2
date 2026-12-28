@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import RenJiTangSpotlight from "@/components/RenJiTangSpotlight";
 import FeatureGrid from "@/components/FeatureGrid";
 import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
-import PremiumCard from "@/components/subpage/PremiumCard";
-import { Reveal } from "@/components/subpage/Reveal";
 import SubpageHero from "@/components/subpage/SubpageHero";
 import { WEBDESIGN_FAQ } from "@/lib/faq-data";
 import { buildFaqPageSchema, buildServiceSchema } from "@/lib/json-ld";
@@ -126,57 +123,7 @@ export default function WebdesignPage() {
         </div>
       </section>
 
-      <Reveal className="bg-neutral-light/50 px-6 py-16 md:px-10 md:py-20">
-        <div className="mx-auto max-w-3xl">
-          <PremiumCard className="relative overflow-hidden !bg-transparent">
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                backgroundImage: "url('/renjitang1.png')",
-                backgroundSize: "cover",
-                backgroundPosition: "top center",
-              }}
-              aria-hidden
-            />
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{ backgroundColor: "rgba(255,255,255,0.65)" }}
-              aria-hidden
-            />
-            <div className="relative z-10">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Sparkles className="h-6 w-6" strokeWidth={1.75} aria-hidden />
-              </div>
-              <p className="font-lato text-xs font-bold uppercase tracking-[0.12em] text-primary">Laatste project</p>
-              <h2 className="font-sora mt-2 text-2xl font-bold text-neutral-dark md:text-[1.65rem]">
-                Ren Ji Tang — acupunctuur &apos;s-Hertogenbosch
-              </h2>
-              <p className="font-lato mt-4 leading-relaxed text-neutral-mid">
-                Allesis.nl heeft <strong className="text-neutral-dark">renjitang.nl</strong> gebouwd: een moderne Next.js-website voor een
-                acupunctuurpraktijk in &apos;s-Hertogenbosch. Met online boekingsmodule, integratie van Google-reviews, uitgebreide
-                behandelingspagina&apos;s en volledige AVG-compliance. Resultaat:{" "}
-                <strong className="text-neutral-dark">5 sterren op Google</strong>, volledig mobielvriendelijk en snel ladend.
-              </p>
-              <Link
-                href="https://www.renjitang.nl"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-lato mt-6 inline-block font-bold text-primary hover:underline"
-              >
-                Bekijk renjitang.nl live →
-              </Link>
-              <div className="mt-8 border-t border-neutral-light pt-8 text-center">
-                <Link
-                  href="/contact"
-                  className="font-lato inline-flex min-h-[48px] items-center justify-center rounded-xl bg-primary px-8 font-bold text-white transition hover:bg-primary-dark"
-                >
-                  Vraag een vrijblijvende offerte aan →
-                </Link>
-              </div>
-            </div>
-          </PremiumCard>
-        </div>
-      </Reveal>
+      <RenJiTangSpotlight />
 
       <FaqSection items={WEBDESIGN_FAQ} id="webdesign-faq" />
     </>

@@ -80,9 +80,9 @@ export const CASES = {
     branche: "Acupunctuur, massage & TCG",
     plaats: "'s-Hertogenbosch",
     url: "https://www.renjitang.nl/",
-    foto: "/klanten/renjitang.webp",
+    foto: "/klanten/renjitang-2027.webp",
     omschrijving:
-      "Volledige praktijkwebsite met online boeken, een eigen pagina per behandeling, tarieven, informatie over zorgverzekering, cadeaubon en diploma's.",
+      "Nieuwe praktijkwebsite met een eigen AI-assistent, online boeken, een pagina per behandeling, tarieven, uitleg over vergoeding in 2027 en een Chinese pagina.",
   },
   carvon: {
     naam: "Carvon",

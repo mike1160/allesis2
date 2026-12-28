@@ -1,3 +1,4 @@
+import RenJiTangSpotlight from "@/components/RenJiTangSpotlight";
 import CaseKaart from "@/components/branche/CaseKaart";
 import { CASES, CASE_VOLGORDE } from "@/lib/klantcases";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
@@ -149,6 +150,8 @@ export default function HostingHome() {
       </section>
 
       {EXPRESS_ACTIEF && <ExpressTrein />}
+
+      <RenJiTangSpotlight />
 
       {/* Klanten */}
       <section className="border-t border-slate-200 bg-white px-6 py-14 md:px-10 md:py-20">

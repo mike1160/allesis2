@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
+import RenJiTangSpotlight from "@/components/RenJiTangSpotlight";
 import PremiumCard from "@/components/subpage/PremiumCard";
 import { Reveal } from "@/components/subpage/Reveal";
 import SubpageHero from "@/components/subpage/SubpageHero";
@@ -12,7 +13,7 @@ import { BLUR_DATA_URL } from "@/lib/image-placeholders";
 export const metadata: Metadata = {
   title: "Recent gemaakte websites — SEO & AI-vindbaar",
   description:
-    "Portfolio: o.a. Ren Ji Tang (Next.js), geoptimaliseerd voor Google en AI-overzichten. Allesis bouwt toekomstbestendige sites voor het MKB.",
+    "Portfolio met als recentste werk Ren Ji Tang: een praktijksite met eigen AI-assistent. Allesis bouwt toekomstbestendige sites voor het MKB.",
   alternates: pageAlternates("/recent-websites"),
   openGraph: {
     images: ["/opengraph-image"],
@@ -22,20 +23,6 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     type: "website",
   },
-};
-
-const featured = {
-  title: "Ren Ji Tang",
-  subtitle: "Acupunctuur & Traditionele Chinese Geneeskunde — 's-Hertogenbosch",
-  url: "https://www.renjitang.nl",
-  tech: ["Next.js", "Tailwind CSS"],
-  features: [
-    "Online boekingsmodule",
-    "Google reviews-integratie",
-    "Behandelingspagina's",
-    "Volledig AVG-compliant",
-  ],
-  resultaat: "5 sterren op Google, volledig mobielvriendelijk, snel ladend",
 };
 
 // Ren Ji Tang staat hierboven al uitgelicht.
@@ -66,6 +53,8 @@ export default function RecentWebsitesPage() {
         imageLayout="cloud"
         compact
       />
+
+      <RenJiTangSpotlight />
 
       <section id="lopend" className="scroll-mt-24 bg-white px-6 pt-12 md:px-10 md:pt-16">
         <div className="mx-auto max-w-6xl">
@@ -102,55 +91,7 @@ export default function RecentWebsitesPage() {
         </div>
       </section>
 
-      <Reveal className="bg-white px-6 py-16 md:px-10 md:py-12">
-        <div className="mx-auto max-w-4xl">
-          <Link href={featured.url} target="_blank" rel="noopener noreferrer" className="group block no-underline">
-            <PremiumCard className="overflow-hidden border-2 !border-[#0B4FD0]/40 !p-0 ring-0 transition group-hover:!border-[#0B4FD0]">
-              <div className="relative flex flex-col items-center justify-center overflow-hidden px-6 py-12 text-center">
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    backgroundImage: "url('/renjitang1.png')",
-                    backgroundSize: "cover",
-                    backgroundPosition: "top center",
-                  }}
-                  aria-hidden
-                />
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{ backgroundColor: "rgba(11,79,208, 0.75)" }}
-                  aria-hidden
-                />
-                <div className="relative z-10">
-                  <span className="font-lato text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">Uitgelicht project</span>
-                  <h2 className="font-sora mt-3 text-3xl font-extrabold text-white md:text-4xl">{featured.title}</h2>
-                  <p className="font-lato mt-2 max-w-md text-sm text-white/80">{featured.subtitle}</p>
-                </div>
-              </div>
-              <div className="p-8">
-                <p className="font-lato text-sm leading-relaxed text-neutral-mid">
-                  Volledige Next.js-website voor de acupunctuurpraktijk in &apos;s-Hertogenbosch — gebouwd door allesis.nl. Tech stack:{" "}
-                  <strong className="text-neutral-dark">{featured.tech.join(" · ")}</strong>.
-                </p>
-                <ul className="font-lato mt-5 space-y-2 text-sm text-neutral-mid">
-                  {featured.features.map((f) => (
-                    <li key={f} className="flex gap-2">
-                      <span className="font-bold" style={{ color: "#0B4FD0" }} aria-hidden>
-                        ✓
-                      </span>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <p className="font-lato mt-4 text-sm font-semibold text-neutral-dark">Resultaat: {featured.resultaat}.</p>
-                <span className="font-lato mt-6 inline-flex items-center gap-2 text-sm font-bold group-hover:underline" style={{ color: "#0B4FD0" }}>
-                  Bezoek renjitang.nl <ExternalLink className="h-4 w-4" aria-hidden />
-                </span>
-              </div>
-            </PremiumCard>
-          </Link>
-        </div>
-      </Reveal>
+      
 
       <Reveal className="bg-neutral-light/40 px-6 py-16 md:px-10 md:py-20">
         <div className="mx-auto max-w-4xl">
