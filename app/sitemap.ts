@@ -5,6 +5,7 @@ import { PAD, THAILAND_PAGINAS } from "@/lib/thailand-huisdier";
 import { VAK_SLUGS } from "@/lib/vak-paginas";
 import { DIEREN, THEMAS } from "@/lib/particulier";
 import { ARTIKELEN } from "@/lib/kennis/artikelen";
+import { MKB_ARTIKELEN } from "@/lib/kennis/mkb-artikelen";
 import { regelPad, regelTalen, VOLGORDE } from "@/lib/regel-paden";
 import { VERTAALDE_TALEN } from "@/lib/toneel-teksten";
 import { VRAGEN } from "@/lib/kennis/vragen";
@@ -89,6 +90,9 @@ function paginas(): MetadataRoute.Sitemap {
     // Antwoordpagina's
     { url: `${baseUrl}/vragen`, changeFrequency: "monthly", priority: 0.8 },
     ...VRAGEN.map((v) => ({ url: `${baseUrl}/vragen/${v.slug}`, changeFrequency: "monthly" as const, priority: 0.85 })),
+    // Artikelen voor ondernemers
+    { url: `${baseUrl}/artikelen`, changeFrequency: "weekly", priority: 0.85 },
+    ...MKB_ARTIKELEN.map((a) => ({ url: `${baseUrl}/artikelen/${a.slug}`, changeFrequency: "monthly" as const, priority: 0.75 })),
     // Cybersecurity en techniek
     { url: `${baseUrl}/cybersecurity`, changeFrequency: "monthly", priority: 0.85 },
     ...ARTIKELEN.map((a) => ({ url: `${baseUrl}/cybersecurity/${a.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),

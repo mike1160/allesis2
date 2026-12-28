@@ -45,6 +45,7 @@ const dienstLinks: [string, string][] = [
   ["VaarApp", "/vaarapp"],
   ["WaiAir", "/waiair"],
   ["Regels 2027 per branche", "/regels-2027"],
+  ["Artikelen", "/artikelen"],
 ];
 
 const avgLinks: [string, string][] = [

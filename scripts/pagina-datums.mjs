@@ -57,6 +57,7 @@ const VOLGENDE = /^\s*(?:\{ )?slug: "|^\];|^\}/;
 const perSlug = (f, basis) => { for (const s of slugs(f, SLUG)) zet(s ? `${basis}/${s}` : basis, vanBlok(f, `slug: "${s}"`, VOLGENDE)); };
 for (const f of ["lib/vak-paginas.ts", "lib/vak-winkels.ts"]) perSlug(f, "/website-laten-maken");
 perSlug("lib/kennis/artikelen.ts", "/cybersecurity");
+perSlug("lib/kennis/mkb-artikelen.ts", "/artikelen");
 if (existsSync("lib/kennis/vragen.ts")) perSlug("lib/kennis/vragen.ts", "/vragen");
 perSlug("lib/technologie.ts", "/technologie");
 perSlug("lib/thailand-huisdier.ts", "/verhuizen-naar-thailand");
