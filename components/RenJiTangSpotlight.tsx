@@ -12,7 +12,7 @@ const ANTWOORD =
 
 const PUNTEN = ["AI-assistent, beveiligd tegen misbruik", "Online afspraken", "Vergoeding 2027 uitgelegd", "Gebouwd voor Google én AI-zoekers", "中文 pagina"];
 
-/** Typt het voorbeeldgesprek steeds opnieuw. Zonder animatie (voorkeur bezoeker) staat alles er meteen. */
+/** Typt het voorbeeldgesprek één keer uit en laat het daarna staan. Zonder animatie (voorkeur bezoeker) staat alles er meteen. */
 function Gesprek() {
   const [stap, setStap] = useState(VRAAG.length + ANTWOORD.length);
   const vak = useRef<HTMLDivElement>(null);
@@ -22,15 +22,14 @@ function Gesprek() {
     let timer: ReturnType<typeof setInterval> | undefined;
     const kijker = new IntersectionObserver(
       ([e]) => {
-        clearInterval(timer);
         if (!e.isIntersecting) return;
+        kijker.disconnect();
         let n = 0;
         setStap(0);
         timer = setInterval(() => {
           n += 1;
-          // Na het antwoord even blijven staan en dan opnieuw.
-          if (n > VRAAG.length + ANTWOORD.length + 160) n = 0;
           setStap(n);
+          if (n >= VRAAG.length + 20 + ANTWOORD.length) clearInterval(timer);
         }, 35);
       },
       { threshold: 0.4 },
