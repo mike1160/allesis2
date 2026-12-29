@@ -42,6 +42,53 @@ export type Thema = {
 
 export const THEMAS: Thema[] = [
   {
+    slug: "cake-bakken-website",
+    naam: "Cake bakken",
+    kort: "Recepten, bakfilmpjes en foto's op uw eigen site",
+    emoji: "🍰",
+    metaTitel: "Eigen website over cake bakken: recepten, filmpjes en foto's",
+    omschrijving:
+      "Een eigen website voor wie graag cake bakt: recepten, bakfilmpjes, foto's en reacties van proevers. Gratis gemaakt, €9 per maand incl. btw.",
+    intro:
+      "Bakt u graag? Zet uw recepten, filmpjes en mooiste baksels bij elkaar op een eigen website. Familie en vrienden kijken mee, bakken het na en laten weten hoe het smaakte.",
+    foto: { id: "", fotograaf: "", profiel: "", pagina: "", alt: "Twee versgebakken cakes met chocoladedruppels", src: "/cake/twee-cakes.webp" },
+    media: {
+      video: "/cake/cake-bakken.mp4",
+      poster: "/cake/cake-bakken-poster.webp",
+      videoTekst: "Filmpje: de ingrediënten voor de cake staan klaar, met geprakte banaan en gesmolten boter",
+      fotos: [
+        { src: "/cake/twee-cakes.webp", alt: "Twee versgebakken cakes met chocoladedruppels" },
+        { src: "/cake/cakes-op-plank.webp", alt: "Twee cakes in aluminium bakjes op een houten plank" },
+        { src: "/cake/cake-chocoladedruppels.webp", alt: "Goudbruine cake met veel chocoladedruppels in een bakblik" },
+        { src: "/cake/cake-uit-de-oven.webp", alt: "Cake in een bakblik, net uit de oven" },
+        { src: "/cake/cake-van-binnen.webp", alt: "Luchtige binnenkant van een aangesneden cake" },
+      ],
+    },
+    markt: [
+      "Recepten staan op losse briefjes, in appjes en in schriftjes en raken kwijt.",
+      "Receptensites staan vaak vol advertenties.",
+      "Op sociale media zijn oude filmpjes en foto's lastig terug te vinden.",
+    ],
+    anders: [
+      "Een eigen adres voor uw recepten, zonder advertenties.",
+      "Uw eigen foto's en filmpjes, groot in beeld.",
+      "Openbaar voor iedereen, of met een wachtwoord alleen voor familie en vrienden.",
+    ],
+    onderdelen: [
+      { titel: "Recepten", tekst: "Ingrediënten en stappen, overzichtelijk op de telefoon naast de mixer." },
+      { titel: "Bakfilmpjes", tekst: "Laat zien hoe het beslag eruit hoort te zien." },
+      { titel: "Fotogalerij", tekst: "Van het beslag tot de eerste plak." },
+      { titel: "Reacties van proevers", tekst: "Wie nabakt of meeproeft, laat een bericht achter." },
+      { titel: "Tips en variaties", tekst: "Banaan, chocolade of citroen: wat werkt en wat niet." },
+      { titel: "Familierecepten", tekst: "Het recept van oma, met het verhaal erbij." },
+    ],
+    voorbeeld: "/voorbeeld/cake-bakken",
+    faq: [
+      { question: "Kan ik zelf filmpjes en foto's aanleveren?", answer: "Ja. U stuurt ze per mail of WhatsApp en wij plaatsen ze. Eén update per maand is inbegrepen." },
+      { question: "Kan ik via de site cake verkopen?", answer: "Deze themasite is bedoeld om recepten en baksels te delen. Wilt u verkopen, neem dan eerst contact met ons op; daarvoor gelden ook regels voor voedselverkoop." },
+    ],
+  },
+  {
     slug: "huis-te-koop-website",
     naam: "Huis te koop-website",
     kort: "Eigen site voor uw woning, naast Funda",
@@ -320,53 +367,6 @@ export const THEMAS: Thema[] = [
     faq: [
       { question: "Hoe vaak kan ik een verhaal plaatsen?", answer: "Eén update per maand is inbegrepen: u stuurt tekst en foto's en wij plaatsen ze. In één update mogen meerdere verhalen zitten. Wilt u vaker plaatsen, dan spreken we dat vooraf af." },
       { question: "Is het veilig om te laten zien dat ik op reis ben?", answer: "We raden aan de site af te schermen met een wachtwoord of verhalen later te plaatsen, zodat vreemden niet weten dat uw huis leeg staat." },
-    ],
-  },
-  {
-    slug: "cake-bakken-website",
-    naam: "Cake bakken",
-    kort: "Recepten, bakfilmpjes en foto's op uw eigen site",
-    emoji: "🍰",
-    metaTitel: "Eigen website over cake bakken: recepten, filmpjes en foto's",
-    omschrijving:
-      "Een eigen website voor wie graag cake bakt: recepten, bakfilmpjes, foto's en reacties van proevers. Gratis gemaakt, €9 per maand incl. btw.",
-    intro:
-      "Bakt u graag? Zet uw recepten, filmpjes en mooiste baksels bij elkaar op een eigen website. Familie en vrienden kijken mee, bakken het na en laten weten hoe het smaakte.",
-    foto: { id: "", fotograaf: "", profiel: "", pagina: "", alt: "Twee versgebakken cakes met chocoladedruppels", src: "/cake/twee-cakes.webp" },
-    media: {
-      video: "/cake/cake-bakken.mp4",
-      poster: "/cake/cake-bakken-poster.webp",
-      videoTekst: "Filmpje: de ingrediënten voor de cake staan klaar, met geprakte banaan en gesmolten boter",
-      fotos: [
-        { src: "/cake/twee-cakes.webp", alt: "Twee versgebakken cakes met chocoladedruppels" },
-        { src: "/cake/cakes-op-plank.webp", alt: "Twee cakes in aluminium bakjes op een houten plank" },
-        { src: "/cake/cake-chocoladedruppels.webp", alt: "Goudbruine cake met veel chocoladedruppels in een bakblik" },
-        { src: "/cake/cake-uit-de-oven.webp", alt: "Cake in een bakblik, net uit de oven" },
-        { src: "/cake/cake-van-binnen.webp", alt: "Luchtige binnenkant van een aangesneden cake" },
-      ],
-    },
-    markt: [
-      "Recepten staan op losse briefjes, in appjes en in schriftjes en raken kwijt.",
-      "Receptensites staan vaak vol advertenties.",
-      "Op sociale media zijn oude filmpjes en foto's lastig terug te vinden.",
-    ],
-    anders: [
-      "Een eigen adres voor uw recepten, zonder advertenties.",
-      "Uw eigen foto's en filmpjes, groot in beeld.",
-      "Openbaar voor iedereen, of met een wachtwoord alleen voor familie en vrienden.",
-    ],
-    onderdelen: [
-      { titel: "Recepten", tekst: "Ingrediënten en stappen, overzichtelijk op de telefoon naast de mixer." },
-      { titel: "Bakfilmpjes", tekst: "Laat zien hoe het beslag eruit hoort te zien." },
-      { titel: "Fotogalerij", tekst: "Van het beslag tot de eerste plak." },
-      { titel: "Reacties van proevers", tekst: "Wie nabakt of meeproeft, laat een bericht achter." },
-      { titel: "Tips en variaties", tekst: "Banaan, chocolade of citroen: wat werkt en wat niet." },
-      { titel: "Familierecepten", tekst: "Het recept van oma, met het verhaal erbij." },
-    ],
-    voorbeeld: "#proef",
-    faq: [
-      { question: "Kan ik zelf filmpjes en foto's aanleveren?", answer: "Ja. U stuurt ze per mail of WhatsApp en wij plaatsen ze. Eén update per maand is inbegrepen." },
-      { question: "Kan ik via de site cake verkopen?", answer: "Deze themasite is bedoeld om recepten en baksels te delen. Wilt u verkopen, neem dan eerst contact met ons op; daarvoor gelden ook regels voor voedselverkoop." },
     ],
   },
 ];

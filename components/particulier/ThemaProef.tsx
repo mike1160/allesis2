@@ -24,7 +24,7 @@ const adres = (n: string) => `${n.toLowerCase().normalize("NFD").replace(/[^a-z0
 
 /** Typ een naam en zie meteen uw eigen site. Met `vast` staat het thema al vast. */
 export default function ThemaProef({ vast }: { vast?: string }) {
-  const [slug, setSlug] = useState(vast ?? "bruiloft-website");
+  const [slug, setSlug] = useState(vast ?? "cake-bakken-website");
   const [namen, setNamen] = useState<Record<string, string>>({});
   const doek = useRef<HTMLCanvasElement>(null);
   const deeltjes = useRef<{ x: number; y: number; vx: number; vy: number; r: number; k: string; d: number }[]>([]);

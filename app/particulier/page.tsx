@@ -32,7 +32,19 @@ export default function ParticulierPage() {
     <div className="bg-white">
       <JsonLd data={[buildParticulierServiceSchema(), buildFaqPageSchema(FAQ)]} />
 
-      <section className="relative overflow-hidden bg-[#0b1220] px-6 pb-20 pt-32 text-white md:px-10 md:pb-24 md:pt-40">
+      <aside className="bg-[#1a0f0a] px-6 pb-8 pt-32 text-[#fff6e9] md:px-10">
+        <Link href="/voorbeeld/cake-bakken" className="group mx-auto flex max-w-6xl flex-wrap items-center gap-5 rounded-3xl border border-[#ffb23e]/40 bg-[#ffb23e]/10 p-4 transition hover:bg-[#ffb23e]/20">
+          {/* eslint-disable-next-line @next/next/no-img-element -- eigen, al verkleinde webp */}
+          <img src="/cake/twee-cakes.webp" alt="" className="h-24 w-32 rounded-2xl object-cover transition group-hover:scale-105" />
+          <span className="min-w-[14rem] flex-1">
+            <span className="font-lato block text-xs font-bold uppercase tracking-[0.16em] text-[#ffc46b]">Nieuw voorbeeld</span>
+            <span className="font-sora mt-1 block text-2xl font-bold">Bak een cake op uw scherm</span>
+          </span>
+          <span className="font-lato inline-flex items-center gap-2 rounded-full bg-[#ffb23e] px-6 py-3 font-bold text-[#1a0f0a]">Probeer het <ArrowRight className="h-4 w-4" aria-hidden /></span>
+        </Link>
+      </aside>
+
+      <section className="relative overflow-hidden bg-[#0b1220] px-6 pb-20 pt-16 text-white md:px-10 md:pb-24 md:pt-20">
         <FotoAchtergrond foto={FOTOS.woonkamer} prioriteit sterkte="midden" />
         <div className="relative mx-auto max-w-6xl">
           <p className="font-lato text-xs font-bold uppercase tracking-[0.16em] text-slate-300">Voor particulieren</p>
