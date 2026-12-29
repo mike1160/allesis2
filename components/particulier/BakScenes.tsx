@@ -84,7 +84,7 @@ export function OvenScene({ oven, aan }: { oven: number; aan: boolean }) {
       <rect x="58" y="24" width="484" height="62" rx="14" fill="url(#bk-staal)" />
       {[110, 160, 440, 490].map((x) => <g key={x}><circle cx={x} cy="55" r="17" fill="#2b2e35" /><path d={`M${x} 55v-14`} stroke="#ffb23e" strokeWidth="4" strokeLinecap="round" /></g>)}
       <rect x="240" y="38" width="120" height="34" rx="6" fill="#0b0d10" />
-      <text x="300" y="62" textAnchor="middle" fill="#ff9d2e" fontSize="21" fontFamily="monospace">170 °C</text>
+      <text x="300" y="62" textAnchor="middle" fill="#ff9d2e" fontSize="21" fontFamily="monospace">165 °C</text>
       <rect x="80" y="104" width="440" height="286" rx="18" fill={aan ? "url(#bk-gloed)" : "#111216"} />
       {aan && <g stroke="#ff7a1a" strokeWidth="7" strokeLinecap="round" className="bk-gloei"><path d="M120 372h360" /><path d="M120 122h360" /></g>}
       <path d="M100 336h400M100 346h400" stroke="#8a8f99" strokeWidth="3" />

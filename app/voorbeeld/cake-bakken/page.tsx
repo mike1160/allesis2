@@ -19,7 +19,7 @@ const FOTOS = [
 export default function CakeDemo() {
   return (
     <div className="bg-[#1a0f0a] pt-(--kop) text-[#fff6e9]">
-      <DemoBalk thema="Cake bakken" themaHref="/particulier/cake-bakken-website" noot="recept en teksten zijn voorbeelden." />
+      <DemoBalk thema="Cake bakken" themaHref="/particulier/cake-bakken-website" noot="zo kan uw eigen site eruitzien." />
 
       <header className="relative overflow-hidden px-6 py-16 md:px-10 md:py-24">
         <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-[#ff9a2e]/25 blur-3xl" />

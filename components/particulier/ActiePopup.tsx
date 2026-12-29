@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, Check, X } from "lucide-react";
 import { PARTICULIER_PAKKET, PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
 import { opActiePagina, PARTICULIER_ACTIE } from "@/lib/particulier-actie";
+import { POPUP, POPUP_TALEN, type PopupTaal } from "@/components/particulier/ActiePopupTeksten";
 
 const SLEUTEL = "particulier-actie-gesloten";
 const OPNIEUW_NA_MS = 24 * 60 * 60 * 1000;
 const FOTOS_CAKE = ["twee-cakes", "cakes-op-plank", "cake-chocoladedruppels", "cake-uit-de-oven", "cake-van-binnen"];
-const VOOR_WIE = ["uw cakes", "uw bruiloft", "uw huisdier", "uw reis", "uw feest", "uw kind"];
 
 /** Blauwe pop-up voor de particuliere actie. Blijft staan tot de bezoeker hem sluit; testen kan met ?actie=1. */
 export default function ActiePopup() {
@@ -18,6 +18,8 @@ export default function ActiePopup() {
   const venster = useRef<HTMLDialogElement>(null);
   const aan = PARTICULIER_ACTIE && opActiePagina(pad);
   const [open, setOpen] = useState(false);
+  const [taal, setTaal] = useState<PopupTaal>("nl");
+  const t_ = POPUP[taal];
   const [tik, setTik] = useState(0);
   const [prijs, setPrijs] = useState(PARTICULIER_PAKKET.prijsTekst);
 
@@ -42,6 +44,8 @@ export default function ActiePopup() {
     let gesloten = 0;
     try { gesloten = Number(localStorage.getItem(SLEUTEL) || 0); } catch {}
     if (!test && Date.now() - gesloten < OPNIEUW_NA_MS) return;
+    const browser = navigator.language?.toLowerCase() ?? "";
+    setTaal(pad === "/en" ? "en" : pad === "/th" || browser.startsWith("th") ? "th" : browser.startsWith("zh") ? "zh" : "nl");
     const d = venster.current;
     const t = window.setTimeout(() => { if (d && !d.open) { d.showModal(); setOpen(true); } }, 1500);
     return () => { window.clearTimeout(t); d?.close(); setOpen(false); };
@@ -54,7 +58,7 @@ export default function ActiePopup() {
   };
 
   return (
-    <dialog ref={venster} onCancel={sluit} onClose={() => setOpen(false)} aria-labelledby="actie-kop" className="actie-popup m-auto w-[min(92vw,28rem)] max-h-[92dvh] overflow-y-auto rounded-3xl border-0 bg-gradient-to-b from-[#0b4fd0] to-[#06195c] p-0 text-white shadow-2xl backdrop:bg-[#06195c]/70 backdrop:backdrop-blur-sm">
+    <dialog ref={venster} onCancel={sluit} onClose={() => setOpen(false)} aria-labelledby="actie-kop" lang={taal} className="actie-popup m-auto w-[min(92vw,28rem)] max-h-[92dvh] overflow-y-auto rounded-3xl border-0 bg-gradient-to-b from-[#0b4fd0] to-[#06195c] p-0 text-white shadow-2xl backdrop:bg-[#06195c]/70 backdrop:backdrop-blur-sm">
       <div className="relative h-52 overflow-hidden">
         {FOTOS_CAKE.map((naam, i) => (
           // eslint-disable-next-line @next/next/no-img-element -- eigen, al verkleinde webp
@@ -63,25 +67,30 @@ export default function ActiePopup() {
         {["🍰", "✨", "🧁", "✨"].map((teken, i) => (
           <span key={i} aria-hidden className="actie-zweef absolute bottom-0 text-2xl" style={{ left: `${12 + i * 24}%`, animationDelay: `${i * 0.9}s` }}>{teken}</span>
         ))}
-        <button type="button" onClick={sluit} aria-label="Sluiten" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0a2a8c] shadow-lg">
+        <button type="button" onClick={sluit} aria-label={t_.sluiten} className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0a2a8c] shadow-lg">
           <X className="h-5 w-5" aria-hidden />
         </button>
       </div>
       <div className="px-7 pb-7 pt-5 text-center">
-        <p className="font-lato inline-block rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#0b4fd0]">Actie voor particulieren</p>
-        <h2 id="actie-kop" className="font-sora mt-3 text-2xl font-bold">Een eigen website, gratis gemaakt</h2>
-        <p className="font-sora mt-1 text-lg text-sky-200">voor <span key={tik} className="actie-woord inline-block font-bold">{VOOR_WIE[tik % VOOR_WIE.length]}</span></p>
+        <p className="font-lato inline-block rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#0b4fd0]">{t_.actie}</p>
+        <div className="mt-3 flex justify-center gap-1.5" role="group" aria-label="Taal / Language">
+          {POPUP_TALEN.map((x) => (
+            <button key={x.code} type="button" lang={x.code} aria-pressed={taal === x.code} onClick={() => setTaal(x.code)} className={`font-lato min-h-[36px] min-w-[44px] rounded-full px-3 text-sm font-bold ${taal === x.code ? "bg-white text-[#0a2a8c]" : "border border-white/50 text-white"}`}>{x.naam}</button>
+          ))}
+        </div>
+        <h2 id="actie-kop" className="font-sora mt-3 text-2xl font-bold">{t_.kop}</h2>
+        <p className="font-sora mt-1 text-lg text-sky-200">{t_.voor} <span key={tik} className="actie-woord inline-block font-bold">{t_.wie[tik % t_.wie.length]}</span></p>
         <p className="font-sora actie-puls mt-3 text-6xl font-extrabold tabular-nums"><span aria-hidden>€{prijs}</span><span className="sr-only">€{PARTICULIER_PAKKET.prijsTekst}</span></p>
-        <p className="font-lato text-blue-100">per maand incl. btw</p>
+        <p className="font-lato text-blue-100">{t_.per}</p>
         <ul className="font-lato mx-auto mt-4 w-fit space-y-1.5 text-left text-[15px]">
-          {["Website én hosting bij Vercel", "Domeinnaam koppelen in overleg", "Eén update per maand inbegrepen"].map((x, i) => (
+          {t_.punten.map((x, i) => (
             <li key={x} style={{ animationDelay: `${0.35 + i * 0.18}s` }} className="actie-regel flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-sky-300" aria-hidden />{x}</li>
           ))}
         </ul>
         <Link href="/particulier#themas" onClick={sluit} className="actie-glans font-lato relative mt-6 flex min-h-[52px] overflow-hidden items-center justify-center gap-2 rounded-full bg-white font-bold text-[#0a2a8c] transition hover:bg-blue-50">
-          Kies uw thema <ArrowRight className="h-4 w-4" aria-hidden />
+          {t_.knop} <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
-        <p className="font-lato mt-3 text-xs text-blue-200">Actieprijs voor 12 maanden, daarna een andere prijs. Domeinnaam en mail niet inbegrepen. Op basis van acceptatie. <Link href="/voorwaarden#particulier" onClick={sluit} className="underline">Voorwaarden</Link></p>
+        <p className="font-lato mt-3 text-xs text-blue-200">{t_.klein} <Link href="/voorwaarden#particulier" onClick={sluit} className="underline">{t_.voorwaarden}</Link></p>
       </div>
     </dialog>
   );

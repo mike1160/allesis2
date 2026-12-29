@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { RECEPTEN, RECEPT_TALEN, reken, type ReceptTaal } from "@/lib/cake-recept";
 import { KomScene, MAX_PLAKKEN, OvenScene, SnijScene } from "@/components/particulier/BakScenes";
 
 const INGREDIENTEN = [
@@ -65,7 +66,7 @@ export function BakZelf() {
         {stap >= 2 && stap < 3 && (
           <div className="mt-10">
             <OvenScene oven={oven} aan={aan} />
-            <p className="font-sora mt-4 text-2xl font-bold text-[#a85410]" role="timer">{Math.round(60 - oven * 0.6)} min</p>
+            <p className="font-sora mt-4 text-2xl font-bold text-[#a85410]" role="timer">{Math.round(35 - oven * 0.35)} min</p>
             {!aan && <button type="button" className={`${KNOP} mt-8`} onClick={() => setAan(true)}>Oven aan</button>}
           </div>
         )}
@@ -84,25 +85,24 @@ export function BakZelf() {
 }
 
 const RIJP = [
-  { naam: "Geel", kleur: "#f7d038", suiker: 200, tekst: "Stevig en niet zo zoet. Doe er wat meer suiker bij." },
-  { naam: "Spikkels", kleur: "#e3b02f", suiker: 175, tekst: "Lekker zoet en goed te prakken." },
-  { naam: "Bruin", kleur: "#9a6423", suiker: 150, tekst: "Ideaal: veel smaak, een smeuïge cake." },
-  { naam: "Bijna zwart", kleur: "#4a2c12", suiker: 125, tekst: "Superzoet. Ruikt en proeft hij nog fris, dan kan hij erin." },
+  { naam: "Geel", kleur: "#f7d038", tekst: "Nog niet rijp genoeg voor dit recept. Wacht een paar dagen." },
+  { naam: "Spikkels", kleur: "#e3b02f", tekst: "Bijna. Nog een dag of twee." },
+  { naam: "Bruin", kleur: "#9a6423", tekst: "Precies goed: dit recept vraagt heel rijpe bananen." },
+  { naam: "Bijna zwart", kleur: "#4a2c12", tekst: "Heel rijp. Ruiken en proeven ze nog fris, dan kunnen ze erin." },
 ];
 
-/** Bananenmeter en recept delen dezelfde rijpheid. */
 export function BananenRecept() {
-  const [i, setI] = useState(2);
   return (
     <>
-      <Bananenklok i={i} setI={setI} />
-      <Recept suiker={RIJP[i].suiker} />
+      <Bananenklok />
+      <Recept />
     </>
   );
 }
 
-/** Hoe rijp zijn uw bananen? Het recept rekent mee. */
-function Bananenklok({ i, setI }: { i: number; setI: (n: number) => void }) {
+/** Zijn uw bananen rijp genoeg? */
+function Bananenklok() {
+  const [i, setI] = useState(2);
   const r = RIJP[i];
   return (
     <section className="px-6 py-20 text-center transition-colors duration-500" style={{ background: `color-mix(in srgb, ${r.kleur} 28%, #1a0f0a)` }}>
@@ -113,17 +113,17 @@ function Bananenklok({ i, setI }: { i: number; setI: (n: number) => void }) {
         {i > 0 && [[60, 70], [95, 82], [125, 78], [80, 66], [150, 66], [110, 72]].slice(0, i * 2).map(([x, y]) => <circle key={x} cx={x} cy={y} r={2 + i} fill="#3b220d" />)}
       </svg>
       <input type="range" min={0} max={3} value={i} onChange={(e) => setI(Number(e.target.value))} aria-label="Rijpheid van de bananen" aria-valuetext={r.naam} className="mt-6 w-full max-w-sm accent-[#ffb23e]" />
-      <p className="font-sora mt-4 text-2xl font-bold">{r.naam}: {r.suiker} g suiker</p>
+      <p className="font-sora mt-4 text-2xl font-bold">{r.naam}</p>
       <p className="font-lato mt-2" aria-live="polite">{r.tekst}</p>
     </section>
   );
 }
 
-const RECEPT: [number, string][] = [[250, "g bloem"], [150, "g suiker (volgens de bananenmeter)"], [150, "g gesmolten roomboter"], [3, "eieren"], [3, "rijpe bananen"], [2, "tl bakpoeder"], [1, "tl vanille"], [100, "g chocoladedruppels"]];
-const STAPPEN = ["Verwarm de oven voor op 170 °C.", "Klop de boter, suiker en eieren los.", "Prak de bananen en roer ze erdoor met de vanille.", "Spatel de bloem en het bakpoeder erdoor, niet te lang.", "Vul het blik en strooi de chocolade erop.", "Bak ongeveer 60 minuten. Komt een prikker er schoon uit, dan is hij klaar."];
+const BAKTIJD = 35 * 60;
 
-/** Voorbeeldrecept dat meerekent, met afvinken en een echte kookwekker. */
-function Recept({ suiker }: { suiker: number }) {
+/** Het eigen recept in vijf talen, met afvinken en een kookwekker. */
+function Recept() {
+  const [taal, setTaal] = useState<ReceptTaal>("nl");
   const [aantal, setAantal] = useState(1);
   const [eind, setEind] = useState<number | null>(null);
   const [nu, setNu] = useState(0);
@@ -132,30 +132,41 @@ function Recept({ suiker }: { suiker: number }) {
     const t = setInterval(() => setNu(Date.now()), 500);
     return () => clearInterval(t);
   }, [eind]);
-  const rest = eind ? Math.max(0, Math.round((eind - nu) / 1000)) : 3600;
+  const rest = eind ? Math.max(0, Math.round((eind - nu) / 1000)) : BAKTIJD;
+  const r = RECEPTEN[taal];
   return (
-    <section className="bg-[#fff6e9] px-6 py-20 text-[#1a0f0a]">
-      <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
-        <div>
-          <h2 className="font-sora text-3xl font-bold">Nu in het echt</h2>
-          <p className="font-lato mt-2 text-sm text-slate-600">Voorbeeldrecept bananencake.</p>
-          <div className="mt-5 flex gap-2" role="group" aria-label="Aantal cakes">
-            {[1, 2, 3].map((n) => (
-              <button key={n} type="button" aria-pressed={aantal === n} onClick={() => setAantal(n)} className={`font-lato min-h-[44px] rounded-full px-5 font-bold ${aantal === n ? "bg-[#1a0f0a] text-white" : "bg-white"}`}>{n} {n === 1 ? "cake" : "cakes"}</button>
-            ))}
-          </div>
-          <ul className="font-lato mt-5 space-y-2">
-            {RECEPT.map(([basis, wat]) => { const h = wat.startsWith("g suiker") ? suiker : basis; return (
-              <li key={wat}><label className="flex cursor-pointer gap-3 has-[:checked]:line-through has-[:checked]:opacity-50"><input type="checkbox" className="accent-[#d9721a]" /><span><strong>{h * aantal}</strong> {wat}</span></label></li>
-            ); })}
-          </ul>
+    <section id="recept" className="scroll-mt-40 bg-[#fff6e9] px-6 py-20 text-[#1a0f0a]">
+      <div className="mx-auto max-w-5xl">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Taal van het recept">
+          {RECEPT_TALEN.map((t) => (
+            <button key={t.code} type="button" lang={t.code} aria-pressed={taal === t.code} onClick={() => setTaal(t.code)} className={`font-lato min-h-[44px] rounded-full px-4 font-bold ${taal === t.code ? "bg-[#d9721a] text-white" : "bg-white"}`}>{t.naam}</button>
+          ))}
         </div>
-        <div>
-          <ol className="font-lato list-decimal space-y-3 pl-5">{STAPPEN.map((s) => <li key={s}>{s}</li>)}</ol>
-          <div className="mt-8 rounded-3xl bg-[#1a0f0a] p-6 text-center text-white">
-            <p className="font-sora text-5xl font-bold tabular-nums" role="timer">{Math.floor(rest / 60)}:{String(rest % 60).padStart(2, "0")}</p>
-            <p className="font-lato mt-2 text-sm text-white/70" aria-live="polite">{rest === 0 ? "Tijd! Prik even in de cake." : "Kookwekker. Laat deze pagina open staan."}</p>
-            <button type="button" className={`${KNOP} mt-4`} onClick={() => { setNu(Date.now()); setEind(eind ? null : Date.now() + 3600_000); }}>{eind ? "Stop" : "Start 60 minuten"}</button>
+        <div lang={taal} className="mt-8 grid gap-10 md:grid-cols-2">
+          <div>
+            <h2 className="font-sora text-3xl font-bold">{r.titel}</h2>
+            <p className="font-lato mt-2 text-slate-600">{r.sub}</p>
+            <div className="mt-5 flex gap-2" role="group" aria-label={r.aantal}>
+              {[1, 2, 3].map((n) => (
+                <button key={n} type="button" aria-pressed={aantal === n} onClick={() => setAantal(n)} className={`font-lato min-h-[44px] rounded-full px-5 font-bold ${aantal === n ? "bg-[#1a0f0a] text-white" : "bg-white"}`}>{n}×</button>
+              ))}
+            </div>
+            <ul className="font-lato mt-5 space-y-2">
+              {r.ingredienten.map((regel) => (
+                <li key={regel}><label className="flex cursor-pointer gap-3 has-[:checked]:line-through has-[:checked]:opacity-50"><input type="checkbox" className="accent-[#d9721a]" /><span>{reken(regel, aantal)}</span></label></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <ol className="font-lato list-decimal space-y-3 pl-5">{r.stappen.map((x) => <li key={x}>{x}</li>)}</ol>
+            <h3 className="font-sora mt-6 text-xl font-bold">{r.bakTitel}</h3>
+            <ul className="font-lato mt-2 list-disc space-y-2 pl-5">{r.bak.map((x) => <li key={x}>{x}</li>)}</ul>
+            <p className="font-sora mt-4 text-lg font-bold text-[#a85410]">{r.slot}</p>
+            <div className="mt-8 rounded-3xl bg-[#1a0f0a] p-6 text-center text-white">
+              <p className="font-sora text-5xl font-bold tabular-nums" role="timer">{Math.floor(rest / 60)}:{String(rest % 60).padStart(2, "0")}</p>
+              <p className="font-lato mt-2 text-sm text-white/70" aria-live="polite" lang="nl">{rest === 0 ? "Tijd! Prik even in de cake." : eind && rest <= 300 ? "Bestrijk nu de bovenkant met boter." : "Kookwekker. Laat deze pagina open staan."}</p>
+              <button type="button" className={`${KNOP} mt-4`} onClick={() => { setNu(Date.now()); setEind(eind ? null : Date.now() + BAKTIJD * 1000); }}>{eind ? "Stop" : "Start 35 minuten"}</button>
+            </div>
           </div>
         </div>
       </div>
