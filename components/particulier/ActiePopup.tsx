@@ -4,13 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Check, X } from "lucide-react";
+import { FOTOS, fotograafUrl, fotoUrl, type Foto } from "@/lib/fotos";
 import { PARTICULIER_PAKKET, PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
 import { opActiePagina, PARTICULIER_ACTIE } from "@/lib/particulier-actie";
 import { POPUP, POPUP_TALEN, type PopupTaal } from "@/components/particulier/ActiePopupTeksten";
 
 const SLEUTEL = "particulier-actie-gesloten";
 const OPNIEUW_NA_MS = 24 * 60 * 60 * 1000;
-const FOTOS_CAKE = ["twee-cakes", "cakes-op-plank", "cake-chocoladedruppels", "cake-uit-de-oven", "cake-van-binnen"];
+// Zelfde volgorde als `wie` in de teksten: cakes, bruiloft, hond, reis, feest, kind.
+const PLAATJES: Foto[] = [
+  { id: "", fotograaf: "", profiel: "", pagina: "", alt: "Zelfgebakken cakes", src: "/cake/twee-cakes.webp" },
+  FOTOS.bruiloft, FOTOS.hond, FOTOS.reis, FOTOS.feest, FOTOS.baby,
+];
 
 /** Blauwe pop-up voor de particuliere actie. Blijft staan tot de bezoeker hem sluit; testen kan met ?actie=1. */
 export default function ActiePopup() {
@@ -60,11 +65,16 @@ export default function ActiePopup() {
   return (
     <dialog ref={venster} onCancel={sluit} onClose={() => setOpen(false)} aria-labelledby="actie-kop" lang={taal} className="actie-popup m-auto w-[min(92vw,28rem)] max-h-[92dvh] overflow-y-auto rounded-3xl border-0 bg-gradient-to-b from-[#0b4fd0] to-[#06195c] p-0 text-white shadow-2xl backdrop:bg-[#06195c]/70 backdrop:backdrop-blur-sm">
       <div className="relative h-52 overflow-hidden">
-        {FOTOS_CAKE.map((naam, i) => (
-          // eslint-disable-next-line @next/next/no-img-element -- eigen, al verkleinde webp
-          <img key={naam} src={`/cake/${naam}.webp`} alt={i === 0 ? "Zelfgebakken cakes" : ""} className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 motion-reduce:transition-none ${i === tik % FOTOS_CAKE.length ? "scale-110 opacity-100" : "scale-100 opacity-0"}`} />
+        {PLAATJES.map((f, i) => (
+          // eslint-disable-next-line @next/next/no-img-element -- eigen webp of Unsplash op maat
+          <img key={f.alt} src={fotoUrl(f, 900)} alt={i === tik % PLAATJES.length ? f.alt : ""} className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 motion-reduce:transition-none ${i === tik % PLAATJES.length ? "scale-110 opacity-100" : "scale-100 opacity-0"}`} />
         ))}
-        {["🍰", "✨", "🧁", "✨"].map((teken, i) => (
+        {PLAATJES[tik % PLAATJES.length].profiel && (
+          <a href={fotograafUrl(PLAATJES[tik % PLAATJES.length])} target="_blank" rel="noopener noreferrer" className="absolute bottom-1.5 right-2 rounded bg-black/55 px-1.5 text-[10px] text-white">
+            {PLAATJES[tik % PLAATJES.length].fotograaf} / Unsplash
+          </a>
+        )}
+        {["✨", "✨", "✨", "✨"].map((teken, i) => (
           <span key={i} aria-hidden className="actie-zweef absolute bottom-0 text-2xl" style={{ left: `${12 + i * 24}%`, animationDelay: `${i * 0.9}s` }}>{teken}</span>
         ))}
         <button type="button" onClick={sluit} aria-label={t_.sluiten} className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0a2a8c] shadow-lg">
