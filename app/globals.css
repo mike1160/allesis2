@@ -667,3 +667,23 @@ body {
   .actie-popup[open], .actie-regel, .actie-woord, .actie-puls, .actie-glans::after { animation: none; }
   .actie-zweef { display: none; }
 }
+
+/* Bakspel */
+.bk-val { animation: bk-val .6s cubic-bezier(.3,1.4,.6,1) both; }
+.bk-gloei { animation: bk-gloei 1.2s ease-in-out infinite alternate; }
+.bk-stoom { opacity: 0; animation: bk-stoom 2.2s ease-out infinite; }
+.bk-mes { animation: bk-mes 1.4s ease-in-out both; }
+.bk-snee { stroke-dasharray: 190; animation: bk-snee 1.3s ease-in both; }
+.bk-kruimel { opacity: 0; animation: bk-kruimel .8s ease-in both; }
+.bk-plak { animation: bk-plak .7s cubic-bezier(.3,1.3,.5,1) both; transform-box: fill-box; transform-origin: bottom left; }
+@keyframes bk-val { from { opacity: 0; transform: translateY(-150px); } to { opacity: 1; transform: none; } }
+@keyframes bk-gloei { from { opacity: .55; } to { opacity: 1; } }
+@keyframes bk-stoom { 0% { opacity: 0; transform: translateY(14px); } 40% { opacity: .65; } 100% { opacity: 0; transform: translateY(-34px); } }
+@keyframes bk-mes { 0% { transform: translate(20px,-250px); } 18% { transform: translate(-16px,-190px); } 34% { transform: translate(18px,-145px); } 50% { transform: translate(-18px,-100px); } 66% { transform: translate(16px,-60px); } 82% { transform: translate(-12px,-22px); } 100% { transform: none; } }
+@keyframes bk-snee { from { stroke-dashoffset: 190; } to { stroke-dashoffset: 0; } }
+@keyframes bk-kruimel { 0% { opacity: 0; transform: none; } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(14px,46px); } }
+@keyframes bk-plak { from { opacity: 0; transform: translate(-110px,-30px) rotate(-22deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .bk-val, .bk-gloei, .bk-mes, .bk-snee, .bk-plak { animation: none; }
+  .bk-stoom, .bk-kruimel { display: none; }
+}

@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { KomScene, MAX_PLAKKEN, OvenScene, SnijScene } from "@/components/particulier/BakScenes";
 
 const INGREDIENTEN = [
   { e: "🧈", n: "boter" }, { e: "🍚", n: "suiker" }, { e: "🥚", n: "eieren" },
   { e: "🍌", n: "banaan" }, { e: "🌾", n: "bloem" }, { e: "🍫", n: "chocola" },
 ];
-const KNOP = "font-lato min-h-[52px] rounded-full bg-[#ffb23e] px-8 font-bold text-[#1a0f0a] transition hover:brightness-110 active:scale-95";
+const KNOP = "font-lato min-h-[52px] rounded-full bg-gradient-to-b from-[#ffc85e] to-[#f2921d] shadow-lg shadow-orange-900/20 px-8 font-bold text-[#1a0f0a] transition hover:brightness-110 active:scale-95";
 
 /** Het spel: vullen, roeren, bakken, aansnijden. */
 export function BakZelf() {
@@ -14,7 +15,8 @@ export function BakZelf() {
   const [roer, setRoer] = useState(0);
   const [oven, setOven] = useState(0);
   const [aan, setAan] = useState(false);
-  const [snede, setSnede] = useState(50);
+  const [plakken, setPlakken] = useState(0);
+  const [snijdt, setSnijdt] = useState(false);
   const stap = erin.length < INGREDIENTEN.length ? 0 : roer < 8 ? 1 : oven < 100 ? 2 : 3;
 
   useEffect(() => {
@@ -23,7 +25,15 @@ export function BakZelf() {
     return () => clearTimeout(t);
   }, [aan, oven]);
 
-  const opnieuw = () => { setErin([]); setRoer(0); setOven(0); setAan(false); setSnede(50); };
+  useEffect(() => {
+    if (!snijdt) return;
+    const rustig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = setTimeout(() => { setSnijdt(false); setPlakken((p) => p + 1); }, rustig ? 50 : 1400);
+    return () => clearTimeout(t);
+  }, [snijdt]);
+
+  const snij = () => { if (!snijdt && plakken < MAX_PLAKKEN) setSnijdt(true); };
+  const opnieuw = () => { setErin([]); setRoer(0); setOven(0); setAan(false); setPlakken(0); setSnijdt(false); };
   const kop = ["1. Alles in de kom", "2. Roeren maar", "3. In de oven", "4. Snijd hem aan"][stap];
 
   return (
@@ -34,20 +44,12 @@ export function BakZelf() {
           {[0, 1, 2, 3].map((i) => <li key={i} className={`h-2 flex-1 rounded-full ${i <= stap ? "bg-[#d9721a]" : "bg-[#1a0f0a]/15"}`} />)}
         </ol>
 
-        {stap < 2 && (
-          <div className="relative mx-auto mt-10 h-64 w-72">
-            <div aria-hidden className="absolute bottom-0 h-44 w-full overflow-hidden rounded-b-[50%] rounded-t-lg border-4 border-[#1a0f0a] bg-white">
-              <div className="absolute bottom-0 w-full transition-all duration-500" style={{ height: `${erin.length * 14}%`, background: roer ? "#e0a84e" : "repeating-linear-gradient(#f7d27a 0 14px,#fbeabc 14px 28px)" }} />
-              <span className="absolute inset-x-0 bottom-8 text-3xl" style={{ transform: `rotate(${roer * 45}deg)` }}>{erin.map((n) => INGREDIENTEN.find((i) => i.n === n)!.e).join("")}</span>
-            </div>
-            <span aria-hidden className="absolute left-1/2 top-0 text-7xl transition-transform duration-300" style={{ transform: `translateX(-50%) rotate(${roer % 2 ? 35 : -35}deg)`, opacity: stap === 1 ? 1 : 0 }}>🥄</span>
-          </div>
-        )}
+        {stap < 2 && <KomScene erin={erin} roer={roer} />}
 
         {stap === 0 && (
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {INGREDIENTEN.map((i) => (
-              <button key={i.n} type="button" disabled={erin.includes(i.n)} onClick={() => setErin((x) => [...x, i.n])} className="font-lato flex h-20 w-20 flex-col items-center justify-center rounded-2xl bg-white text-sm font-bold shadow-md transition hover:-translate-y-1 disabled:opacity-30">
+              <button key={i.n} type="button" disabled={erin.includes(i.n)} onClick={() => setErin((x) => [...x, i.n])} className="font-lato flex h-20 w-20 flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-white to-[#ffe9c2] text-sm font-bold shadow-md transition hover:-translate-y-1 disabled:opacity-30">
                 <span className="text-3xl" aria-hidden>{i.e}</span>{i.n}
               </button>
             ))}
@@ -58,28 +60,17 @@ export function BakZelf() {
 
         {stap >= 2 && stap < 3 && (
           <div className="mt-10">
-            <div className="mx-auto w-80 max-w-full rounded-3xl bg-[#2b2b2f] p-5 shadow-2xl">
-              <div className="relative flex h-52 items-end justify-center overflow-hidden rounded-xl border-4 border-[#555] transition-colors duration-700" style={{ background: aan ? "radial-gradient(circle at 50% 100%,#ff9a2e,#5a2405 75%)" : "#141416" }}>
-                <div aria-hidden className="mb-3 w-56 transition-all duration-150" style={{ height: 30 + oven * 0.9, borderRadius: `${oven * 0.6}px ${oven * 0.6}px 6px 6px`, background: `hsl(${44 - oven * 0.22} 75% ${72 - oven * 0.38}%)` }} />
-                <div aria-hidden className="absolute bottom-0 h-8 w-64 rounded-b-lg bg-[#8a8f99]" />
-              </div>
-              <p className="font-sora mt-3 text-2xl font-bold text-[#ffb23e]" role="timer">170 °C · {Math.round(60 - oven * 0.6)} min</p>
-            </div>
+            <OvenScene oven={oven} aan={aan} />
+            <p className="font-sora mt-4 text-2xl font-bold text-[#a85410]" role="timer">{Math.round(60 - oven * 0.6)} min</p>
             {!aan && <button type="button" className={`${KNOP} mt-8`} onClick={() => setAan(true)}>Oven aan</button>}
           </div>
         )}
 
         {stap === 3 && (
           <div className="mt-10">
-            <p className="font-lato text-lg">Ting! Schuif het mes heen en weer en kijk binnenin.</p>
-            <div className="relative mx-auto mt-6 aspect-square w-full max-w-md overflow-hidden rounded-3xl shadow-2xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/cake/cake-van-binnen.webp" alt="Luchtige binnenkant van de cake" className="absolute inset-0 h-full w-full object-cover" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/cake/cake-chocoladedruppels.webp" alt="De cake van buiten" className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: `inset(0 ${100 - snede}% 0 0)` }} />
-              <div aria-hidden className="absolute inset-y-0 w-1 bg-white shadow-lg" style={{ left: `${snede}%` }} />
-            </div>
-            <input type="range" min={0} max={100} value={snede} onChange={(e) => setSnede(Number(e.target.value))} aria-label="Snijd de cake aan" className="mt-5 w-full max-w-md accent-[#d9721a]" />
+            <p className="font-lato text-lg" aria-live="polite">{plakken === 0 ? "Ting! Pak het mes en snijd een plak." : plakken < MAX_PLAKKEN ? "Mmm, kijk dat kruim. Nog een plak?" : "Drie plakken. Smakelijk eten!"}</p>
+            <SnijScene plakken={plakken} snijdt={snijdt} onSnij={snij} />
+            {plakken < MAX_PLAKKEN && <div><button type="button" className={`${KNOP} mt-4`} onClick={snij} disabled={snijdt}>🔪 Snijd een plak</button></div>}
             <div><button type="button" className={`${KNOP} mt-6`} onClick={opnieuw}>Nog een cake</button></div>
           </div>
         )}
