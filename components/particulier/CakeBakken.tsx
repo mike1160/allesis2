@@ -95,9 +95,19 @@ const RIJP = [
   { naam: "Bijna zwart", kleur: "#4a2c12", suiker: 125, tekst: "Superzoet. Ruikt en proeft hij nog fris, dan kan hij erin." },
 ];
 
-/** Hoe rijp zijn uw bananen? Het recept rekent mee. */
-export function Bananenklok() {
+/** Bananenmeter en recept delen dezelfde rijpheid. */
+export function BananenRecept() {
   const [i, setI] = useState(2);
+  return (
+    <>
+      <Bananenklok i={i} setI={setI} />
+      <Recept suiker={RIJP[i].suiker} />
+    </>
+  );
+}
+
+/** Hoe rijp zijn uw bananen? Het recept rekent mee. */
+function Bananenklok({ i, setI }: { i: number; setI: (n: number) => void }) {
   const r = RIJP[i];
   return (
     <section className="px-6 py-20 text-center transition-colors duration-500" style={{ background: `color-mix(in srgb, ${r.kleur} 28%, #1a0f0a)` }}>
@@ -114,11 +124,11 @@ export function Bananenklok() {
   );
 }
 
-const RECEPT: [number, string][] = [[250, "g bloem"], [175, "g suiker (zie de bananenmeter)"], [150, "g gesmolten roomboter"], [3, "eieren"], [3, "rijpe bananen"], [2, "tl bakpoeder"], [1, "tl vanille"], [100, "g chocoladedruppels"]];
+const RECEPT: [number, string][] = [[250, "g bloem"], [150, "g suiker (volgens de bananenmeter)"], [150, "g gesmolten roomboter"], [3, "eieren"], [3, "rijpe bananen"], [2, "tl bakpoeder"], [1, "tl vanille"], [100, "g chocoladedruppels"]];
 const STAPPEN = ["Verwarm de oven voor op 170 °C.", "Klop de boter, suiker en eieren los.", "Prak de bananen en roer ze erdoor met de vanille.", "Spatel de bloem en het bakpoeder erdoor, niet te lang.", "Vul het blik en strooi de chocolade erop.", "Bak ongeveer 60 minuten. Komt een prikker er schoon uit, dan is hij klaar."];
 
 /** Voorbeeldrecept dat meerekent, met afvinken en een echte kookwekker. */
-export function Recept() {
+function Recept({ suiker }: { suiker: number }) {
   const [aantal, setAantal] = useState(1);
   const [eind, setEind] = useState<number | null>(null);
   const [nu, setNu] = useState(0);
@@ -140,9 +150,9 @@ export function Recept() {
             ))}
           </div>
           <ul className="font-lato mt-5 space-y-2">
-            {RECEPT.map(([h, wat]) => (
+            {RECEPT.map(([basis, wat]) => { const h = wat.startsWith("g suiker") ? suiker : basis; return (
               <li key={wat}><label className="flex cursor-pointer gap-3 has-[:checked]:line-through has-[:checked]:opacity-50"><input type="checkbox" className="accent-[#d9721a]" /><span><strong>{h * aantal}</strong> {wat}</span></label></li>
-            ))}
+            ); })}
           </ul>
         </div>
         <div>

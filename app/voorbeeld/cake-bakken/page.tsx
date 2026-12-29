@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import DemoBalk, { DEMO_METADATA } from "@/components/particulier/DemoBalk";
-import { BakZelf, Bananenklok, Recept } from "@/components/particulier/CakeBakken";
+import { BakZelf, BananenRecept } from "@/components/particulier/CakeBakken";
 
 export const metadata: Metadata = {
   title: "Voorbeeld: cake bakken",
@@ -39,8 +39,7 @@ export default function CakeDemo() {
       </header>
 
       <BakZelf />
-      <Bananenklok />
-      <Recept />
+      <BananenRecept />
 
       <section className="px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl">
