@@ -209,7 +209,7 @@ export default function GratisWebsiteBijHostingPage() {
             Bedragen bij andere aanbieders zijn indicatief en exclusief btw.
           </p>
           <p className="font-lato mt-6 text-center text-neutral-dark">
-            Particulier? Dan kost hosting met een gratis thema-site €{PARTICULIER_PAKKET.prijsTekst} per maand inclusief btw.{" "}
+            Particulier? Dan kost een gratis gemaakte thema-site €{PARTICULIER_PAKKET.prijsTekst} per maand inclusief btw, zonder domeinnaam en hosting.{" "}
             <Link href="/particulier" className="font-semibold text-primary hover:underline">Bekijk de thema-sites →</Link>
           </p>
         </div>

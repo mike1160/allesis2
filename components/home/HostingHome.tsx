@@ -289,13 +289,13 @@ export default function HostingHome() {
               {
                 id: "particulieren",
                 label: "Voor particulieren",
-                kop: "Hosting met gratis thema-site",
+                kop: "Uw eigen thema-site",
                 prijs: "€5,99",
-                btw: "p/m incl. btw, zonder mail",
+                btw: "p/m incl. btw, zonder domein of hosting",
                 foto: FOTOS.woonkamer,
                 punten: [
                   "Huis te koop, geboorte, bruiloft, jubileum, reisblog, in memoriam, huisdier of loterijpot",
-                  "Eigen .nl-domeinnaam en één update per maand inbegrepen",
+                  "Vercel-adres, te koppelen aan uw bestaande domeinnaam",
                   "Desgewenst afgeschermd met wachtwoord",
                 ],
                 cta: "Bekijk thema-sites",

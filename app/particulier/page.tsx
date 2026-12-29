@@ -15,15 +15,15 @@ const PAD = "/particulier";
 const OMSCHRIJVING = PARTICULIER_OMSCHRIJVING;
 
 export const metadata: Metadata = {
-  title: "Hosting met gratis website voor particulieren | €5,99 p/m",
-  keywords: ["gratis website particulier", "geboortesite", "in memoriam website", "huis te koop website", "website huisdier overleden", "loterijpot", "hosting particulier"],
+  title: "Eigen website voor particulieren | €5,99 p/m",
+  keywords: ["gratis website particulier", "geboortesite", "in memoriam website", "huis te koop website", "website huisdier overleden", "loterijpot", "eigen website particulier"],
   description: OMSCHRIJVING,
   alternates: pageAlternates(PAD),
   openGraph: { images: ["/opengraph-image"], title: "Een eigen website voor de momenten die ertoe doen | Allesis", description: OMSCHRIJVING, url: `${SITE_URL}${PAD}`, locale: "nl_NL" },
 };
 
 const FAQ = [
-  { question: "Wat kost een thema-site voor particulieren?", answer: "Het maken is gratis. U betaalt alleen de hosting: €5,99 per maand inclusief btw, met een minimale looptijd van 12 maanden. Een eigen .nl-domeinnaam en één update per maand zijn inbegrepen. E-mail op uw eigen domeinnaam zit er niet bij." },
+  { question: "Wat kost een thema-site voor particulieren?", answer: "Het maken is gratis. U betaalt €5,99 per maand inclusief btw, met een minimale looptijd van 12 maanden. Eén update per maand is inbegrepen. Een domeinnaam, hosting en e-mail zitten er niet bij: uw site staat op een Vercel-adres, dat wij kunnen koppelen aan uw bestaande domeinnaam." },
   { question: "Moet ik zelf iets technisch doen?", answer: "Nee. U stuurt foto's en tekst per mail of WhatsApp, wij zetten alles netjes online." },
   { question: "Kan iedereen mijn site zien?", answer: "Dat bepaalt u. Een huis te koop-site is juist openbaar; een geboortesite of in memoriam-site kunnen we afschermen met een wachtwoord en uit Google houden." },
   { question: "Bouwen jullie elke site?", answer: "Alles gebeurt op basis van acceptatie. Wij kunnen een aanvraag zonder opgave van reden weigeren en bouwen geen sites met haat, discriminatie of illegale inhoud." },
@@ -57,12 +57,12 @@ export default function ParticulierPage() {
           </h1>
           <p className="font-lato mt-6 max-w-2xl text-lg leading-relaxed text-slate-200">
             Een huis dat u verkoopt. Een kind dat opgroeit. Iemand die u mist, mens of dier. Wij maken er gratis een eigen
-            website van, onder een eigen domeinnaam. U betaalt alleen de hosting.
+            website van, op een eigen webadres. U betaalt €5,99 per maand.
           </p>
           <div className="mt-8 flex flex-wrap items-end gap-6">
             <div>
               <p className="font-sora text-5xl font-bold">€5,99</p>
-              <p className="font-lato text-sm text-slate-300">per maand incl. btw, zonder mail, minimaal 1 jaar</p>
+              <p className="font-lato text-sm text-slate-300">per maand incl. btw, zonder domeinnaam, hosting of mail, minimaal 1 jaar</p>
             </div>
             <a href="#themas" className="font-lato inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-bold text-[#0b1220] transition hover:bg-slate-100">
               Kies uw thema <ArrowRight className="h-4 w-4" aria-hidden />
@@ -122,7 +122,7 @@ export default function ParticulierPage() {
           {[
             ["1. Kies een thema", "Bekijk de voorbeelden en kies wat bij u past."],
             ["2. Stuur foto's en tekst", "Per mail of WhatsApp. Wij helpen met de tekst als u dat wilt."],
-            ["3. Online, met eigen domein", "Binnen enkele werkdagen staat uw site live. Daarna één update per maand inbegrepen."],
+            ["3. Online, op uw eigen adres", "Binnen enkele werkdagen staat uw site live. Daarna één update per maand inbegrepen."],
           ].map(([t, x]) => (
             <div key={t}>
               <p className="font-sora text-lg font-bold text-[#0b1220]">{t}</p>

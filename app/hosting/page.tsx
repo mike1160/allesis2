@@ -136,7 +136,7 @@ export default function HostingPage() {
               Voorwaarden
             </Link>
             <br />
-            Particulier? Dan kost hosting met een gratis thema-site €{PARTICULIER_PAKKET.prijsTekst} per maand inclusief btw.{" "}
+            Particulier? Dan kost een gratis gemaakte thema-site €{PARTICULIER_PAKKET.prijsTekst} per maand inclusief btw, zonder domeinnaam en hosting.{" "}
             <Link href="/particulier" className="font-semibold text-primary hover:underline">Bekijk de thema-sites →</Link>
           </p>
         </div>

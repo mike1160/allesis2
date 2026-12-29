@@ -38,7 +38,7 @@ export default function HuisTeKoopDemo() {
       <header className="relative flex min-h-[70vh] items-end overflow-hidden bg-[#2b2118] px-6 pb-14 text-white md:px-10">
         <FotoAchtergrond foto={FOTOS.huis} prioriteit sterkte="midden" />
         <div className="relative mx-auto w-full max-w-6xl">
-          <p className="font-lato text-sm uppercase tracking-[0.3em] text-white/70">voorbeeldstraat12.nl</p>
+          <p className="font-lato text-sm uppercase tracking-[0.3em] text-white/70">voorbeeldstraat12.vercel.app</p>
           <h1 className="mt-3 font-serif text-[clamp(2.6rem,7vw,5.5rem)] leading-none">Voorbeeldstraat 12</h1>
           <p className="font-lato mt-3 flex items-center gap-2 text-lg text-white/85">
             <MapPin className="h-5 w-5" aria-hidden /> Voorbeeldstad · jaren-30 woning met zonnige achtertuin

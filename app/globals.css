@@ -650,3 +650,20 @@ body {
 /* Hoogte van de vaste kop: onder 80rem komt er een menurij van 2.75rem bij. */
 :root { --kop: 7rem; }
 @media (min-width: 80rem) { :root { --kop: 4.25rem; } }
+
+/* Pop-up particuliere actie */
+.actie-popup[open] { animation: actie-in .55s cubic-bezier(.2,1.3,.4,1) both; }
+.actie-regel { animation: actie-regel .45s ease-out both; }
+.actie-woord { animation: actie-regel .4s ease-out both; }
+.actie-puls { animation: actie-puls 2.4s ease-in-out 1s infinite; }
+.actie-zweef { opacity: 0; animation: actie-zweef 3.6s ease-in infinite; }
+.actie-glans::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(47,134,255,.35), transparent); animation: actie-glans 2.6s ease-in-out infinite; }
+@keyframes actie-in { from { opacity: 0; transform: translateY(40px) scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes actie-regel { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes actie-puls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes actie-zweef { 0% { opacity: 0; transform: translateY(20px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-190px) rotate(25deg); } }
+@keyframes actie-glans { 0% { left: -40%; } 60%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) {
+  .actie-popup[open], .actie-regel, .actie-woord, .actie-puls, .actie-glans::after { animation: none; }
+  .actie-zweef { display: none; }
+}

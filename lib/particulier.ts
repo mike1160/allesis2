@@ -2,7 +2,7 @@ import type { FaqItem } from "@/lib/json-ld";
 import { FOTOS, type Foto } from "@/lib/fotos";
 
 /**
- * Thema-sites voor particulieren: gratis ingericht, hosting €5,99 per maand incl. btw (minimaal 12 maanden).
+ * Thema-sites voor particulieren: gratis ingericht, €5,99 per maand incl. btw (minimaal 12 maanden).
  * Eén bron voor de overzichtspagina, themapagina's, sitemap, llms.txt en de popup.
  */
 
@@ -11,10 +11,10 @@ export const PARTICULIER_BESTEL = (thema: string) =>
 
 export const PARTICULIER_KLEINE_LETTERTJES = [
   "Gratis ingericht op basis van het gekozen thema. Extra maatwerk in overleg.",
-  "Hosting €5,99 per maand incl. btw, minimaal 12 maanden. Daarna maandelijks opzegbaar. E-mail op uw eigen domeinnaam is niet inbegrepen.",
-  "Inclusief eigen .nl-domeinnaam zolang de hosting loopt.",
+  "€5,99 per maand incl. btw, minimaal 12 maanden. Daarna maandelijks opzegbaar. E-mail is niet inbegrepen.",
+  "Geen domeinnaam en geen hosting inbegrepen: uw site staat op een Vercel-adres (uwnaam.vercel.app), dat wij kunnen koppelen aan uw bestaande domeinnaam.",
   "Eén update per maand inbegrepen: u stuurt foto's en tekst per mail of WhatsApp, wij plaatsen ze.",
-  "Stopt de hosting, dan gaat de site offline. Op verzoek ontvangt u een kopie van uw teksten en foto's.",
+  "Stopt het abonnement, dan gaat de site offline. Op verzoek ontvangt u een kopie van uw teksten en foto's.",
   "Alles op basis van acceptatie: wij kunnen een aanvraag zonder opgave van reden weigeren. Wij bouwen geen sites met haat, discriminatie of illegale inhoud.",
 ];
 
@@ -95,7 +95,7 @@ export const THEMAS: Thema[] = [
     emoji: "🏡",
     metaTitel: "Eigen website voor uw huis te koop, naast Funda",
     omschrijving:
-      "Een eigen website voor uw woning, met eigen adres (zoals dorpsstraat12.nl), foto's, plattegrond, buurtinformatie en een bezichtigingsformulier. Gratis gemaakt, €5,99 per maand incl. btw.",
+      "Een eigen website voor uw woning, met eigen webadres, foto's, plattegrond, buurtinformatie en een bezichtigingsformulier. Gratis gemaakt, €5,99 per maand incl. btw.",
     intro:
       "Op Funda staat uw huis tussen duizenden andere, in hetzelfde vaste format. Met een eigen website vertelt u het hele verhaal van uw woning, onder een eigen, makkelijk te onthouden adres. Ideaal voor op het te-koopbord, in een advertentie of naast de Funda-link van uw makelaar.",
     foto: FOTOS.huis,
@@ -105,7 +105,7 @@ export const THEMAS: Thema[] = [
       "Losse woningpresentaties van fotografen zijn vaak duur en verdwijnen na de verkoop.",
     ],
     anders: [
-      "Uw eigen domeinnaam, bijvoorbeeld dorpsstraat12.nl, en een QR-code voor op het bord.",
+      "Een eigen webadres (heeft u al een domeinnaam, dan koppelen wij die) en een QR-code voor op het bord.",
       "Ruimte voor het verhaal: wat u zelf mist als u vertrekt, de buren, de zon in de tuin.",
       "Werkt naast uw makelaar: wij linken naar Funda en uw makelaar staat er gewoon op.",
     ],
@@ -132,7 +132,7 @@ export const THEMAS: Thema[] = [
     omschrijving:
       "Een eigen website voor uw kind: vanaf de geboorte elke week, daarna elke maand en elk jaar een update, tot 21 jaar. Afgeschermd voor familie. Gratis gemaakt, €5,99 per maand incl. btw.",
     intro:
-      "Babyapps houden mijlpalen bij, maar ze zijn niet makkelijk te delen en verdwijnen als de app stopt. Wij maken een eigen website voor uw kind die meegroeit: het eerste jaar per week, daarna per maand, en vanaf 2 jaar per jaar. Tot 21 jaar. En op hun 18e of 21e geeft u de site, met eigen domeinnaam, cadeau.",
+      "Babyapps houden mijlpalen bij, maar ze zijn niet makkelijk te delen en verdwijnen als de app stopt. Wij maken een eigen website voor uw kind die meegroeit: het eerste jaar per week, daarna per maand, en vanaf 2 jaar per jaar. Tot 21 jaar. En op hun 18e of 21e geeft u de site cadeau.",
     foto: FOTOS.baby,
     markt: [
       "Babyapps houden mijlpalen bij tot een jaar of zes, maar delen met opa en oma is vaak lastig of kan niet.",
@@ -142,7 +142,7 @@ export const THEMAS: Thema[] = [
     anders: [
       "Een tijdlijn van 0 tot 21 jaar: per week, per maand, per jaar.",
       "Standaard afgeschermd met een wachtwoord en niet vindbaar in Google: alleen familie en vrienden kijken mee.",
-      "Overdraagbaar: op de 18e of 21e verjaardag krijgt uw kind de site en de domeinnaam.",
+      "Overdraagbaar: op de 18e of 21e verjaardag krijgt uw kind de site.",
     ],
     onderdelen: [
       { titel: "Geboortekaartje online", tekst: "Naam, datum, tijd, gewicht en lengte, met foto." },
@@ -175,7 +175,7 @@ export const THEMAS: Thema[] = [
       "Uitvaartinformatie, aanmeldingen en herinneringen staan verspreid over mail, appgroepen en papieren kaarten.",
     ],
     anders: [
-      "Een eigen, rustige plek zonder advertenties, onder een eigen domeinnaam.",
+      "Een eigen, rustige plek zonder advertenties, onder een eigen webadres.",
       "Uitvaartgegevens én een aanmeldlijst, zodat u weet wie er komt.",
       "Een herinneringskalender met verjaardag, sterfdag en andere dagen, in één klik in uw eigen agenda.",
     ],
@@ -191,7 +191,7 @@ export const THEMAS: Thema[] = [
     faq: [
       { question: "Hoe snel staat een in memoriam-website online?", answer: "Meestal binnen één werkdag nadat u de gegevens heeft aangeleverd, zodat de uitvaartinformatie op tijd gedeeld kan worden." },
       { question: "Kunnen berichten in het condoleanceregister worden gecontroleerd?", answer: "Ja. Berichten verschijnen pas nadat u of wij ze hebben goedgekeurd." },
-      { question: "Blijft de site daarna bestaan?", answer: "Zolang de hosting loopt, blijft de site online. Na de eerste 12 maanden betaalt u maandelijks en kunt u maandelijks opzeggen." },
+      { question: "Blijft de site daarna bestaan?", answer: "Zolang uw abonnement loopt, blijft de site online. Na de eerste 12 maanden betaalt u maandelijks en kunt u maandelijks opzeggen." },
     ],
   },
   {
@@ -211,7 +211,7 @@ export const THEMAS: Thema[] = [
       "Fysieke herinneringen (fotocollage, urn) zijn er volop, een eigen digitale plek nauwelijks.",
     ],
     anders: [
-      "Een eigen Nederlandstalige site per dier, met eigen domeinnaam als u dat wilt.",
+      "Een eigen Nederlandstalige site per dier, te koppelen aan uw bestaande domeinnaam als u die heeft.",
       "Voor elk dier: hond, kat, paard, konijn, cavia, hamster, varken, vogel, goudvis.",
       "Herinneringskalender met verjaardag, 'adoptiedag' en sterfdag.",
     ],

@@ -20,7 +20,7 @@ const PROEF: Record<string, { vraag: string; begin: string; kop: (n: string) => 
   "cake-bakken-website": { vraag: "De naam van uw cakesite", begin: "Cake van Sam", kop: (n) => n, onder: "Recepten, filmpjes en foto's, vers uit de oven.", knop: "Bekijk het recept", beweging: "slinger" },
 };
 const KLEUR = ["#ff7a00", "#ffd34d", "#4db6ff", "#ff6f91", "#7ad98b", "#ffffff"];
-const adres = (n: string) => `${n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 32) || "uwnaam"}.nl`;
+const adres = (n: string) => `${n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 32) || "uwnaam"}.vercel.app`;
 
 /** Typ een naam en zie meteen uw eigen site. Met `vast` staat het thema al vast. */
 export default function ThemaProef({ vast }: { vast?: string }) {
@@ -80,7 +80,7 @@ export default function ThemaProef({ vast }: { vast?: string }) {
           <Link href={PARTICULIER_BESTEL(thema.naam)} className="font-lato mt-6 inline-flex min-h-[56px] items-center gap-2 rounded-xl bg-actie px-7 text-lg font-bold text-[#0b1220] transition hover:bg-actie-donker">
             Laat deze site maken <ArrowRight className="h-5 w-5" aria-hidden />
           </Link>
-          <p className="font-lato mt-3 text-base text-slate-700">Gratis gemaakt. Hosting €5,99 per maand incl. btw, zonder mail, minimaal 12 maanden.</p>
+          <p className="font-lato mt-3 text-base text-slate-700">Gratis gemaakt. €5,99 per maand incl. btw, zonder domeinnaam, hosting of mail, minimaal 12 maanden.</p>
         </div>
         <div className="overflow-hidden rounded-2xl bg-[#0b1220] shadow-[0_30px_70px_-28px_rgba(11,18,32,0.7)]">
           <p className="font-lato mx-3 my-3 truncate rounded-lg bg-white/12 px-4 py-2 text-base text-white" aria-live="polite">{adres(toon)}</p>

@@ -96,7 +96,7 @@ export const HOSTING_PAKKETTEN: HostingPakket[] = [
 
 /**
  * Thema-site voor particulieren (geboorte, in memoriam, huis te koop, huisdier, loterij):
- * gratis ingericht, hosting €5,99 per maand incl. btw, zonder mail, minimaal 12 maanden.
+ * gratis ingericht, €5,99 per maand incl. btw, zonder domeinnaam, hosting of mail, minimaal 12 maanden.
  * `prijs` is ex btw zodat de bestaande btw-berekening precies €5,99 incl. oplevert.
  */
 export const PARTICULIER_PRIJS_INCL = 5.99;
@@ -110,11 +110,10 @@ export const PARTICULIER_PAKKET: HostingPakket = {
   particulier: true,
   kenmerken: [
     { tekst: "Thema-site gratis ingericht", inbegrepen: true },
-    { tekst: "Eigen .nl-domeinnaam", inbegrepen: true },
-    { tekst: "SSL-certificaat en dagelijkse back-ups", inbegrepen: true },
+    { tekst: "Eigen Vercel-adres, te koppelen aan uw bestaande domeinnaam", inbegrepen: true },
     { tekst: "Optioneel afgeschermd met wachtwoord", inbegrepen: true },
     { tekst: "Eén update per maand inbegrepen", inbegrepen: true },
-    { tekst: "Geen mailhosting", inbegrepen: false },
+    { tekst: "Geen domeinnaam, hosting of mail", inbegrepen: false },
   ],
 };
 
