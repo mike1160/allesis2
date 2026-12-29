@@ -13,7 +13,7 @@ const PAD = "/particulier";
 const OMSCHRIJVING = PARTICULIER_OMSCHRIJVING;
 
 export const metadata: Metadata = {
-  title: "Hosting met gratis website voor particulieren | €9 p/m",
+  title: "Hosting met gratis website voor particulieren | €5,99 p/m",
   keywords: ["gratis website particulier", "geboortesite", "in memoriam website", "huis te koop website", "website huisdier overleden", "loterijpot", "hosting particulier"],
   description: OMSCHRIJVING,
   alternates: pageAlternates(PAD),
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const FAQ = [
-  { question: "Wat kost een thema-site voor particulieren?", answer: "Het maken is gratis. U betaalt alleen de hosting: €9 per maand inclusief btw, met een minimale looptijd van 12 maanden. Een eigen .nl-domeinnaam en één update per maand zijn inbegrepen. E-mail op uw eigen domeinnaam zit er niet bij." },
+  { question: "Wat kost een thema-site voor particulieren?", answer: "Het maken is gratis. U betaalt alleen de hosting: €5,99 per maand inclusief btw, met een minimale looptijd van 12 maanden. Een eigen .nl-domeinnaam en één update per maand zijn inbegrepen. E-mail op uw eigen domeinnaam zit er niet bij." },
   { question: "Moet ik zelf iets technisch doen?", answer: "Nee. U stuurt foto's en tekst per mail of WhatsApp, wij zetten alles netjes online." },
   { question: "Kan iedereen mijn site zien?", answer: "Dat bepaalt u. Een huis te koop-site is juist openbaar; een geboortesite of in memoriam-site kunnen we afschermen met een wachtwoord en uit Google houden." },
   { question: "Bouwen jullie elke site?", answer: "Alles gebeurt op basis van acceptatie. Wij kunnen een aanvraag zonder opgave van reden weigeren en bouwen geen sites met haat, discriminatie of illegale inhoud." },
@@ -57,7 +57,7 @@ export default function ParticulierPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-end gap-6">
             <div>
-              <p className="font-sora text-5xl font-bold">€9</p>
+              <p className="font-sora text-5xl font-bold">€5,99</p>
               <p className="font-lato text-sm text-slate-300">per maand incl. btw, zonder mail, minimaal 1 jaar</p>
             </div>
             <a href="#themas" className="font-lato inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-bold text-[#0b1220] transition hover:bg-slate-100">

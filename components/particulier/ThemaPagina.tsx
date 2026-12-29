@@ -55,7 +55,7 @@ export default function ThemaPagina({ thema, titel, intro, pad }: { thema: Thema
               {thema.voorbeeld.startsWith("#") ? "Probeer het uit" : "Bekijk de voorbeeldsite"}
             </Link>
           </div>
-          <p className="font-lato mt-4 text-sm text-slate-300">Gratis gemaakt. €9 per maand incl. btw, zonder mail, minimaal 1 jaar.</p>
+          <p className="font-lato mt-4 text-sm text-slate-300">Gratis gemaakt. €5,99 per maand incl. btw, zonder mail, minimaal 1 jaar.</p>
           </div>
           {thema.media && (
             <video
@@ -157,7 +157,7 @@ export default function ThemaPagina({ thema, titel, intro, pad }: { thema: Thema
           </div>
 
           <div className="mt-12 rounded-2xl bg-[#0b1220] p-8 text-white">
-            <p className="font-sora text-2xl font-bold">Gratis gemaakt. €9 per maand incl. btw.</p>
+            <p className="font-sora text-2xl font-bold">Gratis gemaakt. €5,99 per maand incl. btw.</p>
             <p className="font-lato mt-2 text-slate-300">Inclusief eigen .nl-domeinnaam, SSL, back-ups en één update per maand.</p>
             <Link href={PARTICULIER_BESTEL(thema.naam)} className="font-lato mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-bold text-[#0b1220] transition hover:bg-slate-100">
               Bestel met iDEAL <ArrowRight className="h-4 w-4" aria-hidden />

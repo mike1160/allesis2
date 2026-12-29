@@ -7,7 +7,7 @@ import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildFaqPageSchema, buildHostingServiceSchema, buildParticulierServiceSchema, type FaqItem } from "@/lib/json-ld";
 import { VRAGEN } from "@/lib/kennis/vragen";
-import { MAIL_PRIJS_TEKST, PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
+import { MAIL_PRIJS_TEKST, PARTICULIER_PAKKET } from "@/lib/hosting-pakketten";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 const PAD = "/gratis-website-bij-hosting";
@@ -209,7 +209,7 @@ export default function GratisWebsiteBijHostingPage() {
             Bedragen bij andere aanbieders zijn indicatief en exclusief btw.
           </p>
           <p className="font-lato mt-6 text-center text-neutral-dark">
-            Particulier? Dan kost hosting met een gratis thema-site €{PARTICULIER_PRIJS_INCL} per maand inclusief btw.{" "}
+            Particulier? Dan kost hosting met een gratis thema-site €{PARTICULIER_PAKKET.prijsTekst} per maand inclusief btw.{" "}
             <Link href="/particulier" className="font-semibold text-primary hover:underline">Bekijk de thema-sites →</Link>
           </p>
         </div>

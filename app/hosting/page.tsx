@@ -7,7 +7,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/subpage/Reveal";
 import SubpageHero from "@/components/subpage/SubpageHero";
 import { HOSTING_FAQ } from "@/lib/faq-data";
-import { DEFINITIE, HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST, PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
+import { DEFINITIE, HOSTING_PAKKETTEN, MAIL_PRIJS_TEKST, PARTICULIER_PAKKET } from "@/lib/hosting-pakketten";
 import { ingGeconfigureerd } from "@/lib/ing-checkout";
 import { buildFaqPageSchema, buildHostingServiceSchema, buildParticulierServiceSchema } from "@/lib/json-ld";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
@@ -136,7 +136,7 @@ export default function HostingPage() {
               Voorwaarden
             </Link>
             <br />
-            Particulier? Dan kost hosting met een gratis thema-site €{PARTICULIER_PRIJS_INCL} per maand inclusief btw.{" "}
+            Particulier? Dan kost hosting met een gratis thema-site €{PARTICULIER_PAKKET.prijsTekst} per maand inclusief btw.{" "}
             <Link href="/particulier" className="font-semibold text-primary hover:underline">Bekijk de thema-sites →</Link>
           </p>
         </div>

@@ -287,7 +287,7 @@ export default function HostingHome() {
                 id: "particulieren",
                 label: "Voor particulieren",
                 kop: "Hosting met gratis thema-site",
-                prijs: "€9",
+                prijs: "€5,99",
                 btw: "p/m incl. btw, zonder mail",
                 foto: FOTOS.woonkamer,
                 punten: [
