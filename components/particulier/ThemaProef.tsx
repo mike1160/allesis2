@@ -80,7 +80,7 @@ export default function ThemaProef({ vast }: { vast?: string }) {
           <Link href={PARTICULIER_BESTEL(thema.naam)} className="font-lato mt-6 inline-flex min-h-[56px] items-center gap-2 rounded-xl bg-actie px-7 text-lg font-bold text-[#0b1220] transition hover:bg-actie-donker">
             Laat deze site maken <ArrowRight className="h-5 w-5" aria-hidden />
           </Link>
-          <p className="font-lato mt-3 text-base text-slate-700">Gratis gemaakt. €5,99 per maand incl. btw met hosting, actieprijs voor 12 maanden. Zonder domeinnaam of mail.</p>
+          <p className="font-lato mt-3 text-base text-slate-700">Gratis gemaakt. €5,99 per maand incl. btw met hosting, €71,88 in één keer voor 12 maanden. Zonder domeinnaam of mail.</p>
         </div>
         <div className="overflow-hidden rounded-2xl bg-[#0b1220] shadow-[0_30px_70px_-28px_rgba(11,18,32,0.7)]">
           <p className="font-lato mx-3 my-3 truncate rounded-lg bg-white/12 px-4 py-2 text-base text-white" aria-live="polite">{adres(toon)}</p>

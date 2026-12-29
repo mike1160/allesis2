@@ -6,7 +6,7 @@ import Link from "next/link";
 import FormConsentFields from "@/components/forms/FormConsentFields";
 import TurnstileWidget from "@/components/forms/TurnstileWidget";
 import { PRIVACY_CONSENT_ERROR } from "@/lib/form-consent";
-import {
+import { alleenPerJaar,
   HOSTING_FORM_LABELS,
   HOSTING_STANDAARD,
   MAIL_PRIJS_TEKST,
@@ -133,7 +133,7 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
   const gekozen = vindHostingPakket(form.pakket);
   const mailKeuze = gekozen ? mailLos(gekozen) : true;
   /* een actieprijs geldt voor het hele eerste jaar, dus dan valt er geen termijn te kiezen */
-  const alleenJaar = Boolean(gekozen?.eersteJaar);
+  const alleenJaar = Boolean(gekozen && alleenPerJaar(gekozen));
   const termijn: Termijn = alleenJaar ? "jaar" : form.termijn;
   const bedrag = eersteBedrag(form.pakket, form.mail && mailKeuze, termijn);
   const jaarTotaal = eersteBedrag(form.pakket, form.mail && mailKeuze, "jaar");
@@ -228,7 +228,13 @@ export default function HostingOrderForm({ ingActief = false }: { ingActief?: bo
             ✓ Mailhosting zit bij Pro inbegrepen.
           </p>
         ) : null}
-        {alleenJaar && (
+        {gekozen?.id === "particulier" && (
+          <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, lineHeight: 1.6, color: "#334155", margin: 0, background: "#eff5ff", borderRadius: 10, padding: "12px 14px" }}>
+            Actie €5,99 per maand: u betaalt €71,88 incl. btw in één keer voor 12 maanden. Per maand betalen kan niet.{" "}
+            <Link href="/voorwaarden#particulier" style={{ color: "#0B4FD0", fontWeight: 700, textDecoration: "underline" }}>Voorwaarden</Link>
+          </p>
+        )}
+        {gekozen?.eersteJaar && (
           <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, lineHeight: 1.6, color: "#334155", margin: 0, background: "#fff8d6", borderRadius: 10, padding: "12px 14px" }}>
             U betaalt de eerste 12 maanden ineens. Daarna kost de hosting €20 ex btw per maand. Voor de eerste 50 aanmeldingen.{" "}
             <Link href="/voorwaarden#express" style={{ color: "#0B4FD0", fontWeight: 700, textDecoration: "underline" }}>Voorwaarden</Link>

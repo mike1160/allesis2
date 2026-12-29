@@ -13,7 +13,7 @@ export default function ActieBalk({ taal }: { taal?: ThemaTaal }) {
       <span className="min-w-[13rem] flex-1">
         <span className="font-lato inline-block rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#0b4fd0]">{u ? u.actie : "Actie voor particulieren"}</span>
         <span className="font-sora mt-2 block text-3xl font-bold leading-tight md:text-4xl">{u ? `${u.kop} · €${PARTICULIER_PAKKET.prijsTekst}` : `Uw eigen website voor €${PARTICULIER_PAKKET.prijsTekst}`}</span>
-        <span className="font-lato mt-1 block text-blue-100">{u ? u.per : "per maand incl. btw · website én hosting · actieprijs voor 1 jaar"}</span>
+        <span className="font-lato mt-1 block text-blue-100">{u ? u.per : "per maand incl. btw · website én hosting · €71,88 in één keer voor 12 maanden"}</span>
       </span>
       <span className="font-lato inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 font-bold text-[#0a2a8c]">{u ? u.kies : "Kies uw thema"} <ArrowRight className="h-4 w-4" aria-hidden /></span>
     </Link>

@@ -2,16 +2,16 @@ import type { FaqItem } from "@/lib/json-ld";
 import { FOTOS, type Foto } from "@/lib/fotos";
 
 /**
- * Thema-sites voor particulieren: gratis ingericht, €5,99 per maand incl. btw (minimaal 12 maanden).
+ * Thema-sites voor particulieren: gratis ingericht, €5,99 per maand incl. btw, per jaar vooruit betaald.
  * Eén bron voor de overzichtspagina, themapagina's, sitemap, llms.txt en de popup.
  */
 
 export const PARTICULIER_BESTEL = (thema: string) =>
-  `/hosting?pakket=particulier&termijn=maand&thema=${encodeURIComponent(thema)}#hosting-bestellen`;
+  `/hosting?pakket=particulier&termijn=jaar&thema=${encodeURIComponent(thema)}#hosting-bestellen`;
 
 export const PARTICULIER_KLEINE_LETTERTJES = [
   "Gratis ingericht op basis van het gekozen thema. Extra maatwerk in overleg.",
-  "Actie: €5,99 per maand incl. btw voor website en hosting bij Vercel. De actieprijs geldt 12 maanden (minimaal en maximaal 1 jaar); daarna geldt een andere prijs. Na het eerste jaar maandelijks opzegbaar. E-mail is niet inbegrepen.",
+  "Actie: €5,99 per maand incl. btw voor website en hosting bij Vercel, in één keer te betalen: €71,88 voor 12 maanden. Per maand betalen kan niet. De actieprijs geldt 12 maanden (minimaal en maximaal 1 jaar); daarna geldt een andere prijs. Na het eerste jaar jaarlijks opzegbaar. E-mail is niet inbegrepen.",
   "Uw site staat op een Vercel-adres (uwnaam.vercel.app). Een domeinnaam is niet inbegrepen. Domeinnaam koppelen kan in overleg: alleen als u bruikbare inloggegevens aanlevert en het soepel gaat. Is het lastig, dan doen wij het niet, of tegen €65 ex btw (€78,65 incl. btw) per uur.",
   "Eén update per maand inbegrepen: u stuurt foto's en tekst per mail of WhatsApp, wij plaatsen ze.",
   "Stopt het abonnement, dan gaat de site offline. Op verzoek ontvangt u een kopie van uw teksten en foto's.",
@@ -48,7 +48,7 @@ export const THEMAS: Thema[] = [
     emoji: "🍰",
     metaTitel: "Eigen website over cake bakken: recepten, filmpjes en foto's",
     omschrijving:
-      "Een eigen website voor wie graag cake bakt: recepten, bakfilmpjes, foto's en reacties van proevers. Gratis gemaakt, €5,99 per maand incl. btw.",
+      "Een eigen website voor wie graag cake bakt: recepten, bakfilmpjes, foto's en reacties van proevers. Gratis gemaakt, €5,99 per maand incl. btw, per jaar vooruit.",
     intro:
       "Bakt u graag? Zet uw recepten, filmpjes en mooiste baksels bij elkaar op een eigen website. Familie en vrienden kijken mee, bakken het na en laten weten hoe het smaakte.",
     foto: { id: "", fotograaf: "", profiel: "", pagina: "", alt: "Twee versgebakken cakes met chocoladedruppels", src: "/cake/twee-cakes.webp" },
@@ -95,7 +95,7 @@ export const THEMAS: Thema[] = [
     emoji: "🏡",
     metaTitel: "Eigen website voor uw huis te koop, naast Funda",
     omschrijving:
-      "Een eigen website voor uw woning, met eigen webadres, foto's, plattegrond, buurtinformatie en een bezichtigingsformulier. Gratis gemaakt, €5,99 per maand incl. btw.",
+      "Een eigen website voor uw woning, met eigen webadres, foto's, plattegrond, buurtinformatie en een bezichtigingsformulier. Gratis gemaakt, €5,99 per maand incl. btw, per jaar vooruit.",
     intro:
       "Op Funda staat uw huis tussen duizenden andere, in hetzelfde vaste format. Met een eigen website vertelt u het hele verhaal van uw woning, onder een eigen, makkelijk te onthouden adres. Ideaal voor op het te-koopbord, in een advertentie of naast de Funda-link van uw makelaar.",
     foto: FOTOS.huis,
@@ -130,7 +130,7 @@ export const THEMAS: Thema[] = [
     emoji: "👶",
     metaTitel: "Geboortesite: een eigen website voor uw kind, van 0 tot 21 jaar",
     omschrijving:
-      "Een eigen website voor uw kind: vanaf de geboorte elke week, daarna elke maand en elk jaar een update, tot 21 jaar. Afgeschermd voor familie. Gratis gemaakt, €5,99 per maand incl. btw.",
+      "Een eigen website voor uw kind: vanaf de geboorte elke week, daarna elke maand en elk jaar een update, tot 21 jaar. Afgeschermd voor familie. Gratis gemaakt, €5,99 per maand incl. btw, per jaar vooruit.",
     intro:
       "Babyapps houden mijlpalen bij, maar ze zijn niet makkelijk te delen en verdwijnen als de app stopt. Wij maken een eigen website voor uw kind die meegroeit: het eerste jaar per week, daarna per maand, en vanaf 2 jaar per jaar. Tot 21 jaar. En op hun 18e of 21e geeft u de site cadeau.",
     foto: FOTOS.baby,
@@ -165,7 +165,7 @@ export const THEMAS: Thema[] = [
     emoji: "🕯️",
     metaTitel: "In memoriam-website na een overlijden: uitvaart, levensverhaal en herinneringen",
     omschrijving:
-      "Een eigen herinneringswebsite na een overlijden: uitvaartgegevens, aanmelden voor de uitvaart, levensverhaal, condoleances en een herinneringskalender. Gratis gemaakt, €5,99 per maand incl. btw.",
+      "Een eigen herinneringswebsite na een overlijden: uitvaartgegevens, aanmelden voor de uitvaart, levensverhaal, condoleances en een herinneringskalender. Gratis gemaakt, €5,99 per maand incl. btw, per jaar vooruit.",
     intro:
       "Na een overlijden moet er veel tegelijk geregeld en gedeeld worden. Met een eigen in memoriam-website staat alles op één plek: de gegevens van de uitvaart, wie er komt, het levensverhaal, foto's en de berichten van iedereen die wil meeleven. En daarna blijft het een plek om te herdenken, met een kalender voor de dagen die ertoe doen.",
     foto: FOTOS.kaars,
@@ -201,7 +201,7 @@ export const THEMAS: Thema[] = [
     emoji: "🐾",
     metaTitel: "In memoriam-website voor uw huisdier: hond, kat, paard, konijn en meer",
     omschrijving:
-      "Een herinneringswebsite voor uw overleden huisdier: foto's, levensverhaal, herinneringskalender en berichten van vrienden. Voor hond, kat, paard, konijn, hamster, varken, goudvis en elk ander dier. €5,99 per maand.",
+      "Een herinneringswebsite voor uw overleden huisdier: foto's, levensverhaal, herinneringskalender en berichten van vrienden. Voor hond, kat, paard, konijn, hamster, varken, goudvis en elk ander dier. €5,99 per maand, per jaar vooruit.",
     intro:
       "Een huisdier is familie. Toch zijn er in Nederland nauwelijks mooie plekken om een dier te herdenken; het aanbod is vooral Engelstalig of beperkt tot een kaarsje op een forum. Wij maken een eigen herinneringssite voor uw dier, met het verhaal, de foto's en de dagen die u niet wilt vergeten.",
     foto: FOTOS.hond,
@@ -236,7 +236,7 @@ export const THEMAS: Thema[] = [
     emoji: "🎟️",
     metaTitel: "Loterijpot-pagina: samen spelen met collega's of vrienden, eerlijk bijgehouden",
     omschrijving:
-      "Een eigen pagina voor uw loterijpot met collega's, buren of vrienden: wie doet mee, wie heeft betaald, welke loten, hoe vaak gespeeld en wat er gewonnen is. Transparant en eerlijk gedeeld. €5,99 per maand.",
+      "Een eigen pagina voor uw loterijpot met collega's, buren of vrienden: wie doet mee, wie heeft betaald, welke loten, hoe vaak gespeeld en wat er gewonnen is. Transparant en eerlijk gedeeld. €5,99 per maand, per jaar vooruit.",
     intro:
       "Samen meespelen in een loterij is gezellig, totdat niemand meer weet wie er heeft betaald of hoe een prijs verdeeld moet worden. Met een loterijpot-pagina ziet iedereen hetzelfde overzicht: deelnemers, inleg, loten, trekkingen en uitkeringen. Ook leuk voor uzelf: eerlijk zien hoe vaak u speelt en hoe vaak u wint.",
     foto: FOTOS.loterij,
@@ -271,7 +271,7 @@ export const THEMAS: Thema[] = [
     emoji: "💍",
     metaTitel: "Eigen bruiloft-website met aanmelden, programma en foto's",
     omschrijving:
-      "Een eigen website voor uw bruiloft: programma, route, aanmelden met dieetwensen, cadeautip en na afloop de foto's. Gratis gemaakt, €5,99 per maand incl. btw.",
+      "Een eigen website voor uw bruiloft: programma, route, aanmelden met dieetwensen, cadeautip en na afloop de foto's. Gratis gemaakt, €5,99 per maand incl. btw, per jaar vooruit.",
     intro:
       "Wie komt er, wie eet vegetarisch en waar is het feest ook alweer? Zet alles op één website met jullie eigen namen. Gasten melden zich daar aan en na de grote dag vinden ze er de foto's.",
     foto: FOTOS.bruiloft,
@@ -306,7 +306,7 @@ export const THEMAS: Thema[] = [
     emoji: "🎉",
     metaTitel: "Website voor een verjaardag of jubileum: uitnodiging, verhalen en foto's",
     omschrijving:
-      "Een feestwebsite voor een verjaardag of jubileum: uitnodiging, aanmelden, oude foto's en verhalen van familie en vrienden. Gratis gemaakt, €5,99 per maand incl. btw.",
+      "Een feestwebsite voor een verjaardag of jubileum: uitnodiging, aanmelden, oude foto's en verhalen van familie en vrienden. Gratis gemaakt, €5,99 per maand incl. btw, per jaar vooruit.",
     intro:
       "Een rond getal verdient meer dan een taart. Wij maken een website met de uitnodiging, de mooiste foto's van vroeger en de verhalen van iedereen die erbij was.",
     foto: FOTOS.feest,
@@ -341,7 +341,7 @@ export const THEMAS: Thema[] = [
     emoji: "🧭",
     metaTitel: "Eigen reisblog zonder advertenties: route, foto's en verhalen",
     omschrijving:
-      "Een eigen reisblog met kaart, foto's en verhalen, zonder advertenties en onder uw eigen naam. Gratis gemaakt, €5,99 per maand incl. btw.",
+      "Een eigen reisblog met kaart, foto's en verhalen, zonder advertenties en onder uw eigen naam. Gratis gemaakt, €5,99 per maand incl. btw, per jaar vooruit.",
     intro:
       "Thuis willen ze weten waar u bent en wat u meemaakt. Op uw eigen reisblog volgen familie en vrienden de route, zonder advertenties en zonder account.",
     foto: FOTOS.reis,

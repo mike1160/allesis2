@@ -13,7 +13,7 @@ export const HOME_FAQ_GRID: FAQGridItem[] = [
   {
     vraag: "Maakt Allesis ook gratis websites voor particulieren?",
     antwoord:
-      "Ja. Voor particulieren maken wij gratis een thema-site: een huis te koop-site naast Funda, een geboortesite die meegroeit tot 21 jaar, een in memoriam-site (ook voor huisdieren) of een loterijpot-pagina. Met de actie betaalt u €5,99 per maand inclusief btw. De actieprijs geldt 12 maanden (minimaal en maximaal 1 jaar); daarna geldt een andere prijs. Website en hosting bij Vercel zijn inbegrepen; een domeinnaam en e-mail niet. Domeinnaam koppelen kan in overleg: alleen als u bruikbare inloggegevens aanlevert en het soepel gaat. Is het lastig, dan doen wij het niet, of tegen €65 ex btw (€78,65 incl. btw) per uur. Zie allesis.nl/particulier.",
+      "Ja. Voor particulieren maken wij gratis een thema-site: een huis te koop-site naast Funda, een geboortesite die meegroeit tot 21 jaar, een in memoriam-site (ook voor huisdieren) of een loterijpot-pagina. Met de actie betaalt u €5,99 per maand inclusief btw, in één keer: €71,88 voor 12 maanden. De actieprijs geldt 12 maanden (minimaal en maximaal 1 jaar); daarna geldt een andere prijs. Website en hosting bij Vercel zijn inbegrepen; een domeinnaam en e-mail niet. Domeinnaam koppelen kan in overleg: alleen als u bruikbare inloggegevens aanlevert en het soepel gaat. Is het lastig, dan doen wij het niet, of tegen €65 ex btw (€78,65 incl. btw) per uur. Zie allesis.nl/particulier.",
     foto: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=70",
   },
   {

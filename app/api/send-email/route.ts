@@ -4,7 +4,7 @@ import { sendAllesisEmail, stuurWebsiteConcept, type AllesisEmailPayload } from 
 import { leesWensen } from "@/lib/website-aanvraag";
 import { PRIVACY_CONSENT_ERROR, parseNieuwsbrief, parsePrivacyAccepted } from "@/lib/form-consent";
 import { getClientIp, validateTurnstile } from "@/lib/validate-turnstile";
-import { MAIL_PRIJS_TEKST, mailLos, vindHostingPakket } from "@/lib/hosting-pakketten";
+import { alleenPerJaar, MAIL_PRIJS_TEKST, mailLos, vindHostingPakket } from "@/lib/hosting-pakketten";
 import { euro, ingGeconfigureerd, maakHostingBetaling } from "@/lib/ing-checkout";
 import { SITE_URL } from "@/lib/seo-config";
 
@@ -163,7 +163,7 @@ export async function POST(request: NextRequest) {
       const pakket = vindHostingPakket(b.pakket);
       const metMail = b.mail === true && (!pakket || mailLos(pakket));
       if (metMail) payload.pakket = `${payload.pakket} + mailhosting (${MAIL_PRIJS_TEKST} ex btw)`;
-      const termijn = b.termijn === "maand" && !pakket?.eersteJaar ? "maand" : "jaar";
+      const termijn = b.termijn === "maand" && !(pakket && alleenPerJaar(pakket)) ? "maand" : "jaar";
       payload.termijn = termijn;
       // Direct betalen via ING Checkout (eerste jaar vooruit) als ING is ingesteld.
       if (pakket && ingGeconfigureerd() && b.betalen !== false) {

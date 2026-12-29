@@ -11,11 +11,11 @@ type Ui = {
 export const UI: Record<ThemaTaal, Ui> = {
   th: {
     lang: "th", actie: "โปรสำหรับบุคคลทั่วไป", kop: "เว็บไซต์ของคุณเอง ทำให้ฟรี", sub: "เลือกธีมที่เหมาะกับคุณ เราทำเว็บให้ คุณส่งแค่รูปและข้อความ",
-    per: "ต่อเดือน รวม VAT รวมโฮสติ้ง ราคาโปร 1 ปี", kies: "เลือกธีม", meer: "ดูรายละเอียด", terug: "ธีมทั้งหมด", krijgt: "สิ่งที่คุณจะได้",
+    per: "ต่อเดือน รวม VAT รวมโฮสติ้ง จ่ายครั้งเดียว €71,88 ต่อ 1 ปี", kies: "เลือกธีม", meer: "ดูรายละเอียด", terug: "ธีมทั้งหมด", krijgt: "สิ่งที่คุณจะได้",
     voorbeeld: "ดูเว็บตัวอย่าง (ภาษาดัตช์)", bestel: "สอบถามทาง WhatsApp", formulier: "แบบฟอร์มสั่งซื้อ (ภาษาดัตช์)", app: "สวัสดีค่ะ/ครับ สนใจเว็บไซต์ธีม:", voorwaardenKop: "เงื่อนไข",
     voorwaarden: [
-      "ค่าบริการ €5,99 ต่อเดือน รวม VAT สำหรับเว็บไซต์และโฮสติ้งบน Vercel",
-      "ราคาโปรมีผล 12 เดือน (ขั้นต่ำและสูงสุด 1 ปี) หลังจากนั้นเป็นราคาอื่น และยกเลิกได้รายเดือน",
+      "ค่าบริการ €5,99 ต่อเดือน รวม VAT สำหรับเว็บไซต์และโฮสติ้งบน Vercel ชำระครั้งเดียว €71,88 ต่อ 12 เดือน ไม่สามารถจ่ายรายเดือนได้",
+      "ราคาโปรมีผล 12 เดือน (ขั้นต่ำและสูงสุด 1 ปี) หลังจากนั้นเป็นราคาอื่น และยกเลิกได้รายปี",
       "ไม่รวมชื่อโดเมนและอีเมล เว็บไซต์อยู่บนที่อยู่ Vercel (yourname.vercel.app)",
       "การเชื่อมโดเมนทำได้ตามตกลง เมื่อคุณมีข้อมูลเข้าระบบที่ใช้งานได้และทำได้ราบรื่น หากยุ่งยาก เราอาจไม่ทำ หรือคิดค่าบริการ €65 ไม่รวม VAT (€78,65 รวม VAT) ต่อชั่วโมง",
       "รวมการอัปเดตเดือนละ 1 ครั้ง",
@@ -25,11 +25,11 @@ export const UI: Record<ThemaTaal, Ui> = {
   },
   en: {
     lang: "en", actie: "Offer for private customers", kop: "Your own website, made for free", sub: "Pick the theme that fits you. We build the site, you only send photos and text.",
-    per: "per month incl. VAT, hosting included, offer price for 1 year", kies: "Choose a theme", meer: "More information", terug: "All themes", krijgt: "What you get",
+    per: "per month incl. VAT, hosting included, paid at once: €71.88 for 1 year", kies: "Choose a theme", meer: "More information", terug: "All themes", krijgt: "What you get",
     voorbeeld: "View the example site (in Dutch)", bestel: "Ask us on WhatsApp", formulier: "Order form (in Dutch)", app: "Hello, I am interested in the theme website:", voorwaardenKop: "Terms",
     voorwaarden: [
-      "€5.99 per month incl. VAT for the website and hosting at Vercel.",
-      "The offer price applies for 12 months (minimum and maximum 1 year); after that a different price applies and you can cancel monthly.",
+      "€5.99 per month incl. VAT for the website and hosting at Vercel, paid at once: €71.88 for 12 months. Monthly payment is not possible.",
+      "The offer price applies for 12 months (minimum and maximum 1 year); after that a different price applies and you can cancel yearly.",
       "Domain name and email are not included. Your site runs on a Vercel address (yourname.vercel.app).",
       "Linking a domain name is by arrangement: only if you provide working login details and it goes smoothly. If it is troublesome, we do not do it, or charge €65 excl. VAT (€78.65 incl. VAT) per hour.",
       "One update per month is included.",
@@ -39,11 +39,11 @@ export const UI: Record<ThemaTaal, Ui> = {
   },
   zh: {
     lang: "zh-CN", actie: "个人客户优惠", kop: "专属网站，免费制作", sub: "选择适合您的主题。我们制作网站，您只需发来照片和文字。",
-    per: "每月（含增值税，含网站托管），优惠价为期一年", kies: "选择主题", meer: "了解详情", terug: "所有主题", krijgt: "您将获得",
+    per: "每月（含增值税，含网站托管），一次支付 €71.88（一年）", kies: "选择主题", meer: "了解详情", terug: "所有主题", krijgt: "您将获得",
     voorbeeld: "查看示例网站（荷兰语）", bestel: "通过 WhatsApp 咨询", formulier: "订购表格（荷兰语）", app: "您好，我对这个主题网站感兴趣：", voorwaardenKop: "条款",
     voorwaarden: [
-      "网站及 Vercel 托管每月 €5.99（含增值税）。",
-      "优惠价有效期 12 个月（最短和最长均为一年），之后价格另定，可按月取消。",
+      "网站及 Vercel 托管每月 €5.99（含增值税），须一次支付 12 个月共 €71.88，不支持按月付款。",
+      "优惠价有效期 12 个月（最短和最长均为一年），之后价格另定，可按年取消。",
       "不含域名和邮箱。网站使用 Vercel 地址（yourname.vercel.app）。",
       "域名绑定需另行商议：仅当您提供可用的登录信息且过程顺利时。如有困难，我们可能不办理，或按每小时 €65（不含增值税，含税 €78.65）收费。",
       "每月包含一次内容更新。",

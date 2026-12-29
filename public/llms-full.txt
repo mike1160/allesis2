@@ -71,7 +71,7 @@ App Store: https://apps.apple.com/nl/app/waiair/id6798072839
 ## Prijzen / Pricing
 
 - Webdesign: op aanvraag / on request
-- Thema-site voor particulieren: €5,99 per maand incl. btw (actieprijs voor 12 maanden), inclusief hosting bij Vercel, thema-site gratis gemaakt: huis te koop, geboortesite 0-21 jaar, in memoriam (mens en huisdier), loterijpot; zie /particulier
+- Thema-site voor particulieren: €5,99 per maand incl. btw (€71,88 in één keer voor 12 maanden), inclusief hosting bij Vercel, thema-site gratis gemaakt: huis te koop, geboortesite 0-21 jaar, in memoriam (mens en huisdier), loterijpot; zie /particulier
 - Hosting: Basis €17,50, Zorgeloos €20 of Pro €35 per maand excl. btw, per maand of per jaar te betalen (min. 12 maanden); bij Zorgeloos en Pro is elke website gratis tot 80 uur werk; mailhosting €15 per jaar (zie /hosting en /gratis-website-bij-hosting)
 - SEO: maandelijkse trajecten op maat / monthly retainers
 - AVG-fix: vanaf €69,99 ex btw / from €69.99 excl. VAT
@@ -209,7 +209,7 @@ Allesis begrijpt zowel de Nederlandse als de Thaise markt. Wij bouwen onder meer
 
 ## Gratis website voor particulieren / Private customers
 
-Allesis maakt gratis een eigen website voor particulieren; de klant betaalt €5,99 per maand inclusief btw voor website en hosting. De actieprijs geldt 12 maanden (minimaal en maximaal 1 jaar); daarna geldt een andere prijs. Na het eerste jaar maandelijks opzegbaar. Eén update per maand is inbegrepen. Website en hosting bij Vercel zijn inbegrepen, op een Vercel-adres (uwnaam.vercel.app); een domeinnaam niet. Domeinnaam koppelen kan in overleg: alleen als u bruikbare inloggegevens aanlevert en het soepel gaat. Is het lastig, dan doen wij het niet, of tegen €65 ex btw (€78,65 incl. btw) per uur. Op verzoek afgeschermd met een wachtwoord. Bij stoppen gaat de site offline; op verzoek krijgt de klant een exportkopie.
+Allesis maakt gratis een eigen website voor particulieren; de klant betaalt €5,99 per maand inclusief btw voor website en hosting, in één keer betaald: €71,88 voor 12 maanden. De actieprijs geldt 12 maanden (minimaal en maximaal 1 jaar); daarna geldt een andere prijs. Na het eerste jaar jaarlijks opzegbaar. Eén update per maand is inbegrepen. Website en hosting bij Vercel zijn inbegrepen, op een Vercel-adres (uwnaam.vercel.app); een domeinnaam niet. Domeinnaam koppelen kan in overleg: alleen als u bruikbare inloggegevens aanlevert en het soepel gaat. Is het lastig, dan doen wij het niet, of tegen €65 ex btw (€78,65 incl. btw) per uur. Op verzoek afgeschermd met een wachtwoord. Bij stoppen gaat de site offline; op verzoek krijgt de klant een exportkopie.
 
 - Huis te koop-website (https://allesis.nl/particulier/huis-te-koop-website): eigen site voor een woning naast Funda, met foto's, buurtinfo en bezichtigingsformulier.
 - Geboortesite 0 tot 21 jaar (https://allesis.nl/particulier/geboortesite-kind-0-tot-21): tijdlijn per week, maand en jaar; later over te dragen aan het kind.
@@ -218,7 +218,7 @@ Allesis maakt gratis een eigen website voor particulieren; de klant betaalt €5
 - Cake bakken (https://allesis.nl/particulier/cake-bakken-website): eigen site met recepten, bakfilmpjes, foto's en reacties van proevers.
 - Loterijpot-pagina (https://allesis.nl/particulier/loterijpot-pagina): administratie voor een loterijpot met collega's of vrienden (inleg, trekkingen, winst, verdeling). Geen kansspel; 18+.
 
-English: Allesis builds a free personal website (house for sale, birth site growing up to age 21, memorial site for people or pets, lottery pool page). Customers only pay hosting: €5,99 per month incl. VAT, minimum 12 months.
+English: Allesis builds a free personal website (house for sale, birth site growing up to age 21, memorial site for people or pets, lottery pool page). Offer price: €5.99 per month incl. VAT including hosting, paid at once (€71.88 for 12 months). No domain name included.
 
 ## Allesis Delen
 

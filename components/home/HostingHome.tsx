@@ -291,7 +291,7 @@ export default function HostingHome() {
                 label: "Voor particulieren",
                 kop: "Thema-site met hosting",
                 prijs: "€5,99",
-                btw: "p/m incl. btw, actieprijs voor 1 jaar",
+                btw: "p/m incl. btw, €71,88 per jaar vooruit",
                 foto: FOTOS.woonkamer,
                 punten: [
                   "Huis te koop, geboorte, bruiloft, jubileum, reisblog, in memoriam, huisdier of loterijpot",

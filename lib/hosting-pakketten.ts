@@ -96,7 +96,7 @@ export const HOSTING_PAKKETTEN: HostingPakket[] = [
 
 /**
  * Thema-site voor particulieren (geboorte, in memoriam, huis te koop, huisdier, loterij):
- * gratis ingericht, €5,99 per maand incl. btw, inclusief hosting bij Vercel, zonder domeinnaam of mail, minimaal 12 maanden.
+ * gratis ingericht, €5,99 per maand incl. btw, inclusief hosting bij Vercel, zonder domeinnaam of mail, in één keer per jaar vooruit (geen maandbetaling).
  * `prijs` is ex btw zodat de bestaande btw-berekening precies €5,99 incl. oplevert.
  */
 export const PARTICULIER_PRIJS_INCL = 5.99;
@@ -106,14 +106,14 @@ export const PARTICULIER_PAKKET: HostingPakket = {
   prijs: PARTICULIER_PRIJS_INCL / 1.21,
   prijsTekst: "5,99",
   tagline: "Uw eigen thema-site, gratis ingericht.",
-  formLabel: "Particulier thema-site (€5,99 p/m incl. btw)",
+  formLabel: "Particulier thema-site (€71,88 per jaar incl. btw)",
   particulier: true,
   kenmerken: [
     { tekst: "Thema-site gratis ingericht", inbegrepen: true },
     { tekst: "Hosting bij Vercel, op een eigen Vercel-adres", inbegrepen: true },
     { tekst: "Optioneel afgeschermd met wachtwoord", inbegrepen: true },
     { tekst: "Eén update per maand inbegrepen", inbegrepen: true },
-    { tekst: "Actieprijs geldt 12 maanden", inbegrepen: true },
+    { tekst: "€71,88 in één keer voor 12 maanden", inbegrepen: true },
     { tekst: "Domeinnaam koppelen alleen in overleg", inbegrepen: false },
     { tekst: "Geen domeinnaam of mail", inbegrepen: false },
   ],
@@ -141,6 +141,9 @@ export const ALLE_PAKKETTEN: HostingPakket[] = [...(EXPRESS_ACTIEF ? [EXPRESS_PA
 export function mailLos(p: HostingPakket) {
   return p.id !== "pro" && p.id !== "particulier";
 }
+
+/** Actie en particulier: alleen per jaar vooruit, niet per maand. */
+export const alleenPerJaar = (p: HostingPakket) => p.eersteJaar !== undefined || p.id === "particulier";
 
 /** Eerste jaar vooruit, incl. 21% btw, in centen (plus mailhosting als gekozen). */
 export function eersteJaarCenten(p: HostingPakket, mail = false) {
