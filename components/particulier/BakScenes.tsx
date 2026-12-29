@@ -19,6 +19,7 @@ function Texturen() {
       <linearGradient id="bk-schaduw" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#fff2c4" stopOpacity=".35" /><stop offset=".35" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#2a1003" stopOpacity=".55" />
       </linearGradient>
+      <linearGradient id="bk-bruin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f0a23c" /><stop offset=".5" stopColor="#d9822a" /><stop offset="1" stopColor="#8c4312" /></linearGradient>
       <linearGradient id="bk-hout" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e2ae6c" /><stop offset="1" stopColor="#a86a32" /></linearGradient>
       <linearGradient id="bk-staal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8f9aa6" /><stop offset=".35" stopColor="#f8fbff" /><stop offset=".6" stopColor="#c3ccd6" /><stop offset="1" stopColor="#7d8894" /></linearGradient>
       <linearGradient id="bk-heft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7a3d1c" /><stop offset=".5" stopColor="#4d2410" /><stop offset="1" stopColor="#2b1208" /></linearGradient>
@@ -89,6 +90,7 @@ export function OvenScene({ oven, aan }: { oven: number; aan: boolean }) {
       <path d="M100 336h400M100 346h400" stroke="#8a8f99" strokeWidth="3" />
       <path d={deeg} fill="#f4cf73" />
       <path d={deeg} fill="url(#bk-korst)" opacity={Math.min(1, d * 1.3)} />
+      <path d={deeg} fill="url(#bk-bruin)" opacity={d * d} style={{ mixBlendMode: "multiply" }} />
       <path d={deeg} fill="url(#bk-schaduw)" opacity={d} />
       {d > 0.45 && <path d={`M215 ${top + 30} q40 -22 80 -8 q40 14 92 -2`} stroke="#ffe0a0" strokeWidth={(d - 0.45) * 16} strokeLinecap="round" fill="none" />}
       {strooi(14, 205, 0, 185, 38).map(([x, y], i) => <path key={i} d={`M${x} ${rond(top + 16 + y)}q7 -11 14 0q-7 5 -14 0z`} fill="#3d1c0b" />)}
@@ -123,12 +125,13 @@ export function SnijScene({ plakken, snijdt, onSnij }: { plakken: number; snijdt
   const snee = rand - DIK;
   const brood = `M76 392 L70 300 C48 280 66 222 150 214 C250 196 ${rand - 110} 200 ${rand - 20} 214 Q${rand} 220 ${rand} 250 L${rand} 392 Q${(rand + 76) / 2} 408 76 392Z`;
   return (
-    <svg viewBox="0 0 800 480" className="mx-auto mt-6 w-full cursor-pointer" onClick={onSnij} role="img" aria-label={`Cake op een snijplank, ${plakken} ${plakken === 1 ? "plak" : "plakken"} afgesneden`}>
+    <svg id="bk-snij" viewBox="0 130 800 330" className="scroll-mt-48 mx-auto mt-6 w-full cursor-pointer" onClick={onSnij} role="img" aria-label={`Cake op een snijplank, ${plakken} ${plakken === 1 ? "plak" : "plakken"} afgesneden`}>
       <Texturen />
       <ellipse cx="400" cy="440" rx="380" ry="26" fill="#1a0f0a" opacity=".18" />
       <rect x="24" y="370" width="752" height="66" rx="30" fill="url(#bk-hout)" />
       {[386, 400, 418].map((y, i) => <path key={y} d={`M50 ${y}q170 ${i % 2 ? 9 : -9} 340 0t360 0`} stroke="#8a5224" strokeWidth="2" fill="none" opacity=".6" />)}
       <path d={brood} fill="url(#bk-korst)" />
+      <path d={brood} fill="url(#bk-bruin)" style={{ mixBlendMode: "multiply" }} />
       <path d={brood} fill="url(#bk-schaduw)" />
       <path d={`M140 250 q60 -26 ${(rand - 200) / 2} -12 q${(rand - 200) / 4} 12 ${(rand - 200) / 2} -6`} stroke="#ffd98a" strokeWidth="9" strokeLinecap="round" fill="none" opacity=".75" />
       {strooi(18, 110, 212, rand - 160, 34).map(([x, y], i) => <path key={i} d={`M${x} ${y}q8 -13 17 0q-8 7 -17 0z`} fill={i % 2 ? "#3d1c0b" : "#5a2c12"} />)}

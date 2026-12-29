@@ -32,7 +32,11 @@ export function BakZelf() {
     return () => clearTimeout(t);
   }, [snijdt]);
 
-  const snij = () => { if (!snijdt && plakken < MAX_PLAKKEN) setSnijdt(true); };
+  const snij = () => {
+    if (snijdt || plakken >= MAX_PLAKKEN) return;
+    document.getElementById("bk-snij")?.scrollIntoView({ block: "center", behavior: "smooth" });
+    setSnijdt(true);
+  };
   const opnieuw = () => { setErin([]); setRoer(0); setOven(0); setAan(false); setPlakken(0); setSnijdt(false); };
   const kop = ["1. Alles in de kom", "2. Roeren maar", "3. In de oven", "4. Snijd hem aan"][stap];
 
