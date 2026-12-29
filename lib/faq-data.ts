@@ -91,7 +91,7 @@ export const HOSTING_FAQ: FaqItem[] = [
   {
     question: "Kan ik per maand betalen?",
     answer:
-      "Ja. U kiest bij het bestellen voor betalen per jaar of per maand. Bij maandelijks betalen betaalt u de eerste maand direct met iDEAL via ING Checkout en ontvangt u daarna elke maand een factuur met betaallink. De minimale looptijd is 12 maanden.",
+      "Ja. U kiest bij het bestellen voor betalen per jaar of per maand. Bij maandelijks betalen betaalt u de eerste maand direct met iDEAL via ING Checkout en ontvangt u daarna elke maand een factuur met betaallink. De minimale looptijd is 12 maanden. Dit geldt niet voor de particulier-actie van €5,99 per maand: die betaalt u in één keer, €71,88 voor 12 maanden.",
   },
   {
     question: "Waar staat de hosting van Allesis?",
