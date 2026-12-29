@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
 import ThemaProef from "@/components/particulier/ThemaProef";
+import ActieBalk from "@/components/particulier/ActieBalk";
+import { PARTICULIER_ACTIE } from "@/lib/particulier-actie";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildFaqPageSchema, buildParticulierServiceSchema, PARTICULIER_OMSCHRIJVING } from "@/lib/json-ld";
 import { FOTOS, fotoUrl } from "@/lib/fotos";
@@ -32,7 +34,9 @@ export default function ParticulierPage() {
     <div className="bg-white">
       <JsonLd data={[buildParticulierServiceSchema(), buildFaqPageSchema(FAQ)]} />
 
-      <aside className="bg-[#1a0f0a] px-6 pb-8 pt-32 text-[#fff6e9] md:px-10">
+      {PARTICULIER_ACTIE && <div className="bg-white px-6 pb-6 pt-32 md:px-10"><ActieBalk /></div>}
+
+      <aside className={`bg-[#1a0f0a] px-6 pb-8 text-[#fff6e9] md:px-10 ${PARTICULIER_ACTIE ? "pt-8" : "pt-32"}`}>
         <Link href="/voorbeeld/cake-bakken" className="group mx-auto flex max-w-6xl flex-wrap items-center gap-5 rounded-3xl border border-[#ffb23e]/40 bg-[#ffb23e]/10 p-4 transition hover:bg-[#ffb23e]/20">
           {/* eslint-disable-next-line @next/next/no-img-element -- eigen, al verkleinde webp */}
           <img src="/cake/twee-cakes.webp" alt="" className="h-24 w-32 rounded-2xl object-cover transition group-hover:scale-105" />

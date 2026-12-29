@@ -1,4 +1,6 @@
 import RenJiTangSpotlight from "@/components/RenJiTangSpotlight";
+import ActieBalk from "@/components/particulier/ActieBalk";
+import { PARTICULIER_ACTIE } from "@/lib/particulier-actie";
 import CaseKaart from "@/components/branche/CaseKaart";
 import { CASES, CASE_VOLGORDE } from "@/lib/klantcases";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
@@ -104,6 +106,7 @@ export default function HostingHome() {
 
   return (
     <div className="pt-(--kop)">
+      {PARTICULIER_ACTIE && <div className="px-5 py-4 md:px-10"><ActieBalk /></div>}
       {/* Weer en nieuws: bovenaan, direct onder het menu */}
       <LiveBalk />
       <WebsiteCheck

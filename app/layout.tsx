@@ -6,6 +6,7 @@ import CookieConsent from "@/components/CookieConsent";
 import GoogleMeting from "@/components/GoogleMeting";
 import MainNav from "@/components/MainNav";
 import SeizoensPopup from "@/components/SeizoensPopup";
+import ActiePopup from "@/components/particulier/ActiePopup";
 import Footer from "@/components/Footer";
 import BreadcrumbAuto from "@/components/seo/BreadcrumbAuto";
 import PaginaInfo from "@/components/seo/PaginaInfo";
@@ -183,6 +184,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PaginaInfo />
         <Footer />
         <SeizoensPopup />
+        <ActiePopup />
         <BezoekMeting />
         <CookieConsent />
         <GoogleMeting />

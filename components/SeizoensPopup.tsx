@@ -9,6 +9,7 @@ import { EXPRESS_ACTIEF } from "@/lib/hosting-pakketten";
 import { POPUP_THEMAS, popupMaand } from "@/lib/popup-themas";
 import { GRATIS_MAX_UREN, VERHUIS_BLOKKADE_MAANDEN } from "@/lib/gratis-website";
 import { THEMAS } from "@/lib/particulier";
+import { opActiePagina, PARTICULIER_ACTIE } from "@/lib/particulier-actie";
 
 /**
  * Pop-up met twee aanbiedingen (bedrijven en thuis). Elke maand een eigen thema, zie lib/popup-themas.ts.
@@ -107,7 +108,7 @@ export default function SeizoensPopup() {
   const [taal, setTaal] = useState<Taal>("nl");
   const [tab, setTab] = useState<Tab>("zakelijk");
 
-  const verborgen = VERBORGEN_OP.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const verborgen = (PARTICULIER_ACTIE && opActiePagina(pathname)) || VERBORGEN_OP.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
   useEffect(() => {
     if (verborgen) return;
