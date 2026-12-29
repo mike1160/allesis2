@@ -82,6 +82,7 @@ function paginas(): MetadataRoute.Sitemap {
     // Particulieren
     { url: `${baseUrl}/particulier`, changeFrequency: "monthly", priority: 0.85 },
     ...THEMAS.map((t) => ({ url: `${baseUrl}/particulier/${t.slug}`, changeFrequency: "monthly" as const, priority: 0.75 })),
+    ...["th", "en", "zh"].flatMap((l) => ["", ...THEMAS.map((t) => `/${t.slug}`)].map((p) => ({ url: `${baseUrl}/${l}/particulier${p}`, changeFrequency: "monthly" as const, priority: 0.6 }))),
     ...DIEREN.map((d) => ({ url: `${baseUrl}/particulier/huisdier-in-memoriam/${d.slug}`, changeFrequency: "monthly" as const, priority: 0.6 })),
     // Regels voor 2027 per branche
     ...[undefined, ...VOLGORDE].flatMap((slug) => (["nl", ...VERTAALDE_TALEN] as const).map((t) => ({

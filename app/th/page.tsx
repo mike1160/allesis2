@@ -6,6 +6,8 @@ import ThaiContactForm from '@/components/ThaiContactForm'
 import ExpressTrein from '@/components/home/ExpressTrein'
 import Branches2027 from '@/components/toneel/Branches2027'
 import { EXPRESS_ACTIEF } from '@/lib/hosting-pakketten'
+import ActieBalk from "@/components/particulier/ActieBalk"
+import { PARTICULIER_ACTIE } from "@/lib/particulier-actie"
 import JsonLd from '@/components/seo/JsonLd'
 import { buildFaqPageSchema } from '@/lib/json-ld'
 
@@ -376,6 +378,7 @@ export default function ThPage() {
     <main className="min-h-screen bg-white text-zinc-900">
 
       {EXPRESS_ACTIEF && <div className="pt-(--kop)"><ExpressTrein taal={lang} /></div>}
+      {PARTICULIER_ACTIE && <div className={`px-5 pb-4 ${EXPRESS_ACTIEF ? "pt-4" : "pt-32"}`}><ActieBalk taal={lang === 'th' ? 'th' : 'en'} /></div>}
 
       {/* HERO — donker met parallax */}
       <section ref={hero} className="relative min-h-screen flex flex-col overflow-hidden">

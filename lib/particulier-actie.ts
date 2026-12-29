@@ -2,4 +2,4 @@
 export const PARTICULIER_ACTIE: boolean = true;
 
 /** Pagina's waar de actie-pop-up komt (in plaats van de seizoenspop-up). */
-export const opActiePagina = (pad: string) => pad === "/" || pad === "/en" || pad === "/th" || pad === "/particulier" || pad.startsWith("/particulier/");
+export const opActiePagina = (pad: string) => pad === "/" || pad === "/en" || pad === "/th" || /^(\/(th|en|zh))?\/particulier(\/|$)/.test(pad);

@@ -125,6 +125,11 @@ const BAKTIJD = 35 * 60;
 function Recept() {
   const [taal, setTaal] = useState<ReceptTaal>("nl");
   const [aantal, setAantal] = useState(1);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("taal");
+    const gevonden = RECEPT_TALEN.find((t) => t.code === q);
+    if (gevonden) setTaal(gevonden.code);
+  }, []);
   const [eind, setEind] = useState<number | null>(null);
   const [nu, setNu] = useState(0);
   useEffect(() => {

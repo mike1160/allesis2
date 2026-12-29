@@ -34,7 +34,7 @@ export default function ParticulierPage() {
     <div className="bg-white">
       <JsonLd data={[buildParticulierServiceSchema(), buildFaqPageSchema(FAQ)]} />
 
-      {PARTICULIER_ACTIE && <div className="bg-white px-6 pb-6 pt-32 md:px-10"><ActieBalk /></div>}
+      {PARTICULIER_ACTIE && <div className="bg-white px-6 pb-6 pt-32 md:px-10"><ActieBalk /><p className="font-lato mx-auto mt-3 max-w-6xl text-right font-bold">{[["th", "ไทย"], ["en", "English"], ["zh", "中文"]].map(([c, n]) => <a key={c} href={`/${c}/particulier`} lang={c} className="ml-4 inline-block py-2 text-primary underline">{n}</a>)}</p></div>}
 
       <aside className={`bg-[#1a0f0a] px-6 pb-8 text-[#fff6e9] md:px-10 ${PARTICULIER_ACTIE ? "pt-8" : "pt-32"}`}>
         <Link href="/voorbeeld/cake-bakken" className="group mx-auto flex max-w-6xl flex-wrap items-center gap-5 rounded-3xl border border-[#ffb23e]/40 bg-[#ffb23e]/10 p-4 transition hover:bg-[#ffb23e]/20">

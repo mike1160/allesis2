@@ -1,3 +1,5 @@
+import ActieBalk from "@/components/particulier/ActieBalk";
+import { PARTICULIER_ACTIE } from "@/lib/particulier-actie";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Mail, MessageCircle } from "lucide-react";
@@ -45,6 +47,7 @@ export default function IntlHomePage({ taal }: { taal: IntlTaal }) {
     <div lang={taal}>
       <JsonLd data={[buildFaqPageSchema(t.faq)]} />
       {EXPRESS_ACTIEF && <div className="pt-(--kop)"><ExpressTrein taal={taal} /></div>}
+      {PARTICULIER_ACTIE && taal === "en" && <div className={`px-5 pb-4 ${EXPRESS_ACTIEF ? "pt-4" : "pt-32"}`}><ActieBalk taal="en" /></div>}
       <section className={`relative overflow-hidden bg-diep px-6 pb-20 text-white md:px-10 md:pb-28 ${EXPRESS_ACTIEF ? "pt-20 md:pt-28" : "pt-36 md:pt-48"}`}>
         <FotoAchtergrond foto={FOTOS.haarlem} sterkte="midden" prioriteit />
         <div className="relative mx-auto max-w-6xl">

@@ -25,6 +25,7 @@ export default function ActiePopup() {
   const [open, setOpen] = useState(false);
   const [taal, setTaal] = useState<PopupTaal>("nl");
   const t_ = POPUP[taal];
+  const basis = taal === "nl" ? "" : `/${taal}`;
   const [tik, setTik] = useState(0);
   const [prijs, setPrijs] = useState(PARTICULIER_PAKKET.prijsTekst);
 
@@ -50,7 +51,8 @@ export default function ActiePopup() {
     try { gesloten = Number(localStorage.getItem(SLEUTEL) || 0); } catch {}
     if (!test && Date.now() - gesloten < OPNIEUW_NA_MS) return;
     const browser = navigator.language?.toLowerCase() ?? "";
-    setTaal(pad === "/en" ? "en" : pad === "/th" || browser.startsWith("th") ? "th" : browser.startsWith("zh") ? "zh" : "nl");
+    const uitPad = pad.split("/")[1];
+    setTaal(uitPad === "en" || uitPad === "th" || uitPad === "zh" ? uitPad : browser.startsWith("th") ? "th" : browser.startsWith("zh") ? "zh" : "nl");
     const d = venster.current;
     const t = window.setTimeout(() => { if (d && !d.open) { d.showModal(); setOpen(true); } }, 1500);
     return () => { window.clearTimeout(t); d?.close(); setOpen(false); };
@@ -97,10 +99,10 @@ export default function ActiePopup() {
             <li key={x} style={{ animationDelay: `${0.35 + i * 0.18}s` }} className="actie-regel flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-sky-300" aria-hidden />{x}</li>
           ))}
         </ul>
-        <Link href="/particulier#themas" onClick={sluit} className="actie-glans font-lato relative mt-6 flex min-h-[52px] overflow-hidden items-center justify-center gap-2 rounded-full bg-white font-bold text-[#0a2a8c] transition hover:bg-blue-50">
+        <Link href={`${basis}/particulier#themas`} onClick={sluit} className="actie-glans font-lato relative mt-6 flex min-h-[52px] overflow-hidden items-center justify-center gap-2 rounded-full bg-white font-bold text-[#0a2a8c] transition hover:bg-blue-50">
           {t_.knop} <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
-        <p className="font-lato mt-3 text-xs text-blue-200">{t_.klein} <Link href="/voorwaarden#particulier" onClick={sluit} className="underline">{t_.voorwaarden}</Link></p>
+        <p className="font-lato mt-3 text-xs text-blue-200">{t_.klein} <Link href={taal === "nl" ? "/voorwaarden#particulier" : `${basis}/particulier#voorwaarden`} onClick={sluit} className="underline">{t_.voorwaarden}</Link></p>
       </div>
     </dialog>
   );
