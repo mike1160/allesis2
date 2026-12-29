@@ -17,6 +17,7 @@ const PROEF: Record<string, { vraag: string; begin: string; kop: (n: string) => 
   "bruiloft-website": { vraag: "Jullie namen", begin: "Emma en Daan", kop: (n) => `${n} gaan trouwen`, onder: "Zet de datum in je agenda en vier het met ons mee.", knop: "Ik ben erbij", beweging: "slinger" },
   "verjaardag-jubileum-website": { vraag: "Voor wie is het feest?", begin: "Oma Riet", kop: (n) => `Hoera voor ${n}!`, onder: "Kom je ook? En vertel je mooiste verhaal.", knop: "Stuur een verhaal", beweging: "slinger" },
   "reisblog-website": { vraag: "De naam van uw reis", begin: "Naar de bergen", kop: (n) => n, onder: "Volg de route en lees wat er onderweg gebeurt.", knop: "Waar zijn we nu?", beweging: "licht" },
+  "cake-bakken-website": { vraag: "De naam van uw cakesite", begin: "Cake van Sam", kop: (n) => n, onder: "Recepten, filmpjes en foto's, vers uit de oven.", knop: "Bekijk het recept", beweging: "slinger" },
 };
 const KLEUR = ["#ff7a00", "#ffd34d", "#4db6ff", "#ff6f91", "#7ad98b", "#ffffff"];
 const adres = (n: string) => `${n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 32) || "uwnaam"}.nl`;
@@ -94,7 +95,7 @@ export default function ThemaProef({ vast }: { vast?: string }) {
               <span className="font-lato mt-5 inline-block rounded-full bg-white px-6 py-3 font-bold text-[#0b1220]">{p.knop}</span>
             </div>
           </div>
-          <p className="font-lato px-4 py-3 text-sm text-white/75">Voorbeeld. Of het adres nog vrij is, kijken wij voor u na. Foto: {thema.foto.fotograaf} / Unsplash</p>
+          <p className="font-lato px-4 py-3 text-sm text-white/75">Voorbeeld. Of het adres nog vrij is, kijken wij voor u na. {!thema.foto.src && `Foto: ${thema.foto.fotograaf} / Unsplash`}</p>
         </div>
       </div>
     </section>

@@ -2,7 +2,8 @@
  * Unsplash-foto's voor donkere secties. Alle foto's vallen onder de gratis Unsplash-licentie
  * (geen Unsplash+). Bronvermelding volgens de Unsplash-richtlijnen: naam fotograaf + Unsplash, met link.
  */
-export type Foto = { id: string; fotograaf: string; profiel: string; pagina: string; alt: string };
+/** `src` is een eigen foto uit /public; dan is er geen Unsplash-bronvermelding. */
+export type Foto = { id: string; fotograaf: string; profiel: string; pagina: string; alt: string; src?: string };
 
 const UTM = "utm_source=allesis&utm_medium=referral";
 
@@ -32,6 +33,7 @@ export const FOTOS = {
 } satisfies Record<string, Foto>;
 
 export function fotoUrl(f: Foto, breedte = 1600) {
+  if (f.src) return f.src;
   return `https://images.unsplash.com/${f.id}?auto=format&fit=crop&w=${breedte}&q=60`;
 }
 export function fotograafUrl(f: Foto) {

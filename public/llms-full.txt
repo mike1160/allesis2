@@ -215,6 +215,7 @@ Allesis maakt gratis een eigen website voor particulieren; de klant betaalt alle
 - Geboortesite 0 tot 21 jaar (https://allesis.nl/particulier/geboortesite-kind-0-tot-21): tijdlijn per week, maand en jaar; later over te dragen aan het kind.
 - In memoriam-website (https://allesis.nl/particulier/in-memoriam-website): uitvaartgegevens, aanmeldlijst, levensverhaal, condoleances, herinneringskalender.
 - In memoriam voor huisdieren (https://allesis.nl/particulier/huisdier-in-memoriam): hond, kat, paard, konijn, cavia, hamster, varken, vogel, goudvis.
+- Cake bakken (https://allesis.nl/particulier/cake-bakken-website): eigen site met recepten, bakfilmpjes, foto's en reacties van proevers.
 - Loterijpot-pagina (https://allesis.nl/particulier/loterijpot-pagina): administratie voor een loterijpot met collega's of vrienden (inleg, trekkingen, winst, verdeling). Geen kansspel; 18+.
 
 English: Allesis builds a free personal website (house for sale, birth site growing up to age 21, memorial site for people or pets, lottery pool page). Customers only pay hosting: €9 per month incl. VAT, minimum 12 months.

@@ -32,8 +32,9 @@ export default function ThemaPagina({ thema, titel, intro, pad }: { thema: Thema
       <JsonLd data={[dienst, buildFaqPageSchema(thema.faq)]} />
 
       <section className="relative overflow-hidden bg-[#0b1220] px-6 pb-20 pt-32 text-white md:px-10 md:pt-40">
-        <FotoAchtergrond foto={thema.foto} prioriteit sterkte="midden" />
-        <div className="relative mx-auto max-w-5xl">
+        {!thema.media && <FotoAchtergrond foto={thema.foto} prioriteit sterkte="midden" />}
+        <div className={`relative mx-auto max-w-5xl ${thema.media ? "grid items-center gap-10 md:grid-cols-[1fr_300px]" : ""}`}>
+          <div>
           <nav className="font-lato text-xs text-white/60" aria-label="Kruimelpad">
             <Link href="/particulier" className="hover:text-white">Voor particulieren</Link>
             {titel && (
@@ -55,7 +56,31 @@ export default function ThemaPagina({ thema, titel, intro, pad }: { thema: Thema
             </Link>
           </div>
           <p className="font-lato mt-4 text-sm text-slate-300">Gratis gemaakt. €9 per maand incl. btw, zonder mail, minimaal 1 jaar.</p>
+          </div>
+          {thema.media && (
+            <video
+              className="mx-auto aspect-[9/16] w-full max-w-[300px] rounded-2xl bg-black object-cover shadow-2xl"
+              src={thema.media.video}
+              poster={thema.media.poster}
+              aria-label={thema.media.videoTekst}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+            />
+          )}
         </div>
+        {thema.media && (
+          <ul className="relative mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 md:grid-cols-5">
+            {thema.media.fotos.map((f, i) => (
+              <li key={f.src} className={i === 0 ? "col-span-2 md:col-span-1" : ""}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- eigen, al verkleinde webp */}
+                <img src={f.src} alt={f.alt} className="aspect-[4/3] w-full rounded-xl object-cover md:aspect-square" />
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <ThemaProef vast={thema.slug} />
