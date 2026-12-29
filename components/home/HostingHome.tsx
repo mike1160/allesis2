@@ -289,13 +289,13 @@ export default function HostingHome() {
               {
                 id: "particulieren",
                 label: "Voor particulieren",
-                kop: "Uw eigen thema-site",
+                kop: "Thema-site met hosting",
                 prijs: "€5,99",
-                btw: "p/m incl. btw, zonder domein of hosting",
+                btw: "p/m incl. btw, actieprijs voor 1 jaar",
                 foto: FOTOS.woonkamer,
                 punten: [
                   "Huis te koop, geboorte, bruiloft, jubileum, reisblog, in memoriam, huisdier of loterijpot",
-                  "Vercel-adres, te koppelen aan uw bestaande domeinnaam",
+                  "Website en hosting bij Vercel; domein koppelen in overleg",
                   "Desgewenst afgeschermd met wachtwoord",
                 ],
                 cta: "Bekijk thema-sites",

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const FAQ = [
-  { question: "Wat kost een thema-site voor particulieren?", answer: "Het maken is gratis. U betaalt €5,99 per maand inclusief btw, met een minimale looptijd van 12 maanden. Eén update per maand is inbegrepen. Een domeinnaam, hosting en e-mail zitten er niet bij: uw site staat op een Vercel-adres, dat wij kunnen koppelen aan uw bestaande domeinnaam." },
+  { question: "Wat kost een thema-site voor particulieren?", answer: "Het maken is gratis. Met de actie betaalt u €5,99 per maand inclusief btw. De actieprijs geldt 12 maanden (minimaal en maximaal 1 jaar); daarna geldt een andere prijs. Website en hosting bij Vercel zijn inbegrepen; een domeinnaam en e-mail niet. Eén update per maand is inbegrepen. Domeinnaam koppelen kan in overleg: alleen als u bruikbare inloggegevens aanlevert en het soepel gaat. Is het lastig, dan doen wij het niet, of tegen €65 ex btw (€78,65 incl. btw) per uur." },
   { question: "Moet ik zelf iets technisch doen?", answer: "Nee. U stuurt foto's en tekst per mail of WhatsApp, wij zetten alles netjes online." },
   { question: "Kan iedereen mijn site zien?", answer: "Dat bepaalt u. Een huis te koop-site is juist openbaar; een geboortesite of in memoriam-site kunnen we afschermen met een wachtwoord en uit Google houden." },
   { question: "Bouwen jullie elke site?", answer: "Alles gebeurt op basis van acceptatie. Wij kunnen een aanvraag zonder opgave van reden weigeren en bouwen geen sites met haat, discriminatie of illegale inhoud." },
@@ -57,12 +57,12 @@ export default function ParticulierPage() {
           </h1>
           <p className="font-lato mt-6 max-w-2xl text-lg leading-relaxed text-slate-200">
             Een huis dat u verkoopt. Een kind dat opgroeit. Iemand die u mist, mens of dier. Wij maken er gratis een eigen
-            website van, op een eigen webadres. U betaalt €5,99 per maand.
+            website van, op een eigen webadres. Met hosting erbij €5,99 per maand, het eerste jaar.
           </p>
           <div className="mt-8 flex flex-wrap items-end gap-6">
             <div>
               <p className="font-sora text-5xl font-bold">€5,99</p>
-              <p className="font-lato text-sm text-slate-300">per maand incl. btw, zonder domeinnaam, hosting of mail, minimaal 1 jaar</p>
+              <p className="font-lato text-sm text-slate-300">per maand incl. btw, incl. hosting, actieprijs voor 1 jaar</p>
             </div>
             <a href="#themas" className="font-lato inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-bold text-[#0b1220] transition hover:bg-slate-100">
               Kies uw thema <ArrowRight className="h-4 w-4" aria-hidden />

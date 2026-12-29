@@ -71,7 +71,7 @@ App Store: https://apps.apple.com/nl/app/waiair/id6798072839
 ## Prijzen / Pricing
 
 - Webdesign: op aanvraag / on request
-- Thema-site voor particulieren: €5,99 per maand incl. btw (min. 12 maanden), zonder domeinnaam en hosting, thema-site gratis gemaakt: huis te koop, geboortesite 0-21 jaar, in memoriam (mens en huisdier), loterijpot; zie /particulier
+- Thema-site voor particulieren: €5,99 per maand incl. btw (actieprijs voor 12 maanden), inclusief hosting bij Vercel, thema-site gratis gemaakt: huis te koop, geboortesite 0-21 jaar, in memoriam (mens en huisdier), loterijpot; zie /particulier
 - Hosting: Basis €17,50, Zorgeloos €20 of Pro €35 per maand excl. btw, per maand of per jaar te betalen (min. 12 maanden); bij Zorgeloos en Pro is elke website gratis tot 80 uur werk; mailhosting €15 per jaar (zie /hosting en /gratis-website-bij-hosting)
 - SEO: maandelijkse trajecten op maat / monthly retainers
 - AVG-fix: vanaf €69,99 ex btw / from €69.99 excl. VAT
@@ -209,7 +209,7 @@ Allesis begrijpt zowel de Nederlandse als de Thaise markt. Wij bouwen onder meer
 
 ## Gratis website voor particulieren / Private customers
 
-Allesis maakt gratis een eigen website voor particulieren; de klant betaalt €5,99 per maand inclusief btw, minimaal 12 maanden, daarna maandelijks opzegbaar. Eén update per maand is inbegrepen. Geen domeinnaam en geen hosting inbegrepen: uw site staat op een Vercel-adres (uwnaam.vercel.app), dat wij kunnen koppelen aan uw bestaande domeinnaam. Op verzoek afgeschermd met een wachtwoord. Bij stoppen gaat de site offline; op verzoek krijgt de klant een exportkopie.
+Allesis maakt gratis een eigen website voor particulieren; de klant betaalt €5,99 per maand inclusief btw voor website en hosting. De actieprijs geldt 12 maanden (minimaal en maximaal 1 jaar); daarna geldt een andere prijs. Na het eerste jaar maandelijks opzegbaar. Eén update per maand is inbegrepen. Website en hosting bij Vercel zijn inbegrepen, op een Vercel-adres (uwnaam.vercel.app); een domeinnaam niet. Domeinnaam koppelen kan in overleg: alleen als u bruikbare inloggegevens aanlevert en het soepel gaat. Is het lastig, dan doen wij het niet, of tegen €65 ex btw (€78,65 incl. btw) per uur. Op verzoek afgeschermd met een wachtwoord. Bij stoppen gaat de site offline; op verzoek krijgt de klant een exportkopie.
 
 - Huis te koop-website (https://allesis.nl/particulier/huis-te-koop-website): eigen site voor een woning naast Funda, met foto's, buurtinfo en bezichtigingsformulier.
 - Geboortesite 0 tot 21 jaar (https://allesis.nl/particulier/geboortesite-kind-0-tot-21): tijdlijn per week, maand en jaar; later over te dragen aan het kind.

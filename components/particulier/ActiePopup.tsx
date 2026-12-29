@@ -74,14 +74,14 @@ export default function ActiePopup() {
         <p className="font-sora actie-puls mt-3 text-6xl font-extrabold tabular-nums"><span aria-hidden>€{prijs}</span><span className="sr-only">€{PARTICULIER_PAKKET.prijsTekst}</span></p>
         <p className="font-lato text-blue-100">per maand incl. btw</p>
         <ul className="font-lato mx-auto mt-4 w-fit space-y-1.5 text-left text-[15px]">
-          {["Eigen Vercel-adres", "Te koppelen aan uw bestaande domein", "Eén update per maand inbegrepen"].map((x, i) => (
+          {["Website én hosting bij Vercel", "Domeinnaam koppelen in overleg", "Eén update per maand inbegrepen"].map((x, i) => (
             <li key={x} style={{ animationDelay: `${0.35 + i * 0.18}s` }} className="actie-regel flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-sky-300" aria-hidden />{x}</li>
           ))}
         </ul>
         <Link href="/particulier#themas" onClick={sluit} className="actie-glans font-lato relative mt-6 flex min-h-[52px] overflow-hidden items-center justify-center gap-2 rounded-full bg-white font-bold text-[#0a2a8c] transition hover:bg-blue-50">
           Kies uw thema <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
-        <p className="font-lato mt-3 text-xs text-blue-200">Minimaal 12 maanden. Geen domeinnaam, hosting of mail inbegrepen. Op basis van acceptatie. <Link href="/voorwaarden#particulier" onClick={sluit} className="underline">Voorwaarden</Link></p>
+        <p className="font-lato mt-3 text-xs text-blue-200">Actieprijs voor 12 maanden, daarna een andere prijs. Domeinnaam en mail niet inbegrepen. Op basis van acceptatie. <Link href="/voorwaarden#particulier" onClick={sluit} className="underline">Voorwaarden</Link></p>
       </div>
     </dialog>
   );

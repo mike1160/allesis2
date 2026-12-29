@@ -158,7 +158,7 @@ export default function ThemaPagina({ thema, titel, intro, pad }: { thema: Thema
 
           <div className="mt-12 rounded-2xl bg-[#0b1220] p-8 text-white">
             <p className="font-sora text-2xl font-bold">Gratis gemaakt. €5,99 per maand incl. btw.</p>
-            <p className="font-lato mt-2 text-slate-300">Eén update per maand inbegrepen. Zonder domeinnaam en hosting: een Vercel-adres, te koppelen aan uw bestaande domeinnaam.</p>
+            <p className="font-lato mt-2 text-slate-300">Inclusief hosting bij Vercel en één update per maand. Actieprijs voor 12 maanden. Domeinnaam koppelen in overleg.</p>
             <Link href={PARTICULIER_BESTEL(thema.naam)} className="font-lato mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-bold text-[#0b1220] transition hover:bg-slate-100">
               Bestel met iDEAL <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
     title: "Hosting met gratis website, voor bedrijven en particulieren",
     description:
-      "Wij bouwen uw website gratis, zakelijk bij hosting vanaf €20 p/m ex btw, particulier €5,99 p/m incl. btw zonder domeinnaam en hosting. Vanuit Haarlem.",
+      "Wij bouwen uw website gratis, zakelijk bij hosting vanaf €20 p/m ex btw, particulier €5,99 p/m incl. btw met hosting, actieprijs voor 1 jaar. Vanuit Haarlem.",
     url: SITE_URL,
     locale: "nl_NL",
     type: "website",

@@ -11,8 +11,8 @@ export const PARTICULIER_BESTEL = (thema: string) =>
 
 export const PARTICULIER_KLEINE_LETTERTJES = [
   "Gratis ingericht op basis van het gekozen thema. Extra maatwerk in overleg.",
-  "€5,99 per maand incl. btw, minimaal 12 maanden. Daarna maandelijks opzegbaar. E-mail is niet inbegrepen.",
-  "Geen domeinnaam en geen hosting inbegrepen: uw site staat op een Vercel-adres (uwnaam.vercel.app), dat wij kunnen koppelen aan uw bestaande domeinnaam.",
+  "Actie: €5,99 per maand incl. btw voor website en hosting bij Vercel. De actieprijs geldt 12 maanden (minimaal en maximaal 1 jaar); daarna geldt een andere prijs. Na het eerste jaar maandelijks opzegbaar. E-mail is niet inbegrepen.",
+  "Uw site staat op een Vercel-adres (uwnaam.vercel.app). Een domeinnaam is niet inbegrepen. Domeinnaam koppelen kan in overleg: alleen als u bruikbare inloggegevens aanlevert en het soepel gaat. Is het lastig, dan doen wij het niet, of tegen €65 ex btw (€78,65 incl. btw) per uur.",
   "Eén update per maand inbegrepen: u stuurt foto's en tekst per mail of WhatsApp, wij plaatsen ze.",
   "Stopt het abonnement, dan gaat de site offline. Op verzoek ontvangt u een kopie van uw teksten en foto's.",
   "Alles op basis van acceptatie: wij kunnen een aanvraag zonder opgave van reden weigeren. Wij bouwen geen sites met haat, discriminatie of illegale inhoud.",

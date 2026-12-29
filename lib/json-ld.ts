@@ -262,7 +262,7 @@ export function buildSiteGraphSchema(extraNodes: Record<string, unknown>[] = [])
 }
 
 export const PARTICULIER_OMSCHRIJVING =
-  "Gratis een eigen website voor bijzondere momenten: huis te koop, geboorte en opgroeien tot 21 jaar, in memoriam voor mens en huisdier, of een loterijpot. Wij maken hem gratis, u betaalt €5,99 per maand (incl. btw, minimaal 12 maanden). Zonder domeinnaam en hosting; te koppelen aan uw bestaande domeinnaam.";
+  "Gratis een eigen website voor bijzondere momenten: huis te koop, geboorte en opgroeien tot 21 jaar, in memoriam voor mens en huisdier, of een loterijpot. Wij maken hem gratis, u betaalt €5,99 per maand incl. btw voor website en hosting. De actieprijs geldt 12 maanden. Domeinnaam niet inbegrepen; koppelen in overleg.";
 
 /** Gratis thema-site voor particulieren (€5,99 p/m incl. btw). */
 export function buildParticulierServiceSchema() {
@@ -271,7 +271,7 @@ export function buildParticulierServiceSchema() {
     "@type": "Service",
     "@id": `${SITE_URL}/particulier#service`,
     name: "Gratis website voor particulieren",
-    serviceType: "Thema-website",
+    serviceType: "Thema-website met hosting",
     description: PARTICULIER_OMSCHRIJVING,
     url: `${SITE_URL}/particulier`,
     provider: { "@id": LOCAL_BUSINESS_ID },
