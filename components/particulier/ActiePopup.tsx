@@ -67,10 +67,25 @@ export default function ActiePopup() {
   return (
     <dialog ref={venster} onCancel={sluit} onClose={() => setOpen(false)} aria-labelledby="actie-kop" lang={taal} className="actie-popup m-auto w-[min(92vw,28rem)] max-h-[92dvh] overflow-y-auto rounded-3xl border-0 bg-gradient-to-b from-[#0b4fd0] to-[#06195c] p-0 text-white shadow-2xl backdrop:bg-[#06195c]/70 backdrop:backdrop-blur-sm">
       <div className="relative h-52 overflow-hidden">
-        {PLAATJES.map((f, i) => (
-          // eslint-disable-next-line @next/next/no-img-element -- eigen webp of Unsplash op maat
-          <img key={f.alt} src={fotoUrl(f, 900)} alt={i === tik % PLAATJES.length ? f.alt : ""} style={f.id === FOTOS.hond.id ? { objectPosition: "50% 0%", transformOrigin: "50% 0%" } : undefined} className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 motion-reduce:transition-none ${i === tik % PLAATJES.length ? "scale-110 opacity-100" : "scale-100 opacity-0"}`} />
-        ))}
+        {PLAATJES.map((f, i) => {
+          const actief = i === tik % PLAATJES.length;
+          const laag = `absolute inset-0 transition-all duration-700 motion-reduce:transition-none ${actief ? "opacity-100" : "opacity-0"}`;
+          // De hondenfoto staat rechtop: in de brede strook past de kop niet. Toon daarom de bovenste 58% heel, met wazige randen.
+          if (f.id === FOTOS.hond.id) return (
+            <div key={f.alt} className={`${laag} flex justify-center overflow-hidden`}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- Unsplash op maat */}
+              <img src={fotoUrl(f, 900)} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-125 object-cover blur-xl brightness-75" />
+              <div className="relative h-full aspect-[200/174] overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element -- Unsplash op maat */}
+                <img src={fotoUrl(f, 900)} alt={actief ? f.alt : ""} className="block w-full max-w-none" />
+              </div>
+            </div>
+          );
+          return (
+            // eslint-disable-next-line @next/next/no-img-element -- eigen webp of Unsplash op maat
+            <img key={f.alt} src={fotoUrl(f, 900)} alt={actief ? f.alt : ""} className={`${laag} h-full w-full object-cover ${actief ? "scale-110" : "scale-100"}`} />
+          );
+        })}
         {PLAATJES[tik % PLAATJES.length].profiel && (
           <a href={fotograafUrl(PLAATJES[tik % PLAATJES.length])} target="_blank" rel="noopener noreferrer" className="absolute bottom-1.5 right-2 rounded bg-black/55 px-1.5 text-[10px] text-white">
             {PLAATJES[tik % PLAATJES.length].fotograaf} / Unsplash
