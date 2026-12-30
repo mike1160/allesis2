@@ -293,7 +293,7 @@ export const THEMAS: Thema[] = [
       { titel: "Cadeautip", tekst: "Jullie wens, in jullie eigen woorden." },
       { titel: "Foto's na afloop", tekst: "Achter een wachtwoord, alleen voor de gasten." },
     ],
-    voorbeeld: "#proef",
+    voorbeeld: "/voorbeeld/bruiloft",
     faq: [
       { question: "Kunnen gasten zich via de bruiloft-website aanmelden?", answer: "Ja. Gasten geven door of ze komen, met hoeveel personen en wat ze niet eten. Jullie krijgen een overzicht." },
       { question: "Kan de site alleen voor gasten zichtbaar zijn?", answer: "Ja. We kunnen de site afschermen met een wachtwoord en vragen zoekmachines om hem niet op te nemen." },

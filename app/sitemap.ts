@@ -80,6 +80,8 @@ function paginas(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/gratis-website-bij-hosting/aanvragen`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/gratis-website-bij-hosting`, changeFrequency: "monthly", priority: 0.95 },
     // Particulieren
+    { url: `${baseUrl}/website-bouwer`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/zzp-tariefcheck`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/particulier`, changeFrequency: "monthly", priority: 0.85 },
     ...THEMAS.map((t) => ({ url: `${baseUrl}/particulier/${t.slug}`, changeFrequency: "monthly" as const, priority: 0.75 })),
     ...["th", "en", "zh"].flatMap((l) => ["", ...THEMAS.map((t) => `/${t.slug}`)].map((p) => ({ url: `${baseUrl}/${l}/particulier${p}`, changeFrequency: "monthly" as const, priority: 0.6 }))),
