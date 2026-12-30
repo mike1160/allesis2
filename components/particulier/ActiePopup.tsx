@@ -69,7 +69,7 @@ export default function ActiePopup() {
       <div className="relative h-52 overflow-hidden">
         {PLAATJES.map((f, i) => (
           // eslint-disable-next-line @next/next/no-img-element -- eigen webp of Unsplash op maat
-          <img key={f.alt} src={fotoUrl(f, 900)} alt={i === tik % PLAATJES.length ? f.alt : ""} className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 motion-reduce:transition-none ${i === tik % PLAATJES.length ? "scale-110 opacity-100" : "scale-100 opacity-0"}`} />
+          <img key={f.alt} src={fotoUrl(f, 900)} alt={i === tik % PLAATJES.length ? f.alt : ""} style={f.id === FOTOS.hond.id ? { objectPosition: "50% 0%", transformOrigin: "50% 0%" } : undefined} className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 motion-reduce:transition-none ${i === tik % PLAATJES.length ? "scale-110 opacity-100" : "scale-100 opacity-0"}`} />
         ))}
         {PLAATJES[tik % PLAATJES.length].profiel && (
           <a href={fotograafUrl(PLAATJES[tik % PLAATJES.length])} target="_blank" rel="noopener noreferrer" className="absolute bottom-1.5 right-2 rounded bg-black/55 px-1.5 text-[10px] text-white">
