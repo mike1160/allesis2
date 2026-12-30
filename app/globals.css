@@ -690,3 +690,8 @@ body {
 @keyframes schets-zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
 @keyframes schets-bel { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
 @keyframes schets-val { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(660px) rotate(600deg); opacity: 0; } }
+
+/* Gouden sterretjes op de themapagina's */
+.ster { opacity: 0.45; filter: drop-shadow(0 0 3px rgba(212, 165, 54, 0.7)); animation: ster-fonkel 5s ease-in-out infinite; }
+@keyframes ster-fonkel { 0%, 100% { opacity: 0.15; transform: scale(0.7) rotate(0deg); } 50% { opacity: 0.9; transform: scale(1.05) rotate(25deg); } }
+@media (prefers-reduced-motion: reduce) { .ster { animation: none; } }

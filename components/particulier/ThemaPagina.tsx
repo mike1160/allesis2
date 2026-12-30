@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, Check, X } from "lucide-react";
 import FotoAchtergrond from "@/components/FotoAchtergrond";
+import Sterren from "@/components/particulier/Sterren";
 import ThemaProef from "@/components/particulier/ThemaProef";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildFaqPageSchema } from "@/lib/json-ld";
-import { DIEREN, PARTICULIER_BESTEL, PARTICULIER_KLEINE_LETTERTJES, type Thema } from "@/lib/particulier";
+import { DIEREN, PARTICULIER_BESTEL, PARTICULIER_KLEINE_LETTERTJES, RUSTIGE_THEMAS, type Thema } from "@/lib/particulier";
 import { PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
 import { SITE_URL } from "@/lib/seo-config";
 
@@ -33,6 +34,7 @@ export default function ThemaPagina({ thema, titel, intro, pad }: { thema: Thema
 
       <section className="relative overflow-hidden bg-[#0b1220] px-6 pb-20 pt-32 text-white md:px-10 md:pt-40">
         {!thema.media && <FotoAchtergrond foto={thema.foto} prioriteit sterkte="midden" />}
+        {!RUSTIGE_THEMAS.includes(thema.slug) && <Sterren />}
         <div className={`relative mx-auto max-w-5xl ${thema.media ? "grid items-center gap-10 md:grid-cols-[1fr_300px]" : ""}`}>
           <div>
           <nav className="font-lato text-xs text-white/60" aria-label="Kruimelpad">

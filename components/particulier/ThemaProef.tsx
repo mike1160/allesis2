@@ -5,10 +5,11 @@ import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { fotoUrl } from "@/lib/fotos";
 import { PARTICULIER_BESTEL, THEMAS } from "@/lib/particulier";
+import { EXTRA_PROEF } from "@/lib/particulier-extra";
 import { useLus, weinigBeweging } from "@/components/toneel/gebruik";
 
 /** Per thema: wat u invult, wat er op de site komt te staan en wat er beweegt. */
-const PROEF: Record<string, { vraag: string; begin: string; kop: (n: string) => string; onder: string; knop: string; beweging: "slinger" | "licht" }> = {
+const BASIS_PROEF: Record<string, { vraag: string; begin: string; kop: (n: string) => string; onder: string; knop: string; beweging: "slinger" | "licht" }> = {
   "huis-te-koop-website": { vraag: "Uw straat en huisnummer", begin: "Dorpsstraat 12", kop: (n) => `Te koop: ${n}`, onder: "Kom binnen kijken, van de voordeur tot de tuin.", knop: "Plan een bezichtiging", beweging: "licht" },
   "geboortesite-kind-0-tot-21": { vraag: "De naam van uw kind", begin: "Noor", kop: (n) => `Welkom, ${n}`, onder: "Je eerste foto's, en alles wat daarna komt.", knop: "Bekijk mijn eerste week", beweging: "licht" },
   "in-memoriam-website": { vraag: "De naam van wie u herdenkt", begin: "Henk de Boer", kop: (n) => `In herinnering: ${n}`, onder: "Een plek voor verhalen, foto's en lieve woorden.", knop: "Deel een herinnering", beweging: "licht" },
@@ -19,6 +20,9 @@ const PROEF: Record<string, { vraag: string; begin: string; kop: (n: string) => 
   "reisblog-website": { vraag: "De naam van uw reis", begin: "Naar de bergen", kop: (n) => n, onder: "Volg de route en lees wat er onderweg gebeurt.", knop: "Waar zijn we nu?", beweging: "licht" },
   "cake-bakken-website": { vraag: "De naam van uw cakesite", begin: "Cake van Sam", kop: (n) => n, onder: "Recepten, filmpjes en foto's, vers uit de oven.", knop: "Bekijk het recept", beweging: "slinger" },
 };
+const PROEF: typeof BASIS_PROEF = { ...BASIS_PROEF };
+for (const [slug, x] of Object.entries(EXTRA_PROEF)) PROEF[slug] = { ...x, kop: (n) => n, beweging: "slinger" };
+const EERST = 10;
 const KLEUR = ["#ff7a00", "#ffd34d", "#4db6ff", "#ff6f91", "#7ad98b", "#ffffff"];
 const adres = (n: string) => `${n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 32) || "uwnaam"}.vercel.app`;
 
@@ -26,6 +30,7 @@ const adres = (n: string) => `${n.toLowerCase().normalize("NFD").replace(/[^a-z0
 export default function ThemaProef({ vast }: { vast?: string }) {
   const [slug, setSlug] = useState(vast ?? "cake-bakken-website");
   const [namen, setNamen] = useState<Record<string, string>>({});
+  const [alles, setAlles] = useState(false);
   const doek = useRef<HTMLCanvasElement>(null);
   const deeltjes = useRef<{ x: number; y: number; vx: number; vy: number; r: number; k: string; d: number }[]>([]);
   const thema = THEMAS.find((t) => t.slug === slug)!, p = PROEF[slug];
@@ -63,11 +68,14 @@ export default function ThemaProef({ vast }: { vast?: string }) {
           <h2 id="proef-titel" className="font-sora text-[clamp(1.9rem,4.2vw,3.1rem)] font-extrabold leading-[1.08] tracking-tight text-[#0b1220] text-balance">Typ een naam en zie uw site</h2>
           {!vast && (
             <div role="group" aria-label="Kies een thema" className="mt-6 flex flex-wrap gap-2">
-              {THEMAS.map((t) => (
+              {(alles ? THEMAS : THEMAS.slice(0, EERST)).map((t) => (
                 <button key={t.slug} type="button" aria-pressed={t.slug === slug} onClick={() => { setSlug(t.slug); if (PROEF[t.slug].beweging === "slinger") strooi(50); }} className={`font-lato min-h-[44px] rounded-full px-4 text-[15px] font-bold transition ${t.slug === slug ? "bg-diep text-white" : "bg-white text-[#0b1220] ring-1 ring-slate-300 hover:ring-slate-500"}`}>
                   {t.naam.replace(/-(website|pagina)$/, "").replace(" voor uw huisdier", " huisdier")}
                 </button>
               ))}
+              <button type="button" aria-expanded={alles} onClick={() => setAlles((a) => !a)} className="font-lato min-h-[44px] rounded-full border-2 border-dashed border-slate-400 px-4 text-[15px] font-bold text-[#0b1220]">
+                {alles ? "Minder tonen" : `Alle ${THEMAS.length} thema's`}
+              </button>
             </div>
           )}
           <label htmlFor="proef-naam" className="font-lato mt-7 block text-lg font-bold text-[#0b1220]">{p.vraag}</label>

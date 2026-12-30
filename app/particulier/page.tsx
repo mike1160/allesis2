@@ -8,7 +8,8 @@ import { PARTICULIER_ACTIE } from "@/lib/particulier-actie";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildFaqPageSchema, buildParticulierServiceSchema, PARTICULIER_OMSCHRIJVING } from "@/lib/json-ld";
 import { FOTOS, fotoUrl } from "@/lib/fotos";
-import { MEER_THEMAS, PARTICULIER_KLEINE_LETTERTJES, THEMAS } from "@/lib/particulier";
+import Sterren from "@/components/particulier/Sterren";
+import { MEER_THEMAS, PARTICULIER_KLEINE_LETTERTJES, RUSTIGE_THEMAS, THEMA_GROEPEN, THEMAS } from "@/lib/particulier";
 import { pageAlternates, SITE_URL } from "@/lib/seo-config";
 
 const PAD = "/particulier";
@@ -73,13 +74,17 @@ export default function ParticulierPage() {
 
       <ThemaProef />
 
-      <section id="themas" className="scroll-mt-20 px-6 py-16 md:px-10 md:py-24">
-        <div className="mx-auto max-w-6xl">
+      <section id="themas" className="relative scroll-mt-20 bg-gradient-to-b from-[#fffaf0] via-white to-white px-6 py-16 md:px-10 md:py-24">
+        <Sterren />
+        <div className="relative mx-auto max-w-6xl">
           <h2 className="font-sora text-3xl font-bold tracking-tight text-[#0b1220]">Kies een thema</h2>
           <p className="font-lato mt-3 max-w-2xl text-slate-600">Elk thema heeft een voorbeeldsite, zodat u precies ziet wat u krijgt.</p>
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {THEMAS.map((t) => (
-              <li key={t.slug} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-slate-400 hover:shadow-lg">
+          {THEMA_GROEPEN.map((g) => (
+          <div key={g.titel} className="mt-12">
+          <h3 className="font-sora flex items-center gap-3 text-xl font-bold text-[#0b1220]"><span aria-hidden className="text-[#d4a536]">✦</span>{g.titel}<span aria-hidden className="h-px flex-1 bg-gradient-to-r from-[#d4a536]/60 to-transparent" /></h3>
+          <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {g.slugs.map((slug) => THEMAS.find((t) => t.slug === slug)!).map((t) => (
+              <li key={t.slug} className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-white transition hover:shadow-lg ${RUSTIGE_THEMAS.includes(t.slug) ? "border-slate-200 hover:border-slate-400" : "border-[#d4a536]/30 hover:border-[#d4a536]"}`}>
                 <Link href={`${PAD}/${t.slug}`} className="block aspect-[16/9] overflow-hidden bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element -- Unsplash hotlink */}
                   <img src={fotoUrl(t.foto, 800)} alt={t.foto.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -101,6 +106,10 @@ export default function ParticulierPage() {
                 </div>
               </li>
             ))}
+          </ul>
+          </div>
+          ))}
+          <ul className="mt-12 grid">
             <li className="flex flex-col rounded-2xl border border-dashed border-slate-300 p-6">
               <p className="text-2xl" aria-hidden>✨</p>
               <h3 className="font-sora mt-2 text-lg font-bold text-[#0b1220]">Iets anders in gedachten?</h3>

@@ -7,6 +7,7 @@ import { ArrowRight, Check, X } from "lucide-react";
 import { FOTOS, fotograafUrl, fotoUrl, type Foto } from "@/lib/fotos";
 import { PARTICULIER_PAKKET, PARTICULIER_PRIJS_INCL } from "@/lib/hosting-pakketten";
 import { opActiePagina, PARTICULIER_ACTIE } from "@/lib/particulier-actie";
+import { EXTRA_DIAS } from "@/lib/popup-dias";
 import { POPUP, POPUP_TALEN, type PopupTaal } from "@/components/particulier/ActiePopupTeksten";
 
 const SLEUTEL = "particulier-actie-gesloten";
@@ -15,7 +16,10 @@ const OPNIEUW_NA_MS = 24 * 60 * 60 * 1000;
 const PLAATJES: Foto[] = [
   { id: "", fotograaf: "", profiel: "", pagina: "", alt: "Zelfgebakken cakes", src: "/cake/twee-cakes.webp" },
   FOTOS.bruiloft, FOTOS.hond, FOTOS.reis, FOTOS.feest, FOTOS.baby,
+  ...EXTRA_DIAS.map((d) => d.foto),
 ];
+// Alleen het huidige plaatje en zijn buren laden.
+const vlakbij = (i: number, nu: number) => [0, 1, PLAATJES.length - 1].includes((i - nu + PLAATJES.length) % PLAATJES.length);
 
 /** Blauwe pop-up voor de particuliere actie. Blijft staan tot de bezoeker hem sluit; testen kan met ?actie=1. */
 export default function ActiePopup() {
@@ -68,6 +72,7 @@ export default function ActiePopup() {
     <dialog ref={venster} onCancel={sluit} onClose={() => setOpen(false)} aria-labelledby="actie-kop" lang={taal} className="actie-popup m-auto w-[min(92vw,28rem)] max-h-[92dvh] overflow-y-auto rounded-3xl border-0 bg-gradient-to-b from-[#0b4fd0] to-[#06195c] p-0 text-white shadow-2xl backdrop:bg-[#06195c]/70 backdrop:backdrop-blur-sm">
       <div className="relative h-52 overflow-hidden">
         {PLAATJES.map((f, i) => {
+          if (!vlakbij(i, tik % PLAATJES.length)) return null;
           const actief = i === tik % PLAATJES.length;
           const laag = `absolute inset-0 transition-all duration-700 motion-reduce:transition-none ${actief ? "opacity-100" : "opacity-0"}`;
           // De hondenfoto staat rechtop: in de brede strook past de kop niet. Toon daarom de bovenste 58% heel, met wazige randen.
@@ -91,7 +96,7 @@ export default function ActiePopup() {
             {PLAATJES[tik % PLAATJES.length].fotograaf} / Unsplash
           </a>
         )}
-        {["✨", "✨", "✨", "✨"].map((teken, i) => (
+        {!EXTRA_DIAS[(tik % PLAATJES.length) - 6]?.rustig && ["✨", "✨", "✨", "✨"].map((teken, i) => (
           <span key={i} aria-hidden className="actie-zweef absolute bottom-0 text-2xl" style={{ left: `${12 + i * 24}%`, animationDelay: `${i * 0.9}s` }}>{teken}</span>
         ))}
         <button type="button" onClick={sluit} aria-label={t_.sluiten} className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0a2a8c] shadow-lg">

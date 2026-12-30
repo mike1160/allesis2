@@ -1,4 +1,5 @@
 /** De particuliere themapagina's in Thai, Engels en Chinees. Nederlands staat in lib/particulier.ts. */
+import { EXTRA_TEKSTEN } from "@/lib/particulier-extra";
 export const THEMA_TALEN = ["th", "en", "zh"] as const;
 export type ThemaTaal = (typeof THEMA_TALEN)[number];
 
@@ -55,6 +56,7 @@ export const UI: Record<ThemaTaal, Ui> = {
 
 export const THEMA_TEKSTEN: Record<ThemaTaal, Record<string, Tekst>> = {
   th: {
+    ...EXTRA_TEKSTEN.th,
     "cake-bakken-website": { naam: "อบเค้ก", intro: "ชอบทำขนมไหม รวมสูตร วิดีโอ และผลงานอบของคุณไว้บนเว็บไซต์ของคุณเอง", punten: ["สูตรพร้อมส่วนผสมและขั้นตอน", "วิดีโอและรูปขนาดใหญ่", "เปิดสาธารณะหรือใส่รหัสผ่านสำหรับครอบครัวและเพื่อน"] },
     "huis-te-koop-website": { naam: "เว็บไซต์ขายบ้าน", intro: "เว็บไซต์เฉพาะสำหรับบ้านที่คุณจะขาย พร้อมรูปและข้อมูลครบ", punten: ["รูปภาพและแปลนบ้าน", "ข้อมูลย่านที่อยู่อาศัย", "แบบฟอร์มนัดชมบ้าน", "QR โค้ดสำหรับป้ายหน้าบ้าน"] },
     "geboortesite-kind-0-tot-21": { naam: "เว็บแรกเกิดและการเติบโต", intro: "เก็บเรื่องราวของลูกตั้งแต่แรกเกิดจนอายุ 21 ปี", punten: ["ไทม์ไลน์รายสัปดาห์ รายเดือน และรายปี", "ป้องกันด้วยรหัสผ่านสำหรับครอบครัว", "มอบเว็บให้ลูกเมื่ออายุ 18 หรือ 21 ปี"] },
@@ -66,6 +68,7 @@ export const THEMA_TEKSTEN: Record<ThemaTaal, Record<string, Tekst>> = {
     "reisblog-website": { naam: "บล็อกท่องเที่ยว", intro: "เล่าเส้นทาง รูปภาพ และเรื่องราวให้คนที่บ้านได้ติดตาม", punten: ["เส้นทางการเดินทาง", "รูปภาพและเรื่องเล่ารายวัน", "แชร์ลิงก์ให้ครอบครัวได้ง่าย"] },
   },
   en: {
+    ...EXTRA_TEKSTEN.en,
     "cake-bakken-website": { naam: "Cake baking", intro: "Love baking? Put your recipes, videos and best bakes together on your own website.", punten: ["Recipes with ingredients and steps", "Large videos and photos", "Public, or password protected for family and friends"] },
     "huis-te-koop-website": { naam: "House for sale website", intro: "A website just for the home you are selling, with all photos and details.", punten: ["Photos and floor plan", "Information about the neighbourhood", "Viewing request form", "QR code for the sign outside"] },
     "geboortesite-kind-0-tot-21": { naam: "Birth and growing-up site", intro: "Keep your child's story from birth to age 21.", punten: ["Timeline by week, month and year", "Password protected for the family", "Hand the site to your child at 18 or 21"] },
@@ -77,6 +80,7 @@ export const THEMA_TEKSTEN: Record<ThemaTaal, Record<string, Tekst>> = {
     "reisblog-website": { naam: "Travel blog", intro: "Share your route, photos and stories with everyone at home.", punten: ["Your travel route", "Daily photos and stories", "One easy link for family"] },
   },
   zh: {
+    ...EXTRA_TEKSTEN.zh,
     "cake-bakken-website": { naam: "烘焙蛋糕", intro: "喜欢烘焙吗？把您的食谱、视频和得意之作放在专属网站上。", punten: ["食谱（配料与步骤）", "大幅视频和照片", "公开展示，或用密码仅限亲友查看"] },
     "huis-te-koop-website": { naam: "售房网站", intro: "为您要出售的房子建立专属网站，照片和信息一应俱全。", punten: ["照片和户型图", "周边环境介绍", "预约看房表格", "门口招牌用二维码"] },
     "geboortesite-kind-0-tot-21": { naam: "出生与成长网站", intro: "记录孩子从出生到 21 岁的成长故事。", punten: ["按周、月、年的时间线", "密码保护，仅限家人", "孩子 18 或 21 岁时交给他们"] },

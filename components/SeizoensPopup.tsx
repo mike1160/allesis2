@@ -260,13 +260,18 @@ export default function SeizoensPopup() {
             </ul>
           ) : (
             <ul className="mt-5 grid grid-cols-1 gap-1.5">
-              {THEMAS.map((th) => (
+              {THEMAS.slice(0, 8).map((th) => (
                 <li key={th.slug}>
                   <Link href={`/particulier/${th.slug}`} onClick={sluit} className="font-lato flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-[15px] text-slate-700 transition hover:bg-slate-50">
                     <span aria-hidden>{th.emoji}</span> {th.naam}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/particulier#themas" onClick={sluit} className="font-lato flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-[15px] font-bold text-primary transition hover:bg-slate-50">
+                  Alle {THEMAS.length} thema&apos;s <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              </li>
             </ul>
           )}
 

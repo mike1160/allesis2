@@ -1,5 +1,6 @@
 import type { FaqItem } from "@/lib/json-ld";
 import { FOTOS, type Foto } from "@/lib/fotos";
+import { EXTRA_THEMAS } from "@/lib/particulier-extra";
 
 /**
  * Thema-sites voor particulieren: gratis ingericht, €5,99 per maand incl. btw, per jaar vooruit betaald.
@@ -40,7 +41,7 @@ export type Thema = {
   media?: { video: string; poster: string; videoTekst: string; fotos: { src: string; alt: string }[] };
 };
 
-export const THEMAS: Thema[] = [
+const BASIS_THEMAS: Thema[] = [
   {
     slug: "cake-bakken-website",
     naam: "Cake bakken",
@@ -371,6 +372,19 @@ export const THEMAS: Thema[] = [
   },
 ];
 
+export const THEMAS: Thema[] = [...BASIS_THEMAS, ...EXTRA_THEMAS];
+
+export const THEMA_GROEPEN: { titel: string; slugs: string[] }[] = [
+  { titel: "Mooie momenten", slugs: ["geboortesite-kind-0-tot-21", "bruiloft-website", "verjaardag-jubileum-website", "pensioen-afscheid-website", "reunie-website", "carnaval-website", "huis-te-koop-website", "verbouwdagboek-website"] },
+  { titel: "Hobby en creatief", slugs: ["cake-bakken-website", "hobby-website", "kunst-website", "koor-band-website", "volkstuin-website", "gameclub-website", "loterijpot-pagina", "fanclub-website"] },
+  { titel: "Voor kinderen", slugs: ["kinderfeestje-website", "kindertekeningen-website", "kinderverzameling-website", "groep-8-afscheid-website"] },
+  { titel: "Sport en buiten", slugs: ["voetbalteam-website", "tennis-padel-website", "wandelclub-website", "hardloop-website", "vis-website", "tourtocht-website"] },
+  { titel: "Onderweg", slugs: ["reisblog-website", "auto-website", "motor-website", "brommer-website", "boot-website", "caravanclub-website", "camperclub-website", "puzzelrit-website"] },
+  { titel: "Herinneren en steunen", slugs: ["in-memoriam-website", "huisdier-in-memoriam", "ziekte-blog-website", "inzamelingsactie-website"] },
+];
+/** Hier geen feestelijke sterretjes. */
+export const RUSTIGE_THEMAS = ["in-memoriam-website", "huisdier-in-memoriam", "ziekte-blog-website"];
+
 /** Dieren voor de huisdierpagina's (eigen SEO-landingspagina per dier). */
 export const DIEREN: { slug: string; naam: string; meervoud: string; emoji: string; zin: string }[] = [
   { slug: "hond", naam: "hond", meervoud: "honden", emoji: "🐕", zin: "Jarenlang uw maatje op elke wandeling, aan het voeteneind en bij de deur als u thuiskwam." },
@@ -385,9 +399,9 @@ export const DIEREN: { slug: string; naam: string; meervoud: string; emoji: stri
 ];
 
 export const MEER_THEMAS = [
-  "Reünie of klassenfeest",
-  "Verbouwdagboek",
   "Familiestamboom",
+  "Buurt- of straatfeest",
+  "Uw eigen idee",
 ];
 
 export function vindThema(slug: string) {
