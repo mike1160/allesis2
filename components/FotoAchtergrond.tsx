@@ -23,7 +23,7 @@ export default function FotoAchtergrond({
       {/* eslint-disable-next-line @next/next/no-img-element -- Unsplash vraagt om direct te linken naar hun CDN */}
       <img
         src={fotoUrl(foto, breedte)}
-        srcSet={`${fotoUrl(foto, 800)} 800w, ${fotoUrl(foto, 1600)} 1600w, ${fotoUrl(foto, 2400)} 2400w`}
+        srcSet={foto.src ? undefined : `${fotoUrl(foto, 800)} 800w, ${fotoUrl(foto, 1600)} 1600w, ${fotoUrl(foto, 2400)} 2400w`}
         sizes="100vw"
         alt=""
         aria-hidden
@@ -41,7 +41,7 @@ export default function FotoAchtergrond({
             : "bg-gradient-to-r from-[#0b1220]/95 via-[#0b1220]/80 to-[#0b1220]/50"
         }`}
       />
-      <p className="font-lato absolute bottom-2 right-3 z-[1] text-[11px] text-white/55">
+      {!foto.src && <p className="font-lato absolute bottom-2 right-3 z-[1] text-[11px] text-white/55">
         Foto:{" "}
         <a href={fotograafUrl(foto)} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-white hover:underline">
           {foto.fotograaf}
@@ -50,7 +50,7 @@ export default function FotoAchtergrond({
         <a href={fotoPaginaUrl(foto)} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-white hover:underline">
           Unsplash
         </a>
-      </p>
+      </p>}
     </>
   );
 }

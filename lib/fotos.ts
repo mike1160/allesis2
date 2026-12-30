@@ -48,7 +48,7 @@ export const FOTOS = {
   hardlopen: {"id": "photo-1667781838690-5f32ea0ccea6", "fotograaf": "Tong Su", "profiel": "tongsu", "pagina": "a-group-of-people-running-1xx1hq2RJts", "alt": "Benen van een groep hardlopers"},
   vissen: {"id": "photo-1505850557988-b858c0aec076", "fotograaf": "Clark Young", "profiel": "cbyoung", "pagina": "person-holding-fishing-reel-PTWiAcYnkWw", "alt": "Hengel met molen aan de waterkant"},
   tuin: {"id": "photo-1624668430039-0175a0fbf006", "fotograaf": "Zoe Richardson", "profiel": "farmsteadphoto", "pagina": "harvest-basket-with-tomatoes-and-vegetables-hmoDcZnB7uw", "alt": "Oogstmand vol groenten"},
-  koor: {"id": "photo-1772419186911-c85e91aa6514", "fotograaf": "AMONWAT DUMKRUT", "profiel": "amonwatdumkrut", "pagina": "two-women-singing-on-stage-with-a-band-fsYJKj5PL5o", "alt": "Zangers op een podium"},
+  koor: { id: "", fotograaf: "", profiel: "", pagina: "", alt: "Band op een podium met publiek op een avondmarkt", src: "/themas/koor-band.webp" },
   game: {"id": "photo-1612287230202-1ff1d85d1bdf", "fotograaf": "Javier Martínez", "profiel": "cjdante", "pagina": "game-controller-in-neon-light-hUD0PUczwJQ", "alt": "Gamecontroller in neonlicht"},
   carnaval: {"id": "photo-1513151233558-d860c5398176", "fotograaf": "Jason Leung", "profiel": "ninjason", "pagina": "selective-focus-photography-of-multicolored-confetti-lot-Xaanw0s0pMk", "alt": "Gekleurde confetti"},
   reunie: {"id": "photo-1527529482837-4698179dc6ce", "fotograaf": "Al Elmes", "profiel": "alelmes", "pagina": "people-raising-wine-glass-in-selective-focus-photography-ULHxWq8reao", "alt": "Gasten proosten aan tafel"},
@@ -58,7 +58,7 @@ export const FOTOS = {
   kinderfeest: {"id": "photo-1530103862676-de8c9debad1d", "fotograaf": "Adi Goldstein", "profiel": "adigold1", "pagina": "selective-focus-photography-of-assorted-color-balloons-Hli3R6LKibo", "alt": "Gekleurde ballonnen"},
   tekeningen: {"id": "photo-1697886720515-a50d1cff4c2f", "fotograaf": "Magdalena Zofia Kmiecik", "profiel": "mkmiecik", "pagina": "a-group-of-colored-pencils-sitting-on-top-of-a-white-table-gwHcePJklxk", "alt": "Kleurpotloden op een witte tafel"},
   stenen: {"id": "photo-1587654780291-39c9404d746b", "fotograaf": "Xavi Cabrera", "profiel": "xavi_cabrera", "pagina": "yellow-red-blue-and-green-lego-blocks-kn-UmDZQDjM", "alt": "Stapel gekleurde bouwstenen"},
-  schoolbord: {"id": "photo-1711062717319-393e424a3538", "fotograaf": "Aleyna Çatak", "profiel": "asoloweirdo", "pagina": "chalkboard-with-blue-chalk-sticks-iCyEPaLdPAs", "alt": "Schoolbord met krijtjes"},
+  schoolbord: {"id": "photo-1629652487043-fb2825838f8c", "fotograaf": "Laura Rivera", "profiel": "laurar1vera", "pagina": "assorted-color-pencils-in-yellow-bucket-ArH3dtoDQc0", "alt": "Emmers vol potloden en scharen"},
 } satisfies Record<string, Foto>;
 
 export function fotoUrl(f: Foto, breedte = 1600) {
