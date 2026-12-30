@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, Monitor, Smartphone } from "lucide-react";
+import Schets from "./Schets";
 
 const VAKKEN = [
   { id: "kapper", fotos: ["1560066984-138dadb4c035", "1522337360788-8b13dee7a37e", "1487412947147-5cebf100d293"], naam: "Kapper", e: "💇", kop: "Fris geknipt de deur uit", diensten: ["Knippen", "Kleuren", "Baard trimmen"], knop: "Maak een afspraak" },
@@ -110,36 +111,10 @@ export default function WebsiteBouwer() {
             <i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
             <span className="font-lato ml-2 truncate rounded bg-white px-3 py-0.5 text-xs text-slate-500">{adres}</span>
           </div>
-          <div key={`${vak.id}-${variant}`} className="animate-[actie-in_0.5s_ease-out]" style={{ fontFamily: stijl.letter }}>
-            <div className="relative flex min-h-[340px] flex-col text-white" style={{ background: kleur.hoofd }}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- Unsplash of eigen lokale foto */}
-              <img src={hero} alt="" className="absolute inset-0 h-full w-full object-cover" />
-              <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${kleur.hoofd}e6 0%, ${kleur.hoofd}80 45%, rgba(0,0,0,0.15) 100%)` }} />
-              <div className="relative flex items-center justify-between gap-2 px-5 py-4">
-                <strong className="truncate text-lg">{vak.e} {toon}</strong>
-                {!mobiel && <span className="ml-auto mr-3 hidden gap-4 text-xs font-bold opacity-90 sm:flex"><span>Home</span><span>Diensten</span><span>Werk</span><span>Contact</span></span>}
-                <span className="shrink-0 bg-white px-3 py-1.5 text-xs font-bold" style={{ color: kleur.hoofd, borderRadius: stijl.hoek }}>Bel ons</span>
-              </div>
-              <div className="relative my-auto px-6 py-10 drop-shadow">
-                <p className="text-xs font-bold uppercase tracking-widest">{vak.naam}{plaats.trim() && ` in ${plaats.trim()}`}</p>
-                <p className={`mt-3 max-w-md font-bold leading-tight ${mobiel ? "text-3xl" : "text-5xl"}`}>{vak.kop}</p>
-                <span className="mt-6 inline-block bg-white px-6 py-3 text-sm font-bold shadow-lg" style={{ color: kleur.hoofd, borderRadius: stijl.hoek }}>{vak.knop} →</span>
-              </div>
-            </div>
-            <div className={`grid gap-3 p-5 ${mobiel ? "" : "sm:grid-cols-3"}`}>
-              {vak.diensten.map((d, n) => (
-                <div key={d} className="overflow-hidden text-sm font-bold shadow-md" style={{ background: kleur.zacht, borderRadius: stijl.hoek }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- Unsplash */}
-                  <img src={foto_(vak.fotos[(variant + n + 1) % vak.fotos.length], 500)} alt="" loading="lazy" className="h-28 w-full object-cover" />
-                  <p className="p-3" style={{ color: kleur.hoofd }}>{d}</p>
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-sm font-bold text-white" style={{ background: kleur.hoofd }}>
-              <span>Vandaag bereikbaar van 9 tot 17 uur</span><span>{adres}</span>
-            </div>
-          </div>
+          <Schets key={`${vak.id}-${variant}`} vak={vak} kleur={kleur} stijl={stijl} toon={toon} plaats={plaats} adres={adres} hero={hero} mobiel={mobiel}
+            fotos={vak.fotos.map((_, n) => foto_(vak.fotos[(variant + n + 1) % vak.fotos.length], 600))} />
         </div>
+        <p className="font-lato mt-3 rounded-xl bg-amber-50 px-4 py-2.5 text-center text-sm font-bold text-amber-900">👆 Klik maar: alle knoppen in deze schets werken. Er wordt niets verstuurd.</p>
         <p className="font-lato mt-2 text-right text-xs text-slate-500">Foto&apos;s: <a className="underline" href="https://unsplash.com/?utm_source=allesis&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>
         <div className="mt-6 text-center">
           <Link href={bestel} className="font-lato inline-flex items-center gap-2 rounded-xl bg-[#ff8a1f] px-7 py-4 text-lg font-bold text-[#0b1220] transition hover:scale-105">

@@ -687,3 +687,6 @@ body {
   .bk-val, .bk-gloei, .bk-mes, .bk-snee, .bk-plak { animation: none; }
   .bk-stoom, .bk-kruimel { display: none; }
 }
+@keyframes schets-zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes schets-bel { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+@keyframes schets-val { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(660px) rotate(600deg); opacity: 0; } }
