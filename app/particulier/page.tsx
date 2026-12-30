@@ -78,7 +78,7 @@ export default function ParticulierPage() {
         <Sterren />
         <div className="relative mx-auto max-w-6xl">
           <h2 className="font-sora text-3xl font-bold tracking-tight text-[#0b1220]">Kies een thema</h2>
-          <p className="font-lato mt-3 max-w-2xl text-slate-600">Elk thema heeft een voorbeeldsite, zodat u precies ziet wat u krijgt.</p>
+          <p className="font-lato mt-3 max-w-2xl text-slate-600">Bij elk thema ziet u een voorbeeld van wat u krijgt.</p>
           {THEMA_GROEPEN.map((g) => (
           <div key={g.titel} className="mt-12">
           <h3 className="font-sora flex items-center gap-3 text-xl font-bold text-[#0b1220]"><span aria-hidden className="text-[#d4a536]">✦</span>{g.titel}<span aria-hidden className="h-px flex-1 bg-gradient-to-r from-[#d4a536]/60 to-transparent" /></h3>
