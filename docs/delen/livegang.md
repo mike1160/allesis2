@@ -27,7 +27,7 @@ Alle tabellen beginnen met `delen_`. Bestaande tabellen veranderen niet. Maak vo
 | `CRON_SECRET` | Willekeurige tekens. Vercel stuurt die zelf mee bij de dagelijkse taak |
 | `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Controleer of ze er staan |
 | `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Controleer of ze er staan |
-| `RESEND_API_KEY`, `RESEND_FROM`, `BUSINESS_EMAIL`, `ADMIN_EMAIL` | Controleer of ze er staan. Seintjes over de wachtrij gaan naar `BUSINESS_EMAIL` |
+| `RESEND_API_KEY`, `RESEND_FROM`, `BUSINESS_EMAIL`, `ADMIN_EMAIL` | Controleer of ze er staan. Seintjes over een gemelde bijdrage gaan naar `BUSINESS_EMAIL` |
 
 Stel bij Anthropic en OpenAI een maandlimiet in.
 
@@ -46,7 +46,7 @@ Zet de variabelen eerst alleen bij Preview, met een aparte Supabase-database. Co
 ## 5. Dagelijks gebruik
 
 - Beheer: `/admin/delen`, met het beheeradres en 2FA.
-- Elke ochtend (07:00 of 08:00 Nederlandse tijd) wist een taak wat verlopen is en komt er een mail als er iets wacht.
+- Elke ochtend (07:00 of 08:00 Nederlandse tijd) wist een taak wat verlopen is. De dagelijkse mail over de wachtrij is sinds 1 januari 2027 uit, omdat het project op pauze staat. Nieuwe inzendingen zie je alleen in het beheer.
 - Themamail: aan het begin van de maand zelf versturen in het tabblad Themamail. Er gaat niets vanzelf uit.
 - Trekt iemand iets in dat al geleverd is, dan staat het nummer bij de export. Geef dat door aan de afnemer.
 

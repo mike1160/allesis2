@@ -41,11 +41,3 @@ export async function meldTeam(reden: string, open: number) {
     tekst: `Een lezer heeft een bijdrage gemeld.\n\nReden: ${reden}\nOpen meldingen bij deze bijdrage: ${open}${open >= 3 ? " (de bijdrage is automatisch offline gehaald)" : ""}\n\nBekijken: ${SITE_URL}/admin/delen?tab=meldingen`,
   });
 }
-
-export async function wachtrijBericht(inWacht: number, meldingen: number) {
-  await verstuur({
-    aan: TEAM(),
-    onderwerp: `Allesis Delen: ${inWacht} in de wachtrij`,
-    tekst: `Wachten op beoordeling: ${inWacht}\nBijdragen met open meldingen: ${meldingen}\n\nBeoordelen: ${SITE_URL}/admin/delen`,
-  });
-}
