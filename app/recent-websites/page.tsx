@@ -13,7 +13,7 @@ import { BLUR_DATA_URL } from "@/lib/image-placeholders";
 export const metadata: Metadata = {
   title: "Recent gemaakte websites — SEO & AI-vindbaar",
   description:
-    "Portfolio met als recentste werk Ren Ji Tang: een praktijksite met eigen AI-assistent. Allesis bouwt toekomstbestendige sites voor het MKB.",
+    "Portfolio met als recentste werk Ren Ji Tang, een praktijksite met eigen AI-assistent, en de gids Belastingsupport. Allesis bouwt toekomstbestendige sites voor het MKB.",
   alternates: pageAlternates("/recent-websites"),
   openGraph: {
     images: ["/opengraph-image"],
@@ -25,9 +25,11 @@ export const metadata: Metadata = {
   },
 };
 
-// Ren Ji Tang staat hierboven al uitgelicht.
+const nieuw: KlantCase = CASES.belastingsupport;
+
+// Ren Ji Tang en Belastingsupport staan hierboven al uitgelicht.
 const projects = [
-  ...CASE_VOLGORDE.filter((id) => id !== "renjitang").map((id) => {
+  ...CASE_VOLGORDE.filter((id) => id !== "renjitang" && id !== "belastingsupport").map((id) => {
     const c: KlantCase = CASES[id];
     return { title: c.naam, subtitle: `${c.branche} — ${c.plaats}`, url: c.casePagina ?? c.url, image: c.foto, description: c.omschrijving };
   }),
@@ -47,7 +49,7 @@ export default function RecentWebsitesPage() {
       <SubpageHero
         eyebrow="Portfolio & cases"
         title="Recent gemaakte websites aangepast aan vindbaarheid in AI en large language models"
-        subtitle="Steeds vaker zoeken mensen via AI-assistenten en grote taalmodellen. Wij bouwen en optimaliseren websites zodat ze niet alleen goed scoren in Google, maar ook correct worden weergegeven in ChatGPT, Perplexity en vergelijkbare tools. Hieronder waar we nu aan werken, ons uitgelichte project en meer recent werk."
+        subtitle="Steeds vaker zoeken mensen via AI-assistenten en grote taalmodellen. Wij bouwen en optimaliseren websites zodat ze niet alleen goed scoren in Google, maar ook correct worden weergegeven in ChatGPT, Perplexity en vergelijkbare tools. Hieronder ons nieuwste werk, de projecten waar we nu aan werken en meer recente sites."
         accentColor="#0B4FD0"
         imageSrc="/hero-portfolio.jpg"
         imageLayout="cloud"
@@ -55,6 +57,35 @@ export default function RecentWebsitesPage() {
       />
 
       <RenJiTangSpotlight />
+
+      <section aria-labelledby="nieuw-titel" className="bg-white px-6 pt-12 md:px-10 md:pt-16">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="nieuw-titel" className="font-sora text-center text-2xl font-bold text-neutral-dark">Ook nieuw opgeleverd</h2>
+          <Link href={nieuw.url} target="_blank" rel="noopener noreferrer" className="group mt-10 block no-underline">
+            <PremiumCard className="grid overflow-hidden !p-0 md:grid-cols-[3fr_2fr]">
+              <div className="relative aspect-[16/10] w-full bg-neutral-light">
+                <Image
+                  src={nieuw.foto}
+                  alt={`Screenshot van ${nieuw.naam}`}
+                  fill
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
+                  className="object-cover object-top transition duration-300 group-hover:scale-[1.02]"
+                  sizes="(max-width: 768px) 100vw, 690px"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-6 md:p-8">
+                <h3 className="font-sora text-2xl font-bold text-neutral-dark">{nieuw.naam}</h3>
+                <p className="font-lato mt-1 text-sm font-semibold" style={{ color: "#0B4FD0" }}>{`${nieuw.branche} — ${nieuw.plaats}`}</p>
+                <p className="font-lato mt-3 leading-relaxed text-neutral-mid">{nieuw.omschrijving}</p>
+                <span className="font-lato mt-5 inline-flex items-center gap-2 text-sm font-bold group-hover:underline" style={{ color: "#0B4FD0" }}>
+                  Bezoek website <ExternalLink className="h-4 w-4" aria-hidden />
+                </span>
+              </div>
+            </PremiumCard>
+          </Link>
+        </div>
+      </section>
 
       <section id="lopend" className="scroll-mt-24 bg-white px-6 pt-12 md:px-10 md:pt-16">
         <div className="mx-auto max-w-6xl">

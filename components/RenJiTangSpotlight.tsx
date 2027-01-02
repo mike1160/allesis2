@@ -10,7 +10,7 @@ const VRAAG = "Kan ik u vandaag bellen, en wat kost cupping volgend jaar?";
 const ANTWOORD =
   "Ja, bellen kan. Vandaag is het maandag, dus de praktijk is dicht; dinsdag vanaf 9:00 bent u welkom. Cupping kost in 2027 €45 voor 30 minuten.";
 
-const PUNTEN = ["AI-assistent, beveiligd tegen misbruik", "Online afspraken", "Vergoeding 2027 uitgelegd", "Gebouwd voor Google én AI-zoekers", "中文 pagina"];
+const PUNTEN = ["AI-assistent, beveiligd tegen misbruik", "Online afspraken", "Vergoeding 2027 uitgelegd", "Gebouwd voor Google én AI-zoekers", "Nederlands, English en 中文"];
 
 /** Typt het voorbeeldgesprek één keer uit en laat het daarna staan. Zonder animatie (voorkeur bezoeker) staat alles er meteen. */
 function Gesprek() {
@@ -122,7 +122,7 @@ export default function RenJiTangSpotlight() {
             </span>
             <span className="relative block aspect-[16/10]">
               <Image
-                src="/klanten/renjitang-2027.webp"
+                src="/klanten/renjitang-jan2027.webp"
                 alt="De nieuwe homepage van Ren Ji Tang"
                 fill
                 sizes="(min-width: 1024px) 600px, 100vw"

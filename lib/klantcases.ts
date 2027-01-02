@@ -11,6 +11,15 @@ export type KlantCase = {
 };
 
 export const CASES = {
+  belastingsupport: {
+    naam: "Belastingsupport",
+    branche: "Online gids",
+    plaats: "Nederland en België",
+    url: "https://belastingsupport.nl/",
+    foto: "/klanten/belastingsupport-2027.webp",
+    omschrijving:
+      "Gids voor belastingadviseurs, boekhouders en accountants, in het Nederlands, Vlaams en Frans. Bezoekers zoeken op hun woonplaats of op een kaart in 3D, lezen uitleg over aangifte en btw en spelen bon of geen bon.",
+  },
   sdklimaat: {
     naam: "SD Klimaattechniek",
     branche: "Cv, warmtepomp, airco & ventilatie",
@@ -80,9 +89,9 @@ export const CASES = {
     branche: "Acupunctuur, massage & TCG",
     plaats: "'s-Hertogenbosch",
     url: "https://www.renjitang.nl/",
-    foto: "/klanten/renjitang-2027.webp",
+    foto: "/klanten/renjitang-jan2027.webp",
     omschrijving:
-      "Nieuwe praktijkwebsite met een eigen AI-assistent, online boeken, een pagina per behandeling, tarieven, uitleg over vergoeding in 2027 en een Chinese pagina.",
+      "Nieuwe praktijkwebsite in het Nederlands, Engels en Chinees, met een eigen AI-assistent, online boeken, een pagina per behandeling, tarieven en uitleg over vergoeding in 2027.",
   },
   carvon: {
     naam: "Carvon",
@@ -97,7 +106,7 @@ export const CASES = {
 
 export type CaseId = keyof typeof CASES;
 /** Volgorde op de homepage en het portfolio. */
-export const CASE_VOLGORDE: CaseId[] = ["sdklimaat", "natureofthings", "voque", "holla", "geluk", "qualiphied", "renjitang", "shuxin", "carvon"];
+export const CASE_VOLGORDE: CaseId[] = ["belastingsupport", "sdklimaat", "natureofthings", "voque", "holla", "geluk", "qualiphied", "renjitang", "shuxin", "carvon"];
 
 /** Projecten waar we nog aan werken: op de homepage en het portfolio, boven de opgeleverde websites hierboven. */
 export type LopendProject = KlantCase & { linkTekst: string };
@@ -111,16 +120,6 @@ export const LOPENDE_PROJECTEN: LopendProject[] = [
     linkTekst: "Bezoek website",
     omschrijving:
       "Gids voor acupunctuur, massage, schoonheid, kappers en barbiers. Bezoekers zoeken op een kaart in 3D en zaken melden zichzelf aan. De gids staat online en groeit nog door.",
-  },
-  {
-    naam: "Belastingsupport",
-    branche: "Online gids",
-    plaats: "Nederland en België",
-    url: "https://belastingsupport.nl/",
-    foto: "/klanten/belastingsupport.webp",
-    linkTekst: "Bezoek website",
-    omschrijving:
-      "Gids voor belastingadviseurs, boekhouders en accountants, in het Nederlands, Vlaams en Frans. Bezoekers zoeken op hun woonplaats of op een kaart in 3D en lezen uitleg over aangifte en btw. De gids staat online en groeit nog door.",
   },
   {
     naam: "KMM Services",
