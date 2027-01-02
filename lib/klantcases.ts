@@ -112,6 +112,16 @@ export const CASE_VOLGORDE: CaseId[] = ["belastingsupport", "sdklimaat", "nature
 export type LopendProject = KlantCase & { linkTekst: string };
 export const LOPENDE_PROJECTEN: LopendProject[] = [
   {
+    naam: "Stuk Vuil",
+    branche: "Eigen project",
+    plaats: "Nederlands en Engels",
+    url: "/stukvuil",
+    foto: "/klanten/stukvuil.webp",
+    linkTekst: "Bekijk Stuk Vuil",
+    omschrijving:
+      "Waar blijft alles wat u weggooit? 500 alledaagse spullen, een kijkje in de kliko en de reis van uw grote boodschap. Met bewegende tekeningen, spelletjes, echte cijfers en een knipoog.",
+  },
+  {
     naam: "Goede Acupunctuur",
     branche: "Online gids",
     plaats: "Nederland, België en Duitsland",

@@ -93,7 +93,7 @@ export default function RecentWebsitesPage() {
           <p className="font-lato mx-auto mt-3 max-w-xl text-center text-neutral-mid">Hier werken we nu aan. U kunt alvast meekijken.</p>
           <div className="mt-10 grid gap-8 md:grid-cols-2">
             {LOPENDE_PROJECTEN.map((p) => (
-              <Link key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="group block no-underline">
+              <Link key={p.url} href={p.url} {...(p.url.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="group block no-underline">
                 <PremiumCard className="flex h-full flex-col overflow-hidden !p-0">
                   <div className="relative aspect-[16/10] w-full bg-neutral-light">
                     <Image

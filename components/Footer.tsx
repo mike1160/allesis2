@@ -47,6 +47,7 @@ const dienstLinks: [string, string][] = [
   ["Thaise webdiensten", "/thai"],
   ["VaarApp", "/vaarapp"],
   ["WaiAir", "/waiair"],
+  ["Stuk Vuil", "/stukvuil"],
   ["Regels 2027 per branche", "/regels-2027"],
   ["Artikelen", "/artikelen"],
 ];

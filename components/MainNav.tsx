@@ -24,6 +24,7 @@ const NAV_LINKS: NavLink[] = [
   { href: "/geboekt", label: "Geboekt" },
   { href: "/vaarapp", label: "VaarApp" },
   { href: "/waiair", label: "WaiAir" },
+  { href: "/stukvuil", label: "Stuk Vuil" },
   { href: "/artikelen", label: "Artikelen" },
   {
     href: "/th",
@@ -66,6 +67,7 @@ const QUICK_LINKS: NavLink[] = [
   { href: "/branches", label: "Branches" },
   { href: "/artikelen", label: "Artikelen" },
   { href: "/avg-check", label: "Gratis checks" },
+  { href: "/stukvuil", label: "Stuk Vuil" },
 ];
 
 function SoftBadge({
