@@ -1,3 +1,4 @@
+import { PADEN as STUKVUIL } from "@/lib/stukvuil/paden";
 import { delenAan } from "@/lib/delen/aan";
 import { THEMAS as DELEN_THEMAS } from "@/lib/delen/themas";
 import { BESTEL_PAD } from "@/lib/thailand-pakket/pakket";
@@ -211,6 +212,11 @@ function paginas(): MetadataRoute.Sitemap {
       ? ["", "/tip", "/verhaal", "/brief", "/wijsheid", "/inspreken", "/vragen", "/wat-gebeurt-er-met-mijn-tekst", "/transparantie", ...DELEN_THEMAS.map((t) => `/thema/${t.slug}`)]
           .map((p) => ({ url: `${baseUrl}/delen${p}`, changeFrequency: "weekly" as const, priority: p ? 0.6 : 0.8 }))
       : []),
+
+    // Stuk Vuil. De 1000 productpagina's staan op noindex en horen hier dus niet in (zie lib/stukvuil/paden.ts).
+    ...Object.values(STUKVUIL).flatMap((p) => [p.nl, p.en].map((u) => ({
+      url: baseUrl + u, changeFrequency: "monthly" as const, priority: 0.5, alternates: { languages: { nl: baseUrl + p.nl, en: baseUrl + p.en } },
+    }))),
 
     // Juridisch
     { url: `${baseUrl}/voorwaarden`, changeFrequency: "yearly", priority: 0.3 },

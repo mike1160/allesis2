@@ -8,6 +8,7 @@ import MainNav from "@/components/MainNav";
 import SeizoensPopup from "@/components/SeizoensPopup";
 import ActiePopup from "@/components/particulier/ActiePopup";
 import Footer from "@/components/Footer";
+import AllesisSchil from "@/components/stukvuil/AllesisSchil";
 import BreadcrumbAuto from "@/components/seo/BreadcrumbAuto";
 import PaginaInfo from "@/components/seo/PaginaInfo";
 import { buildSiteGraphSchema } from "@/lib/json-ld";
@@ -179,12 +180,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-lato text-lg antialiased">
         <BreadcrumbAuto />
-        <MainNav />
+        <AllesisSchil>
+          <MainNav />
+        </AllesisSchil>
         <main>{children}</main>
-        <PaginaInfo />
-        <Footer />
-        <SeizoensPopup />
-        <ActiePopup />
+        <AllesisSchil>
+          <PaginaInfo />
+          <Footer />
+          <SeizoensPopup />
+          <ActiePopup />
+        </AllesisSchil>
         <BezoekMeting />
         <CookieConsent />
         <GoogleMeting />

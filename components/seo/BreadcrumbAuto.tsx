@@ -30,6 +30,7 @@ const LABELS: Record<string, string> = {
   "verhuizen-naar-thailand": "Verhuizen naar Thailand",
   "website-laten-maken": "Website laten maken",
   delen: "Delen",
+  stukvuil: "Stuk Vuil",
   "wat-gebeurt-er-met-mijn-tekst": "Wat gebeurt er met mijn tekst?",
   th: "Phuket & Thailand",
   zzp: "ZZP",

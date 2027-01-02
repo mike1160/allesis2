@@ -136,6 +136,15 @@ Bij elk vak geldt: €0 bouwkosten (tot 80 uur) bij hosting Zorgeloos (€20 per
 - [Compleet pakket voor € 39](https://allesis.nl/verhuizen-naar-thailand/compleet-pakket): planning op vertrekdatum, vier kant-en-klare mails, uitleg van het Thaise formulier R1/1, gegevensblad voor de dierenarts en antwoord op vragen. Direct digitaal geleverd. Voor vertrek uit Nederland, België, Duitsland, Oostenrijk, Frankrijk, Verenigd Koninkrijk, Zweden, Denemarken, Noorwegen en andere Europese landen.
 - Same package in other languages: [English](https://allesis.nl/en/moving-to-thailand-with-pets) · [Deutsch](https://allesis.nl/de/mit-hund-oder-katze-nach-thailand) · [Français](https://allesis.nl/fr/partir-en-thailande-avec-son-animal) · [Svenska](https://allesis.nl/sv/hund-eller-katt-till-thailand) · [Dansk](https://allesis.nl/da/hund-eller-kat-til-thailand) · [Norsk](https://allesis.nl/no/hund-eller-katt-til-thailand) · [ไทย](https://allesis.nl/th/pets-to-thailand)
 
+## Stuk Vuil: waar blijft alles wat we weggooien?
+
+- [Stuk Vuil](https://allesis.nl/stukvuil): cijfers over huishoudelijk afval in Nederland, met bronnen. English: https://allesis.nl/stukvuil/en
+- [500 spullen](https://allesis.nl/stukvuil/spullen): geschatte CO2, afval en juiste bak per alledaags product.
+- [Wat zit er in de kliko](https://allesis.nl/stukvuil/kliko): samenstelling van restafval, verbranding en wat er met de as gebeurt.
+- [Waar gaat poep heen](https://allesis.nl/stukvuil/grote-boodschap): riool, zuivering, biogas, fosfaat en slibverbranding.
+- [Zonde](https://allesis.nl/stukvuil/zonde): wat al beter gaat en welke keuzes het meeste schelen.
+- [Bronnen en rekenwijze](https://allesis.nl/stukvuil/bronnen)
+
 ## Optional
 
 - [Uitgebreide context](https://allesis.nl/llms-full.txt): bedrijfsverhaal, alle diensten en branches in detail.
